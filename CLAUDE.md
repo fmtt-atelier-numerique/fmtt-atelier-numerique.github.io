@@ -54,7 +54,8 @@ Pas encore de manuel S2 fourni : demander à Denis avant de créer des exercices
 - L'accueil `index.html` liste les outils sous forme de cartes `.tool-card` dans `.tool-list` (emplacement marqué `<!-- Ajoute tes prochains outils ici -->`). Chaque carte a un `data-tags` (`1sec` ou `2sec`) pour les filtres par année. Le site ne concerne que la 1re et la 2e secondaire (filtre 3e supprimé en nov. 2026).
 - Bannière d'accueil : photo d'atelier (mur d'outils à main, Unsplash `photo-1426927308491-6380b6a9936f`) — l'image doit évoquer le travail manuel, pas l'électronique. Petite étiquette « Cours de FMTT · 1re et 2e secondaire », titre « Tes activités de FMTT » en Instrument Serif blanc, voile sombre teinté de violet sur la photo.
 - Reprendre le style de l'accueil : polices **Inter** (texte) et **Instrument Serif** (titres), fond `#faf9f7`, texte `#1d1d1f`, accent violet `#5856d6`, coins arrondis 12 px, ombres légères.
-- `preview.png` = image d'aperçu Open Graph (partage du lien).
+- `apercu.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`, avec `?v=N` à augmenter à chaque changement d'image pour forcer WhatsApp/Facebook à la recharger). Elle remplace l'ancienne `preview.png` « FMTTN - OUTILS » (supprimée en nov. 2026).
+- `banniere.jpg` = photo de la bannière d'accueil (Unsplash, licence gratuite), stockée dans le site pour un affichage rapide sur les iPad.
 
 ## Façon de travailler
 
