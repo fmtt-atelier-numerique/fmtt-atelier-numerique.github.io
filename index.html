@@ -125,7 +125,9 @@
     .hero-banner-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.45);
+      background:
+        linear-gradient(135deg, rgba(88,86,214,0.35) 0%, rgba(29,29,31,0) 60%),
+        rgba(20,20,24,0.62);
     }
 
     .hero-banner-content {
@@ -135,20 +137,35 @@
       text-align: center;
     }
 
-    .hero-label {
+    .hero-eyebrow {
+      display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255,255,255,0.6);
+      color: #fff;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      margin-bottom: 0.6rem;
+      background: rgba(255,255,255,0.14);
+      border: 0.5px solid rgba(255,255,255,0.25);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: 46px;
+      line-height: 1.05;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.7rem;
     }
 
     .hero-desc {
       font-size: 15px;
-      color: rgba(255,255,255,0.92);
-      line-height: 1.65;
-      max-width: 480px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.6;
+      max-width: 440px;
       margin: 0 auto;
     }
 
@@ -452,6 +469,7 @@
       .hero-banner { min-height: 200px; }
       .hero-banner-content { padding: 1.5rem; }
       .hero-desc { font-size: 14px; }
+      .hero-title { font-size: 36px; }
       .section, .quiz-section, .search-section, .divider, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
       .tool-card { padding: 14px 16px; }
       .tool-tags { flex-wrap: wrap; }
@@ -475,11 +493,12 @@
 
   <!-- HERO -->
   <div class="hero-banner-wrap">
-    <div class="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80&auto=format&fit=crop');">
+    <div class="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1426927308491-6380b6a9936f?w=1400&q=80&auto=format&fit=crop');">
       <div class="hero-banner-overlay"></div>
       <div class="hero-banner-content">
-        <div class="hero-label" style="font-size:36px;font-weight:700;letter-spacing:2px;">FMTTN</div>
-        <p class="hero-desc">Tes outils interactifs pour le cours de technologie.<br>Choisis une activité et laisse-toi guider.</p>
+        <span class="hero-eyebrow">Cours de FMTT · 1re et 2e secondaire</span>
+        <h1 class="hero-title">Tes activités de FMTT</h1>
+        <p class="hero-desc">Choisis une activité et laisse-toi guider.</p>
       </div>
     </div>
   </div>
@@ -490,7 +509,6 @@
       <button class="filter-btn active" data-filter="all">Tout</button>
       <button class="filter-btn" data-filter="1sec">1ère secondaire</button>
       <button class="filter-btn" data-filter="2sec">2ème secondaire</button>
-      <button class="filter-btn" data-filter="3sec">3ème secondaire</button>
     </div>
   </div>
 
@@ -504,6 +522,20 @@
     </div>
 
     <div class="tool-list">
+
+      <a class="tool-card" href="jai-fini-tp1-6.html" data-tags="1sec">
+        <div class="tool-icon" style="font-size:20px;">📏</div>
+        <div class="tool-body">
+          <div class="tool-name">J'ai fini ! — Le pied à coulisse</div>
+          <div class="tool-desc">TP 1.6 · Quiz, légende, mode opératoire et lecture du vernier, en 2 niveaux.</div>
+          <div class="tool-tags">
+            <span class="tag" style="color:var(--accent);background:var(--accent-soft);border-color:transparent;">J'ai fini !</span>
+            <span class="tag">1re secondaire</span>
+            <span class="tag">Chantier 1</span>
+          </div>
+        </div>
+        <svg class="tool-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
 
       <!-- Ajoute tes prochains outils ici -->
 
@@ -521,7 +553,7 @@
     <div class="footer-line"></div>
     <div class="footer-content">
       <div class="footer-left">
-Cours FMTTN — Athénée Royal de Nivelles
+Cours FMTT — Athénée Royal de Nivelles
       </div>
     </div>
   </footer>

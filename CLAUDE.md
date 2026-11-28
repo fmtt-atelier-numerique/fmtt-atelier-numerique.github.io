@@ -24,11 +24,34 @@ Petits exercices pour les élèves qui ont terminé une activité en classe.
 - Format prévu par défaut : mélange de quiz à choix multiples, exercices d'association / remise en ordre, et un mini-défi pratique ; correction automatique ; deux niveaux de difficulté.
 - Accès prévu : depuis l'accueil (bouton ou cartes « J'ai fini ! »), regroupé par activité.
 - Les thèmes des exercices restent à fournir par Denis (activités de son manuel FMTT).
+- Le manuel a déjà une section « Pour aller plus loin » dans chaque TP : les exercices « J'ai fini ! » doivent la **compléter** (révision ludique, auto-corrigée), pas la recopier.
+- **Modèle établi (nov. 2026)** : `jai-fini-tp1-6.html` (pied à coulisse). Un fichier par TP, nommé `jai-fini-tpX-Y.html`, carte sur l'accueil avec l'étiquette violette « J'ai fini ! » + année + chantier. Structure : écran d'accueil avec Jude (👽, pas les illustrations du manuel) → choix niveau 1 « Je m'entraîne » / niveau 2 « Je suis expert » → 4 étapes (Quiz · Légende/association · Remise en ordre · Défi pratique) → score avec étoiles + « Montre ton score à ton professeur ». Bouton `?` = rappel de la notion. Thème clair du site (pas le thème sombre de l'ancien skill fmttn-outils), zones tactiles ≥ 44 px, testé en taille iPad.
+- Ne jamais copier de texte, d'images ou de corrigés du manuel dans le site (dépôt public, ouvrage protégé par le droit d'auteur) : s'en inspirer et réécrire.
+
+## Contexte pédagogique : manuel « Manora » (FMTT, 1re secondaire)
+
+Sources (sur le PC de Denis, dossier OneDrive « PRO › SITE FMTT », **hors du dépôt, ne jamais les y copier**) : manuel corrigé Manora (208 p.), découpage S1, liens référentiel S1, organisation matériel, outil d'évaluation, grilles d'évaluation, référentiel FMTTN de la FWB (S1 p. 58, S2 p. 67).
+
+- **Manora** (Éditions Roguiman), auteurs A. Alberico, L. Brachotte, D. Van Damme. Fil rouge : **Jude**, un alien à la peau verte, s'écrase sur Terre ; les élèves l'aident à réparer son vaisseau. Il découvre le concours de maquettes du parc **Funland** (M. Smith) : construire une rampe de lancement. Jude parle à l'élève (tutoiement), ton léger et humoristique. Unité de mesure de Jude : l'**Ardos**.
+- Chaque TP vaut ~1 h (H1 à H8 par chantier), numéro « chantier.rang » ; TPB = TP bonus.
+
+| Chantier | Champ | TP |
+|---|---|---|
+| 1. L'Atterrissage | Matières et matériaux | 1.1 Situation problématique (conventions) · 1.2 Respect des conventions (plan à l'échelle) · 1.3 Mon premier rapport de manipulation · 1.4 Le vaisseau de Jude (longueurs, surfaces, conversions) · 1.5 Règle bilingue cm/Ardos · 1.6 Pied à coulisse · 1.7 Équerre Aristo · 1.8 Avion en aluminium (synthèse) · TPB1.1 Dessin à l'équerre · TPB1.2 Analyses d'objets (vis, câbles, conducteur/isolant) · TPB1.3 Calculs de surfaces et quantités |
+| 2. Réparer la coque | Matières et matériaux | 2.1 Identifier des matériaux (propriétés) · 2.2 Identifier des métaux (clé dichotomique : aluminium, acier, cuivre, étain) · 2.3 Établi et poste de travail · 2.4 EPI et pictogrammes · 2.5 Les outils · 2.6 Façonner & usiner (tracer, cisailler, percer, ébavurer) · 2.7 Assembler (braser, dénuder, visser, riveter) · 2.8 Le carillon (synthèse) · TPB2.1 Règles de sécurité · TPB2.2 Présenter un métal · TPB2.3 Historique des matériaux |
+| 3. Décoder le vaisseau | Objets technologiques | 3.1 Circuits électriques (symboles) · 3.2 Le multimètre · 3.3 Lampe de poche · 3.4 Ventilateur · 3.5 Tournevis aimanté (électroaimant) · 3.6 Électroaimant + interrupteur · 3.7 Émetteur/récepteur radio · 3.8 Récepteur d'onde (synthèse) |
+| 4. Compte à rebours | Objets techno + contenus communs | 4.1 Changement de capteur (mécanique, optique, thermique, sonore, chimique, temporel) · 4.2 Jeu d'adresse · 4.3 Voiture motorisée · 4.4 Démonter un objet · 4.5 Diagnostic d'un objet · 4.6 L'objet décortiqué (synthèse) |
+| 5. Le décollage | Synthèse | 5.1 Maquette finale en groupe (rampe de lancement, /45) + présentation orale |
+
+Fiches outils du manuel : choix d'un outil de mesure, identification d'un métal, EPI, assemblage et usinage, propriétés des métaux, aide à la réparation d'objets électriques, abaques d'aires et de volumes.
+
+Pas encore de manuel S2 fourni : demander à Denis avant de créer des exercices pour la 2e secondaire.
 
 ## Structure et style
 
 - Chaque outil = **un fichier HTML autonome** à la racine (HTML + CSS + JS dans le même fichier, pas de build, pas de framework).
-- L'accueil `index.html` liste les outils sous forme de cartes `.tool-card` dans `.tool-list` (emplacement marqué `<!-- Ajoute tes prochains outils ici -->`). Chaque carte a un `data-tags` (`1sec`, `2sec`, `3sec`…) pour les filtres par année.
+- L'accueil `index.html` liste les outils sous forme de cartes `.tool-card` dans `.tool-list` (emplacement marqué `<!-- Ajoute tes prochains outils ici -->`). Chaque carte a un `data-tags` (`1sec` ou `2sec`) pour les filtres par année. Le site ne concerne que la 1re et la 2e secondaire (filtre 3e supprimé en nov. 2026).
+- Bannière d'accueil : photo d'atelier (mur d'outils à main, Unsplash `photo-1426927308491-6380b6a9936f`) — l'image doit évoquer le travail manuel, pas l'électronique. Petite étiquette « Cours de FMTT · 1re et 2e secondaire », titre « Tes activités de FMTT » en Instrument Serif blanc, voile sombre teinté de violet sur la photo.
 - Reprendre le style de l'accueil : polices **Inter** (texte) et **Instrument Serif** (titres), fond `#faf9f7`, texte `#1d1d1f`, accent violet `#5856d6`, coins arrondis 12 px, ombres légères.
 - `preview.png` = image d'aperçu Open Graph (partage du lien).
 
