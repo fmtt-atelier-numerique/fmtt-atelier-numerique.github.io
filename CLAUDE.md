@@ -26,6 +26,7 @@ Petits exercices pour les élèves qui ont terminé une activité en classe.
 - Les thèmes des exercices restent à fournir par Denis (activités de son manuel FMTT).
 - Le manuel a déjà une section « Pour aller plus loin » dans chaque TP : les exercices « J'ai fini ! » doivent la **compléter** (révision ludique, auto-corrigée), pas la recopier.
 - **Modèle établi (nov. 2026)** : `jai-fini-tp1-6.html` (pied à coulisse). Un fichier par TP, nommé `jai-fini-tpX-Y.html`, carte sur l'accueil avec l'étiquette violette « J'ai fini ! » + année + chantier. Structure : écran d'accueil avec Jude (👽, pas les illustrations du manuel) → choix niveau 1 « Je m'entraîne » / niveau 2 « Je suis expert » → 4 étapes (Quiz · Légende/association · Remise en ordre · Défi pratique) → score avec étoiles + « Montre ton score à ton professeur ». Bouton `?` = rappel de la notion. Thème clair du site (pas le thème sombre de l'ancien skill fmttn-outils), zones tactiles ≥ 44 px, testé en taille iPad.
+- **Quiz (demande de Denis)** : la bonne réponse ne doit jamais se repérer à sa forme. Toutes les propositions ont une longueur proche, la bonne n'est jamais la seule plus longue, et les mauvaises réponses sont crédibles (erreurs que font vraiment les élèves). Vérifier les longueurs avant de publier.
 - Ne jamais copier de texte, d'images ou de corrigés du manuel dans le site (dépôt public, ouvrage protégé par le droit d'auteur) : s'en inspirer et réécrire.
 
 ## Contexte pédagogique : manuel « Manora » (FMTT, 1re secondaire)

@@ -306,20 +306,21 @@
 /* ════════════════ DONNÉES ════════════════ */
 const QUIZ = {
   1: [
+    // Règle : les mauvaises réponses ont la même longueur et sont aussi crédibles que la bonne.
     { q: "À quoi sert un pied à coulisse ?",
-      o: ["À mesurer une longueur avec précision", "À tracer des angles droits", "À couper du métal", "À serrer une vis"],
-      a: 0, e: "Le pied à coulisse est un instrument de mesure, plus précis qu'une latte." },
+      o: ["À mesurer une pièce au dixième de mm", "À tracer un angle droit sur du métal", "À vérifier qu'une pièce est bien plane", "À couper une tige de métal bien droite"],
+      a: 0, e: "Le pied à coulisse est un instrument de mesure : il est plus précis qu'une latte." },
     { q: "Avant de mesurer, je dois « calibrer » le pied à coulisse. Ça veut dire…",
-      o: ["Le nettoyer avec un chiffon", "Vérifier qu'il indique 0 quand les becs sont fermés", "Le ranger dans sa boîte", "Serrer la vis de blocage très fort"],
+      o: ["Serrer la vis de blocage avant de mesurer", "Vérifier qu'il indique 0, becs fermés", "Ouvrir les becs à la taille de l'objet", "Choisir entre les becs et la jauge"],
       a: 1, e: "Calibrer, c'est faire la mise à zéro : becs fermés, l'outil doit indiquer 0." },
     { q: "Pour mesurer le diamètre extérieur d'une rondelle, j'utilise…",
-      o: ["La jauge de profondeur", "Les becs d'intérieur", "Les grands becs (bec fixe et bec mobile)", "La vis de blocage"],
+      o: ["Les becs d'intérieur", "La jauge de profondeur", "Le bec fixe et le bec mobile", "Le vernier et la vis de blocage"],
       a: 2, e: "Pour l'extérieur d'un objet, on le coince entre le bec fixe et le bec mobile." },
     { q: "Un « alésage », c'est…",
-      o: ["Le diamètre intérieur d'un objet troué", "La longueur totale d'un objet", "Le poids d'un objet", "Une sorte de vis"],
+      o: ["Le diamètre intérieur d'un trou", "Le diamètre extérieur d'un tube", "L'épaisseur du métal d'un tube", "La profondeur totale d'un trou"],
       a: 0, e: "L'alésage, c'est la dimension intérieure : par exemple le trou d'une rondelle." },
     { q: "À quoi sert la vis de blocage ?",
-      o: ["À ouvrir les becs", "À empêcher la coulisse de bouger pendant que je lis", "À calibrer l'outil", "À mesurer la profondeur"],
+      o: ["À remettre l'outil à zéro", "À empêcher la coulisse de bouger", "À faire glisser la coulisse", "À faire sortir la jauge de profondeur"],
       a: 1, e: "On la serre pour que la mesure ne change pas pendant qu'on la lit." },
     { q: "Une rondelle mesure 22 mm. Combien cela fait-il en centimètres ?",
       o: ["22 cm", "0,22 cm", "2,2 cm", "220 cm"],
@@ -327,23 +328,23 @@ const QUIZ = {
   ],
   2: [
     { q: "Je veux mesurer la profondeur d'un trou. J'utilise…",
-      o: ["Les grands becs", "La jauge de profondeur", "Les becs d'intérieur", "Le poussoir"],
+      o: ["Les becs d'intérieur", "La jauge de profondeur", "Le bout du bec mobile", "La règle, posée dans le trou"],
       a: 1, e: "La jauge de profondeur sort au bout de la règle quand on ouvre le pied à coulisse." },
     { q: "Je veux mesurer l'alésage d'un tube. J'utilise…",
-      o: ["Les becs d'intérieur", "Les grands becs", "La jauge de profondeur", "La règle seule"],
+      o: ["Les becs d'intérieur", "Le bec fixe et le bec mobile", "La jauge de profondeur", "Le vernier et la règle"],
       a: 0, e: "Les becs d'intérieur s'écartent à l'intérieur du trou pour mesurer le diamètre intérieur." },
     { q: "Le vernier me permet de lire…",
-      o: ["Les centimètres", "Les mètres", "Les dixièmes de millimètre", "Les degrés d'un angle"],
+      o: ["Les millimètres entiers", "Les centièmes de millimètre", "Les dixièmes de millimètre", "Les centimètres entiers"],
       a: 2, e: "Le vernier donne la précision : les dixièmes de millimètre (0,1 mm)." },
     { q: "Le 0 du vernier est entre 31 et 32 mm. Le trait n° 4 du vernier est aligné avec la règle. La mesure est…",
-      o: ["31,4 mm", "32,4 mm", "35 mm", "3,14 mm"],
+      o: ["31,4 mm", "32,4 mm", "35,0 mm", "31,6 mm"],
       a: 0, e: "31 mm entiers (avant le 0) + 4 dixièmes (trait aligné) = 31,4 mm." },
     { q: "Une rondelle a un diamètre extérieur de 22 mm et un alésage de 8 mm. Quelle est la largeur du métal d'un seul côté du trou ?",
-      o: ["14 mm", "7 mm", "30 mm", "11 mm"],
+      o: ["14 mm", "7 mm", "15 mm", "11 mm"],
       a: 1, e: "22 − 8 = 14 mm de métal en tout, réparti des deux côtés du trou : 14 ÷ 2 = 7 mm." },
     { q: "Pourquoi utiliser un pied à coulisse plutôt qu'une latte ?",
-      o: ["Il est plus joli", "Il mesure plus loin", "Il est plus précis : il lit les dixièmes de mm", "Il trace des traits plus droits"],
-      a: 2, e: "Une latte s'arrête au millimètre ; le pied à coulisse va jusqu'au dixième de millimètre." }
+      o: ["Il mesure des objets beaucoup plus longs", "Il lit les dixièmes de millimètre", "Il se lit sans devoir calibrer", "Il mesure aussi les angles"],
+      a: 1, e: "Une latte s'arrête au millimètre ; le pied à coulisse va jusqu'au dixième de millimètre." }
   ]
 };
 
