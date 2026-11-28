@@ -17,15 +17,16 @@ Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN à l'Athén
 - Nov. 2026 : on est reparti de zéro. Les anciennes pages (Apprentissage automatique, Tinkercad, Bureau virtuel, Défi aléatoire, Rosas de compétences) ont été supprimées ; elles restent dans l'historique git si besoin (commit `e30ad9c`).
 - Le site a été renommé « FMTT - Mr. Van Damme » (ancien nom : Techlab).
 
-## Projet en cours : exercices « J'ai fini ! »
+## Projet en cours : modules de dépassement
 
 Petits exercices pour les élèves qui ont terminé une activité en classe.
 
+- **Nom obligatoire (demande de Denis)** : toujours « **Dépassement TP X.Y : Nom du TP** », avec le nom exact du TP dans le manuel (ex. « Dépassement TP 1.6 : Utilisation du pied à coulisse »). Ne jamais utiliser « J'ai fini ! » (ancien nom de travail). Fichier `depassement-tpX-Y.html`.
 - Format prévu par défaut : mélange de quiz à choix multiples, exercices d'association / remise en ordre, et un mini-défi pratique ; correction automatique ; deux niveaux de difficulté.
-- Accès prévu : depuis l'accueil (bouton ou cartes « J'ai fini ! »), regroupé par activité.
+- Accès : depuis l'accueil, une carte par module, regroupé par activité.
 - Les thèmes des exercices restent à fournir par Denis (activités de son manuel FMTT).
-- Le manuel a déjà une section « Pour aller plus loin » dans chaque TP : les exercices « J'ai fini ! » doivent la **compléter** (révision ludique, auto-corrigée), pas la recopier.
-- **Modèle établi (nov. 2026)** : `jai-fini-tp1-6.html` (pied à coulisse). Un fichier par TP, nommé `jai-fini-tpX-Y.html`, carte sur l'accueil avec l'étiquette violette « J'ai fini ! » + année + chantier. Structure : écran d'accueil avec Jude (👽, pas les illustrations du manuel) → choix niveau 1 « Je m'entraîne » / niveau 2 « Je suis expert » → 4 étapes (Quiz · Légende/association · Remise en ordre · Défi pratique) → score avec étoiles + « Montre ton score à ton professeur ». Bouton `?` = rappel de la notion. Thème clair du site (pas le thème sombre de l'ancien skill fmttn-outils), zones tactiles ≥ 44 px, testé en taille iPad.
+- Le manuel a déjà une section « Pour aller plus loin » dans chaque TP : les modules de dépassement doivent la **compléter** (révision ludique, auto-corrigée), pas la recopier.
+- **Modèle établi (nov. 2026)** : `depassement-tp1-6.html` (pied à coulisse ; `jai-fini-tp1-6.html` n'est plus qu'une redirection vers l'ancienne adresse déjà partagée). Carte sur l'accueil avec l'étiquette violette « Dépassement » + année + chantier. Structure : écran d'accueil avec Jude (👽, pas les illustrations du manuel) → choix niveau 1 « Je m'entraîne » / niveau 2 « Je suis expert » → 4 étapes (Quiz · Légende/association · Remise en ordre · Défi pratique) → score avec étoiles + « Montre ton score à ton professeur ». Bouton `?` = rappel de la notion. Thème clair du site (pas le thème sombre de l'ancien skill fmttn-outils), zones tactiles ≥ 44 px, testé en taille iPad.
 - **Quiz (demande de Denis)** : la bonne réponse ne doit jamais se repérer à sa forme. Toutes les propositions ont une longueur proche, la bonne n'est jamais la seule plus longue, et les mauvaises réponses sont crédibles (erreurs que font vraiment les élèves). Vérifier les longueurs avant de publier.
 - Ne jamais copier de texte, d'images ou de corrigés du manuel dans le site (dépôt public, ouvrage protégé par le droit d'auteur) : s'en inspirer et réécrire.
 
