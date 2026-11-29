@@ -4,9 +4,9 @@ Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN (Fédérati
 
 - **Ne jamais mentionner le nom de l'école** sur le site (demande de Denis, nov. 2026). Signature du site : « Cours de FMTT - Mr. Van Damme » en pied de page, rien en haut de page.
 
-- **Adresse en ligne :** https://mrvandamme.github.io/FMTTN-outils/
+- **Adresse en ligne :** https://fmtt-atelier-numerique.github.io/ (depuis le 29/11/2026 ; ancienne adresse https://mrvandamme.github.io/FMTTN-outils/ = simple redirection, dépôt `MrVanDamme/FMTTN-outils`)
 - **Hébergement :** GitHub Pages, branche `main` (tout ce qui est poussé sur `main` est publié en 1-2 minutes).
-- **Dépôt :** `MrVanDamme/FMTTN-outils`. Ne pas renommer le dépôt sans accord : son nom fait partie de l'adresse donnée aux élèves.
+- **Dépôt :** `fmtt-atelier-numerique/fmtt-atelier-numerique.github.io` (organisation GitHub gratuite créée par Denis pour ne plus avoir « mrvandamme » dans l'adresse). Ne pas renommer le dépôt ni l'organisation sans accord : leur nom est l'adresse donnée aux élèves.
 
 ## Langue et public
 
