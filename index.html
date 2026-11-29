@@ -561,7 +561,7 @@
   <!-- CLASSEMENT DES CLASSES (un bloc par TP qui a des mini-jeux) -->
   <div class="section" id="classement">
     <div class="section-header">
-      <span class="section-title">🏆 Classement des classes</span>
+      <span class="section-title">🏆 Classement des classes<span id="cl-aide"></span></span>
       <span class="section-count"><a href="#classement" onclick="chargerClassements();return false;" style="color:var(--accent);font-weight:600;">Actualiser</a></span>
     </div>
     <div class="cl-card"><div id="classements"></div></div>
@@ -577,13 +577,14 @@ Cours FMTT — Athénée Royal de Nivelles
     </div>
   </footer>
 
-  <script src="classement.js?v=4"></script>
+  <script src="classement.js?v=5"></script>
   <script>
     /* Classement : d'abord le général (tous les TP), puis un onglet par TP (liste TP_JEUX dans classement.js) */
     let maClasseAccueil = null;
     try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}
     const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true });
     function chargerClassements() { blocClassement.actualiser(); }
+    document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
 
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.tool-card');

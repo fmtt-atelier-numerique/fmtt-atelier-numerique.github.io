@@ -119,6 +119,21 @@ const Classement = (() => {
       .cl-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
         font-size: 13px; color: #8e8e93; margin-bottom: 10px; }
       .cl-titre a { color: #5856d6; font-weight: 600; text-decoration: none; }
+      .cl-aide-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+        margin-left: 6px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #5856d6;
+        font: 700 13px Inter, -apple-system, sans-serif; cursor: pointer; vertical-align: middle; position: relative;
+        -webkit-tap-highlight-color: transparent; }
+      .cl-aide-btn::after { content: ''; position: absolute; inset: -9px; }   /* zone tactile 44 px */
+      .cl-aide-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 60; display: flex;
+        align-items: center; justify-content: center; padding: 1rem; }
+      .cl-aide { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 1.5rem; position: relative;
+        font-family: Inter, -apple-system, sans-serif; color: #48484a; font-size: 14px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 400; }
+      .cl-aide h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; color: #1d1d1f; margin: 0 0 10px; }
+      .cl-aide-ligne { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
+      .cl-aide-ligne .stars { color: #e0a100; font-size: 18px; letter-spacing: 1px; width: 64px; flex-shrink: 0; }
+      .cl-aide p { margin: 10px 0 0; }
+      .cl-aide-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none;
+        background: #faf9f7; font-size: 16px; cursor: pointer; color: #48484a; }
       .cl-essai { font-size: 12px; color: #7a4a00; background: #fff4e0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
     `;
     document.head.appendChild(s);
@@ -192,5 +207,31 @@ const Classement = (() => {
     return { actualiser: afficher };
   }
 
-  return { lire, lireGeneral, envoyer, html, bloc, enLigne, codeProfValide };
+  /* Petit « ? » à placer à côté du titre du classement : explique le système d'étoiles */
+  function boutonAide() {
+    styles();
+    return `<button class="cl-aide-btn" onclick="Classement.aide()" aria-label="Comment gagner des points ?">?</button>`;
+  }
+  function aide() {
+    styles();
+    const bg = document.createElement('div');
+    bg.className = 'cl-aide-bg';
+    bg.innerHTML = `
+      <div class="cl-aide" role="dialog" aria-label="Comment gagner des points ?">
+        <button class="cl-aide-close" aria-label="Fermer">✕</button>
+        <h2>⭐ Les étoiles</h2>
+        <div>Chaque mini-jeu a des étoiles : elles montrent sa <strong>difficulté</strong>.</div>
+        <div class="cl-aide-ligne"><span class="stars">★</span><span>Facile : rapporte un peu de points.</span></div>
+        <div class="cl-aide-ligne"><span class="stars">★★</span><span>Moyen : rapporte plus de points.</span></div>
+        <div class="cl-aide-ligne"><span class="stars">★★★</span><span>Difficile : rapporte le plus de points.</span></div>
+        <p>Plus tu réussis la partie, plus tu gagnes de points. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
+        <p>Le classement <strong>🌍 Général</strong> additionne les points de tous les TP.</p>
+      </div>`;
+    const fermer = () => bg.remove();
+    bg.addEventListener('click', e => { if (e.target === bg) fermer(); });
+    bg.querySelector('.cl-aide-close').onclick = fermer;
+    document.body.appendChild(bg);
+  }
+
+  return { lire, lireGeneral, envoyer, html, bloc, enLigne, codeProfValide, boutonAide, aide };
 })();

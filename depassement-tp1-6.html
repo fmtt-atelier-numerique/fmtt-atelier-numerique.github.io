@@ -320,7 +320,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=4"></script>
+<script src="classement.js?v=5"></script>
 <script>
 const TP = '1.6';
 
@@ -475,13 +475,13 @@ function showHub(){
         ${JEUX.map((j, i) => `
           <button class="game" onclick="lancer(${i})">
             <span class="g-emoji">${j.emoji}</span>
-            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span> · ${j.max}</span></span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
             <span class="g-go">›</span>
           </button>`).join('')}
       </div>    </div>
     <div class="card">
       <div class="row-between" style="margin-bottom:12px;">
-        <span class="section-label">🏆 Classement des classes</span>
+        <span class="section-label">🏆 Classement des classes${Classement.boutonAide()}</span>
         <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
       </div>
       <div id="board"></div>
@@ -656,19 +656,19 @@ function showLevels(){
   main.innerHTML = `
     <div class="card">
       <div class="step-title" style="margin-bottom:10px;">📝 Le parcours</div>
-      <div class="jude"><span class="face">👽</span><span>Quatre étapes : un quiz, la légende, les étapes de la mesure et un défi de lecture. Choisis ton niveau. Le niveau 2 rapporte plus de points !</span></div>
+      <div class="jude"><span class="face">👽</span><span>Quatre étapes : un quiz, la légende, les étapes de la mesure et un défi de lecture. Choisis ton niveau. Plus il y a d'étoiles, plus tu rapportes de points à ta classe !</span></div>
       <div class="levels">
         <button class="level l1" onclick="startParcours(1)">
           <div class="lv-emoji">🟢</div>
           <div class="lv-name">Niveau 1 — Je m'entraîne</div>
           <div class="lv-desc">Les bases : les parties principales et une lecture guidée du vernier.</div>
-          <span class="lv-diff"><span class="stars">★</span> · jusqu'à ${BAREME.parcours1} pts</span>
+          <span class="lv-diff"><span class="stars">★</span></span>
         </button>
         <button class="level l2" onclick="startParcours(2)">
           <div class="lv-emoji">🟣</div>
           <div class="lv-name">Niveau 2 — Je suis expert</div>
           <div class="lv-desc">Toutes les parties, les 6 étapes et la lecture du vernier sans aide.</div>
-          <span class="lv-diff"><span class="stars">★★★</span> · jusqu'à ${BAREME.parcours2} pts</span>
+          <span class="lv-diff"><span class="stars">★★★</span></span>
         </button>
       </div>
       <div class="btn-row"><button class="btn btn-ghost" onclick="showHub()">← Autres jeux</button></div>
