@@ -67,13 +67,30 @@ Pas encore de manuel S2 fourni : demander à Denis avant de créer des exercices
 ## Structure et style
 
 - Chaque outil = **un fichier HTML autonome** à la racine (HTML + CSS + JS dans le même fichier, pas de build, pas de framework).
-- L'accueil `index.html` liste les outils sous forme de cartes `.tool-card` dans `.tool-list` (emplacement marqué `<!-- Ajoute tes prochains outils ici -->`). Chaque carte a un `data-tags` (`1sec` ou `2sec`) pour les filtres par année. Le site ne concerne que la 1re et la 2e secondaire (filtre 3e supprimé en nov. 2026).
-- Bannière d'accueil : photo d'atelier (mur d'outils à main, Unsplash `photo-1426927308491-6380b6a9936f`) — l'image doit évoquer le travail manuel, pas l'électronique. Petite étiquette « Cours de FMTT · 1re et 2e secondaire », titre « Tes activités de FMTT » en Instrument Serif blanc, voile sombre teinté de violet sur la photo.
-- Reprendre le style de l'accueil : polices **Inter** (texte) et **Instrument Serif** (titres), fond `#faf9f7`, texte `#1d1d1f`, accent violet `#5856d6`, coins arrondis 12 px, ombres légères.
-- `apercu.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`, avec `?v=N` à augmenter à chaque changement d'image pour forcer WhatsApp/Facebook à la recharger). Elle remplace l'ancienne `preview.png` « FMTTN - OUTILS » (supprimée en nov. 2026).
-- `banniere.jpg` = photo de la bannière d'accueil (Unsplash, licence gratuite), stockée dans le site pour un affichage rapide sur les iPad.
+- L'accueil `index.html` (« L’atelier numérique ») suit le sommaire du manuel : une bande brune `.chantier` par chantier, puis une ligne `a.tp` par TP qui a des jeux (`data-tags` = `1sec` / `2sec` pour les filtres par année), puis la ligne `.en-ecriture`. Pour un nouveau TP : ajouter sa ligne `a.tp` sous la bonne bande (et mettre à jour le compteur « N activité(s) »). Le site ne concerne que la 1re et la 2e secondaire.
+- `apercu.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`, avec `?v=N` à augmenter à chaque changement d'image pour forcer WhatsApp/Facebook à la recharger).
+- `banniere.jpg` (ancienne photo d'atelier de l'accueil) n'est plus utilisée depuis le passage au style Manora.
+
+## Direction artistique « Manora » (adoptée nov. 2026, remplace l'ancien style Inter / violet)
+
+Denis trouvait que le site « faisait IA » : tout le site (accueil, mini-jeux, `classement.js`) reprend désormais la DA du manuel Manora. **Tout nouvel outil doit suivre ces règles** (le skill fmttn-outils, avec son thème sombre violet, est périmé pour ce site).
+- Couleurs **mesurées au pixel dans le manuel** (nov. 2026) : papier `#f8f4f2`, texte noir `#000000`, bandes brunes `#6b4f3b`, lignes taupe `#cfc1b9`, encadrés gris `#f0eae6`, vert des réponses du corrigé `#4ea62e`, vert de la peau de Jude `#27a688`, écran de la tablette `#93cfcf`, cadre métal `#86a4ac`.
+- Polices du manuel (le PDF est exporté en images, seule Montserrat y est inscrite ; les autres identifiées par comparaison) : **Lily Script One** (grands titres manuscrits, ex. « Table des matières »), **Montserrat** (bandes de chantier, sommaire), **Open Sans** (texte et consignes), **Andika** (bulles de Jude).
+- Bulles de dialogue BD signées « — Jude », consignes qui commencent par un verbe d'action en gras, schémas techniques en traits noirs, pas d'emojis ni de violet.
+- Tableau des scores = écran turquoise un peu transparent de la tablette de Jude (reflet + cadre métal cerclé de noir, pas de lignes), tenu par ses mains.
+- Accueil titré « L’atelier numérique ». Sous chaque bande de chantier, **seuls les TP qui ont déjà des jeux** apparaissent, suivis d'une ligne en pointillés « D’autres jeux sont en cours d’écriture… » (pas de TP grisés « bientôt »).
+- **Dessins de Jude** (choix de Denis) : ses **mains** du manuel tiennent la tablette des scores (p. 58, `jude-main-gauche.png` / `jude-main-droite.png`) ; **Jude en médaillon rond avec sa tablette** (`jude-rond.png`, découpé dans le manuel p. 8) seulement sur l'accueil, collé à une bande taupe qui porte le texte, comme les consignes de Jude dans le manuel (Jude en entier décalait trop la page). Partout ailleurs, les bulles sont juste signées « — Jude », sans dessin.
 
 ## Façon de travailler
 
 - Montrer à Denis un aperçu de chaque nouvelle page **avant** de la pousser sur `main`.
 - Messages de commit en français.
+
+## Notion (suivi du site, décidé le 29/11/2026)
+
+Page Notion « 🌐 Site FMTT » (https://app.notion.com/p/42706c6a91f581ebbc3ec7cade6632b1) avec 3 bases :
+- **Tâches – Site** (collection://42706c6a-91f5-8107-8d18-000b3019ae68) : Tâche, Statut (À faire / En cours / Fait), Priorité, Catégorie, Niveau, Échéance, Notes. Ajouter une tâche **seulement quand Denis le demande**.
+- **Inventaire des outils** (collection://42706c6a-91f5-8117-aedd-000bce8e0745) : Outil, Type, TP, Fichier, Lien, Mini-jeux, Niveau, Statut, Dernière mise à jour, Notes. À tenir à jour **automatiquement** après chaque publication (nouvel outil ou changement notable).
+- **Boîte à idées** (collection://42706c6a-91f5-81ac-b31a-000b29d07452) : Idée, Type (Mini-jeu / Module de dépassement / Outil / Classement / récompenses / Amélioration du site), Statut (Idée / Retenue / En développement / En ligne / Abandonnée), Envie, Difficulté (★ à ★★★), Ce que ça entraîne, TP, Niveau, Effort, Source, Devenu (lien vers l'inventaire), Détails. Vue « 🎮 Banque de mini-jeux » : avant d'inventer les mini-jeux d'un nouveau TP, la consulter pour ne pas répéter une mécanique, et y ajouter chaque mini-jeu publié (Statut En ligne + Devenu). Formulaire « ✍️ Ajouter une idée » pour Denis.
+
+Le plan Notion de Denis ne permet pas la requête SQL des bases : lire les fiches une par une (fetch) ou chercher (search).

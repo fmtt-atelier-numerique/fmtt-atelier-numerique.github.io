@@ -109,14 +109,14 @@ const Classement = (() => {
     s.textContent = `
       .cl-list { display: grid; gap: 6px; }
       .cl-row { display: grid; grid-template-columns: 34px 104px 1fr auto; align-items: center; gap: 10px;
-        padding: 8px 10px; border-radius: 8px; background: #faf9f7; border: 0.5px solid rgba(0,0,0,0.07); font-size: 14px; }
-      .cl-row.moi { background: rgba(88,86,214,0.08); border-color: #5856d6; }
-      .cl-rang { text-align: center; font-weight: 700; color: #8e8e93; font-size: 15px; }
-      .cl-classe { font-weight: 700; color: #1d1d1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        padding: 8px 10px; border-radius: 8px; background: #fff; border: 0.5px solid rgba(0,0,0,0.10); font-size: 14px; font-family: Montserrat, sans-serif; }
+      .cl-row.moi { background: #fff; border: 2px solid #27a688; }
+      .cl-rang { text-align: center; font-weight: 700; color: #6f625a; font-size: 15px; }
+      .cl-classe { font-weight: 700; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cl-barre { height: 10px; border-radius: 99px; background: rgba(0,0,0,0.06); overflow: hidden; }
-      .cl-barre span { display: block; height: 100%; border-radius: 99px; background: #5856d6; }
-      .cl-row:nth-child(1) .cl-barre span { background: #e0a100; }
-      .cl-pts { font-weight: 700; color: #1d1d1f; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .cl-barre span { display: block; height: 100%; border-radius: 99px; background: #27a688; }
+      .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+      .cl-pts { font-weight: 700; color: #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .cl-pts small { font-weight: 500; color: #8e8e93; font-size: 11px; }
       .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
         border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
@@ -125,28 +125,28 @@ const Classement = (() => {
         -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .cl-tabs::-webkit-scrollbar { display: none; }
       .cl-tab { flex-shrink: 0; min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.14);
-        background: #fff; font: 600 13px Inter, -apple-system, sans-serif; color: #48484a; cursor: pointer;
+        background: #fff; font: 600 13px Montserrat, sans-serif; color: #1f4450; cursor: pointer;
         -webkit-tap-highlight-color: transparent; white-space: nowrap; }
-      .cl-tab.active { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
-      .cl-tab.general.active { background: #5856d6; border-color: #5856d6; }
+      .cl-tab.active { background: #1f4450; color: #fff; border-color: #1f4450; }
+      .cl-tab.general.active { background: #1f4450; border-color: #1f4450; }
       .cl-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
         font-size: 13px; color: #8e8e93; margin-bottom: 10px; }
-      .cl-titre a { color: #5856d6; font-weight: 600; text-decoration: none; }
+      .cl-titre a { color: #4ea62e; font-weight: 600; text-decoration: none; }
       .cl-aide-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
-        margin-left: 6px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #5856d6;
-        font: 700 13px Inter, -apple-system, sans-serif; cursor: pointer; vertical-align: middle; position: relative;
+        margin-left: 6px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); background: #fff; color: #1f4450;
+        font: 700 13px Montserrat, sans-serif; cursor: pointer; vertical-align: middle; position: relative;
         -webkit-tap-highlight-color: transparent; }
       .cl-aide-btn::after { content: ''; position: absolute; inset: -9px; }   /* zone tactile 44 px */
       .cl-aide-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 60; display: flex;
         align-items: center; justify-content: center; padding: 1rem; }
-      .cl-aide { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 1.5rem; position: relative;
-        font-family: Inter, -apple-system, sans-serif; color: #48484a; font-size: 14px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 400; }
-      .cl-aide h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; color: #1d1d1f; margin: 0 0 10px; }
+      .cl-aide { background: #f8f4f2; border-radius: 22px; max-width: 440px; width: 100%; padding: 1.5rem; position: relative;
+        font-family: 'Open Sans', sans-serif; color: #000; font-size: 14px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 400; }
+      .cl-aide h2 { font-family: 'Lily Script One', cursive; font-weight: 400; font-size: 30px; color: #000; margin: 0 0 10px; }
       .cl-aide-ligne { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
-      .cl-aide-ligne .stars { color: #e0a100; font-size: 18px; letter-spacing: 1px; width: 64px; flex-shrink: 0; }
+      .cl-aide-ligne .stars { color: #6b4f3b; font-size: 18px; letter-spacing: 1px; width: 64px; flex-shrink: 0; }
       .cl-aide p { margin: 10px 0 0; }
       .cl-aide-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none;
-        background: #faf9f7; font-size: 16px; cursor: pointer; color: #48484a; }
+        background: #f0eae6; font-size: 16px; cursor: pointer; color: #000; }
       .cl-essai { font-size: 12px; color: #7a4a00; background: #fff4e0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
     `;
     document.head.appendChild(s);
@@ -186,7 +186,7 @@ const Classement = (() => {
     return out;
   }
 
-  /* Bloc complet : onglets « 🌍 Général » puis un onglet par TP, et le tableau.
+  /* Bloc complet : onglets « Général » puis un onglet par TP, et le tableau.
      Affiche le classement général d'abord. o.limite = nb de classes montrées, o.lienJouer = afficher « Jouer › » */
   function bloc(el, maClasse, o = {}) {
     styles();
@@ -196,7 +196,7 @@ const Classement = (() => {
       const tp = nomVue();
       el.innerHTML = `
         <div class="cl-tabs" role="tablist">
-          <button class="cl-tab general ${vue === 'general' ? 'active' : ''}" data-vue="general">🌍 Général</button>
+          <button class="cl-tab general ${vue === 'general' ? 'active' : ''}" data-vue="general">Général</button>
           ${TP_JEUX.map(t => `<button class="cl-tab ${vue === t.tp ? 'active' : ''}" data-vue="${t.tp}">TP ${t.tp}</button>`).join('')}
         </div>
         <div class="cl-titre">
@@ -232,13 +232,13 @@ const Classement = (() => {
     bg.innerHTML = `
       <div class="cl-aide" role="dialog" aria-label="Comment gagner des points ?">
         <button class="cl-aide-close" aria-label="Fermer">✕</button>
-        <h2>⭐ Les étoiles</h2>
+        <h2>Les étoiles</h2>
         <div>Chaque mini-jeu a des étoiles : elles montrent sa <strong>difficulté</strong>.</div>
         <div class="cl-aide-ligne"><span class="stars">★</span><span>Facile : rapporte un peu de points.</span></div>
         <div class="cl-aide-ligne"><span class="stars">★★</span><span>Moyen : rapporte plus de points.</span></div>
         <div class="cl-aide-ligne"><span class="stars">★★★</span><span>Difficile : rapporte le plus de points.</span></div>
         <p>Plus tu réussis la partie, plus tu gagnes de points. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
-        <p>Le classement <strong>🌍 Général</strong> additionne les points de tous les TP.</p>
+        <p>Le classement <strong>Général</strong> additionne les points de tous les TP.</p>
       </div>`;
     const fermer = () => bg.remove();
     bg.addEventListener('click', e => { if (e.target === bg) fermer(); });
