@@ -292,6 +292,13 @@
 
     .tool-card:hover .tool-arrow { transform: translateX(2px); color: var(--ink); }
 
+    .cl-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
     /* ── COMING SOON ── */
     .coming-soon {
       border: 1.5px dashed var(--border-strong);
@@ -525,14 +532,28 @@
 
     <div class="tool-list">
 
-      <a class="tool-card" href="depassement-tp1-6.html" data-tags="1sec">
+      <a class="tool-card" href="depassement-tp1-6.html" data-tags="1sec 2sec">
         <div class="tool-icon" style="font-size:20px;">📏</div>
         <div class="tool-body">
           <div class="tool-name">Dépassement TP 1.6 : Utilisation du pied à coulisse</div>
           <div class="tool-desc">Quiz, légende, mode opératoire et lecture du vernier, en 2 niveaux.</div>
           <div class="tool-tags">
             <span class="tag" style="color:var(--accent);background:var(--accent-soft);border-color:transparent;">Dépassement</span>
-            <span class="tag">1re secondaire</span>
+            <span class="tag">1re et 2e secondaire</span>
+            <span class="tag">Chantier 1</span>
+          </div>
+        </div>
+        <svg class="tool-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="tool-card" href="jeux-tp1-6.html" data-tags="1sec 2sec">
+        <div class="tool-icon" style="font-size:20px;">🏆</div>
+        <div class="tool-body">
+          <div class="tool-name">Mini-jeux TP 1.6 : Utilisation du pied à coulisse</div>
+          <div class="tool-desc">Le bon réglage, Lecture express et Mission réparation. Fais gagner des points à ta classe !</div>
+          <div class="tool-tags">
+            <span class="tag" style="color:#8a5a00;background:#fff4e0;border-color:transparent;">Mini-jeux</span>
+            <span class="tag">1re et 2e secondaire</span>
             <span class="tag">Chantier 1</span>
           </div>
         </div>
@@ -550,6 +571,15 @@
 
   <p id="no-results" style="display:none;text-align:center;color:var(--ink-muted);font-size:13px;padding:2rem 1.5rem;">Aucune activité trouvée pour ce filtre.</p>
 
+  <!-- CLASSEMENT DES CLASSES (un bloc par TP qui a des mini-jeux) -->
+  <div class="section" id="classement">
+    <div class="section-header">
+      <span class="section-title">🏆 Classement des classes</span>
+      <span class="section-count"><a href="#classement" onclick="chargerClassements();return false;" style="color:var(--accent);font-weight:600;">Actualiser</a></span>
+    </div>
+    <div id="classements"></div>
+  </div>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-line"></div>
@@ -560,7 +590,32 @@ Cours FMTT — Athénée Royal de Nivelles
     </div>
   </footer>
 
+  <script src="classement.js"></script>
   <script>
+    /* Un bloc de classement par TP qui a des mini-jeux */
+    const CLASSEMENTS = [
+      { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'jeux-tp1-6.html' }
+    ];
+    function chargerClassements() {
+      const box = document.getElementById('classements');
+      let maClasse = null;
+      try { maClasse = localStorage.getItem('fmtt-classe'); } catch (e) {}
+      box.innerHTML = CLASSEMENTS.map((c, i) => `
+        <div class="cl-card" style="${i ? 'margin-top:10px;' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+            <div class="tool-name">Mini-jeux TP ${c.tp} : ${c.nom}</div>
+            <a href="${c.lien}" style="font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;">Jouer ›</a>
+          </div>
+          <div id="cl-${i}"><span class="tool-desc">Chargement…</span></div>
+        </div>`).join('');
+      CLASSEMENTS.forEach((c, i) => {
+        Classement.lire(c.tp)
+          .then(data => { document.getElementById('cl-' + i).innerHTML = Classement.html(data, maClasse, 5); })
+          .catch(() => { document.getElementById('cl-' + i).innerHTML = '<span class="tool-desc">Classement indisponible pour l\'instant.</span>'; });
+      });
+    }
+    chargerClassements();
+
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.tool-card');
     const noResults = document.getElementById('no-results');

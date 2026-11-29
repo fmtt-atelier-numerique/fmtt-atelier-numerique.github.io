@@ -29,6 +29,15 @@ Petits exercices pour les élèves qui ont terminé une activité en classe.
 - **Modèle établi (nov. 2026)** : `depassement-tp1-6.html` (pied à coulisse ; `jai-fini-tp1-6.html` n'est plus qu'une redirection vers l'ancienne adresse déjà partagée). Carte sur l'accueil avec l'étiquette violette « Dépassement » + année + chantier. Structure : écran d'accueil avec Jude (👽, pas les illustrations du manuel) → choix niveau 1 « Je m'entraîne » / niveau 2 « Je suis expert » → 4 étapes (Quiz · Légende/association · Remise en ordre · Défi pratique) → score avec étoiles + « Montre ton score à ton professeur ». Bouton `?` = rappel de la notion. Thème clair du site (pas le thème sombre de l'ancien skill fmttn-outils), zones tactiles ≥ 44 px, testé en taille iPad.
 - **Quiz (demande de Denis)** : la bonne réponse ne doit jamais se repérer à sa forme. Toutes les propositions ont une longueur proche, la bonne n'est jamais la seule plus longue, et les mauvaises réponses sont crédibles (erreurs que font vraiment les élèves). Vérifier les longueurs avant de publier.
 - Ne jamais copier de texte, d'images ou de corrigés du manuel dans le site (dépôt public, ouvrage protégé par le droit d'auteur) : s'en inspirer et réécrire.
+- Cette année (2026-2027), Denis donne aussi les TP du chantier 1 en 2e : les cartes du TP 1.6 ont `data-tags="1sec 2sec"`.
+
+## Mini-jeux et classement des classes (demande de Denis, nov. 2026)
+
+- **3 mini-jeux par TP**, dans une page `jeux-tpX-Y.html` titrée « **Mini-jeux TP X.Y : Nom du TP** », carte sur l'accueil avec l'étiquette ambre « Mini-jeux ». Objectif : éviter l'ennui des questions en enchaînant des jeux courts (1-2 min) à points.
+- Modèle : `jeux-tp1-6.html` — 🎯 Le bon réglage (faire glisser le vernier sur une valeur demandée, bonus rapidité), ⏱️ Lecture express (60 s, QCM, multiplicateur de série ×1 à ×5), 🚀 Mission réparation (choisir les bons becs puis lire la mesure ; dernière pièce en cm).
+- **Classement par classe, pas par élève** : à l'ouverture, l'élève choisit sa classe (1A à 1H, 2A à 2I). Seuls la classe et les points sont envoyés (aucune donnée personnelle). Le total des points de toutes les parties des 3 jeux d'un TP = score de la classe. Classement visible dans les mini-jeux et sur l'accueil (section « 🏆 Classement des classes », liste `CLASSEMENTS` dans `index.html` : ajouter une ligne par nouveau TP à mini-jeux).
+- Technique : `classement.js` (commun) ; les points vont dans une feuille Google Sheets de Denis via le script `prof/classement-google.gs` (application Web Apps Script, requêtes GET `action=lire|ajouter`, TP au format `TP 1.6`, plafond 3000 pts par partie, 40 parties/min/classe). Tant que `CLASSEMENT_URL` est vide dans `classement.js` : **mode essai**, points stockés seulement sur l'appareil (localStorage).
+- Remise à zéro d'un classement : Denis supprime les lignes du TP dans l'onglet « Parties » de sa feuille.
 
 ## Contexte pédagogique : manuel « Manora » (FMTT, 1re secondaire)
 

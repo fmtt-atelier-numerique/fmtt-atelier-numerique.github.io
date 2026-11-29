@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════
+   Classement des classes — commun à tout le site (accueil + mini-jeux)
+
+   Seuls la CLASSE et les POINTS sont envoyés : aucun nom d'élève.
+   Les points arrivent dans une feuille Google Sheets de Mr. Van Damme
+   (script : prof/classement-google.gs).
+
+   ► Pour activer le classement en ligne, colle entre les guillemets
+     l'adresse du script Google (elle finit par /exec).
+     Tant que c'est vide : « mode essai », les points restent sur l'appareil.
+   ═══════════════════════════════════════════════════════════════ */
+const CLASSEMENT_URL = 'https://script.google.com/macros/s/AKfycbwefrYT7fIY7mPlubYXYT_eqUbwyet4_pwjjRR9XTo01VCUbssPtAowZJYB9d7ibkLoQw/exec';
+
+const CLASSES = {
+  1: ['1A', '1B', '1C', '1D', '1E', '1F', '1G', '1H'],
+  2: ['2A', '2B', '2C', '2D', '2E', '2F', '2G', '2H', '2I']
+};
+
+const Classement = (() => {
+  const enLigne = () => CLASSEMENT_URL.trim() !== '';
+  const CLE_ESSAI = 'fmtt-classement-essai';
+
+  function lireEssai() {
+    try { return JSON.parse(localStorage.getItem(CLE_ESSAI)) || {}; } catch (e) { return {}; }
+  }
+
+  async function appel(params) {
+    const url = CLASSEMENT_URL.trim() + '?' + new URLSearchParams(params).toString();
+    const ctrl = new AbortController();
+    const minuterie = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const rep = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      const json = await rep.json();
+      if (!json.ok) throw new Error(json.erreur || 'refusé');
+      return json;
+    } finally { clearTimeout(minuterie); }
+  }
+
+  /* → { classe: { points, parties } } */
+  async function lire(tp) {
+    if (!enLigne()) return lireEssai()[tp] || {};
+    const r = await appel({ action: 'lire', tp: 'TP ' + tp });
+    return r.classes || {};
+  }
+
+  async function envoyer(tp, classe, jeu, points) {
+    points = Math.max(0, Math.round(points));
+    if (!enLigne()) {
+      const d = lireEssai();
+      d[tp] = d[tp] || {};
+      const c = d[tp][classe] || { points: 0, parties: 0 };
+      c.points += points; c.parties += 1;
+      d[tp][classe] = c;
+      localStorage.setItem(CLE_ESSAI, JSON.stringify(d));
+      return d[tp];
+    }
+    const r = await appel({ action: 'ajouter', tp: 'TP ' + tp, classe, jeu, points });
+    return r.classes || {};
+  }
+
+  /* Tableau HTML du classement (style injecté une seule fois) */
+  function styles() {
+    if (document.getElementById('cl-styles')) return;
+    const s = document.createElement('style');
+    s.id = 'cl-styles';
+    s.textContent = `
+      .cl-list { display: grid; gap: 6px; }
+      .cl-row { display: grid; grid-template-columns: 34px 46px 1fr auto; align-items: center; gap: 10px;
+        padding: 8px 10px; border-radius: 8px; background: #faf9f7; border: 0.5px solid rgba(0,0,0,0.07); font-size: 14px; }
+      .cl-row.moi { background: rgba(88,86,214,0.08); border-color: #5856d6; }
+      .cl-rang { text-align: center; font-weight: 700; color: #8e8e93; font-size: 15px; }
+      .cl-classe { font-weight: 700; color: #1d1d1f; }
+      .cl-barre { height: 10px; border-radius: 99px; background: rgba(0,0,0,0.06); overflow: hidden; }
+      .cl-barre span { display: block; height: 100%; border-radius: 99px; background: #5856d6; }
+      .cl-row:nth-child(1) .cl-barre span { background: #e0a100; }
+      .cl-pts { font-weight: 700; color: #1d1d1f; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .cl-pts small { font-weight: 500; color: #8e8e93; font-size: 11px; }
+      .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
+        border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
+      .cl-note { font-size: 12px; color: #8e8e93; margin-top: 8px; }
+      .cl-essai { font-size: 12px; color: #7a4a00; background: #fff4e0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function html(data, maClasse, limite) {
+    styles();
+    const lignes = Object.entries(data || {})
+      .filter(([, v]) => v && v.points > 0)
+      .sort((a, b) => b[1].points - a[1].points);
+    let out = '';
+    if (!lignes.length) {
+      out = `<div class="cl-vide">Pas encore de points. Joue pour faire gagner ta classe !</div>`;
+    } else {
+      const max = lignes[0][1].points;
+      const medailles = ['🥇', '🥈', '🥉'];
+      let montrees = lignes;
+      if (limite && lignes.length > limite) {
+        montrees = lignes.slice(0, limite);
+        const idx = lignes.findIndex(([c]) => c === maClasse);
+        if (idx >= limite) montrees.push(lignes[idx]);
+      }
+      out = '<div class="cl-list">' + montrees.map(([c, v]) => {
+        const rang = lignes.findIndex(([x]) => x === c);
+        return `<div class="cl-row ${c === maClasse ? 'moi' : ''}">
+          <span class="cl-rang">${medailles[rang] || (rang + 1)}</span>
+          <span class="cl-classe">${c}</span>
+          <span class="cl-barre"><span style="width:${Math.max(4, Math.round(v.points / max * 100))}%"></span></span>
+          <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small></span>
+        </div>`;
+      }).join('') + '</div>';
+      if (maClasse && !lignes.some(([c]) => c === maClasse)) {
+        out += `<p class="cl-note">La ${maClasse} n'a pas encore de points.</p>`;
+      }
+    }
+    if (!enLigne()) out += `<div class="cl-essai">Mode essai : ce classement n'est visible que sur cet appareil.</div>`;
+    return out;
+  }
+
+  return { lire, envoyer, html, enLigne };
+})();
