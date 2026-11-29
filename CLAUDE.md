@@ -40,6 +40,7 @@ Petits exercices pour les élèves qui ont terminé une activité en classe.
 - **QR code** : uniquement le bouton QR dans l'en-tête de chaque page de TP (Denis ne veut ni lien « Afficher le QR code » sous les jeux, ni explication ni adresse sous le QR). Dans un jeu, le QR ouvre directement ce jeu (`depassement-tpX-Y.html#reglage`) après le choix de la classe ; sinon il ouvre la page du TP. Bibliothèque `qrcode-generator` chargée depuis jsdelivr.
 - Technique : `classement.js` (commun) ; les points vont dans une feuille Google Sheets de Denis via le script `prof/classement-google.gs` (application Web Apps Script, requêtes GET `action=lire|ajouter`, TP au format `TP 1.6`, plafond 3000 pts par partie, 40 parties/min/classe). Si `CLASSEMENT_URL` est vide : **mode essai** (points stockés seulement sur l'appareil).
 - Modifier le script Google : Denis colle le nouveau code dans Apps Script puis **Déployer › Gérer les déploiements › ✏️ › Version : Nouvelle version** (garde la même adresse ; un « Nouveau déploiement » changerait l'adresse).
+- **Cache** : les pages chargent `classement.js?v=N`. À chaque modification de `classement.js`, augmenter `N` dans **toutes** les pages qui l'incluent (sinon les iPad gardent l'ancienne version ~10 min).
 - Remise à zéro d'un classement : Denis supprime les lignes du TP dans l'onglet « Parties » de sa feuille.
 
 ## Contexte pédagogique : manuel « Manora » (FMTT, 1re secondaire)
