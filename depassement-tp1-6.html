@@ -458,7 +458,6 @@ const JEUX = [
   { id: 'express',    emoji: '⏱️', nom: 'Lecture express',    tag: 'jeu', desc: '60 secondes pour lire un maximum de mesures.',     start: () => startExpress() },
   { id: 'reparation', emoji: '🚀', nom: 'Mission réparation', tag: 'jeu', desc: 'Choisis les bons becs et mesure les pièces du vaisseau.', start: () => startReparation() }
 ];
-let vueClassement = 'tp';
 function showHub(){
   stopTimers();
   setPhase(-1);
@@ -478,21 +477,18 @@ function showHub(){
     <div class="card">
       <div class="row-between" style="margin-bottom:12px;">
         <span class="section-label">🏆 Classement des classes</span>
-        <button class="link-btn" onclick="loadBoard()">Actualiser</button>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
       </div>
-      <div class="tabs">
-        <button class="tab ${vueClassement === 'tp' ? 'active' : ''}" onclick="vueClassement='tp';showHub()">TP 1.6</button>
-        <button class="tab ${vueClassement === 'general' ? 'active' : ''}" onclick="vueClassement='general';showHub()">Général (tous les TP)</button>
-      </div>
-      <div id="board"><p class="hint">Chargement du classement…</p></div>
+      <div id="board"></div>
     </div>`;
-  loadBoard();
+  blocHub = Classement.bloc($('#board'), maClasse, {});
 }
+let blocHub = null;
 async function loadBoard(target = 'board', limite){
   const el = document.getElementById(target);
   if (!el) return;
   try {
-    const data = (target === 'board' && vueClassement === 'general') ? await Classement.lireGeneral() : await Classement.lire(TP);
+    const data = await Classement.lire(TP);
     el.innerHTML = Classement.html(data, maClasse, limite);
   } catch (e) {
     el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';

@@ -95,11 +95,11 @@ const Classement = (() => {
     s.id = 'cl-styles';
     s.textContent = `
       .cl-list { display: grid; gap: 6px; }
-      .cl-row { display: grid; grid-template-columns: 34px 46px 1fr auto; align-items: center; gap: 10px;
+      .cl-row { display: grid; grid-template-columns: 34px 104px 1fr auto; align-items: center; gap: 10px;
         padding: 8px 10px; border-radius: 8px; background: #faf9f7; border: 0.5px solid rgba(0,0,0,0.07); font-size: 14px; }
       .cl-row.moi { background: rgba(88,86,214,0.08); border-color: #5856d6; }
       .cl-rang { text-align: center; font-weight: 700; color: #8e8e93; font-size: 15px; }
-      .cl-classe { font-weight: 700; color: #1d1d1f; }
+      .cl-classe { font-weight: 700; color: #1d1d1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cl-barre { height: 10px; border-radius: 99px; background: rgba(0,0,0,0.06); overflow: hidden; }
       .cl-barre span { display: block; height: 100%; border-radius: 99px; background: #5856d6; }
       .cl-row:nth-child(1) .cl-barre span { background: #e0a100; }
@@ -108,6 +108,17 @@ const Classement = (() => {
       .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
         border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
       .cl-note { font-size: 12px; color: #8e8e93; margin-top: 8px; }
+      .cl-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .cl-tabs::-webkit-scrollbar { display: none; }
+      .cl-tab { flex-shrink: 0; min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.14);
+        background: #fff; font: 600 13px Inter, -apple-system, sans-serif; color: #48484a; cursor: pointer;
+        -webkit-tap-highlight-color: transparent; white-space: nowrap; }
+      .cl-tab.active { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+      .cl-tab.general.active { background: #5856d6; border-color: #5856d6; }
+      .cl-titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+        font-size: 13px; color: #8e8e93; margin-bottom: 10px; }
+      .cl-titre a { color: #5856d6; font-weight: 600; text-decoration: none; }
       .cl-essai { font-size: 12px; color: #7a4a00; background: #fff4e0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
     `;
     document.head.appendChild(s);
@@ -147,5 +158,39 @@ const Classement = (() => {
     return out;
   }
 
-  return { lire, lireGeneral, envoyer, html, enLigne, codeProfValide };
+  /* Bloc complet : onglets « 🌍 Général » puis un onglet par TP, et le tableau.
+     Affiche le classement général d'abord. o.limite = nb de classes montrées, o.lienJouer = afficher « Jouer › » */
+  function bloc(el, maClasse, o = {}) {
+    styles();
+    let vue = 'general';
+    const nomVue = () => vue === 'general' ? null : TP_JEUX.find(t => t.tp === vue);
+    async function afficher() {
+      const tp = nomVue();
+      el.innerHTML = `
+        <div class="cl-tabs" role="tablist">
+          <button class="cl-tab general ${vue === 'general' ? 'active' : ''}" data-vue="general">🌍 Général</button>
+          ${TP_JEUX.map(t => `<button class="cl-tab ${vue === t.tp ? 'active' : ''}" data-vue="${t.tp}">TP ${t.tp}</button>`).join('')}
+        </div>
+        <div class="cl-titre">
+          <span>${tp ? `TP ${tp.tp} : ${tp.nom}` : `Total des points sur ${TP_JEUX.length > 1 ? 'les ' + TP_JEUX.length + ' TP' : 'tous les TP'}`}</span>
+          ${tp && o.lienJouer ? `<a href="${tp.lien}">Jouer ›</a>` : ''}
+        </div>
+        <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
+      el.querySelectorAll('.cl-tab').forEach(b => b.onclick = () => { vue = b.dataset.vue; afficher(); });
+      const actif = el.querySelector('.cl-tab.active');
+      if (actif && actif.scrollIntoView) actif.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const zone = el.querySelector('.cl-tableau');
+      const demande = vue;
+      try {
+        const data = vue === 'general' ? await lireGeneral() : await lire(vue);
+        if (demande === vue) zone.innerHTML = html(data, maClasse, o.limite);
+      } catch (e) {
+        if (demande === vue) zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
+      }
+    }
+    afficher();
+    return { actualiser: afficher };
+  }
+
+  return { lire, lireGeneral, envoyer, html, bloc, enLigne, codeProfValide };
 })();
