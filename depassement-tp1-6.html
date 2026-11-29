@@ -109,6 +109,8 @@
     .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .game .g-name { font-weight: 700; font-size: 16px; }
     .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
     .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
     .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
     .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
@@ -452,11 +454,14 @@ function explication(t){
 }
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { parcours1: 200, parcours2: 400, express: 300, reparation: 300, reglage: 400 };
 const JEUX = [
-  { id: 'parcours',   emoji: '📝', nom: 'Le parcours',        tag: 'classique', desc: 'Quiz, légende, étapes de la mesure et lecture du vernier, en 2 niveaux.', start: () => showLevels() },
-  { id: 'reglage',    emoji: '🎯', nom: 'Le bon réglage',     tag: 'jeu', desc: 'Règle le pied à coulisse sur la mesure demandée.', start: () => startReglage() },
-  { id: 'express',    emoji: '⏱️', nom: 'Lecture express',    tag: 'jeu', desc: '60 secondes pour lire un maximum de mesures.',     start: () => startExpress() },
-  { id: 'reparation', emoji: '🚀', nom: 'Mission réparation', tag: 'jeu', desc: 'Choisis les bons becs et mesure les pièces du vaisseau.', start: () => startReparation() }
+  { id: 'parcours',   emoji: '📝', nom: 'Le parcours',        tag: 'classique', diff: '★ à ★★★', max: 'jusqu\'à 400 pts', desc: 'Quiz, légende, étapes de la mesure et lecture du vernier, en 2 niveaux.', start: () => showLevels() },
+  { id: 'reglage',    emoji: '🎯', nom: 'Le bon réglage',     tag: 'jeu', diff: '★★★', max: 'jusqu\'à ' + BAREME.reglage + ' pts', desc: 'Règle le pied à coulisse sur la mesure demandée.', start: () => startReglage() },
+  { id: 'express',    emoji: '⏱️', nom: 'Lecture express',    tag: 'jeu', diff: '★★', max: 'jusqu\'à ' + BAREME.express + ' pts', desc: '60 secondes pour lire un maximum de mesures.',     start: () => startExpress() },
+  { id: 'reparation', emoji: '🚀', nom: 'Mission réparation', tag: 'jeu', diff: '★★', max: 'jusqu\'à ' + BAREME.reparation + ' pts', desc: 'Choisis les bons becs et mesure les pièces du vaisseau.', start: () => startReparation() }
 ];
 function showHub(){
   stopTimers();
@@ -470,7 +475,7 @@ function showHub(){
         ${JEUX.map((j, i) => `
           <button class="game" onclick="lancer(${i})">
             <span class="g-emoji">${j.emoji}</span>
-            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span></span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span> · ${j.max}</span></span>
             <span class="g-go">›</span>
           </button>`).join('')}
       </div>    </div>
@@ -618,7 +623,8 @@ const STEPS = {
       "Je serre la vis de blocage.",
       "Je lis la mesure sur la règle et le vernier."]
 };
-const PTS_PAR_POINT = { 1: 10, 2: 15 };   // conversion du score du parcours en points de classe
+const BRUT_MAX = { 1: 20, 2: 28 };        // score brut maximum du parcours (quiz + légende + ordre + défi)
+function ptsParcours(got){ return Math.round(got / BRUT_MAX[level] * BAREME['parcours' + level]); }
 
 let level = 1;
 let phase = -1;
@@ -640,7 +646,7 @@ function updateScore(){
   if (phase < 0 || phase > 3) { sb.style.display = 'none'; return; }
   const got = score.got.reduce((a,b)=>a+b,0);
   sb.style.display = 'block';
-  sb.textContent = 'Niveau ' + level + ' · ' + got * PTS_PAR_POINT[level] + ' pts';
+  sb.textContent = 'Niveau ' + level + ' · ' + ptsParcours(got) + ' pts';
 }
 
 function showLevels(){
@@ -656,11 +662,13 @@ function showLevels(){
           <div class="lv-emoji">🟢</div>
           <div class="lv-name">Niveau 1 — Je m'entraîne</div>
           <div class="lv-desc">Les bases : les parties principales et une lecture guidée du vernier.</div>
+          <span class="lv-diff"><span class="stars">★</span> · jusqu'à ${BAREME.parcours1} pts</span>
         </button>
         <button class="level l2" onclick="startParcours(2)">
           <div class="lv-emoji">🟣</div>
           <div class="lv-name">Niveau 2 — Je suis expert</div>
           <div class="lv-desc">Toutes les parties, les 6 étapes et la lecture du vernier sans aide.</div>
+          <span class="lv-diff"><span class="stars">★★★</span> · jusqu'à ${BAREME.parcours2} pts</span>
         </button>
       </div>
       <div class="btn-row"><button class="btn btn-ghost" onclick="showHub()">← Autres jeux</button></div>
@@ -985,7 +993,7 @@ function nextReading(){
     : stars === 2 ? "Bien joué ! Encore un petit effort et tu seras un vrai expert du pied à coulisse."
     : "Ce n'est pas grave : on apprend en se trompant. Relis l'aide (?) et réessaie !";
   const names = ['Quiz', 'Légende', 'Ordre', 'Défi'];
-  finish(JEUX[0], got * PTS_PAR_POINT[level],
+  finish(JEUX[0], ptsParcours(got),
     [['Niveau ' + level, '⭐'.repeat(stars) + '☆'.repeat(3 - stars)]].concat(names.map((n, i) => [n, score.got[i] + ' / ' + score.max[i]])),
     msg);
 }
@@ -1065,16 +1073,16 @@ function checkReglage(){
   const sec = (Date.now() - R.t0) / 1000;
   let gain = 0, msg;
   if (ecart === 0) {
-    const bonus = Math.max(0, Math.round(50 - sec * 2));
-    gain = 100 + bonus; R.exacts++;
-    msg = `🎯 <strong>Pile poil !</strong> +100 pts${bonus ? ` et +${bonus} de bonus rapidité` : ''}.`;
+    const bonus = Math.max(0, Math.round(17 - sec * 0.7));
+    gain = 50 + bonus; R.exacts++;
+    msg = `🎯 <strong>Pile poil !</strong> +50 pts${bonus ? ` et +${bonus} de bonus rapidité` : ''}.`;
   } else if (ecart === 1) {
-    gain = 40; R.proches++;
-    msg = `👌 <strong>À 0,1 mm près !</strong> +40 pts. Tu étais sur ${mm(R.v)} mm.`;
+    gain = 20; R.proches++;
+    msg = `👌 <strong>À 0,1 mm près !</strong> +20 pts. Tu étais sur ${mm(R.v)} mm.`;
   } else {
     msg = `💡 <strong>Pas encore.</strong> Tu étais sur ${mm(R.v)} mm.`;
   }
-  R.points += gain;
+  R.points = Math.min(BAREME.reglage, R.points + gain);
   $('#dragzone').innerHTML = vernierSVG(R.t, { start: R.start, highlight: true });
   $('#dragzone').classList.remove('drag');
   document.querySelectorAll('.ctrl').forEach(b => b.disabled = true);
@@ -1166,7 +1174,7 @@ function answerExpress(i){
   if (E.opts[i] === E.t) {
     E.bons++; E.serie++;
     E.meilleure = Math.max(E.meilleure, E.serie);
-    E.points += 10 * mult();
+    E.points = Math.min(BAREME.express, E.points + 5 * mult());
     btns[i].classList.add('good', 'pop');
     $('#epts').textContent = E.points + ' pts';
     later(nextExpress, 350);
@@ -1276,7 +1284,7 @@ function answerOutil(i){
   const fb = $('#fb');
   M.essai++;
   if (M.opts[i] === p.type) {
-    const gain = M.essai === 1 ? 40 : 20;
+    const gain = M.essai === 1 ? 24 : 12;
     M.points += gain; M.outilsOk++;
     btns.forEach(b => b.disabled = true);
     btns[i].classList.add('good');
@@ -1329,7 +1337,7 @@ function checkLecture(){
   const fb = $('#fb');
   const expl = explication(p.t) + (p.unit === 'cm' ? ` = <strong>${cm(p.t)} cm</strong>.` : '');
   if (ok) {
-    const gain = M.essai === 1 ? 60 : 30;
+    const gain = M.essai === 1 ? 36 : 18;
     M.points += gain; M.lecturesOk++;
     fb.className = 'feedback show ok';
     fb.innerHTML = `✅ <strong>Pièce réparée ! +${gain} pts.</strong> ${expl}`;
@@ -1359,8 +1367,8 @@ function nextPiece(){
   finish(JEUX[3], M.points, [
     ['Bons outils', M.outilsOk + ' / ' + n],
     ['Mesures justes', M.lecturesOk + ' / ' + n]
-  ], M.points >= 450 ? 'Mon vaisseau est comme neuf ! Merci, ingénieur !'
-    : M.points >= 300 ? 'Le vaisseau tient le coup ! Encore quelques réglages et on décolle.'
+  ], M.points >= 270 ? 'Mon vaisseau est comme neuf ! Merci, ingénieur !'
+    : M.points >= 180 ? 'Le vaisseau tient le coup ! Encore quelques réglages et on décolle.'
     : 'Le vaisseau a encore besoin de toi. Relis l\'aide (?) et retente la mission !');
 }
 
