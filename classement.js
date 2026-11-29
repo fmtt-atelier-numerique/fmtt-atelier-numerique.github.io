@@ -141,7 +141,7 @@ const Classement = (() => {
         align-items: center; justify-content: center; padding: 1rem; }
       .cl-aide { background: #f8f4f2; border-radius: 22px; max-width: 440px; width: 100%; padding: 1.5rem; position: relative;
         font-family: 'Open Sans', sans-serif; color: #000; font-size: 14px; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 400; }
-      .cl-aide h2 { font-family: 'Lily Script One', cursive; font-weight: 400; font-size: 30px; color: #000; margin: 0 0 10px; }
+      .cl-aide h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; color: #000; margin: 0 0 10px; }
       .cl-aide-ligne { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
       .cl-aide-ligne .stars { color: #6b4f3b; font-size: 18px; letter-spacing: 1px; width: 64px; flex-shrink: 0; }
       .cl-aide p { margin: 10px 0 0; }
