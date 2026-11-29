@@ -16,6 +16,16 @@ const CLASSES = {
   2: ['2A', '2B', '2C', '2D', '2E', '2F', '2G', '2H', '2I']
 };
 
+/* « Classe » du professeur : protégée par un code (seule son empreinte SHA-256 est ici) */
+const PROF = { id: 'MVD', nom: 'Mr Van Damme', empreinte: '251cd2d8d9d3d6281a8bf72251a7af1f3c4d323906806474772960f3968a7342' };
+function nomClasse(c) { return c === PROF.id ? PROF.nom : c; }
+
+/* Tous les TP qui ont des mini-jeux (pour le classement général et l'accueil).
+   ► Ajouter une ligne à chaque nouveau TP. */
+const TP_JEUX = [
+  { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'depassement-tp1-6.html' }
+];
+
 const Classement = (() => {
   const enLigne = () => CLASSEMENT_URL.trim() !== '';
   const CLE_ESSAI = 'fmtt-classement-essai';
@@ -43,7 +53,25 @@ const Classement = (() => {
     return r.classes || {};
   }
 
-  async function envoyer(tp, classe, jeu, points) {
+  /* Classement général : somme de tous les TP de TP_JEUX */
+  async function lireGeneral() {
+    const tous = await Promise.all(TP_JEUX.map(t => lire(t.tp)));
+    const total = {};
+    tous.forEach(data => Object.entries(data || {}).forEach(([c, v]) => {
+      total[c] = total[c] || { points: 0, parties: 0 };
+      total[c].points += v.points || 0;
+      total[c].parties += v.parties || 0;
+    }));
+    return total;
+  }
+
+  async function empreinte(texte) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function codeProfValide(code) { return (await empreinte(String(code).trim())) === PROF.empreinte; }
+
+  async function envoyer(tp, classe, jeu, points, code) {
     points = Math.max(0, Math.round(points));
     if (!enLigne()) {
       const d = lireEssai();
@@ -54,7 +82,9 @@ const Classement = (() => {
       localStorage.setItem(CLE_ESSAI, JSON.stringify(d));
       return d[tp];
     }
-    const r = await appel({ action: 'ajouter', tp: 'TP ' + tp, classe, jeu, points });
+    const params = { action: 'ajouter', tp: 'TP ' + tp, classe, jeu, points };
+    if (classe === PROF.id && code) params.code = code;
+    const r = await appel(params);
     return r.classes || {};
   }
 
@@ -104,18 +134,18 @@ const Classement = (() => {
         const rang = lignes.findIndex(([x]) => x === c);
         return `<div class="cl-row ${c === maClasse ? 'moi' : ''}">
           <span class="cl-rang">${medailles[rang] || (rang + 1)}</span>
-          <span class="cl-classe">${c}</span>
+          <span class="cl-classe">${nomClasse(c)}</span>
           <span class="cl-barre"><span style="width:${Math.max(4, Math.round(v.points / max * 100))}%"></span></span>
           <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small></span>
         </div>`;
       }).join('') + '</div>';
       if (maClasse && !lignes.some(([c]) => c === maClasse)) {
-        out += `<p class="cl-note">La ${maClasse} n'a pas encore de points.</p>`;
+        out += `<p class="cl-note">${maClasse === PROF.id ? PROF.nom + " n'a" : 'La ' + maClasse + " n'a"} pas encore de points.</p>`;
       }
     }
     if (!enLigne()) out += `<div class="cl-essai">Mode essai : ce classement n'est visible que sur cet appareil.</div>`;
     return out;
   }
 
-  return { lire, envoyer, html, enLigne };
+  return { lire, lireGeneral, envoyer, html, enLigne, codeProfValide };
 })();

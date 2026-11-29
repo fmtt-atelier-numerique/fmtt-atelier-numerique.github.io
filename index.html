@@ -536,23 +536,10 @@
         <div class="tool-icon" style="font-size:20px;">📏</div>
         <div class="tool-body">
           <div class="tool-name">Dépassement TP 1.6 : Utilisation du pied à coulisse</div>
-          <div class="tool-desc">Quiz, légende, mode opératoire et lecture du vernier, en 2 niveaux.</div>
+          <div class="tool-desc">4 mini-jeux : le parcours, le bon réglage, lecture express et mission réparation. Fais gagner des points à ta classe !</div>
           <div class="tool-tags">
             <span class="tag" style="color:var(--accent);background:var(--accent-soft);border-color:transparent;">Dépassement</span>
-            <span class="tag">1re et 2e secondaire</span>
-            <span class="tag">Chantier 1</span>
-          </div>
-        </div>
-        <svg class="tool-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </a>
-
-      <a class="tool-card" href="jeux-tp1-6.html" data-tags="1sec 2sec">
-        <div class="tool-icon" style="font-size:20px;">🏆</div>
-        <div class="tool-body">
-          <div class="tool-name">Mini-jeux TP 1.6 : Utilisation du pied à coulisse</div>
-          <div class="tool-desc">Le bon réglage, Lecture express et Mission réparation. Fais gagner des points à ta classe !</div>
-          <div class="tool-tags">
-            <span class="tag" style="color:#8a5a00;background:#fff4e0;border-color:transparent;">Mini-jeux</span>
+            <span class="tag" style="color:#8a5a00;background:#fff4e0;border-color:transparent;">🏆 4 mini-jeux</span>
             <span class="tag">1re et 2e secondaire</span>
             <span class="tag">Chantier 1</span>
           </div>
@@ -592,26 +579,31 @@ Cours FMTT — Athénée Royal de Nivelles
 
   <script src="classement.js"></script>
   <script>
-    /* Un bloc de classement par TP qui a des mini-jeux */
-    const CLASSEMENTS = [
-      { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'jeux-tp1-6.html' }
-    ];
+    /* Classement général (tous les TP) + un bloc par TP qui a des mini-jeux (liste TP_JEUX dans classement.js) */
     function chargerClassements() {
       const box = document.getElementById('classements');
       let maClasse = null;
       try { maClasse = localStorage.getItem('fmtt-classe'); } catch (e) {}
-      box.innerHTML = CLASSEMENTS.map((c, i) => `
-        <div class="cl-card" style="${i ? 'margin-top:10px;' : ''}">
+      const indispo = '<span class="tool-desc">Classement indisponible pour l\'instant.</span>';
+      box.innerHTML = `
+        <div class="cl-card" style="border:1.5px solid var(--accent);">
+          <div class="tool-name" style="margin-bottom:12px;">🌍 Classement général · tous les TP</div>
+          <div id="cl-general"><span class="tool-desc">Chargement…</span></div>
+        </div>` + TP_JEUX.map((c, i) => `
+        <div class="cl-card" style="margin-top:10px;">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-            <div class="tool-name">Mini-jeux TP ${c.tp} : ${c.nom}</div>
+            <div class="tool-name">Dépassement TP ${c.tp} : ${c.nom}</div>
             <a href="${c.lien}" style="font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;">Jouer ›</a>
           </div>
           <div id="cl-${i}"><span class="tool-desc">Chargement…</span></div>
         </div>`).join('');
-      CLASSEMENTS.forEach((c, i) => {
+      Classement.lireGeneral()
+        .then(data => { document.getElementById('cl-general').innerHTML = Classement.html(data, maClasse, 10); })
+        .catch(() => { document.getElementById('cl-general').innerHTML = indispo; });
+      TP_JEUX.forEach((c, i) => {
         Classement.lire(c.tp)
           .then(data => { document.getElementById('cl-' + i).innerHTML = Classement.html(data, maClasse, 5); })
-          .catch(() => { document.getElementById('cl-' + i).innerHTML = '<span class="tool-desc">Classement indisponible pour l\'instant.</span>'; });
+          .catch(() => { document.getElementById('cl-' + i).innerHTML = indispo; });
       });
     }
     chargerClassements();

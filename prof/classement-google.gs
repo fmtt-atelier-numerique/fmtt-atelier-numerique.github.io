@@ -13,6 +13,8 @@
 
 const CLASSES = ['1A','1B','1C','1D','1E','1F','1G','1H',
                  '2A','2B','2C','2D','2E','2F','2G','2H','2I'];
+const PROF = 'MVD';             // « Mr Van Damme » : accepté seulement avec le bon code
+const EMPREINTE_CODE_PROF = '251cd2d8d9d3d6281a8bf72251a7af1f3c4d323906806474772960f3968a7342';
 const MAX_POINTS = 3000;        // une partie ne peut pas rapporter plus (anti-triche)
 const MAX_PAR_MINUTE = 40;      // parties maximum par minute et par classe
 
@@ -39,6 +41,11 @@ function feuille() {
   return sh;
 }
 
+function empreinte(texte) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, texte, Utilities.Charset.UTF_8)
+    .map(function (b) { return ((b + 256) % 256).toString(16).padStart(2, '0'); }).join('');
+}
+
 function tpValide(tp) { return /^TP \d{1,2}\.\d{1,2}$/.test(tp); }
 
 function ajouter(p) {
@@ -46,7 +53,8 @@ function ajouter(p) {
   const classe = String(p.classe || '').toUpperCase();
   const jeu = String(p.jeu || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30);
   const points = Math.round(Number(p.points));
-  if (!tpValide(tp) || CLASSES.indexOf(classe) < 0 || !jeu || !(points >= 0 && points <= MAX_POINTS)) {
+  const estProf = classe === PROF && empreinte(String(p.code || '')) === EMPREINTE_CODE_PROF;
+  if (!tpValide(tp) || (CLASSES.indexOf(classe) < 0 && !estProf) || !jeu || !(points >= 0 && points <= MAX_POINTS)) {
     return { ok: false, erreur: 'refusé' };
   }
   const cache = CacheService.getScriptCache();
