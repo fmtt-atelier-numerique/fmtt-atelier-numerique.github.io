@@ -70,7 +70,7 @@ Pas encore de manuel S2 fourni : demander à Denis avant de créer des exercices
 
 - Chaque outil = **un fichier HTML autonome** à la racine (HTML + CSS + JS dans le même fichier, pas de build, pas de framework).
 - L'accueil `index.html` (« L’atelier numérique ») suit le sommaire du manuel : une bande brune `.chantier` par chantier, puis une ligne `a.tp` par TP qui a des jeux (`data-tags` = `1sec` / `2sec` pour les filtres par année), puis la ligne `.en-ecriture`. Pour un nouveau TP : ajouter sa ligne `a.tp` sous la bonne bande (et mettre à jour le compteur « N activité(s) »). Le site ne concerne que la 1re et la 2e secondaire.
-- `apercu.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`, avec `?v=N` à augmenter à chaque changement d'image pour forcer WhatsApp/Facebook à la recharger ; actuellement `v=3`). Fond brun `#6b4f3b`, médaillon de Jude, « Atelier numérique » en Lily Script One blanc.
+- `partage-atelier.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`). Pour la changer, **donner un nouveau nom de fichier** (les applis de messagerie gardent l'ancienne image en mémoire même avec `?v=N`). Fond brun `#6b4f3b`, médaillon de Jude, « Atelier numérique » en Lily Script One blanc.
 - Écran d'accueil iPad / téléphone : nom « FMTT » (`apple-mobile-web-app-title`, `manifest.json`), icônes `icone-180.png` / `icone-192.png` / `icone-512.png` (fond brun + médaillon de Jude), `theme-color` brun. Ces balises sont dans `index.html` et `depassement-tp1-6.html` : **les copier dans chaque nouvelle page**.
 - `banniere.jpg` (ancienne photo d'atelier de l'accueil) n'est plus utilisée depuis le passage au style Manora.
 
