@@ -1,6 +1,8 @@
 # FMTT - Mr. Van Damme — site d'outils pour les élèves
 
-Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN à l'Athénée Royal de Nivelles (Fédération Wallonie-Bruxelles, 1re et 2e secondaire).
+Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN (Fédération Wallonie-Bruxelles, 1re et 2e secondaire).
+
+- **Ne jamais mentionner le nom de l'école** sur le site (demande de Denis, nov. 2026). Signature du site : « Cours de FMTT - Mr. Van Damme » en pied de page, rien en haut de page.
 
 - **Adresse en ligne :** https://mrvandamme.github.io/FMTTN-outils/
 - **Hébergement :** GitHub Pages, branche `main` (tout ce qui est poussé sur `main` est publié en 1-2 minutes).
@@ -68,7 +70,8 @@ Pas encore de manuel S2 fourni : demander à Denis avant de créer des exercices
 
 - Chaque outil = **un fichier HTML autonome** à la racine (HTML + CSS + JS dans le même fichier, pas de build, pas de framework).
 - L'accueil `index.html` (« L’atelier numérique ») suit le sommaire du manuel : une bande brune `.chantier` par chantier, puis une ligne `a.tp` par TP qui a des jeux (`data-tags` = `1sec` / `2sec` pour les filtres par année), puis la ligne `.en-ecriture`. Pour un nouveau TP : ajouter sa ligne `a.tp` sous la bonne bande (et mettre à jour le compteur « N activité(s) »). Le site ne concerne que la 1re et la 2e secondaire.
-- `apercu.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`, avec `?v=N` à augmenter à chaque changement d'image pour forcer WhatsApp/Facebook à la recharger).
+- `apercu.jpg` (1200 × 630) = image d'aperçu quand on partage un lien (balise `og:image`, avec `?v=N` à augmenter à chaque changement d'image pour forcer WhatsApp/Facebook à la recharger ; actuellement `v=3`). Fond brun `#6b4f3b`, médaillon de Jude, « Atelier numérique » en Lily Script One blanc.
+- Écran d'accueil iPad / téléphone : nom « FMTT » (`apple-mobile-web-app-title`, `manifest.json`), icônes `icone-180.png` / `icone-192.png` / `icone-512.png` (fond brun + médaillon de Jude), `theme-color` brun. Ces balises sont dans `index.html` et `depassement-tp1-6.html` : **les copier dans chaque nouvelle page**.
 - `banniere.jpg` (ancienne photo d'atelier de l'accueil) n'est plus utilisée depuis le passage au style Manora.
 
 ## Direction artistique « Manora » (adoptée nov. 2026, remplace l'ancien style Inter / violet)
