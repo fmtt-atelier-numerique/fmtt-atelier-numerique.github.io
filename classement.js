@@ -41,7 +41,7 @@ const Classement = (() => {
     try {
       const rep = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
       const json = await rep.json();
-      if (!json.ok) throw new Error(json.erreur || 'refusé');
+      if (!json.ok) { const err = new Error(json.erreur || 'refusé'); err.refus = true; throw err; }
       return json;
     } finally { clearTimeout(minuterie); }
   }
@@ -84,8 +84,21 @@ const Classement = (() => {
     }
     const params = { action: 'ajouter', tp: 'TP ' + tp, classe, jeu, points };
     if (classe === PROF.id && code) params.code = code;
-    const r = await appel(params);
-    return r.classes || {};
+    // Coupure du Wi-Fi ou serveur lent : on réessaie tout seul (3 essais en tout).
+    // Un refus du serveur (score impossible, mauvais code…) n'est jamais réessayé.
+    const attentes = [0, 2000, 5000];
+    let derniere;
+    for (const ms of attentes) {
+      if (ms) await new Promise(r => setTimeout(r, ms));
+      try {
+        const r = await appel(params);
+        return r.classes || {};
+      } catch (e) {
+        derniere = e;
+        if (e.refus) break;
+      }
+    }
+    throw derniere;
   }
 
   /* Tableau HTML du classement (style injecté une seule fois) */
