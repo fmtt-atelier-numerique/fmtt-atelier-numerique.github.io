@@ -359,7 +359,30 @@
     .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
     .tablette .cl-aide-btn { color: #1f4450; }
 
-    /* Score final = écran de la tablette de Jude */
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 64px; }   /* place pour les mains de Jude qui tiennent la tablette en dessous */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
     .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
     .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
     .detail div { border-bottom-color: rgba(31,68,80,.15); }
@@ -492,7 +515,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=10"></script>
+<script src="classement.js?v=11"></script>
 <script>
 const TP = '1.6';
 
@@ -679,12 +702,24 @@ function finish(jeu, points, lignes, message){
   setPhase(-1);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
   main.innerHTML = `
-    <div class="card final">
-      <div class="eyebrow">${jeu.nom}</div>
-      <div class="big-score">${points} pts</div>
-      <div class="jude" style="text-align:left;margin-top:10px;"><span>${message}</span></div>
-      <div class="detail">${lignes.map(([a, b]) => `<div><span>${a}</span><strong>${b}</strong></div>`).join('')}</div>
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
       <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
       <div class="btn-row">
         <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>

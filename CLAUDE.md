@@ -55,7 +55,16 @@ Petits jeux pour les élèves qui ont terminé leur TP en classe. Ils **complèt
 - Corrections détaillées après chaque réponse (le calcul complet, ex. « 3,7 cm × 2 = 7,4 m »).
 - **Calculatrice** : les jeux avec de longs calculs (surfaces, conversions en série…) proposent un bouton « Calculatrice » (objet `Calc` : petite fenêtre déplaçable au doigt, virgule, priorité de × et ÷, bouton « Mettre dans ma réponse »). Pas de calculatrice quand le calcul est justement la compétence travaillée (ex. jeu 1 et montagnes russes du TP 1.2).
 - Ne jamais copier de texte, d'image ou de corrigé du manuel dans le site (dépôt public, droit d'auteur), sauf les dessins de Jude autorisés par Denis (voir DA).
+- **Écran de fin de partie = page « Contrat d'apprentissage » du manuel** (demande de Denis : il ne doit pas ressembler au tableau des scores) : feuille de papier crème au bord irrégulier, plaque de titre « Bilan de partie », Jude en médaillon (`jude-bilan.png`) avec sa bulle à droite, phrase « Je soussigné(e), élève de la 1C, déclare avoir joué à… », valeurs en vert sur des lignes. **Pas de citation ni de signature** (Denis les a fait retirer). Code : `finish()` + styles `.contrat` dans `depassement-tp1-6.html` (les autres pages en sont tirées).
 - Vérifier la lisibilité (aucun texte barré par une ligne, ex. « 0 cm » sur l'axe) et tester **au format iPad** (glisser au doigt, boutons larges ≥ 44 px).
+
+### Révisions interchantiers (`revisions.html`, « Les mots de l'atelier »)
+- Jeux de vocabulaire façon Quizlet : **Le chrono des paires** ★★ (300 : 3 manches de 6 paires ; 70 pts de précision − 14 par erreur + 30 de vitesse si ≤ 2 erreurs) et **La pluie de mots** ★★★ (400 : 20 mots × 20 pts, 3 vies, de plus en plus vite).
+- L'élève **coche les chantiers** à réviser avant de jouer (mémorisé sur la tablette). Banque de cartes : `CARTES_BRUTES` (chantier, famille, mot, définition, image). La « famille » regroupe les mots proches qui servent de **pièges** (braser/souder, danger/risque, matière/matériau…).
+- **Définitions validées par Denis** : liées au **référentiel FMTTN** (pas aux mots propres au manuel : pas d'Ardos, de « sucre »…), adaptées à la 1re-2e, sans simplification fausse. Tout **outil** se définit « **Outil permettant de…** », toute **technique** « **Technique permettant de…** ».
+- Nouveau chantier vu en classe : ajouter ses cartes et une ligne dans `CHANTIERS` (faire valider la liste de mots par Denis d'abord).
+- Classement : rangé sous « TP 0.1 » dans la feuille Google (le script n'accepte que « TP x.y »), affiché « Révisions » (champ `onglet` de `TP_JEUX`). Remise à zéro : supprimer les lignes « TP 0.1 ».
+- Page fabriquée par `assembler-revisions.ps1` (à partir de la page du TP 1.2) ; ne pas la modifier à la main.
 
 ### Mode test
 - Tant que Denis teste, la page a `MODE_TEST = true` : un bandeau « Version de test » s'affiche et **aucun point n'est envoyé**. Passer `MODE_TEST = false` (et retirer le bandeau) seulement au moment de la publication validée par Denis.
@@ -106,7 +115,7 @@ Denis trouvait que le site « faisait IA » : tout le site (accueil, mini-jeux, 
 - Bulles de dialogue BD signées « — Jude », consignes qui commencent par un verbe d'action en gras, schémas techniques en traits noirs, pas d'emojis ni de violet.
 - Tableau des scores = écran turquoise un peu transparent de la tablette de Jude (reflet + cadre métal cerclé de noir, pas de lignes), tenu par ses mains.
 - Accueil titré « L’atelier numérique ». Sous chaque bande de chantier, **seuls les TP qui ont déjà des jeux** apparaissent, suivis d'une ligne en pointillés « D’autres jeux sont en cours d’écriture… » (pas de TP grisés « bientôt »).
-- **Dessins de Jude** (choix de Denis) : ses **mains** du manuel tiennent la tablette des scores (p. 58, `jude-main-gauche.png` / `jude-main-droite.png`) ; **Jude en médaillon rond avec sa tablette** (`jude-rond.png`, découpé dans le manuel p. 8) seulement sur l'accueil, collé à une bande taupe qui porte le texte, comme les consignes de Jude dans le manuel (Jude en entier décalait trop la page). Partout ailleurs, les bulles sont juste signées « — Jude », sans dessin.
+- **Dessins de Jude** (choix de Denis) : ses **mains** du manuel tiennent la tablette des scores (p. 58, `jude-main-gauche.png` / `jude-main-droite.png`) ; **Jude en médaillon rond avec sa tablette** (`jude-rond.png`, découpé dans le manuel p. 8) seulement sur l'accueil, collé à une bande taupe qui porte le texte, comme les consignes de Jude dans le manuel (Jude en entier décalait trop la page) ; **Jude avec son sac à dos dans son médaillon gris** (`jude-bilan.png`, détouré en rond dans le contrat d'apprentissage, manuel p. 56) sur l'écran « Bilan de partie ». Partout ailleurs, les bulles sont juste signées « — Jude », sans dessin.
 
 ## Façon de travailler
 

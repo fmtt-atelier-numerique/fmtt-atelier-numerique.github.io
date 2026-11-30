@@ -21,11 +21,15 @@ const PROF = { id: 'MVD', nom: 'Mr Van Damme', empreinte: '251cd2d8d9d3d6281a8bf
 function nomClasse(c) { return c === PROF.id ? PROF.nom : c; }
 
 /* Tous les TP qui ont des mini-jeux (pour le classement général et l'accueil).
-   ► Ajouter une ligne à chaque nouveau TP. */
+   ► Ajouter une ligne à chaque nouveau TP.
+   Les révisions interchantiers sont rangées sous « TP 0.1 » dans la feuille Google
+   (le script n'accepte que le format « TP x.y ») mais s'affichent « Révisions » (onglet). */
 const TP_JEUX = [
   { tp: '1.2', nom: 'Respect des conventions', lien: 'depassement-tp1-2.html' },
-  { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'depassement-tp1-6.html' }
+  { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'depassement-tp1-6.html' },
+  { tp: '0.1', nom: "Les mots de l'atelier (révisions)", lien: 'revisions.html', onglet: 'Révisions' }
 ];
+const nomOnglet = t => t.onglet || 'TP ' + t.tp;
 
 const Classement = (() => {
   const enLigne = () => CLASSEMENT_URL.trim() !== '';
@@ -198,10 +202,10 @@ const Classement = (() => {
       el.innerHTML = `
         <div class="cl-tabs" role="tablist">
           <button class="cl-tab general ${vue === 'general' ? 'active' : ''}" data-vue="general">Général</button>
-          ${TP_JEUX.map(t => `<button class="cl-tab ${vue === t.tp ? 'active' : ''}" data-vue="${t.tp}">TP ${t.tp}</button>`).join('')}
+          ${TP_JEUX.map(t => `<button class="cl-tab ${vue === t.tp ? 'active' : ''}" data-vue="${t.tp}">${nomOnglet(t)}</button>`).join('')}
         </div>
         <div class="cl-titre">
-          <span>${tp ? `TP ${tp.tp} : ${tp.nom}` : `Total des points sur ${TP_JEUX.length > 1 ? 'les ' + TP_JEUX.length + ' TP' : 'tous les TP'}`}</span>
+          <span>${tp ? (tp.onglet ? tp.nom : `TP ${tp.tp} : ${tp.nom}`) : 'Total des points de tous les jeux'}</span>
           ${tp && o.lienJouer ? `<a href="${tp.lien}">Jouer ›</a>` : ''}
         </div>
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;

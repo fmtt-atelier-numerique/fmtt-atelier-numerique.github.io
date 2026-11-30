@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Révisions : Les mots de l'atelier</title>
+  <meta name="description" content="Révisions interchantiers : 2 mini-jeux sur le vocabulaire de l'atelier. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Révisions : Les mots de l'atelier" />
+  <meta property="og:description" content="Révise le vocabulaire de l'atelier, chantier par chantier, et fais gagner des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/revisions.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 760px; margin: 0 auto; padding: 1.25rem 1.25rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 760px; margin: 10px auto 0; padding: 0 1.25rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 760px; margin: 0.75rem auto 0; padding: 0 1.25rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 760px; margin: 8px auto 0; padding: 0 1.25rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 760px; margin: 0 auto; padding: 0.75rem 1.25rem 3rem; }
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(760px - 2.5rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; }
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 64px; }   /* place pour les mains de Jude qui tiennent la tablette en dessous */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+  /* ═════════ JEUX DE RÉVISION ═════════ */
+    .bandeau-test { max-width: calc(760px - 2.5rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+    @media (max-width: 800px) { .bandeau-test { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .titre-jeu { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .pastilles { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pastilles span { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .pastilles span.ok { background: var(--green-soft); color: #2f6b1c; }
+    .pastilles span.ici { background: var(--brun); color: #fff; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .actions .btn { flex: 1; min-width: 160px; }
+    .retour-jeu { padding: 12px 14px; border-radius: 12px; font-size: 15px; }
+    .retour-jeu.bien { background: var(--green-soft); color: #2f6b1c; }
+    .retour-jeu.mal { background: var(--red-soft); color: #7d2e1b; }
+    /* choix des chantiers */
+    .chantiers { display: grid; gap: 10px; }
+    .chantier-choix { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--taupe); background: #fff; font: inherit; color: inherit; cursor: pointer; min-height: 64px; }
+    .chantier-choix b { display: block; font-family: 'Montserrat', sans-serif; font-size: 16px; }
+    .chantier-choix small { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+    .chantier-choix .case { flex: 0 0 30px; height: 30px; border-radius: 8px; border: 2px solid var(--brun); display: grid; place-items: center; font-weight: 700; color: #fff; }
+    .chantier-choix.on { border-color: var(--brun); background: var(--taupe-clair); }
+    .chantier-choix.on .case { background: var(--brun); }
+    .compteurs { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; }
+    .compteurs span { background: var(--taupe-clair); border-radius: 99px; padding: 5px 12px; }
+    .img-carte { display: inline-flex; background: #fff; border-radius: 8px; padding: 2px; }
+    /* chrono des paires */
+    .paires { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+    .tuile { min-height: 86px; padding: 10px; border-radius: 12px; border: 2px solid var(--taupe); background: #fff; font: inherit; color: var(--ink); font-size: 14px; line-height: 1.3; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; transition: transform .12s, opacity .3s; -webkit-tap-highlight-color: transparent; }
+    .tuile.mot { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; background: var(--taupe-clair); }
+    .tuile.sel { border-color: var(--brun); box-shadow: 0 0 0 3px rgba(107,79,58,.25); transform: scale(1.03); }
+    .tuile.bonne { border-color: var(--green); background: var(--green-soft); opacity: .35; cursor: default; }
+    .tuile.rate { border-color: var(--red); background: var(--red-soft); animation: tremble .35s; }
+    @keyframes tremble { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .corrige { display: grid; gap: 6px; }
+    .corrige div { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 10px; align-items: center; background: var(--taupe-clair); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+    .corrige b { font-family: 'Montserrat', sans-serif; }
+    /* pluie de mots */
+    .ciel { position: relative; height: 400px; overflow: hidden; border-radius: 14px; border: 2px solid var(--ink); background: linear-gradient(#f7f1ea, #e6d9cc); touch-action: none; user-select: none; -webkit-user-select: none; }
+    .ciel.secousse { animation: tremble .4s; }
+    .sol { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--brun); }
+    .goutte { position: absolute; top: 0; padding: 10px 6px; min-height: 48px; border-radius: 12px; border: 2px solid var(--brun); background: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.2; cursor: pointer; box-shadow: 0 4px 0 rgba(107,79,58,.25); -webkit-tap-highlight-color: transparent; }
+    .goutte.attrape { background: var(--green-soft); border-color: var(--green); }
+    .goutte.faux { background: var(--red-soft); border-color: var(--red); }
+    .goutte.montre { background: var(--green-soft); border-color: var(--green); outline: 3px dashed var(--green); }
+    .goutte.ecrase { opacity: .45; }
+    .cible { margin-top: 12px; background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 14px 16px; min-height: 92px; display: flex; flex-direction: column; gap: 6px; }
+    .cible-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .cible-def { font-size: 17px; line-height: 1.35; font-weight: 600; }
+    .vie { color: #c0392b; font-size: 16px; margin-left: 2px; }
+    .vie.perdue { color: #cbbfb3; }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      
+      <h2 style="text-align:center;">Révisions interchantiers</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Les mots de l'atelier</p>
+      <div class="jude" style="margin-bottom:0;">
+                <span>Révise les mots de l'atelier des chantiers déjà vus ! Voici <strong>2 mini-jeux</strong>. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <div class="class-year">Professeur</div>
+      <button class="class-btn" id="profBtn" style="width:100%;" onclick="pickClass(PROF.id)">Mr Van Damme</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()">
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+    </div>
+  </div>
+
+  <!-- ── QR CODE (partage) ── -->
+  <div class="modal-bg" id="qr" onclick="if(event.target===this)closeModal('qr')">
+    <div class="modal" style="text-align:center;">
+      <button class="close" onclick="closeModal('qr')" aria-label="Fermer">✕</button>
+      <h2 id="qrTitle">Partage ce TP</h2>
+      <p id="qrSub" style="margin-bottom:12px;"></p>
+      <div id="qrBox" style="display:flex;justify-content:center;"><p class="hint">Création du QR code…</p></div>
+      <p id="qrUrl" style="display:none;"></p>    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>Les mots de l'atelier</h2>
+      <p>Avant de jouer, <strong>coche les chantiers</strong> que tu as déjà vus en classe : les mots sont tirés au hasard parmi eux, différents à chaque partie.</p>
+      <h3>Le chrono des paires</h3>
+      <p><strong>Touche</strong> un mot, puis sa définition (ou son image). Chaque erreur coûte des points, et le bonus de vitesse disparaît après 2 erreurs. Mieux vaut lire que cliquer au hasard !</p>
+      <h3>La pluie de mots</h3>
+      <p><strong>Lis</strong> la définition en bas de l'écran et <strong>touche</strong> le bon mot avant qu'il touche le sol. Un mauvais mot ou un mot raté = une vie en moins.</p>
+      <div class="tip">Les outils commencent par « Outil permettant de… » et les techniques par « Technique permettant de… ». Lis bien la suite !</div>
+      <h3>Le classement</h3>
+      <p>Les points de chaque partie s'ajoutent au total de ta classe, dans l'onglet « Révisions » et dans le classement général.</p>
+</div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Révisions interchantiers</div>
+      <h1>Les mots de l'atelier</h1>
+    </div>
+    <button class="help-btn" onclick="showQR()" aria-label="QR code pour partager" title="QR code pour partager">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+  </div>
+
+  <div class="phases" id="phases" style="display:none;">
+    <div class="phase" id="ph0">1. Quiz</div>
+    <div class="phase" id="ph1">2. Légende</div>
+    <div class="phase" id="ph2">3. Plan → réel</div>
+    <div class="phase" id="ph3">4. Réel → plan</div>
+  </div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=11"></script>
+<script>
+const TP = '0.1';   // révisions : « TP 0.1 » dans la feuille Google, onglet « Révisions »
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Arrivé par un QR code d'un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ QR CODE ════════════════ */
+const ADRESSE_SITE = 'https://fmtt-atelier-numerique.github.io/';
+let jeuCourant = null;
+function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+function chargerLibQR(){
+  if (window.qrcode) return Promise.resolve();
+  return new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+}
+async function showQR(){
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const jeu = JEUX.find(j => j.id === jeuCourant);
+  const url = ADRESSE_SITE + page + (jeu ? '#' + jeu.id : '');
+  $('#qrTitle').textContent = jeu ? jeu.nom : 'Révisions interchantiers';
+  $('#qrSub').textContent = jeu ? 'Ce QR code ouvre directement ce mini-jeu (après le choix de la classe).' : 'Ce QR code ouvre la page des 2 jeux de révision.';
+  $('#qrUrl').textContent = url;
+  $('#qrBox').innerHTML = '<p class="hint">Création du QR code…</p>';
+  openModal('qr');
+  try {
+    await chargerLibQR();
+    const q = qrcode(0, 'M');
+    q.addData(url);
+    q.make();
+    $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    const svg = $('#qrBox svg');
+    svg.style.width = 'min(320px, 70vw)'; svg.style.height = 'auto';
+  } catch (e) {
+    $('#qrBox').innerHTML = '<p class="hint" style="word-break:break-all;">Impossible de créer le QR code (pas de connexion ?). Adresse à partager : ' + esc(url) + '</p>';
+  }
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { paires: 300, pluie: 400 };
+const MODE_TEST = false;  // ► true pendant les tests : rien n'est envoyé au classement
+const JEUX = [
+  { id: 'paires', nom: 'Le chrono des paires', tag: 'jeu', diff: '★★',  desc: 'Relie chaque mot à sa définition, le plus vite possible et sans te tromper.', start: () => startPaires() },
+  { id: 'pluie',  nom: 'La pluie de mots',     tag: 'jeu', diff: '★★★', desc: 'Attrape le bon mot avant qu\'il s\'écrase au sol !', start: () => startPluie() }
+];
+function showHub(){
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="games">
+        ${JEUX.map((j, i) => `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>
+    <div class="card tablette">
+      <div class="row-between" style="margin-bottom:12px;">
+        <span class="section-label">Tableau des scores${Classement.boutonAide()}</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>`;
+  blocHub = Classement.bloc($('#board'), maClasse, {});
+}
+let blocHub = null;
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lire(TP);
+    el.innerHTML = Classement.html(data, maClasse, limite);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
+  main.innerHTML = `
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Tableau des scores · Révisions</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    const lignes = Object.entries(data).filter(([, v]) => v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    const r = rang === 1 ? '1er' : rang + 'e';
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `Tu es <strong>${r}</strong>` : `Ta classe est <strong>${rang === 1 ? '1re' : r}</strong>`) + ` sur ${lignes.length}.`;
+    $('#board2').innerHTML = Classement.html(data, maClasse, 8);
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BANQUE DE CARTES (vocabulaire des chantiers, validé par Denis)
+   [chantier, famille, mot, définition, image]
+   - « famille » = cartes proches qui servent de pièges entre elles.
+   - Outils : « Outil permettant de… » ; techniques : « Technique permettant de… ».
+   - image : la carte se joue « mot ↔ image » au lieu de « mot ↔ définition ».
+   ► Pour un nouveau chantier : ajouter ses cartes et une ligne dans CHANTIERS.
+   ══════════════════════════════════════════════════════════════ */
+const CHANTIERS = [
+  { n: 1, nom: "Chantier I : L'atterrissage", sous: 'Mesurer, tracer, lire un plan' },
+  { n: 2, nom: 'Chantier II : Réparer la coque', sous: 'Matériaux, sécurité, outils' }
+];
+
+const CARTES_BRUTES = [
+  /* ───── CHANTIER I ───── */
+  [1, 'conv', 'Convention', 'Règle commune que tout le monde suit pour travailler et se comprendre de la même façon'],
+  [1, 'conv', 'Symbole conventionnel', 'Petit dessin que tout le monde comprend de la même façon, partout'],
+  [1, 'conv', 'Légende', "Liste des symboles d'un plan avec leur signification"],
+  [1, 'plan', 'Plan', "Dessin d'un lieu ou d'un objet, souvent vu de dessus, où toutes les longueurs sont réduites de la même façon"],
+  [1, 'plan', 'Échelle', 'Indique combien de fois la réalité a été réduite sur le plan'],
+  [1, 'plan', 'Cote', 'Dimension réelle écrite sur un dessin technique, avec une flèche entre deux traits'],
+  [1, 'ech', 'Échelle 1/50', '1 cm sur le plan représente 50 cm en réalité'],
+  [1, 'ech', 'Échelle 1/100', '1 cm sur le plan représente 1 m en réalité'],
+  [1, 'ech', 'Échelle 1/200', '1 cm sur le plan représente 2 m en réalité'],
+  [1, 'sym', 'Interrupteur', '', 'interrupteur'],
+  [1, 'sym', 'Éclairage', '', 'eclairage'],
+  [1, 'sym', 'Prise', '', 'prise'],
+  [1, 'sym', 'Trousse de secours', '', 'secours'],
+  [1, 'sym', 'Extincteur', '', 'extincteur'],
+  [1, 'sym', 'Gaz', '', 'gaz'],
+  [1, 'sym', 'Poubelle', '', 'poubelle'],
+  [1, 'doc', 'Ouvrage', "Objet que l'on réalise soi-même à l'atelier"],
+  [1, 'doc', 'Objectif', 'Ce que l\'on doit avoir réalisé à la fin du travail'],
+  [1, 'doc', 'Mode opératoire', 'Liste des étapes à suivre, dans l\'ordre, pour réaliser un travail'],
+  [1, 'doc', 'Schéma', 'Dessin simplifié qui montre le résultat à obtenir ou comment c\'est construit'],
+  [1, 'doc', 'Fiche technique', "Document qui donne les caractéristiques d'un produit ou d'un outil"],
+  [1, 'doc', "Mode d'emploi", 'Document qui explique comment utiliser un appareil ou un produit'],
+  [1, 'oc', 'Outils', "Objets qui servent à travailler et qu'on peut réutiliser (marteau, latte, pince…)"],
+  [1, 'oc', 'Consommables', "Matières utilisées pendant le travail, qui s'usent ou deviennent une partie de l'ouvrage"],
+  [1, 'aire', 'Superficie (aire)', "Mesure de la place qu'occupe une surface plane, en unités « carrées » (m², cm²…)"],
+  [1, 'aire', 'Périmètre', "Longueur du tour d'une figure"],
+  [1, 'cercle', 'Diamètre', "Longueur d'un bord à l'autre d'un cercle, en passant par le centre"],
+  [1, 'cercle', 'Rayon', 'Longueur du centre au bord du cercle, la moitié du diamètre'],
+  [1, 'form', 'Aire du rectangle', 'longueur × largeur'],
+  [1, 'form', 'Aire du triangle', '(base × hauteur) : 2'],
+  [1, 'form', 'Aire du disque', 'π × rayon × rayon'],
+  [1, 'pref', 'Kilo', '× 1 000'],
+  [1, 'pref', 'Hecto', '× 100'],
+  [1, 'pref', 'Déca', '× 10'],
+  [1, 'pref', 'Abaque', 'Tableau qui aide à convertir une unité en une autre'],
+  [1, 'elec', 'Volt (V)', 'Unité de la tension électrique'],
+  [1, 'elec', 'Ampère (A)', "Unité de l'intensité du courant électrique"],
+  [1, 'mes', 'Graduation', 'Trait qui marque une valeur sur un instrument de mesure'],
+  [1, 'mes', 'Pouce', 'Unité de longueur anglo-saxonne qui vaut 2,54 cm'],
+  [1, 'mes', 'Mesurer', "Technique permettant de trouver la valeur d'une longueur, d'un diamètre… avec un instrument"],
+  [1, 'mes', 'Contrôler', "Technique permettant de vérifier qu'une pièce a bien la mesure demandée"],
+  [1, 'mes', 'Calibrer', "Technique permettant de vérifier que l'instrument indique bien 0 quand les becs sont fermés, avant de mesurer"],
+  [1, 'ruban', 'Latte', "Outil permettant de mesurer et de tracer de petites longueurs, jusqu'à environ 1 m"],
+  [1, 'ruban', 'Mètre ruban', "Outil permettant de mesurer quelques mètres grâce à un ruban qui s'enroule"],
+  [1, 'ruban', 'Décamètre', 'Outil permettant de mesurer de grandes distances grâce à un long ruban de 10 m'],
+  [1, 'ruban', 'Odomètre', "Outil permettant de mesurer de très grandes distances en faisant rouler une roue"],
+  [1, 'pac', 'Pied à coulisse', "Outil permettant de mesurer au dixième de millimètre près l'extérieur, l'intérieur et la profondeur d'une pièce"],
+  [1, 'pac', 'Bec fixe', 'Bec du pied à coulisse attaché à la règle, qui ne bouge pas'],
+  [1, 'pac', 'Bec mobile', 'Bec du pied à coulisse qui glisse pour venir serrer la pièce'],
+  [1, 'pac', "Becs d'intérieur", 'Petits becs du dessus, pour mesurer un trou de l\'intérieur'],
+  [1, 'pac', 'Vernier', 'Petite règle graduée qui glisse et permet de lire une fraction de millimètre'],
+  [1, 'pac', 'Vis de blocage', 'Vis qui bloque la coulisse pour garder la mesure'],
+  [1, 'pac', 'Jauge de profondeur', 'Tige qui sort au bout de la règle pour mesurer une profondeur'],
+  [1, 'pac', 'Alésage', "Diamètre intérieur d'un trou ou d'un tube"],
+  [1, 'trac', 'Équerre (type Aristo)', 'Outil permettant de tracer des droites et de mesurer des angles grâce à son rapporteur'],
+  [1, 'trac', 'Hypoténuse', "Le plus grand côté de l'équerre, en face de l'angle droit"],
+  [1, 'trac', 'Rapporteur', 'Outil permettant de mesurer ou de tracer un angle, gradué en degrés'],
+  [1, 'trac', 'Droites parallèles', "Droites qui gardent toujours le même écart et ne se croisent jamais"],
+  [1, 'trac', 'Droites perpendiculaires', 'Droites qui se croisent en formant un angle droit (90°)'],
+  [1, 'trac2', 'Pointe à tracer', 'Outil permettant de tracer des traits fins sur le métal'],
+  [1, 'trac2', 'Poinçon', 'Outil permettant de marquer un point, en le frappant au marteau, avant de percer'],
+  [1, 'trac2', 'Poinçonner', 'Technique permettant de marquer un petit creux qui guidera la mèche'],
+  [1, 'vis', 'Vis', 'Tige filetée avec une tête, qui sert à assembler des pièces en la tournant'],
+  [1, 'vis', 'Tête de vis', "Partie large en haut de la vis : elle s'appuie sur la pièce et porte l'empreinte où l'on place l'outil"],
+  [1, 'vis', 'Filetage', 'Spirale en relief autour de la tige : en tournant, elle fait avancer la vis et la tient dans la matière'],
+  [1, 'vis', 'Pointe de vis', "Bout effilé de la vis, qui entre en premier et l'aide à s'enfoncer dans la matière"],
+  [1, 'vis', 'Écrou', 'Pièce percée et filetée à l\'intérieur, qui se visse sur une vis ou une tige filetée'],
+  [1, 'vis', 'Boulon', 'Une vis et son écrou utilisés ensemble pour serrer des pièces'],
+  [1, 'vis', 'Rondelle', "Anneau plat placé sous la tête ou l'écrou pour répartir le serrage et protéger la pièce"],
+  [1, 'vis', 'Tige filetée', 'Barre filetée sur toute sa longueur, comme une vis sans tête'],
+  [1, 'vis', 'Vis 5 × 50', 'Vis de 5 mm de diamètre et de 50 mm de long'],
+  [1, 'emp', 'Empreinte plate', '', 'e-plate'],
+  [1, 'emp', 'Empreinte cruciforme', '', 'e-cruci'],
+  [1, 'emp', 'Empreinte Torx', '', 'e-torx'],
+  [1, 'emp', 'Empreinte Allen', '', 'e-allen'],
+
+  /* ───── CHANTIER II ───── */
+  [2, 'mat', 'Matière', 'Ce dont une chose est faite, à l\'état naturel (bois, fer, sable…)'],
+  [2, 'mat', 'Matériau', 'Matière préparée pour fabriquer des objets (planche, tôle, brique…)'],
+  [2, 'mat', 'Objet technologique', "Objet fabriqué par l'humain pour répondre à un besoin"],
+  [2, 'fam', 'Matériau minéral', 'Vient du sol ou des roches (pierre, verre, argile…)'],
+  [2, 'fam', 'Matériau organique', "D'origine végétale ou animale (bois, coton, cuir…)"],
+  [2, 'fam', 'Matériau métallique', 'Obtenu à partir de minerais (fer, cuivre, aluminium…)'],
+  [2, 'fam', 'Matériau plastique', 'Fabriqué le plus souvent à partir du pétrole'],
+  [2, 'fam', 'Matériau composite', 'Assemblage de plusieurs matériaux pour réunir leurs qualités'],
+  [2, 'prop', 'Conducteur électrique', 'Laisse facilement passer le courant électrique (ex. cuivre)'],
+  [2, 'prop', 'Conducteur thermique', "Laisse facilement passer la chaleur (ex. l'aluminium d'une casserole)"],
+  [2, 'prop', 'Isolant', "Ne laisse pas, ou très peu, passer l'électricité ou la chaleur"],
+  [2, 'prop', 'Inoxydable', "Ne rouille pas, même au contact de l'air et de l'eau"],
+  [2, 'prop', 'Malléable', 'Peut se déformer quand on le frappe ou le plie, sans casser'],
+  [2, 'prop', 'Élastique', 'Reprend sa forme de départ quand on arrête de le déformer'],
+  [2, 'prop', 'Transparent', 'Laisse passer la lumière, et on voit nettement à travers'],
+  [2, 'met', 'Alliage', "Métal mélangé avec un ou plusieurs autres éléments pour améliorer ses qualités"],
+  [2, 'met', 'Acier', "Alliage de fer et d'un peu de carbone, très solide, attiré par l'aimant, qui rouille s'il n'est pas protégé"],
+  [2, 'met', 'Inox', 'Acier spécial (avec du chrome) qui ne rouille pas'],
+  [2, 'met', 'Aluminium', "Métal gris clair, léger, non attiré par l'aimant, qui ne rouille pas"],
+  [2, 'met', 'Cuivre', "Métal orangé, excellent conducteur de l'électricité et de la chaleur"],
+  [2, 'met', 'Étain', 'Métal gris qui fond à basse température ; on l\'utilise pour braser'],
+  [2, 'oxy', 'Oxydation', "Transformation de la surface d'un métal au contact de l'air et de l'humidité"],
+  [2, 'oxy', 'Rouille', "Oxydation brun-orangé du fer et de l'acier, qui ronge le métal"],
+  [2, 'oxy', 'Vert-de-gris', 'Couche verte qui se forme sur le cuivre avec le temps'],
+  [2, 'oxy', 'Clé dichotomique', "Suite de questions à deux réponses possibles qui mène au nom d'un métal"],
+  [2, 'poste', 'Établi', "Table de travail solide de l'atelier, sur laquelle on fixe l'étau"],
+  [2, 'poste', 'Poste de travail', 'Ton espace de travail, avec le matériel et les consommables préparés pour la tâche'],
+  [2, 'poste', 'Posture ergonomique', 'Bonne position du corps pour travailler sans se faire mal'],
+  [2, 'sec', 'Danger', 'Ce qui peut blesser (une lame, une flamme, le gaz…)'],
+  [2, 'sec', 'Risque', "La possibilité qu'un accident arrive à cause d'un danger"],
+  [2, 'sec', 'Liquide inflammable', 'Liquide qui peut prendre feu facilement'],
+  [2, 'sec', 'Asphyxie', "Manque d'oxygène qui empêche le corps de respirer normalement"],
+  [2, 'dech', 'Déchet recyclable', 'Déchet qu\'on peut transformer pour refaire de la matière (métal, papier…)'],
+  [2, 'dech', 'Déchet compostable', 'Déchet naturel qui se décompose (épluchures, feuilles…)'],
+  [2, 'dech', 'Déchet récupérable', "Déchet qu'on peut réutiliser tel quel pour un autre ouvrage"],
+  [2, 'epi', 'EPI', 'Équipement de protection individuelle, porté sur soi pour se protéger d\'un danger'],
+  [2, 'epi', 'Lunettes de protection', 'EPI qui protège les yeux des éclats et des projections'],
+  [2, 'epi', 'Protection auditive', 'EPI qui protège les oreilles du bruit des machines'],
+  [2, 'epi', 'Gants de protection', 'EPI qui protège les mains des coupures, de la chaleur ou des produits'],
+  [2, 'epi', 'Chaussures de sécurité', "EPI qui protège les pieds de la chute d'objets lourds"],
+  [2, 'epi', 'Masque respiratoire', 'EPI qui empêche de respirer les poussières et les vapeurs'],
+  [2, 'epi', 'Gants interdits', 'Consigne près des machines qui tournent : un gant pourrait être entraîné avec la main'],
+  [2, 'epi', 'Sortie de secours', 'Sortie réservée aux urgences, qui doit toujours rester libre'],
+  [2, 'picto', 'Obligation', '', 'p-obligation'],
+  [2, 'picto', 'Interdiction', '', 'p-interdiction'],
+  [2, 'picto', 'Avertissement (danger)', '', 'p-danger'],
+  [2, 'picto', 'Sauvetage et secours', '', 'p-secours'],
+  [2, 'picto', "Lutte contre l'incendie", '', 'p-incendie'],
+  [2, 'picto', 'Produit chimique dangereux', '', 'p-chimique'],
+  [2, 'serrage', 'Étau', 'Outil permettant de serrer une pièce sur l\'établi pour qu\'elle ne bouge pas pendant le travail'],
+  [2, 'serrage', 'Serre-joint', 'Outil permettant de serrer une pièce contre la table ou contre une autre pièce'],
+  [2, 'serrage', 'Pince universelle', 'Outil permettant de saisir, de serrer et de tordre'],
+  [2, 'coupe', 'Scie à métaux', 'Outil permettant de couper un tube ou une barre en métal, grâce à sa lame fine'],
+  [2, 'coupe', 'Cisaille', 'Outil permettant de couper une tôle (feuille de métal), comme de gros ciseaux'],
+  [2, 'coupe', 'Pince coupante', 'Outil permettant de couper un fil'],
+  [2, 'coupe', 'Cutter', 'Outil permettant de couper finement (lame rentrée après chaque usage)'],
+  [2, 'coupe', 'Tenaille', 'Outil permettant d\'arracher un clou'],
+  [2, 'perc', 'Perceuse à colonne', 'Outil permettant de percer avec précision et en sécurité, car la perceuse est fixée sur un pied'],
+  [2, 'perc', 'Mèche à métaux', 'Outil permettant de percer le métal en tournant dans la perceuse'],
+  [2, 'viss', 'Tournevis', "Outil permettant de visser et de dévisser, choisi selon la forme de l'empreinte"],
+  [2, 'viss', 'Visseuse', 'Outil permettant de visser et de dévisser rapidement, grâce à un moteur électrique'],
+  [2, 'viss', 'Clé plate', "Outil permettant de serrer un écrou d'une seule taille"],
+  [2, 'viss', 'Clé à molette', 'Outil permettant de serrer des écrous de tailles différentes, grâce à sa molette réglable'],
+  [2, 'viss', 'Clé Allen', 'Outil permettant de visser une vis à empreinte hexagonale'],
+  [2, 'pince', 'Pince à bec', 'Outil permettant de saisir de petites pièces et de plier un fil'],
+  [2, 'pince', 'Pince à dénuder', 'Outil permettant de retirer la gaine d\'un fil électrique sans abîmer le métal'],
+  [2, 'pince', 'Pince à riveter', 'Outil permettant de poser un rivet'],
+  [2, 'fin', 'Lime', "Outil permettant d'enlever un peu de matière et d'adoucir les bords"],
+  [2, 'fin', 'Marteau', 'Outil permettant de frapper (poinçon, rivet, métal à mettre en forme)'],
+  [2, 'forme', 'Façonner', 'Technique permettant de donner une forme à la matière (plier, marteler…)'],
+  [2, 'forme', 'Usiner', 'Technique permettant de transformer une pièce en enlevant de la matière (scier, percer, limer…)'],
+  [2, 'forme', 'Tracer', 'Technique permettant de dessiner sur la pièce les traits à suivre'],
+  [2, 'forme', 'Marteler', 'Technique permettant de donner une forme au métal en le frappant au marteau'],
+  [2, 'coupet', 'Cisailler', 'Technique permettant de couper une tôle avec une cisaille'],
+  [2, 'coupet', 'Percer', 'Technique permettant de faire un trou avec une perceuse et une mèche'],
+  [2, 'coupet', 'Pincer', 'Technique permettant de saisir, de serrer ou de plier avec une pince'],
+  [2, 'coupet', 'Bavure', 'Petit bout de métal tranchant qui reste après une découpe ou un perçage'],
+  [2, 'coupet', 'Ébavurer', 'Technique permettant d\'enlever les bavures avec une lime ou du papier de verre'],
+  [2, 'coupet', 'Dénuder', 'Technique permettant de retirer la gaine isolante au bout d\'un fil électrique'],
+  [2, 'fil', 'Fil monobrin', 'Fil fait d\'un seul brin de métal, rigide'],
+  [2, 'fil', 'Fil multibrins', 'Fil fait de plusieurs petits brins torsadés, plus souple'],
+  [2, 'fil', 'Torsader', 'Technique permettant d\'enrouler plusieurs fils ensemble'],
+  [2, 'fil', 'Ligaturer', 'Technique permettant d\'attacher des pièces en serrant un fil autour'],
+  [2, 'ass', 'Assembler', 'Technique permettant de réunir deux pièces ou plus pour qu\'elles tiennent ensemble'],
+  [2, 'ass', 'Visser', 'Technique permettant d\'assembler des pièces avec des vis'],
+  [2, 'ass', 'Riveter', 'Technique permettant d\'assembler avec un rivet écrasé, pour ne plus démonter'],
+  [2, 'ass', 'Rivet', 'Petite pièce en métal qu\'on écrase pour fixer deux pièces'],
+  [2, 'bras', 'Braser', 'Technique permettant d\'assembler avec un métal d\'apport fondu, sans faire fondre les pièces'],
+  [2, 'bras', 'Souder', 'Technique permettant d\'assembler en faisant fondre les pièces elles-mêmes à la jonction'],
+  [2, 'bras', "Métal d'apport", "Métal qu'on fait fondre pour relier deux pièces (ex. fil d'étain)"],
+  [2, 'bras', 'Fer à souder', "Outil permettant de faire fondre l'étain pour braser, grâce à sa pointe chauffante"]
+];
+const CARTES = CARTES_BRUTES.map(([c, g, mot, def, img], id) => ({ id, c, g, mot, def, img }));
+
+/* ── Petites images (viewBox 40 × 40) ── */
+const IMAGES = {
+  interrupteur: '<circle cx="17" cy="23" r="9" fill="none" stroke="#000" stroke-width="2.5"/><path d="M23 16 L31 8 L34 11" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>',
+  eclairage: '<circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M12 12 L28 28 M28 12 L12 28" stroke="#000" stroke-width="2.5"/>',
+  prise: '<circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="2.5"/><circle cx="15.5" cy="17" r="2" fill="#000"/><circle cx="24.5" cy="17" r="2" fill="#000"/><circle cx="20" cy="25" r="2" fill="#000"/>',
+  secours: '<rect x="8" y="8" width="24" height="24" fill="none" stroke="#000" stroke-width="2.5"/><path d="M20 13 V27 M13 20 H27" stroke="#000" stroke-width="3"/>',
+  extincteur: '<circle cx="20" cy="20" r="11" fill="#e53935"/>',
+  gaz: '<circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M20 13 V22" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="27" r="1.8" fill="#000"/>',
+  poubelle: '<path d="M11 13 H29 L26.5 33 H13.5 Z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 9 H24" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="6" r="2.2" fill="#000"/>',
+  /* empreintes de vis : tête vue de dessus */
+  'e-plate': '<circle cx="20" cy="20" r="15" fill="#c9cdd2" stroke="#555" stroke-width="2"/><rect x="7" y="17.5" width="26" height="5" rx="1" fill="#33373c"/>',
+  'e-cruci': '<circle cx="20" cy="20" r="15" fill="#c9cdd2" stroke="#555" stroke-width="2"/><path d="M20 8 V32 M8 20 H32" stroke="#33373c" stroke-width="5" stroke-linecap="round"/>',
+  'e-torx': '<circle cx="20" cy="20" r="15" fill="#c9cdd2" stroke="#555" stroke-width="2"/><path d="M20 9 L23 15.5 L29.5 13.6 L26 19.5 L30.5 24.5 L23.8 24.4 L20 31 L16.2 24.4 L9.5 24.5 L14 19.5 L10.5 13.6 L17 15.5 Z" fill="#33373c" stroke="#33373c" stroke-width="2" stroke-linejoin="round"/>',
+  'e-allen': '<circle cx="20" cy="20" r="15" fill="#c9cdd2" stroke="#555" stroke-width="2"/><path d="M20 11.5 L27.4 15.75 L27.4 24.25 L20 28.5 L12.6 24.25 L12.6 15.75 Z" fill="#33373c"/>',
+  /* familles de pictogrammes : forme et couleur seulement */
+  'p-obligation': '<circle cx="20" cy="20" r="16" fill="#1565c0"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 3"/>',
+  'p-interdiction': '<circle cx="20" cy="20" r="15" fill="#fff" stroke="#d32f2f" stroke-width="4"/><path d="M9.5 9.5 L30.5 30.5" stroke="#d32f2f" stroke-width="4"/>',
+  'p-danger': '<path d="M20 4 L37 34 H3 Z" fill="#fbc02d" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 14 V25" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="29.5" r="2" fill="#222"/>',
+  'p-secours': '<rect x="4" y="4" width="32" height="32" rx="2" fill="#2e7d32"/><path d="M10 20 H27 M20 12.5 L28 20 L20 27.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  'p-incendie': '<rect x="4" y="4" width="32" height="32" rx="2" fill="#d32f2f"/><path d="M20 9 C24 15 28 18 28 24 A8 8 0 0 1 12 24 C12 19 15 17 16 13 C17 17 19 18 20 18 C21 15 20 12 20 9 Z" fill="#fff"/>',
+  'p-chimique': '<path d="M20 3 L37 20 L20 37 L3 20 Z" fill="#fff" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 12 V22" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="27" r="2" fill="#222"/>'
+};
+const image = (id, taille = 56) => `<svg viewBox="0 0 40 40" width="${taille}" height="${taille}" aria-hidden="true">${IMAGES[id]}</svg>`;
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX DE RÉVISION
+   ══════════════════════════════════════════════════════════════ */
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+function setPhase(){ const p = $('#phases'), s = $('#scorebar'); if (p) p.style.display = 'none'; if (s) s.style.display = 'none'; }
+
+/* Les animations de la pluie s'arrêtent avec les autres minuteries */
+let rafPluie = null;
+const stopTimersBase = stopTimers;
+stopTimers = function(){ stopTimersBase(); if (rafPluie) cancelAnimationFrame(rafPluie); rafPluie = null; };
+
+/* ── Choix des chantiers (mémorisé sur la tablette) ── */
+let chantiersChoisis = [];
+try { chantiersChoisis = JSON.parse(localStorage.getItem('fmtt-chantiers')) || []; } catch (e) {}
+chantiersChoisis = chantiersChoisis.filter(n => CHANTIERS.some(c => c.n === n));
+const reserve = () => CARTES.filter(k => chantiersChoisis.includes(k.c));
+
+function ecranChantiers(jeu, intro, demarrer){
+  stopTimers(); setPhase();
+  window.scrollTo({ top: 0 });
+  const dessiner = () => {
+    main.innerHTML = `
+      <div class="card">
+        <div class="ligne-haut"><span class="titre-jeu">${jeu.nom}</span><span class="stars">${jeu.diff}</span></div>
+        <div class="jude" style="margin-top:12px;"><span>${intro}</span></div>
+        <div class="section-label" style="margin:18px 0 10px;">Coche les chantiers à réviser</div>
+        <div class="chantiers">
+          ${CHANTIERS.map(c => `
+            <button class="chantier-choix ${chantiersChoisis.includes(c.n) ? 'on' : ''}" onclick="basculerChantier(${c.n})" aria-pressed="${chantiersChoisis.includes(c.n)}">
+              <span class="case">${chantiersChoisis.includes(c.n) ? '✓' : ''}</span>
+              <span><b>${c.nom}</b><small>${c.sous} · ${CARTES.filter(k => k.c === c.n).length} mots</small></span>
+            </button>`).join('')}
+        </div>
+        <p class="hint" style="margin-top:10px;">Les autres chantiers s'ajouteront quand vous les aurez vus en classe.</p>
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="showHub()">Retour</button>
+          <button class="btn btn-accent" id="go-revision" ${chantiersChoisis.length ? '' : 'disabled'}>C'est parti !</button>
+        </div>
+      </div>`;
+    $('#go-revision').onclick = () => { if (chantiersChoisis.length) demarrer(); };
+  };
+  window.basculerChantier = n => {
+    chantiersChoisis = chantiersChoisis.includes(n) ? chantiersChoisis.filter(x => x !== n) : chantiersChoisis.concat(n).sort();
+    try { localStorage.setItem('fmtt-chantiers', JSON.stringify(chantiersChoisis)); } catch (e) {}
+    dessiner();
+  };
+  dessiner();
+}
+
+/* Face « définition » d'une carte : le texte, ou l'image */
+const faceDef = (k, taille) => k.img ? `<span class="img-carte">${image(k.img, taille)}</span>` : esc(k.def);
+
+/* Pièges : d'abord les cartes de la même famille, puis d'autres cartes au hasard */
+function distracteurs(k, pool, n, exclus = []){
+  const ok = x => x.id !== k.id && !exclus.includes(x.id) && x.mot !== k.mot;
+  const memes = shuffle(pool.filter(x => x.g === k.g && ok(x)));
+  const autres = shuffle(pool.filter(x => x.g !== k.g && ok(x)));
+  return memes.concat(autres).slice(0, n);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 1 : LE CHRONO DES PAIRES (★★ — 300 pts)
+   3 manches de 6 paires mot ↔ définition (ou image), choisies au hasard
+   avec des familles de mots proches (pièges). Chaque manche vaut 100 pts :
+   70 pour la précision (− 14 par erreur) + 30 pour la vitesse (seulement si ≤ 2 erreurs).
+   Cliquer au hasard accumule les erreurs → 0 point.
+   ══════════════════════════════════════════════════════════════ */
+const PAIRES = { manches: 3, paires: 6, bon: 45, limite: 150 };
+let P = null;
+
+function startPaires(){
+  ecranChantiers(JEUX[0],
+    "<strong>Relie</strong> chaque mot à sa définition (ou à son image). Le chrono tourne, et chaque erreur te coûte des points. Attention aux mots qui se ressemblent !",
+    () => { P = { manche: 0, deja: [], resultats: [] }; manchePaires(); });
+}
+
+function choisirPaires(pool, deja, n){
+  const libres = pool.filter(k => !deja.includes(k.id));
+  const choix = [];
+  const familles = shuffle([...new Set(libres.map(k => k.g))].filter(g => libres.filter(k => k.g === g).length >= 2));
+  for (const g of familles.slice(0, 2)) {       // 2 familles « pièges » de 2 ou 3 cartes
+    shuffle(libres.filter(k => k.g === g)).slice(0, rnd(2, 3)).forEach(k => { if (choix.length < n) choix.push(k); });
+  }
+  shuffle(libres).forEach(k => { if (choix.length < n && !choix.includes(k) && !choix.some(c => c.mot === k.mot)) choix.push(k); });
+  return choix;
+}
+
+function manchePaires(){
+  stopTimers();
+  window.scrollTo({ top: 0 });
+  const pool = reserve();
+  let cartes = choisirPaires(pool, P.deja, PAIRES.paires);
+  if (cartes.length < PAIRES.paires) { P.deja = []; cartes = choisirPaires(pool, [], PAIRES.paires); }
+  cartes.forEach(k => P.deja.push(k.id));
+  const tuiles = shuffle(cartes.flatMap(k => [{ id: k.id, t: 'mot' }, { id: k.id, t: 'def' }]));
+  const M = P.courante = { cartes, tuiles, trouvees: 0, erreurs: 0, debut: Date.now(), sel: null, fini: false };
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut">
+        <span class="titre-jeu">Le chrono des paires</span>
+        <div class="pastilles">${Array.from({ length: PAIRES.manches }, (_, i) => `<span class="${i < P.manche ? 'ok' : i === P.manche ? 'ici' : ''}">Manche ${i + 1}</span>`).join('')}</div>
+      </div>
+      <div class="compteurs"><span id="chrono">0 s</span><span id="nb-err">0 erreur</span><span>${P.resultats.reduce((s, r) => s + r.pts, 0)} pts</span></div>
+      <div class="paires" id="paires">
+        ${tuiles.map((u, i) => {
+          const k = CARTES[u.id];
+          return `<button class="tuile ${u.t}" data-i="${i}" onclick="toucherTuile(${i})">${u.t === 'mot' ? esc(k.mot) : faceDef(k, 52)}</button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  const tic = () => { const el = $('#chrono'); if (el) el.textContent = Math.floor((Date.now() - M.debut) / 1000) + ' s'; };
+  timers.push(setInterval(tic, 250));
+}
+
+function toucherTuile(i){
+  const M = P && P.courante;
+  if (!M || M.fini) return;
+  const btn = document.querySelector(`.tuile[data-i="${i}"]`);
+  if (!btn || btn.disabled || btn.classList.contains('rate')) return;
+  if (M.sel === null) { M.sel = i; btn.classList.add('sel'); return; }
+  const a = M.tuiles[M.sel], b = M.tuiles[i];
+  const btnA = document.querySelector(`.tuile[data-i="${M.sel}"]`);
+  if (M.sel === i) { btn.classList.remove('sel'); M.sel = null; return; }
+  if (a.t === b.t) { btnA.classList.remove('sel'); M.sel = i; btn.classList.add('sel'); return; }   // deux mots : on change juste la sélection
+  M.sel = null;
+  btnA.classList.remove('sel');
+  if (a.id === b.id) {
+    [btnA, btn].forEach(x => { x.classList.add('bonne'); x.disabled = true; });
+    M.trouvees++;
+    if (M.trouvees === M.cartes.length) finManchePaires();
+  } else {
+    M.erreurs++;
+    const e = $('#nb-err'); e.textContent = M.erreurs + (M.erreurs > 1 ? ' erreurs' : ' erreur');
+    [btnA, btn].forEach(x => { x.classList.add('rate'); later(() => x.classList.remove('rate'), 650); });
+  }
+}
+
+function pointsManche(erreurs, secondes){
+  const precision = Math.max(0, 70 - 14 * erreurs);
+  const vitesse = erreurs <= 2 ? Math.round(30 * Math.min(1, Math.max(0, (PAIRES.limite - secondes) / (PAIRES.limite - PAIRES.bon)))) : 0;
+  return precision + vitesse;
+}
+
+function finManchePaires(){
+  const M = P.courante;
+  M.fini = true;
+  stopTimers();
+  const sec = Math.round((Date.now() - M.debut) / 1000);
+  const pts = pointsManche(M.erreurs, sec);
+  P.resultats.push({ pts, erreurs: M.erreurs, sec });
+  P.manche++;
+  const derniere = P.manche >= PAIRES.manches;
+  main.insertAdjacentHTML('beforeend', `
+    <div class="card" id="bilan-manche">
+      <div class="retour-jeu on ${M.erreurs <= 2 ? 'bien' : 'mal'}">
+        <strong>Manche ${P.manche} : ${pts} / 100 pts</strong> · ${sec} s · ${M.erreurs} erreur${M.erreurs > 1 ? 's' : ''}
+        ${M.erreurs > 2 ? '<br>Plus de 2 erreurs : pas de bonus de vitesse. Prends le temps de bien lire !' : ''}
+      </div>
+      <div class="section-label" style="margin:14px 0 8px;">Les bonnes paires</div>
+      <div class="corrige">${M.cartes.map(k => `<div><b>${esc(k.mot)}</b><span>${faceDef(k, 34)}</span></div>`).join('')}</div>
+      <div class="actions"><button class="btn btn-accent" onclick="${derniere ? 'finPaires()' : 'manchePaires()'}">${derniere ? 'Voir mon score' : 'Manche suivante'}</button></div>
+    </div>`);
+  $('#bilan-manche').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function finPaires(){
+  const total = P.resultats.reduce((s, r) => s + r.pts, 0);
+  finish(JEUX[0], total, P.resultats.map((r, i) => [`Manche ${i + 1} (${r.sec} s, ${r.erreurs} erreur${r.erreurs > 1 ? 's' : ''})`, r.pts + ' / 100']),
+    total >= 270 ? 'Impressionnant ! Tu connais les mots de l\'atelier sur le bout des doigts.'
+    : total >= 150 ? 'Bien joué ! Relis les paires où tu as hésité et retente ta chance : les mots changent à chaque partie.'
+    : 'Prends ton temps : une erreur coûte plus cher que quelques secondes. Relis bien chaque définition avant de cliquer !');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 2 : LA PLUIE DE MOTS (★★★ — 400 pts)
+   Une définition (ou une image) s'affiche en bas ; des mots tombent.
+   Attrape le bon avant qu'il touche le sol. 20 mots × 20 pts = 400 pts.
+   3 vies : un mauvais mot touché ou le bon mot raté = 1 vie en moins.
+   Les mots tombent de plus en plus vite. Toucher au hasard fait perdre les vies très vite.
+   ══════════════════════════════════════════════════════════════ */
+const PLUIE = { cibles: 20, vies: 3, pts: 20, tempsDebut: 11, tempsFin: 6 };
+let Q = null;
+
+function startPluie(){
+  ecranChantiers(JEUX[1],
+    "Les mots tombent du ciel ! <strong>Lis</strong> la définition en bas, puis <strong>touche</strong> le bon mot avant qu'il s'écrase au sol. Tu as 3 vies, et les mots tombent de plus en plus vite…",
+    () => {
+      const pool = reserve();
+      Q = { pool, cibles: shuffle(pool).slice(0, PLUIE.cibles), n: 0, vies: PLUIE.vies, attrapes: 0, rates: [] };
+      ecranPluie();
+      later(vaguePluie, 400);
+    });
+}
+
+function ecranPluie(){
+  main.innerHTML = `
+    <div class="card pluie-carte">
+      <div class="ligne-haut">
+        <span class="titre-jeu">La pluie de mots</span>
+        <span class="pts" id="pluie-pts">0 pts</span>
+      </div>
+      <div class="compteurs"><span id="pluie-n">Mot 1 / ${PLUIE.cibles}</span><span id="pluie-vies"></span></div>
+      <div class="ciel" id="ciel"><div class="sol"></div></div>
+      <div class="cible" id="cible"></div>
+    </div>`;
+  majVies();
+}
+function majVies(){
+  const el = $('#pluie-vies');
+  if (el) el.innerHTML = Array.from({ length: PLUIE.vies }, (_, i) => `<span class="vie ${i < Q.vies ? '' : 'perdue'}">♥</span>`).join('');
+}
+
+function vaguePluie(){
+  if (Q.vies <= 0 || Q.n >= Q.cibles.length) return finPluie();
+  const ciel = $('#ciel');
+  if (!ciel) return;
+  ciel.querySelectorAll('.goutte').forEach(x => x.remove());
+  const k = Q.cibles[Q.n];
+  const largeur = ciel.clientWidth, H = ciel.clientHeight;
+  const couloirs = largeur >= 560 ? 4 : 3;
+  const options = shuffle([k].concat(distracteurs(k, Q.pool, couloirs - 1)));
+  $('#pluie-n').textContent = `Mot ${Q.n + 1} / ${Q.cibles.length}`;
+  $('#cible').innerHTML = `<span class="cible-label">Attrape le mot qui correspond à :</span><span class="cible-def">${faceDef(k, 64)}</span>`;
+  const duree = PLUIE.tempsDebut - (PLUIE.tempsDebut - PLUIE.tempsFin) * Q.n / Math.max(1, Q.cibles.length - 1);
+  const V = Q.vague = { k, gouttes: [], fini: false, vitesse: (H + 160) / duree, attente: 1.2 };
+  const lc = largeur / couloirs;
+  options.forEach((o, i) => {
+    const el = document.createElement('button');
+    el.className = 'goutte';
+    el.textContent = o.mot;
+    el.style.width = (lc - 12) + 'px';
+    el.style.left = (i * lc + 6) + 'px';
+    ciel.appendChild(el);
+    const g = { o, el, y: -el.offsetHeight - rnd(0, 120) };
+    el.style.transform = `translateY(${g.y}px)`;
+    el.onpointerdown = ev => { ev.preventDefault(); toucherGoutte(g); };
+    V.gouttes.push(g);
+  });
+  let avant = performance.now();
+  const pas = t => {
+    if (V.fini) return;
+    const dt = Math.min(0.05, (t - avant) / 1000); avant = t;
+    if (V.attente > 0) V.attente -= dt;            // le temps de lire la définition
+    else V.gouttes.forEach(g => {
+      if (g.parti) return;
+      g.y += V.vitesse * dt;
+      g.el.style.transform = `translateY(${g.y}px)`;
+      if (g.y + g.el.offsetHeight >= H - 14) {
+        if (g.o.id === V.k.id) return rateGoutte(g);
+        g.parti = true; g.el.classList.add('ecrase');
+      }
+    });
+    rafPluie = requestAnimationFrame(pas);
+  };
+  rafPluie = requestAnimationFrame(pas);
+}
+
+function toucherGoutte(g){
+  const V = Q.vague;
+  if (!V || V.fini || g.parti) return;
+  V.fini = true;
+  if (g.o.id === V.k.id) {
+    Q.attrapes++;
+    g.el.classList.add('attrape');
+    $('#pluie-pts').textContent = Q.attrapes * PLUIE.pts + ' pts';
+    suitePluie(600);
+  } else {
+    Q.vies--; majVies();
+    g.el.classList.add('faux');
+    const bon = V.gouttes.find(x => x.o.id === V.k.id);
+    if (bon) bon.el.classList.add('montre');
+    Q.rates.push({ k: V.k, pris: g.o });
+    suitePluie(1600);
+  }
+}
+function rateGoutte(g){
+  const V = Q.vague;
+  V.fini = true;
+  Q.vies--; majVies();
+  g.el.classList.add('montre', 'ecrase');
+  $('#ciel').classList.add('secousse');
+  later(() => { const c = $('#ciel'); if (c) c.classList.remove('secousse'); }, 500);
+  Q.rates.push({ k: V.k, pris: null });
+  suitePluie(1600);
+}
+function suitePluie(ms){
+  if (rafPluie) cancelAnimationFrame(rafPluie);
+  rafPluie = null;
+  Q.n++;
+  later(vaguePluie, ms);
+}
+
+function finPluie(){
+  const total = Q.attrapes * PLUIE.pts;
+  const lignes = [['Mots attrapés', `${Q.attrapes} / ${Q.cibles.length}`], ['Vies restantes', `${Q.vies} / ${PLUIE.vies}`]];
+  Q.rates.slice(0, 5).forEach(r => lignes.push([r.k.img ? image(r.k.img, 30) : esc(r.k.def), esc(r.k.mot) + (r.pris ? ` (pas ${esc(r.pris.mot)})` : '')]));
+  finish(JEUX[1], total, lignes,
+    total >= 360 ? 'Quels réflexes ! Aucun mot ne t\'échappe.'
+    : total >= 200 ? 'Bravo ! Les derniers mots tombent vite : lis la définition dès qu\'elle apparaît.'
+    : 'Lis d\'abord toute la définition, puis cherche le mot : toucher au hasard fait perdre des vies !');
+}
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+</script>
+</body>
+</html>
