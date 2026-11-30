@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dépassement TP 1.2 : Respect des conventions</title>
+  <meta name="description" content="Dépassement TP 1.2 : 3 mini-jeux sur les plans, les échelles et les légendes. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 1.2 : Respect des conventions" />
+  <meta property="og:description" content="Tu as terminé le TP 1.2 ? 3 mini-jeux sur les plans et les échelles, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp1-2.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 760px; margin: 0 auto; padding: 1.25rem 1.25rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 760px; margin: 10px auto 0; padding: 0 1.25rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 760px; margin: 0.75rem auto 0; padding: 0 1.25rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 760px; margin: 8px auto 0; padding: 0 1.25rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 760px; margin: 0 auto; padding: 0.75rem 1.25rem 3rem; }
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(760px - 2.5rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; }
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+  /* ═════════ JEUX DU TP 1.2 ═════════ */
+    .bandeau-test { max-width: calc(760px - 2.5rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+    @media (max-width: 800px) { .bandeau-test { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    .slot svg { flex-shrink: 0; }
+    .plan { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .plan svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .echelle { position: absolute; top: 10px; right: 10px; background: #22406a; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 14px 0 14px 14px; line-height: 1.3; text-align: center; }
+    .echelle small { display: block; font-weight: 400; font-size: 12px; opacity: .85; }
+    .tampon-ok, .tampon-ko { flex: 1; min-width: 140px; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: .08em; border-radius: 10px; background: #fff; }
+    .tampon-ok { color: #2f6b1c; border: 3px solid #4ea62e; }
+    .tampon-ko { color: #b5452b; border: 3px solid #b5452b; }
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .titre-jeu { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .pastilles { display: flex; gap: 6px; }
+    .pastilles span { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .pastilles span.ok { background: var(--green-soft); color: #2f6b1c; }
+    .pastilles span.ici { background: var(--brun); color: #fff; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .jeu { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .commande { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 14px; }
+    .commande h3 { font-family: 'Montserrat', sans-serif; font-size: 15px; margin-bottom: 8px; }
+    .commande ol { list-style: none; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .commande li { background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 8px 10px; font-size: 14px; cursor: pointer; line-height: 1.35; }
+    .commande li b { font-family: 'Montserrat', sans-serif; display: block; font-size: 13px; color: var(--brun); }
+    .commande li.sel { border-color: var(--brun); }
+    .commande li.bon { border-color: var(--green); background: var(--green-soft); }
+    .commande li.faux { border-color: var(--red); background: var(--red-soft); }
+    .commande li .corr { display: block; font-size: 13px; margin-top: 4px; }
+    .reglage { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .reglage .val { flex: 1; min-width: 180px; font-family: 'Montserrat', sans-serif; font-size: 15px; }
+    .reglage .val strong { font-size: 22px; }
+    .reglage .ctrl { min-width: 76px; padding: 0 10px; }
+    .retour-jeu { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 15px; display: none; }
+    .retour-jeu.on { display: block; }
+    .retour-jeu.bien { background: var(--green-soft); color: #2f6b1c; }
+    .retour-jeu.mal { background: var(--red-soft); color: #7d2e1b; }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .actions .btn { flex: 1; min-width: 180px; }
+    /* Petite calculatrice (fenêtre flottante en bas à droite) */
+    #calc { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 270px; background: var(--taupe-clair); border: 2px solid var(--ink); border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-family: 'Montserrat', sans-serif; }
+    .calc-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .calc-grip { color: var(--brun); margin-right: 4px; }
+    .calc-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; font-size: 15px; }
+    .calc-ecran { background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px 10px; text-align: right; margin-bottom: 8px; min-height: 64px; }
+    #calc-expr { font-size: 20px; font-weight: 600; word-break: break-all; }
+    #calc-res { font-size: 18px; color: var(--brun); font-weight: 700; min-height: 22px; }
+    .calc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-touches button { min-height: 46px; border-radius: 10px; border: 1.5px solid var(--taupe); background: #fff; font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .calc-touches button:active { background: var(--taupe); }
+    .calc-touches .op { background: var(--taupe); }
+    .calc-touches .large { grid-column: span 2; }
+    .calc-touches .egal { background: var(--brun); color: #fff; border-color: var(--brun); }
+    .calc-rep { width: 100%; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      
+      <h2 style="text-align:center;">Dépassement TP 1.2</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Respect des conventions</p>
+      <div class="jude" style="margin-bottom:0;">
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur les plans et les échelles. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <div class="class-year">Professeur</div>
+      <button class="class-btn" id="profBtn" style="width:100%;" onclick="pickClass(PROF.id)">Mr Van Damme</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()">
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+    </div>
+  </div>
+
+  <!-- ── QR CODE (partage) ── -->
+  <div class="modal-bg" id="qr" onclick="if(event.target===this)closeModal('qr')">
+    <div class="modal" style="text-align:center;">
+      <button class="close" onclick="closeModal('qr')" aria-label="Fermer">✕</button>
+      <h2 id="qrTitle">Partage ce TP</h2>
+      <p id="qrSub" style="margin-bottom:12px;"></p>
+      <div id="qrBox" style="display:flex;justify-content:center;"><p class="hint">Création du QR code…</p></div>
+      <p id="qrUrl" style="display:none;"></p>    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>Les plans et les échelles</h2>
+      <p>Sur un plan, tout est dessiné <strong>plus petit</strong> que dans la réalité. L'<strong>échelle</strong> dit combien de fois.</p>
+      <h3>1. « 1/100 », ça veut dire quoi ?</h3>
+      <p>1 cm sur le plan représente <strong>100 cm</strong> en vrai, c'est-à-dire <strong>1 m</strong>. À 1/50 : 1 cm = 50 cm. À 1/200 : 1 cm = 2 m.</p>
+      <h3>2. Du plan au réel : je multiplie</h3>
+      <div class="tip">Plan à 1/200, une pièce de 3 cm : 3 × 2 m = <strong>6 m</strong> en vrai.</div>
+      <h3>3. Du réel au plan : je divise</h3>
+      <div class="tip">« 1 cm représente 10 m », une bosse de 40 m : 40 ÷ 10 = <strong>4 cm</strong> sur le plan.</div>
+      <h3>4. La légende</h3>
+      <p>Les symboles d'un plan sont des <strong>conventions</strong> : tout le monde les comprend de la même façon (interrupteur, éclairage, prise, extincteur…).</p>
+      <h3>Le classement</h3>
+      <p>Les points de chaque partie s'ajoutent au total de ta classe. Plus vous jouez (et plus vous êtes précis), plus votre classe monte !</p>
+</div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Dépassement TP 1.2</div>
+      <h1>Respect des conventions</h1>
+    </div>
+    <button class="help-btn" onclick="showQR()" aria-label="QR code pour partager" title="QR code pour partager">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+  </div>
+
+  <div class="phases" id="phases" style="display:none;">
+    <div class="phase" id="ph0">1. Quiz</div>
+    <div class="phase" id="ph1">2. Légende</div>
+    <div class="phase" id="ph2">3. Plan → réel</div>
+    <div class="phase" id="ph3">4. Réel → plan</div>
+  </div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=10"></script>
+<script>
+const TP = '1.2';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Arrivé par un QR code d'un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ QR CODE ════════════════ */
+const ADRESSE_SITE = 'https://fmtt-atelier-numerique.github.io/';
+let jeuCourant = null;
+function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+function chargerLibQR(){
+  if (window.qrcode) return Promise.resolve();
+  return new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+}
+async function showQR(){
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const jeu = JEUX.find(j => j.id === jeuCourant);
+  const url = ADRESSE_SITE + page + (jeu ? '#' + jeu.id : '');
+  $('#qrTitle').textContent = jeu ? jeu.nom : 'Dépassement TP 1.2';
+  $('#qrSub').textContent = jeu ? 'Ce QR code ouvre directement ce mini-jeu (après le choix de la classe).' : 'Ce QR code ouvre la page des 3 mini-jeux du TP 1.2.';
+  $('#qrUrl').textContent = url;
+  $('#qrBox').innerHTML = '<p class="hint">Création du QR code…</p>';
+  openModal('qr');
+  try {
+    await chargerLibQR();
+    const q = qrcode(0, 'M');
+    q.addData(url);
+    q.make();
+    $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    const svg = $('#qrBox svg');
+    svg.style.width = 'min(320px, 70vw)'; svg.style.height = 'auto';
+  } catch (e) {
+    $('#qrBox').innerHTML = '<p class="hint" style="word-break:break-all;">Impossible de créer le QR code (pas de connexion ?). Adresse à partager : ' + esc(url) + '</p>';
+  }
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { plan: 200, inspecteur: 300, montagnes: 400 };
+const MODE_TEST = false;  // ► true pendant les tests (et $modeTest = $true plus haut) : les points seront alors envoyés au classement
+const JEUX = [
+  { id: 'plan',       nom: 'Le plan de Jude',               tag: 'classique', diff: '★',   desc: "Quiz, légende, et calculs à l'échelle : du plan au réel, et du réel au plan.", start: () => startPlan() },
+  { id: 'inspecteur', nom: "L'inspecteur de chantier",      tag: 'jeu',       diff: '★★',  desc: "Mesure, compte et calcule sur 3 plans à des échelles différentes, et repère les erreurs de l'entrepreneur.", start: () => startInspecteur() },
+  { id: 'montagnes',  nom: 'Les montagnes russes de Funland', tag: 'jeu',     diff: '★★★', desc: "Construis le circuit à l'échelle… et lance le wagon !", start: () => mrAccueil() }
+];
+function showHub(){
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="games">
+        ${JEUX.map((j, i) => `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>
+    <div class="card tablette">
+      <div class="row-between" style="margin-bottom:12px;">
+        <span class="section-label">Tableau des scores${Classement.boutonAide()}</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>`;
+  blocHub = Classement.bloc($('#board'), maClasse, {});
+}
+let blocHub = null;
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lire(TP);
+    el.innerHTML = Classement.html(data, maClasse, limite);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  main.innerHTML = `
+    <div class="card final">
+      <div class="eyebrow">${jeu.nom}</div>
+      <div class="big-score">${points} pts</div>
+      <div class="jude" style="text-align:left;margin-top:10px;"><span>${message}</span></div>
+      <div class="detail">${lignes.map(([a, b]) => `<div><span>${a}</span><strong>${b}</strong></div>`).join('')}</div>
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Tableau des scores · TP 1.2</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    const lignes = Object.entries(data).filter(([, v]) => v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    const r = rang === 1 ? '1er' : rang + 'e';
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `Tu es <strong>${r}</strong>` : `Ta classe est <strong>${rang === 1 ? '1re' : r}</strong>`) + ` sur ${lignes.length}.`;
+    $('#board2').innerHTML = Classement.html(data, maClasse, 8);
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX DU TP 1.2
+   ══════════════════════════════════════════════════════════════ */
+const fmtN = n => String(Math.round(n * 1000) / 1000).replace('.', ',');
+const lireNombre = s => { const v = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+const pareil = (a, b) => a !== null && Math.abs(a - b) < 0.001;
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+
+/* Les échelles du TP 1.2 : « 1/N » (1 cm = N cm) ou « 1 cm représente X m » */
+const ECHELLES = [
+  { txt: '1/50',  cmParCm: 50 },
+  { txt: '1/100', cmParCm: 100 },
+  { txt: '1/200', cmParCm: 200 },
+  { txt: '1/500', cmParCm: 500 },
+  { txt: '« 1 cm représente 10 m »', cmParCm: 1000 },
+  { txt: '« 1 cm représente 5 m »',  cmParCm: 500 }
+];
+const enMetres = (cmPlan, e) => cmPlan * e.cmParCm / 100;
+
+/* ══════════════ PETITE CALCULATRICE (pour les jeux qui en ont besoin) ══════════════
+   Bouton : <button class="btn btn-ghost" onclick="Calc.ouvrir()">Calculatrice</button>
+   « Mettre dans ma réponse » recopie le résultat dans le champ #ans du jeu.
+   Calcul sans eval : × et ÷ d'abord, puis + et −. */
+const Calc = (() => {
+  let expr = '', res = null;
+  const OPS = ['+', '−', '×', '÷'];
+  function calculer(s){
+    const t = s.match(/\d+(?:,\d+)?|[+−×÷]/g) || [];
+    if (!t.length || OPS.includes(t[t.length - 1])) return null;
+    const nb = [], ops = [];
+    let signe = 1;
+    t.forEach((x, k) => {
+      if (OPS.includes(x)) { if (k === 0 && x === '−') signe = -1; else ops.push(x); }
+      else { nb.push(signe * parseFloat(x.replace(',', '.'))); signe = 1; }
+    });
+    if (nb.length !== ops.length + 1) return null;
+    const n2 = [nb[0]], o2 = [];
+    ops.forEach((o, k) => {
+      if (o === '×') n2[n2.length - 1] *= nb[k + 1];
+      else if (o === '÷') { if (nb[k + 1] === 0) n2[n2.length - 1] = NaN; else n2[n2.length - 1] /= nb[k + 1]; }
+      else { o2.push(o); n2.push(nb[k + 1]); }
+    });
+    let r = n2[0];
+    o2.forEach((o, k) => { r = o === '+' ? r + n2[k + 1] : r - n2[k + 1]; });
+    return isFinite(r) ? Math.round(r * 10000) / 10000 : NaN;
+  }
+  const aff = n => n === null ? '' : isNaN(n) ? 'Erreur' : String(n).replace('.', ',');
+  function maj(){
+    const e = document.getElementById('calc-expr'), r = document.getElementById('calc-res');
+    if (!e) return;
+    e.textContent = expr || '0';
+    r.textContent = res === null ? '' : '= ' + aff(res);
+  }
+  function touche(k){
+    if (k === 'C') { expr = ''; res = null; }
+    else if (k === '⌫') { expr = expr.slice(0, -1); res = null; }
+    else if (k === '=') { res = calculer(expr); }
+    else if (OPS.includes(k)) {
+      if (res !== null && !isNaN(res)) { expr = aff(res); res = null; }   // on continue à partir du résultat
+      if (expr && OPS.includes(expr.slice(-1))) expr = expr.slice(0, -1);
+      if (expr || k === '−') expr += k;
+    } else if (k === ',') {
+      const dernier = expr.split(/[+−×÷]/).pop();
+      if (!dernier.includes(',')) expr += dernier ? ',' : '0,';
+    } else {   // chiffre
+      if (res !== null) { expr = ''; res = null; }
+      expr += k;
+    }
+    maj();
+  }
+  function versReponse(){
+    const v = res !== null ? res : calculer(expr), ans = document.getElementById('ans');
+    if (v === null || isNaN(v) || !ans || ans.disabled) return;
+    ans.value = aff(v); fermer(); ans.focus();
+  }
+  function ouvrir(){
+    if (document.getElementById('calc')) return fermer();
+    const t = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '⌫', '+'];
+    const div = document.createElement('div');
+    div.id = 'calc'; div.setAttribute('role', 'dialog'); div.setAttribute('aria-label', 'Calculatrice');
+    div.innerHTML = `
+      <div class="calc-haut"><strong><span class="calc-grip">⠿</span> Calculatrice</strong><button class="calc-x" onclick="Calc.fermer()" aria-label="Fermer">✕</button></div>
+      <div class="calc-ecran"><div id="calc-expr">0</div><div id="calc-res"></div></div>
+      <div class="calc-touches">${t.map(k => `<button class="${OPS.includes(k) ? 'op' : ''}" onclick="Calc.touche('${k}')">${k}</button>`).join('')}
+        <button class="large" onclick="Calc.touche('C')">C</button><button class="large egal" onclick="Calc.touche('=')">=</button></div>
+      <button class="btn btn-accent calc-rep" onclick="Calc.versReponse()">Mettre dans ma réponse</button>`;
+    document.body.appendChild(div);
+    deplacable(div, div.querySelector('.calc-haut'));
+    maj();
+  }
+  /* On peut déplacer la calculatrice en glissant sa barre de titre (au doigt ou à la souris) */
+  function deplacable(div, poignee){
+    let dx = 0, dy = 0, actif = false;
+    poignee.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const r = div.getBoundingClientRect();
+      dx = e.clientX - r.left; dy = e.clientY - r.top; actif = true;
+      poignee.setPointerCapture(e.pointerId);
+    });
+    poignee.addEventListener('pointermove', e => {
+      if (!actif) return;
+      const x = Math.max(0, Math.min(innerWidth - div.offsetWidth, e.clientX - dx));
+      const y = Math.max(0, Math.min(innerHeight - div.offsetHeight, e.clientY - dy));
+      div.style.left = x + 'px'; div.style.top = y + 'px';
+      div.style.right = 'auto'; div.style.bottom = 'auto';
+    });
+    const stop = () => { actif = false; };
+    poignee.addEventListener('pointerup', stop);
+    poignee.addEventListener('pointercancel', stop);
+  }
+  function fermer(){ const d = document.getElementById('calc'); if (d) d.remove(); }
+  return { ouvrir, fermer, touche, versReponse, calculer };
+})();
+
+/* Phases du jeu 1 (barre « 1. Quiz · 2. Légende · 3 · 4 ») */
+let phase = -1;
+const score = { got: [0, 0, 0, 0], max: [0, 0, 0, 0] };
+function setPhase(p){
+  phase = p;
+  $('#phases').style.display = p < 0 || p > 3 ? 'none' : 'grid';
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('ph' + i);
+    el.classList.toggle('active', i === p);
+    el.classList.toggle('done', i < p);
+  }
+  const sb = $('#scorebar');
+  if (p < 0 || p > 3) sb.style.display = 'none';
+  else { sb.style.display = 'block'; sb.textContent = ptsPlan() + ' pts'; }
+  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 1 : LE PLAN DE JUDE (classique ★ — 200 pts)
+   Quiz · légende · du plan au réel · du réel au plan.
+   Questions et calculs tirés au hasard à chaque partie.
+   ══════════════════════════════════════════════════════════════ */
+/* Rejouabilité : chaque quiz = 2 questions de compréhension (réserve de 10)
+   + 3 questions FABRIQUÉES avec des nombres tirés au hasard (impossibles à apprendre par cœur). */
+/* Règles de Denis pour les quiz : la bonne réponse n'est jamais repérable à sa longueur,
+   et les mauvaises réponses sont de vrais pièges (erreurs plausibles) qui obligent à réfléchir. */
+const QUIZ12 = [
+  { q: "À quoi sert la légende d'un plan ?",
+    o: ["À expliquer ce que veut dire chaque symbole", "À indiquer l'échelle à laquelle on a dessiné", "À donner les vraies dimensions de chaque pièce", "À dire qui a dessiné le plan et quand"],
+    a: 0, e: "La légende explique les symboles. L'échelle, c'est autre chose : elle dit de combien le dessin est réduit." },
+  { q: "Un plan « à l'échelle », c'est un dessin…",
+    o: ["réduit partout de la même façon", "réduit seulement pour les grandes pièces", "fait à la latte, même sans mesurer", "où toutes les mesures sont en mètres"],
+    a: 0, e: "À l'échelle, tout est réduit dans la même proportion : le dessin garde la bonne forme." },
+  { q: "Pour passer d'une longueur réelle à sa longueur sur le plan, je…",
+    o: ["divise", "multiplie", "additionne", "soustrais"],
+    a: 0, e: "Le plan est plus petit que la réalité : je divise. Ex. : 40 m avec « 1 cm représente 10 m » → 40 ÷ 10 = 4 cm." },
+  { q: "Pour retrouver la vraie longueur à partir du plan, je…",
+    o: ["multiplie", "divise", "additionne", "soustrais"],
+    a: 0, e: "La réalité est plus grande que le plan : je multiplie. Ex. : 3 cm à 1/100 → 3 × 1 m = 3 m." },
+  { q: "Un symbole est « conventionnel » quand…",
+    o: ["tout le monde lui donne le même sens", "il est tracé à la latte et au crayon", "son nom est écrit juste à côté de lui", "il est plus petit que l'objet réel"],
+    a: 0, e: "Une convention, c'est une règle commune : le même symbole veut dire la même chose pour tout le monde." },
+  { q: "Pourquoi dessine-t-on la classe à l'échelle plutôt qu'en taille réelle ?",
+    o: ["Pour qu'elle tienne sur la feuille sans être déformée", "Pour pouvoir la dessiner sans devoir prendre de mesures", "Pour que toutes les mesures restent en mètres", "Pour que le dessin soit plus précis que la classe"],
+    a: 0, e: "Une classe de 8 m ne tient pas sur une feuille : on la réduit, mais toujours de la même façon." },
+  { q: "Sans quelle information est-il impossible de retrouver les vraies dimensions d'un plan ?",
+    o: ["L'échelle", "La légende", "Le titre", "La date"],
+    a: 0, e: "C'est l'échelle qui dit de combien tout est réduit. La légende, elle, explique les symboles." },
+  { q: "Je passe d'un plan à 1/100 à un plan à 1/50 du même objet. Le dessin devient…",
+    o: ["deux fois plus grand", "deux fois plus petit", "exactement pareil", "cinquante fois plus grand"],
+    a: 0, e: "À 1/50, 1 cm ne représente plus que 50 cm : il faut deux fois plus de centimètres pour dessiner la même chose." },
+  { q: "Pour tracer un plan précis et facile à corriger, j'utilise…",
+    o: ["un crayon bien taillé et une latte", "un stylo fin et une bonne latte", "un crayon et des traits à main levée", "un marqueur fin et une équerre"],
+    a: 0, e: "Le crayon s'efface (pas de tipp-ex !) et la latte rend les traits précis : ce sont les conventions du TP 1.1." },
+  { q: "Sur un même plan, un symbole peut-il avoir deux significations différentes ?",
+    o: ["Non, jamais", "Oui, s'il change de couleur", "Oui, dans une autre pièce", "Oui, si la légende le dit"],
+    a: 0, e: "Sinon, plus personne ne pourrait lire le plan : un symbole = une seule signification." }
+];
+
+/* Générateurs de questions avec des nombres au hasard */
+const unCm = N => N >= 100 ? fmtN(N / 100) + ' m' : fmtN(N) + ' cm';      // ce que vaut 1 cm à l'échelle 1/N
+function opts4(bonne, fausses){
+  const o = [bonne];
+  shuffle(fausses).forEach(f => { if (o.length < 4 && !o.includes(f)) o.push(f); });
+  return o;
+}
+const GENERATEURS = [
+  () => {   // 1 cm représente…
+    const N = tirer([20, 25, 50, 100, 150, 200, 250, 300, 400, 500, 1000, 2000, 5000]);
+    return { q: `Sur un plan à 1/${N}, 1 cm représente…`, o: opts4(unCm(N), [N + ' m', unCm(N / 10), unCm(N * 10), N + ' mm']), e: `1/${N} : 1 cm sur le plan = ${N} cm en vrai, soit ${unCm(N)}.` };
+  },
+  () => {   // le plan le plus grand
+    const N = shuffle([10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000]).slice(0, 4);
+    const min = Math.min(...N);
+    return { q: "Quel plan est dessiné le plus grand, avec le plus de détails ?", o: [`1/${min}`].concat(N.filter(n => n !== min).map(n => `1/${n}`)), e: `Plus le nombre sous la barre est petit, plus le dessin est grand : ici, 1/${min}.` };
+  },
+  () => {   // du réel au plan, en 1/N
+    const N = tirer([50, 100, 200]), X = tirer([2, 3, 4, 5, 6, 8, 10, 12]), cm = X * 100 / N;
+    return { q: `Une pièce mesure ${X} m. Sur un plan à 1/${N}, elle mesure…`, o: opts4(fmtN(cm) + ' cm', [fmtN(cm * 10) + ' cm', fmtN(cm / 10) + ' cm', X + ' cm', fmtN(X * N / 100) + ' cm', fmtN(cm * 2) + ' cm', fmtN(cm / 2) + ' cm']), e: `${X} m = ${X * 100} cm, puis ${X * 100} ÷ ${N} = ${fmtN(cm)} cm.` };
+  },
+  () => {   // « 1 cm représente K m »
+    const K = tirer([2, 5, 10, 20]), n = 1 + Math.floor(Math.random() * 8), H = K * n;
+    return { q: `Échelle « 1 cm représente ${K} m ». Une bosse de ${H} m mesure sur le plan…`, o: opts4(n + ' cm', [H + ' cm', H * K + ' cm', fmtN(H / 10) + ' cm', (n + K) + ' cm']), e: `Du réel au plan, je divise : ${H} ÷ ${K} = ${n} cm.` };
+  },
+  () => {   // l'échelle en fraction
+    const K = tirer([1, 2, 5, 10, 20]);
+    return { q: `« 1 cm représente ${K} m », c'est la même chose que l'échelle…`, o: opts4(`1/${K * 100}`, [`1/${K}`, `1/${K * 10}`, `1/${K * 1000}`]), e: `${K} m = ${K * 100} cm : 1 cm sur le plan pour ${K * 100} cm en vrai, donc 1/${K * 100}.` };
+  }
+];
+
+/* Symboles de la légende du manuel (p. 10) */
+const SYMBOLES = {
+  interrupteur: { nom: 'Interrupteur', svg: '<circle cx="17" cy="23" r="9" fill="none" stroke="#000" stroke-width="2.5"/><path d="M23 16 L31 8 L34 11" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>' },
+  eclairage:    { nom: 'Éclairage', svg: '<circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M12 12 L28 28 M28 12 L12 28" stroke="#000" stroke-width="2.5"/>' },
+  prise:        { nom: 'Prise', svg: '<circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="2.5"/><circle cx="15.5" cy="17" r="2" fill="#000"/><circle cx="24.5" cy="17" r="2" fill="#000"/><circle cx="20" cy="25" r="2" fill="#000"/>' },
+  secours:      { nom: 'Trousse de secours', svg: '<rect x="8" y="8" width="24" height="24" fill="none" stroke="#000" stroke-width="2.5"/><path d="M20 13 V27 M13 20 H27" stroke="#000" stroke-width="3"/>' },
+  extincteur:   { nom: 'Extincteur', svg: '<circle cx="20" cy="20" r="11" fill="#e53935"/>' },
+  gaz:          { nom: 'Gaz', svg: '<circle cx="20" cy="20" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M20 13 V22" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="27" r="1.8" fill="#000"/>' },
+  poubelle:     { nom: 'Poubelle', svg: '<path d="M11 13 H29 L26.5 33 H13.5 Z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 9 H24" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><circle cx="21" cy="6" r="2.2" fill="#000"/>' }
+};
+const icone = id => `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${SYMBOLES[id].svg}</svg>`;
+
+/* Points : les calculs (impossibles à retenir) pèsent le plus.
+   Quiz 5 × 1 + légende 4 × 0,5 + calculs 6 × 2 = 19 → 200 pts.
+   Ce qu'on pourrait apprendre par cœur (2 questions + légende) ne vaut qu'environ 40 pts. */
+const ptsPlan = () => Math.round((score.got[0] + score.got[1] * 0.5 + (score.got[2] + score.got[3]) * 2) / 19 * BAREME.plan);
+
+let quiz12, qi12;
+function startPlan(){
+  score.got = [0, 0, 0, 0]; score.max = [5, 4, 3, 3];
+  setPhase(0);
+  const questions = shuffle(QUIZ12).slice(0, 2).concat(shuffle(GENERATEURS).slice(0, 3).map(g => { const x = g(); x.a = 0; return x; }));
+  quiz12 = shuffle(questions).map(item => {
+    const ordre = shuffle(item.o.map((_, i) => i));
+    return { q: item.q, o: ordre.map(i => item.o[i]), a: ordre.indexOf(item.a), e: item.e };
+  });
+  qi12 = 0;
+  questionPlan();
+}
+function questionPlan(){
+  const it = quiz12[qi12];
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Quiz</div>
+      <div class="q-count">Question ${qi12 + 1} / ${quiz12.length}</div>
+      <div class="q-text">${esc(it.q)}</div>
+      <div class="options">${it.o.map((t, i) => `<button class="opt" onclick="repondrePlan(${i})">${esc(t)}</button>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row" id="next" style="display:none;"><button class="btn btn-accent" onclick="suitePlan()">${qi12 + 1 < quiz12.length ? 'Question suivante →' : 'Étape suivante →'}</button></div>
+    </div>`;
+}
+function repondrePlan(i){
+  const it = quiz12[qi12], opts = main.querySelectorAll('.opt'), ok = i === it.a;
+  opts.forEach(b => b.disabled = true);
+  opts[it.a].classList.add('good'); if (!ok) opts[i].classList.add('bad');
+  if (ok) score.got[0]++;
+  const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e);
+  $('#next').style.display = 'flex';
+  setPhase(0);
+}
+function suitePlan(){ qi12++; if (qi12 < quiz12.length) questionPlan(); else startLegende(); }
+
+/* 2. LA LÉGENDE : 4 symboles et 1 piège, tirés au hasard, dans un des deux sens au hasard :
+   - « nom » : les cases montrent les symboles, l'élève y place les noms ;
+   - « symbole » : les cases montrent les noms, l'élève y place les symboles. */
+let leg;
+function startLegende(){
+  setPhase(1);
+  const ids = shuffle(Object.keys(SYMBOLES));
+  const choisis = ids.slice(0, 4), piege = ids[4];
+  leg = { choisis, noms: shuffle(choisis.concat(piege)), place: {}, sel: null, verifie: false, sens: tirer(['nom', 'symbole']) };
+  dessinerLegende();
+}
+function dessinerLegende(){
+  const utilises = Object.values(leg.place), parNom = leg.sens === 'nom';
+  const etiquette = id => parNom ? esc(SYMBOLES[id].nom) : icone(id);      // ce qu'on déplace
+  const caseFixe = id => parNom ? icone(id) : `<strong style="min-width:9em">${esc(SYMBOLES[id].nom)}</strong>`;   // ce qui est déjà dans la case
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">La légende</div>
+      <div class="jude"><span>Sur mon plan de la classe, il manque la légende ! ${parNom
+        ? '<strong>Touche un nom</strong>, puis <strong>touche le symbole</strong> qui lui correspond. Attention, un des noms ne sert à rien.'
+        : '<strong>Touche un symbole</strong>, puis <strong>touche le nom</strong> qui lui correspond. Attention, un des symboles ne sert à rien.'}</span></div>
+      <div class="chips">${leg.noms.filter(id => !utilises.includes(id)).map(id => `<button class="chip ${leg.sel === id ? 'sel' : ''}" onclick="choisirNom('${id}')" ${leg.verifie ? 'disabled' : ''} aria-label="${esc(SYMBOLES[id].nom)}">${etiquette(id)}</button>`).join('')}</div>
+      <div class="slots">${leg.choisis.map((id, k) => {
+        const mis = leg.place[k];
+        let cls = mis ? 'filled' : '';
+        if (leg.verifie) cls += mis === id ? ' good' : ' bad';
+        const txt = mis ? etiquette(mis) + (leg.verifie && mis !== id ? ' → <strong>' + (parNom ? esc(SYMBOLES[id].nom) : icone(id)) + '</strong>' : '') : 'Touche pour placer';
+        return `<button class="slot ${cls}" onclick="poserNom(${k})" ${leg.verifie ? 'disabled' : ''}>${caseFixe(id)}<span>${txt}</span></button>`;
+      }).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row">${leg.verifie
+        ? `<button class="btn btn-accent" onclick="startCalcul(2)">Étape suivante →</button>`
+        : `<button class="btn btn-accent" onclick="verifierLegende()" ${utilises.length < 4 ? 'disabled' : ''}>Vérifier</button>`}</div>
+    </div>`;
+}
+function choisirNom(id){ leg.sel = leg.sel === id ? null : id; dessinerLegende(); }
+function poserNom(k){ if (leg.sel) { leg.place[k] = leg.sel; leg.sel = null; } else delete leg.place[k]; dessinerLegende(); }
+function verifierLegende(){
+  leg.verifie = true;
+  score.got[1] = leg.choisis.filter((id, k) => leg.place[k] === id).length;
+  dessinerLegende();
+  const fb = $('#fb'), ok = score.got[1];
+  fb.className = 'feedback show ' + (ok === 4 ? 'ok' : 'ko');
+  fb.innerHTML = ok === 4 ? '<strong>Parfait !</strong> Tu connais les symboles conventionnels.' : `<strong>${ok} / 4</strong> bien placés. Les bonnes réponses sont en gras.`;
+  setPhase(1);
+}
+
+/* 3. DU PLAN AU RÉEL et 4. DU RÉEL AU PLAN : 3 calculs chacun, valeurs au hasard */
+let calc;
+const OBJETS = ['la classe', 'le couloir', "l'atelier", 'la table', 'la porte', 'le tableau', 'la rampe de lancement', 'le vaisseau de Jude'];
+function startCalcul(p){
+  setPhase(p);
+  const sens = p === 2 ? 'reel' : 'plan';
+  calc = { p, sens, i: 0, items: [] };
+  for (let k = 0; k < 3; k++) {
+    const e = tirer(ECHELLES), cmPlan = (1 + Math.floor(Math.random() * 20)) / 2;   // 0,5 à 10 cm
+    calc.items.push({ e, cmPlan, m: enMetres(cmPlan, e), objet: tirer(OBJETS) });
+  }
+  questionCalcul();
+}
+function questionCalcul(){
+  const it = calc.items[calc.i], versReel = calc.sens === 'reel';
+  const enonce = versReel
+    ? `Sur un plan à l'échelle ${it.e.txt}, ${esc(it.objet)} mesure <strong>${fmtN(it.cmPlan)} cm</strong>. <strong>Calcule</strong> sa vraie longueur.`
+    : `${esc(it.objet[0].toUpperCase() + it.objet.slice(1))} mesure <strong>${fmtN(it.m)} m</strong> en vrai. <strong>Calcule</strong> sa longueur sur un plan à l'échelle ${it.e.txt}.`;
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">${versReel ? 'Du plan au réel' : 'Du réel au plan'}</div>
+      <div class="q-count">Calcul ${calc.i + 1} / 3</div>
+      <p class="q-text" style="font-weight:400">${enonce}</p>
+      <div class="answer-row">
+        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${versReel ? 'ex. 7,5' : 'ex. 4,5'}" onkeydown="if(event.key==='Enter')verifierCalcul()">
+        <span class="unit">${versReel ? 'm' : 'cm'}</span>
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row" id="cbtn"><button class="btn btn-accent" onclick="verifierCalcul()">Vérifier</button></div>
+    </div>`;
+  setTimeout(() => { const a = $('#ans'); if (a) a.focus(); }, 50);
+}
+function verifierCalcul(){
+  const it = calc.items[calc.i], versReel = calc.sens === 'reel';
+  const v = lireNombre($('#ans').value);
+  if (v === null) { $('#ans').focus(); return; }
+  const bon = versReel ? it.m : it.cmPlan, ok = pareil(v, bon);
+  if (ok) score.got[calc.p]++;
+  const e = it.e, pas = e.cmParCm >= 1000 ? `1 cm = ${fmtN(e.cmParCm / 100)} m` : `1 cm = ${e.cmParCm} cm = ${fmtN(e.cmParCm / 100)} m`;
+  const expl = versReel
+    ? `${pas}, donc ${fmtN(it.cmPlan)} cm × ${fmtN(e.cmParCm / 100)} = <strong>${fmtN(it.m)} m</strong>.`
+    : `${pas}, donc ${fmtN(it.m)} m ÷ ${fmtN(e.cmParCm / 100)} = <strong>${fmtN(it.cmPlan)} cm</strong>.`;
+  $('#ans').disabled = true;
+  const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = (ok ? '<strong>Exact !</strong> ' : `<strong>Pas tout à fait</strong> (tu as écrit ${fmtN(v)} ${versReel ? 'm' : 'cm'}). `) + expl;
+  const dernier = calc.i + 1 >= 3;
+  $('#cbtn').innerHTML = `<button class="btn btn-accent" onclick="suiteCalcul()">${!dernier ? 'Calcul suivant →' : calc.p === 2 ? 'Étape suivante →' : 'Voir mon score'}</button>`;
+  setPhase(calc.p);
+}
+function suiteCalcul(){
+  calc.i++;
+  if (calc.i < 3) return questionCalcul();
+  if (calc.p === 2) return startCalcul(3);
+  const pts = ptsPlan(), total = score.got.reduce((a, b) => a + b, 0);
+  finish(JEUX[0], pts, [
+    ['Quiz', score.got[0] + ' / 5'], ['Légende', score.got[1] + ' / 4'],
+    ['Du plan au réel', score.got[2] + ' / 3'], ['Du réel au plan', score.got[3] + ' / 3']
+  ], total >= 14 ? "Tu lis les plans comme un vrai architecte ! M. Smith pourrait t'engager à Funland."
+    : total >= 9 ? "Bien joué ! Revois juste les échelles où tu as hésité, et ce sera parfait."
+    : "Les échelles, ça s'apprend ! Relis l'aide (?) : 1/100, c'est 1 cm pour 100 cm, donc 1 m.");
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 2 : L'INSPECTEUR DE CHANTIER (★★ — 300 pts)
+   3 plans de maison successifs, chacun à une AUTRE échelle (tirée au hasard).
+   Dans les pièces : prises, interrupteurs, éclairages (+ intrus), avec leur légende.
+   L'entrepreneur affirme des choses : une dimension, un nombre de symboles, une surface.
+   L'élève mesure / compte / calcule, ÉCRIT sa réponse, puis tamponne CONFORME ou ERREUR.
+   Le tampon ne compte que si la réponse écrite est juste (impossible de gagner au hasard).
+   ══════════════════════════════════════════════════════════════ */
+const PX = 40;              // pixels par cm du plan dans le dessin
+const OX = 30, OY = 70;     // coin du bâtiment dans le dessin (en dessous de l'étiquette d'échelle)
+const MUR = 0.3;            // épaisseur des murs sur le plan (cm)
+let ins;
+/* Bâtiments possibles (pas de maison : Denis trouve bizarre d'y mettre des extincteurs).
+   nom = étiquette sur le plan ; phrase / dans = avec l'article, pour les phrases de l'entrepreneur */
+const piece = (nom, phrase, dans) => ({ nom, phrase, dans });
+const BATIMENTS = [
+  { type: "Une école", pieces: [
+    piece('Classe', 'La classe', 'dans la classe'), piece('Atelier', "L'atelier", "dans l'atelier"),
+    piece('Réfectoire', 'Le réfectoire', 'dans le réfectoire'), piece('Salle des profs', 'La salle des profs', 'dans la salle des profs'),
+    piece('Secrétariat', 'Le secrétariat', 'dans le secrétariat'), piece('Bibliothèque', 'La bibliothèque', 'dans la bibliothèque'),
+    piece('Local technique', 'Le local technique', 'dans le local technique') ] },
+  { type: "Une usine", pieces: [
+    piece('Atelier de montage', "L'atelier de montage", "dans l'atelier de montage"), piece('Entrepôt', "L'entrepôt", "dans l'entrepôt"),
+    piece('Vestiaire', 'Le vestiaire', 'dans le vestiaire'), piece('Bureau', 'Le bureau', 'dans le bureau'),
+    piece('Laboratoire', 'Le laboratoire', 'dans le laboratoire'), piece('Local électrique', 'Le local électrique', 'dans le local électrique'),
+    piece('Salle de pause', 'La salle de pause', 'dans la salle de pause') ] },
+  { type: "Le bâtiment technique de Funland", pieces: [
+    piece('Salle de contrôle', 'La salle de contrôle', 'dans la salle de contrôle'), piece('Atelier de réparation', "L'atelier de réparation", "dans l'atelier de réparation"),
+    piece('Infirmerie', "L'infirmerie", "dans l'infirmerie"), piece('Billetterie', 'La billetterie', 'dans la billetterie'),
+    piece('Réserve', 'La réserve', 'dans la réserve'), piece('Local des manèges', 'Le local des manèges', 'dans le local des manèges') ] }
+];
+/* Symboles fixés au mur (dessinés contre la face intérieure d'un mur) ; l'éclairage, lui, est au plafond (au milieu) */
+const AU_MUR = ['prise', 'interrupteur', 'extincteur', 'gaz', 'secours'];
+/* Échelles des 3 plans (toujours 3 différentes dans une partie) */
+const ECHELLES_MAISON = [
+  { txt: '1/50', cmParCm: 50 }, { txt: '1/100', cmParCm: 100 }, { txt: '1/200', cmParCm: 200 },
+  { txt: '« 1 cm représente 2 m »', cmParCm: 200 }, { txt: '« 1 cm représente 50 cm »', cmParCm: 50 }, { txt: '1/150', cmParCm: 150 }
+];
+/* Ce qu'on compte, et les intrus qui servent seulement à piéger */
+const A_COMPTER = { prise: ['prise', 'prises'], interrupteur: ['interrupteur', 'interrupteurs'], eclairage: ['éclairage', 'éclairages'] };
+
+const r1 = v => Math.round(v * 10) / 10;
+function demi(a, b){ return a + Math.floor(Math.random() * (Math.round((b - a) * 2) + 1)) / 2; }
+const entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+/* Bâtiment en 5 pièces. Les dimensions d'une pièce se mesurent ENTRE LES MURS. */
+function genererMaison(){
+  const t = MUR, bat = tirer(BATIMENTS);
+  const a = demi(3.5, 5.5), b = demi(3, 4.5), b2 = demi(2.5, 4);
+  const c = demi(2.5, Math.min(4, b + b2 - 2.5)), e = r1(b + b2 - c);
+  const R = demi(6, 7.5), d1 = demi(2.5, R - t - 2.5), d2 = r1(R - t - d1);
+  const noms = shuffle(bat.pieces);
+  const pieces = [
+    { x: t, y: t, w: a, h: b }, { x: t, y: r1(2 * t + b), w: a, h: b2 },
+    { x: r1(2 * t + a), y: t, w: R, h: c },
+    { x: r1(2 * t + a), y: r1(2 * t + c), w: d1, h: e }, { x: r1(3 * t + a + d1), y: r1(2 * t + c), w: d2, h: e }
+  ].map((p, k) => ({ ...p, ...noms[k], symboles: [] }));
+  const L = r1(3 * t + a + R), H = r1(3 * t + b + b2);
+  pieces.forEach(p => placerSymboles(p, L, H));
+  return { type: bat.type, L, H, pieces };
+}
+/* Lignes du nom de la pièce (2 lignes si le nom est trop long pour la pièce) */
+function lignesNom(p){
+  const max = Math.floor((p.w * PX - 12) / 9);
+  if (p.nom.length <= max || !p.nom.includes(' ')) return [p.nom];
+  const mots = p.nom.split(' '); let l1 = '';
+  while (mots.length && (l1 + ' ' + mots[0]).trim().length <= Math.max(max, p.nom.length / 2)) l1 = (l1 + ' ' + mots.shift()).trim();
+  return [l1 || mots.shift(), mots.join(' ')].filter(Boolean);
+}
+/* Dessin des symboles sur le plan : taille 24 px ; pour ceux du mur, on connaît le centre et le rayon
+   de la forme principale (dans le dessin 40 × 40 de la légende) afin qu'elle TOUCHE le mur. */
+const ICONE_PX = 24, ICONE_ECH = ICONE_PX / 40;
+const FORME = {   // centre et « rayon » de la forme principale (unités du dessin 40 × 40)
+  interrupteur: { cx: 17, cy: 23, r: 10.3 }, prise: { cx: 20, cy: 20, r: 12.3 }, extincteur: { cx: 20, cy: 20, r: 11 },
+  gaz: { cx: 20, cy: 20, r: 12.3 }, secours: { cx: 20, cy: 20, r: 13.3 }, eclairage: { cx: 20, cy: 20, r: 12.3 }, poubelle: { cx: 20, cy: 20, r: 13 }
+};
+const collerAuMur = type => FORME[type].r * ICONE_ECH / PX;   // distance (cm) entre le mur et le centre du symbole
+
+/* Une porte par pièce, sur un mur extérieur du bâtiment (comme une entrée depuis le couloir ou la cour) */
+const LARG_PORTE = 0.8;
+function cotesExterieurs(p, L, H){
+  const c = [];
+  if (Math.abs(p.y - MUR) < 0.01) c.push('t');
+  if (Math.abs(p.y + p.h - (H - MUR)) < 0.01) c.push('b');
+  if (Math.abs(p.x - MUR) < 0.01) c.push('l');
+  if (Math.abs(p.x + p.w - (L - MUR)) < 0.01) c.push('r');
+  return c;
+}
+const longueurCote = (p, cote) => cote === 't' || cote === 'b' ? p.w : p.h;
+/* Point (dans la pièce) à « along » cm le long d'un mur, à « d » cm de ce mur */
+function pointMur(p, cote, along, d){
+  const q = cote === 't' ? { x: along, y: d } : cote === 'b' ? { x: along, y: p.h - d } : cote === 'l' ? { x: d, y: along } : { x: p.w - d, y: along };
+  q.cote = cote;   // mur sur lequel le symbole est fixé (pour le tourner du bon côté)
+  return q;
+}
+/* L'interrupteur a une petite tige (vers le haut à droite dans la légende) : on le tourne pour que
+   la tige parte toujours vers l'intérieur de la pièce et ne rentre jamais dans le mur. */
+const ROTATION_INTERRUPTEUR = { t: 90, b: 0, l: 0, r: -90 };
+
+/* Placement logique, comme sur un vrai plan :
+   - l'interrupteur juste à côté de la porte (et l'extincteur de l'autre côté de la porte) ;
+   - prises, gaz, trousse de secours collés aux murs, sans gêner la porte ;
+   - les lampes au plafond, au milieu de la pièce (exception : parfois une applique au mur). */
+function placerSymboles(p, L, H){
+  const cotes = cotesExterieurs(p, L, H);
+  const cote = tirer(cotes.length ? cotes : ['t']), lg = longueurCote(p, cote);
+  const pos = r1(0.4 + Math.random() * Math.max(0, lg - 0.8 - LARG_PORTE));
+  p.porte = { cote, pos };
+  const pris = [];
+  // zone du nom de la pièce (un peu sous le centre) : aucun symbole dessus
+  const lignes = lignesNom(p), demiL = Math.min(p.w / 2, Math.max(...lignes.map(l => l.length)) * 0.115) + 0.3;
+  const yNom = p.h / 2 + 0.35 - (lignes.length - 1) * 0.11, demiHNom = 0.2 + lignes.length * 0.22;
+  const surNom = q => Math.abs(q.x - p.w / 2) < demiL && Math.abs(q.y - yNom) < demiHNom;
+  const libre = q => !surNom(q) && pris.every(o => Math.hypot(o.x - q.x, o.y - q.y) >= 0.75);
+  const poser = (type, q) => { pris.push(q); p.symboles.push({ type, x: q.x, y: q.y, cote: q.cote || null }); };
+  // emplacements possibles le long des murs (pas dans l'ouverture de la porte ni dans les coins)
+  const emplacements = type => {
+    const d = collerAuMur(type), l = [];
+    ['t', 'b', 'l', 'r'].forEach(c => {
+      const lc = longueurCote(p, c);
+      for (let a = 0.45; a <= lc - 0.45; a += 0.3) {
+        if (c === cote && a > pos - 0.3 && a < pos + LARG_PORTE + 0.3) continue;
+        l.push(pointMur(p, c, a, d));
+      }
+    });
+    return shuffle(l);
+  };
+  const auMur = type => { const q = emplacements(type).find(libre); if (q) poser(type, q); };
+  // 1. interrupteur(s) : le premier à côté de la porte
+  const avant = pos - 0.45, apres = pos + LARG_PORTE + 0.45;
+  const cotePorte = avant >= 0.45 ? avant : apres;
+  poser('interrupteur', pointMur(p, cote, cotePorte, collerAuMur('interrupteur')));
+  if (Math.random() < 0.4) auMur('interrupteur');
+  // 2. l'intrus éventuel : l'extincteur de l'autre côté de la porte, les autres au mur
+  if (Math.random() < 0.4) {
+    const intrus = tirer(['extincteur', 'gaz', 'secours']);
+    const autre = cotePorte === avant ? apres : avant;
+    const q = intrus === 'extincteur' && autre >= 0.45 && autre <= lg - 0.45 ? pointMur(p, cote, autre, collerAuMur('extincteur')) : null;
+    if (q && libre(q)) poser(intrus, q); else auMur(intrus);
+  }
+  // 3. les prises, réparties sur les murs
+  for (let k = entre(0, 3); k > 0; k--) auMur('prise');
+  // 4. les lampes au milieu (sur une ligne un peu au-dessus du nom de la pièce)
+  const nb = entre(1, 2), yl = Math.max(0.75, p.h / 2 - 0.45);
+  const xs = nb === 1 ? [p.w / 2] : [p.w / 3, 2 * p.w / 3];
+  xs.forEach(x => {
+    if (Math.random() < 0.1) return auMur('eclairage');          // exception : une applique murale
+    // au plafond : on essaie au milieu, puis un peu plus haut ou à côté, avant de se rabattre sur le mur
+    const essais = [[x, yl], [x, yl - 0.3], [x - 0.4, yl], [x + 0.4, yl], [x, yl - 0.6]].map(([a, b]) => ({ x: r1(a), y: r1(b) }))
+      .filter(q => q.y >= 0.7 && q.x >= 0.7 && q.x <= p.w - 0.7);
+    const q = essais.find(libre);
+    if (q) poser('eclairage', q); else auMur('eclairage');
+  });
+  if (!p.symboles.some(s => s.type === 'eclairage')) poser('eclairage', { x: r1(p.w / 2), y: r1(Math.max(0.7, yl - 0.3)) });   // toujours au moins une lampe
+}
+const compter = (pieces, type) => pieces.reduce((n, p) => n + p.symboles.filter(s => s.type === type).length, 0);
+
+/* Tolérances : 1 mm sur le plan pour une longueur ; pour une surface, l'effet de 1 mm sur chaque côté */
+const metreParCm = e => e.cmParCm / 100;
+const tolLong = e => 0.1 * metreParCm(e) + 1e-9;
+const tolSurf = (p, e) => ((p.w + 0.1) * (p.h + 0.1) - p.w * p.h) * metreParCm(e) ** 2 + 0.05;
+const arr2 = v => Math.round(v * 100) / 100;
+
+/* Une affirmation de l'entrepreneur, vraie ou fausse */
+function affirmation(type, m, e, fausse){
+  const p = tirer(m.pieces);
+  if (type === 'dim') {
+    const cote = tirer(['w', 'h']), cm = cote === 'w' ? p.w : p.h, vrai = arr2(cm * metreParCm(e));
+    const autre = arr2((cote === 'w' ? p.h : p.w) * metreParCm(e));
+    const pieges = [vrai * 2, vrai / 2, vrai + 1, vrai - 1, autre, cm].map(arr2).filter(v => v > 0 && Math.abs(v - vrai) > 3 * tolLong(e));
+    const annonce = fausse ? tirer(pieges.length ? pieges : [vrai + 1]) : vrai;
+    return { type, piece: p, cm, vrai, annonce, unite: 'm', tol: tolLong(e),
+      texte: `${p.phrase} mesure <strong>${fmtN(annonce)} m</strong> ${cote === 'w' ? 'de gauche à droite' : 'de haut en bas'}.`,
+      expl: `Entre les murs, sur le plan : <strong>${fmtN(cm)} cm</strong>. À l'échelle ${e.txt}, 1 cm = ${fmtN(metreParCm(e))} m, donc ${fmtN(cm)} × ${fmtN(metreParCm(e))} = <strong>${fmtN(vrai)} m</strong>.` };
+  }
+  if (type === 'surface') {
+    const lm = arr2(p.w * metreParCm(e)), hm = arr2(p.h * metreParCm(e)), vrai = arr2(lm * hm);
+    // erreurs typiques : périmètre au lieu de surface, mesures du plan en cm, une seule fois l'échelle, ± 2 m²
+    const pieges = [arr2(2 * (lm + hm)), arr2(p.w * p.h), arr2(p.w * p.h * metreParCm(e)), vrai + 2, vrai - 2].filter(v => v > 0 && Math.abs(v - vrai) > 3 * tolSurf(p, e));
+    const annonce = fausse ? tirer(pieges.length ? pieges : [vrai + 1]) : vrai;
+    return { type, piece: p, vrai, annonce, unite: 'm²', tol: tolSurf(p, e),
+      texte: `${p.phrase} a une surface de <strong>${fmtN(annonce)} m²</strong>.`,
+      expl: `Entre les murs : ${fmtN(p.w)} cm × ${fmtN(p.h)} cm sur le plan, soit ${fmtN(lm)} m × ${fmtN(hm)} m en vrai. Surface = ${fmtN(lm)} × ${fmtN(hm)} = <strong>${fmtN(vrai)} m²</strong>.` };
+  }
+  // comptage : dans une pièce, ou dans toute la maison
+  const quoi = tirer(Object.keys(A_COMPTER)), toute = Math.random() < 0.45;
+  const vrai = toute ? compter(m.pieces, quoi) : compter([p], quoi);
+  const pieges = [vrai + 1, vrai - 1, vrai + 2, vrai - 2].filter(v => v >= 0);
+  const annonce = fausse ? tirer(pieges.length ? pieges : [vrai + 1]) : vrai;
+  const mot = n => A_COMPTER[quoi][n > 1 ? 1 : 0];
+  return { type, piece: toute ? null : p, vrai, annonce, unite: '', tol: 0.001,
+    texte: `Il y a <strong>${annonce} ${mot(annonce)}</strong> ${toute ? 'dans tout le bâtiment' : p.dans}.`,
+    expl: `En comptant les symboles « ${A_COMPTER[quoi][0]} » de la légende ${toute ? 'dans toutes les pièces' : p.dans} : <strong>${vrai}</strong>.` };
+}
+
+/* Les 3 plans de la partie : de plus en plus variés */
+const TYPES_PLANS = [['dim', 'dim', 'compte'], ['dim', 'compte', 'surface'], ['surface', 'compte', 'dim']];
+function startInspecteur(){
+  setPhase(-1);
+  const echelles = shuffle(ECHELLES_MAISON).filter((e, k, l) => l.findIndex(x => x.cmParCm === e.cmParCm) === k).slice(0, 3);
+  const annonces = [];
+  const plans = echelles.map((e, n) => {
+    const m = genererMaison(); m.e = e;
+    const types = shuffle(TYPES_PLANS[n]);
+    const nbFausses = entre(1, 2);                     // 1 ou 2 erreurs par plan (3 à 6 sur la partie)
+    const fausses = shuffle([0, 1, 2]).slice(0, nbFausses);
+    types.forEach((type, k) => {
+      const a = affirmation(type, m, e, fausses.includes(k));
+      a.plan = n; a.faux = Math.abs(a.annonce - a.vrai) > a.tol; a.tampon = null; a.reponse = null;
+      annonces.push(a);
+    });
+    return m;
+  });
+  ins = { plans, annonces, i: 0, latte: { x: OX, y: 0, rot: 0 } };
+  dessinerInspecteur();
+}
+const planCourant = () => ins.plans[ins.annonces[ins.i].plan];
+
+/* Symbole posé avec le centre de sa forme principale sur (x, y) */
+function iconePlan(type, x, y, cote){
+  const f = FORME[type], rot = type === 'interrupteur' && cote ? ROTATION_INTERRUPTEUR[cote] : 0;
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) translate(${-f.cx * ICONE_ECH} ${-f.cy * ICONE_ECH}) scale(${ICONE_ECH})">${SYMBOLES[type].svg}</g>`;
+}
+/* Porte : ouverture dans le mur + battant et arc d'ouverture, comme sur un plan d'architecte */
+function porteSVG(p, X, Y){
+  const { cote, pos } = p.porte, r = LARG_PORTE * PX, a = pos * PX, m = MUR * PX, W = p.w * PX, H = p.h * PX;
+  const trait = 'fill="none" stroke="#8a7c73" stroke-width="1.6"';
+  if (cote === 't') return `<rect x="${X + a}" y="${Y - m - 1}" width="${r}" height="${m + 2}" fill="#fff"/><path d="M${X + a} ${Y} V${Y + r} M${X + a + r} ${Y} A${r} ${r} 0 0 1 ${X + a} ${Y + r}" ${trait}/>`;
+  if (cote === 'b') return `<rect x="${X + a}" y="${Y + H - 1}" width="${r}" height="${m + 2}" fill="#fff"/><path d="M${X + a} ${Y + H} V${Y + H - r} M${X + a + r} ${Y + H} A${r} ${r} 0 0 0 ${X + a} ${Y + H - r}" ${trait}/>`;
+  if (cote === 'l') return `<rect x="${X - m - 1}" y="${Y + a}" width="${m + 2}" height="${r}" fill="#fff"/><path d="M${X} ${Y + a} H${X + r} M${X} ${Y + a + r} A${r} ${r} 0 0 0 ${X + r} ${Y + a}" ${trait}/>`;
+  return `<rect x="${X + W - 1}" y="${Y + a}" width="${m + 2}" height="${r}" fill="#fff"/><path d="M${X + W} ${Y + a} H${X + W - r} M${X + W} ${Y + a + r} A${r} ${r} 0 0 1 ${X + W - r} ${Y + a}" ${trait}/>`;
+}
+function planMaisonSVG(){
+  const m = planCourant(), a = ins.annonces[ins.i];
+  // les murs = toute la maison en noir, puis l'intérieur de chaque pièce en clair par-dessus
+  let s = `<rect x="${OX}" y="${OY}" width="${m.L * PX}" height="${m.H * PX}" fill="#1c1c1c"/>`;
+  m.pieces.forEach(p => {
+    const actif = a.piece === p;
+    const X = OX + p.x * PX, Y = OY + p.y * PX;
+    s += `<rect x="${X}" y="${Y}" width="${p.w * PX}" height="${p.h * PX}" fill="${actif ? '#f0eae6' : '#fff'}"/>`;
+    s += porteSVG(p, X, Y);
+    const lignes = lignesNom(p), y0 = Y + (p.h / 2 + 0.45) * PX + 6 - (lignes.length - 1) * 9;   // nom un peu sous le centre : les lampes sont au milieu
+    s += `<text text-anchor="middle" font-size="15" font-family="Montserrat" font-weight="${actif ? 700 : 500}" fill="${actif ? '#6b4f3b' : '#5d524b'}">${lignes.map((l, k) => `<tspan x="${X + p.w / 2 * PX}" y="${y0 + k * 18}">${esc(l)}</tspan>`).join('')}</text>`;
+    p.symboles.forEach(sy => { s += iconePlan(sy.type, X + sy.x * PX, Y + sy.y * PX, sy.cote); });
+  });
+  // la légende, à droite du plan
+  const types = [...new Set(m.pieces.flatMap(p => p.symboles.map(sy => sy.type)))];
+  const lx = OX + m.L * PX + 22;
+  s += `<text x="${lx}" y="${OY + 12}" font-size="14" font-weight="700" font-family="Montserrat">Légende</text>`;
+  types.forEach((ty, k) => {
+    const y = OY + 38 + k * 30;
+    s += iconePlan(ty, lx + 11, y);
+    s += `<text x="${lx + 28}" y="${y + 5}" font-size="13" font-family="Montserrat">${SYMBOLES[ty].nom}</text>`;
+  });
+  // la latte (15 cm, graduée au mm), qu'on fait glisser
+  const l = ins.latte; if (!l.y) l.y = OY + m.H * PX + 30;
+  let t = `<rect x="0" y="0" width="${15 * PX + 16}" height="38" rx="4" fill="rgba(255,236,179,.92)" stroke="#000" stroke-width="1.5"/>`;
+  for (let mm = 0; mm <= 150; mm++) {
+    const x = 8 + mm * PX / 10, h = mm % 10 === 0 ? 16 : mm % 5 === 0 ? 11 : 6;
+    t += `<line x1="${x}" x2="${x}" y1="0" y2="${h}" stroke="#000" stroke-width="${mm % 10 === 0 ? 1.4 : 0.8}"/>`;
+    if (mm % 10 === 0) t += `<text x="${x}" y="31" text-anchor="middle" font-size="12" font-family="Montserrat" font-weight="600">${mm / 10}</text>`;
+  }
+  s += `<g id="latte" transform="translate(${l.x - 8} ${l.y}) rotate(${l.rot} 8 0)" style="cursor:grab">${t}</g>`;
+  const W2 = OX * 2 + m.L * PX + 170, H2 = OY + m.H * PX + 100;
+  return `<svg id="svgmaison" viewBox="0 0 ${Math.max(W2, 15 * PX + 70)} ${H2}" style="touch-action:none;user-select:none">${s}</svg>`;
+}
+function dessinerInspecteur(){
+  const a = ins.annonces[ins.i], m = planCourant();
+  const nouveauPlan = ins.i > 0 && ins.annonces[ins.i - 1].plan !== a.plan;
+  const consigne = a.type === 'compte' ? '<strong>Compte</strong> les symboles sur le plan, <strong>écris</strong> ton résultat'
+    : a.type === 'surface' ? '<strong>Mesure</strong> la pièce, <strong>calcule</strong> sa vraie surface et <strong>écris</strong>-la'
+    : '<strong>Mesure</strong> la pièce avec la latte, <strong>écris</strong> la vraie longueur';
+  main.innerHTML = `
+    <div class="card">
+      <div class="row-between"><span class="step-title">L'inspecteur de chantier</span><span class="pts-pill">${ptsInspecteur()} pts</span></div>
+      <div class="q-count">Plan ${a.plan + 1} / 3 : ${m.type.toLowerCase().replace('funland', 'Funland')} · Vérification ${ins.i + 1} / ${ins.annonces.length}</div>
+      ${nouveauPlan ? `<div class="feedback show ko" style="margin:8px 0 0"><strong>Nouveau plan !</strong> L'architecte a dessiné ce bâtiment à une <strong>autre échelle</strong> : regarde-la bien.</div>` : ''}
+      <div class="jude"><span>L'entrepreneur affirme : « ${a.texte} » ${consigne}… puis tamponne !</span></div>
+      <div class="plan" style="margin-top:4px">${planMaisonSVG()}<div class="echelle">Échelle ${m.e.txt}</div></div>
+      <div class="btn-row" style="margin-top:10px"><button class="btn btn-ghost" onclick="tournerLatte()">Tourner la latte</button><button class="btn btn-ghost" onclick="Calc.ouvrir()">Calculatrice</button></div>
+      <div id="zone-tampon">
+        <div class="answer-row">
+          <span style="font-weight:600">Ta réponse :</span>
+          <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${a.type === 'compte' ? 'ex. 3' : 'ex. 4,5'}">
+          <span class="unit">${a.unite || 'symboles'}</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn tampon-ok" onclick="tamponner(false)">CONFORME</button>
+          <button class="btn tampon-ko" onclick="tamponner(true)">ERREUR</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>`;
+  brancherLatte();
+}
+function tournerLatte(){ ins.latte.rot = ins.latte.rot ? 0 : 90; majLatte(); }
+function majLatte(){ const l = ins.latte; $('#latte').setAttribute('transform', `translate(${l.x - 8} ${l.y}) rotate(${l.rot} 8 0)`); }
+function brancherLatte(){
+  const svg = $('#svgmaison'), latte = $('#latte');
+  let prise = null;
+  const pos = ev => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return { x: (ev.clientX - r.left) * vb.width / r.width, y: (ev.clientY - r.top) * vb.height / r.height }; };
+  latte.addEventListener('pointerdown', ev => { const p = pos(ev); prise = { dx: p.x - ins.latte.x, dy: p.y - ins.latte.y }; svg.setPointerCapture(ev.pointerId); latte.style.cursor = 'grabbing'; });
+  svg.addEventListener('pointermove', ev => { if (!prise) return; const p = pos(ev); ins.latte.x = p.x - prise.dx; ins.latte.y = p.y - prise.dy; majLatte(); });
+  const lacher = () => { prise = null; latte.style.cursor = 'grab'; };
+  svg.addEventListener('pointerup', lacher); svg.addEventListener('pointercancel', lacher);
+}
+function ptsInspecteur(){
+  const got = ins.annonces.reduce((s, a) => s + (a.part || 0), 0);
+  return Math.round(got / ins.annonces.length * BAREME.inspecteur);
+}
+/* Points d'une vérification : il faut d'abord la bonne réponse écrite (sinon 0 : on ne peut pas tamponner au hasard).
+   Bonne réponse + bon tampon = 1 ; bonne réponse mais mauvais tampon = 0,5. */
+function tamponner(erreur){
+  const a = ins.annonces[ins.i], v = lireNombre($('#ans').value);
+  if (v === null) {
+    const fb = $('#fb'); fb.className = 'feedback show ko';
+    fb.innerHTML = a.type === 'compte' ? "<strong>Écris d'abord ton résultat</strong> : compte les symboles sur le plan." : "<strong>Écris d'abord ta réponse</strong> : mesure entre les murs avec la latte, puis calcule.";
+    return $('#ans').focus();
+  }
+  a.reponse = v; a.tampon = erreur ? 'ERREUR' : 'CONFORME';
+  const reponseOk = Math.abs(v - a.vrai) <= a.tol, tamponOk = erreur === a.faux;
+  a.part = reponseOk ? (tamponOk ? 1 : 0.5) : 0;
+  const u = a.unite ? ' ' + a.unite : '';
+  const fb = $('#fb'); fb.className = 'feedback show ' + (a.part === 1 ? 'ok' : 'ko');
+  fb.innerHTML = (a.part === 1 ? (a.faux ? '<strong>Bien vu, il y avait une erreur !</strong> ' : '<strong>Exact, c\'est conforme !</strong> ')
+    : reponseOk ? `<strong>Ta réponse est juste</strong>, mais le tampon non : l'entrepreneur annonçait ${fmtN(a.annonce)}${u}. `
+    : `<strong>Ta réponse n'est pas juste</strong> (tu as écrit ${fmtN(v)}${u}). `) + a.expl;
+  const dernier = ins.i + 1 >= ins.annonces.length;
+  $('#zone-tampon').innerHTML = `<button class="btn btn-accent" onclick="suiteInspecteur()">${dernier ? 'Voir mon score' : 'Vérification suivante →'}</button>`;
+  document.querySelector('.pts-pill').textContent = ptsInspecteur() + ' pts';
+}
+function suiteInspecteur(){
+  Calc.fermer();
+  ins.i++;
+  if (ins.i < ins.annonces.length) {
+    if (ins.annonces[ins.i].plan !== ins.annonces[ins.i - 1].plan) ins.latte = { x: OX, y: 0, rot: 0 };   // nouveau bâtiment : on replace la latte
+    return dessinerInspecteur();
+  }
+  const n = ins.annonces.length, bons = ins.annonces.filter(a => a.part === 1).length;
+  const parType = t => { const l = ins.annonces.filter(a => a.type === t); return l.filter(a => a.part === 1).length + ' / ' + l.length; };
+  finish(JEUX[1], ptsInspecteur(), [
+    ['Dimensions', parType('dim')], ['Comptages', parType('compte')], ['Surfaces', parType('surface')],
+    ['Erreurs repérées', ins.annonces.filter(a => a.faux && a.tampon === 'ERREUR').length + ' / ' + ins.annonces.filter(a => a.faux).length]
+  ], bons === n ? "Rien ne t'échappe, même quand l'échelle change ! Tu es l'inspecteur qu'il fallait à Funland."
+    : bons >= n - 2 ? "Bon travail d'inspecteur ! Regarde toujours l'échelle de chaque nouveau plan avant de calculer."
+    : "Prends ton temps : l'échelle change à chaque plan, et une surface, c'est longueur × largeur en mètres.");
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 3 : LES MONTAGNES RUSSES DE FUNLAND (★★★ — 400 pts)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ════════════════ LES 3 MANCHES, TIRÉES AU HASARD ════════════════
+   À chaque partie (et à chaque « Recommencer »), une nouvelle commande est tirée :
+   échelle, hauteurs, nombre de piliers, taille du looping et énigmes changent.
+   On ne peut donc pas retenir les réponses pour « farmer » le classement.
+   Hauteurs en mètres (réalité) ; sur le plan : cm = m ÷ échelle ; réglage par pas de 0,5 cm. */
+const NOMS = ['Le premier circuit', 'Le grand huit', 'Le looping'];
+/* Points maximum par manche (mrTotal 400 = jeu ★★★) :
+   70 % précision, 20 % si le wagon arrive au quai, 10 % rapidité (seulement si les réglages sont justes) */
+const MAX_MANCHE = [100, 140, 160];
+const TEMPS_VISE = [45, 75, 90];          // secondes : en dessous, bonus de rapidité complet
+const PAS = 0.5;
+let echelleM1 = 0;
+
+const hasard = (a, b) => a + Math.floor(Math.random() * (Math.round((b - a) / PAS) + 1)) * PAS;   // multiple de 0,5 entre a et b
+const parmi = l => l[Math.floor(Math.random() * l.length)];
+const ord = k => k === 1 ? '1er' : k + 'e';
+
+/* Profil du circuit en cm sur le plan : départ, puis creux / bosse en alternance, puis arrivée */
+function profil(nb, hmax){
+  const S = hasard(hmax - 1.5, hmax), out = [S];
+  let dernierHaut = S;
+  for (let k = 1; k < nb - 1; k++) {
+    if (k % 2 === 1) out.push(hasard(0.5, 2.5));
+    else { const c = out[k - 1]; const haut = Math.min(dernierHaut, S) - 1; out.push(hasard(Math.min(c + 1.5, haut), haut)); dernierHaut = out[k]; }
+  }
+  out.push(hasard(0.5, 2));
+  return out;
+}
+function nomsProfil(nb){
+  let b = 1, c = 0;
+  return Array.from({ length: nb }, (_, k) => k === 0 ? 'Départ' : k === nb - 1 ? 'Arrivée' : k % 2 ? `${ord(++c)} creux` : `${ord(++b)} bosse`);
+}
+const txtDirect = (nom, m) => nom === 'Départ' ? `Départ à ${fmtM(m)} m de haut` : nom === 'Arrivée' ? `Quai d'arrivée à ${fmtM(m)} m` :
+  nom.includes('creux') ? `${nom} à ${fmtM(m)} m du sol` : `${nom} : ${fmtM(m)} m de haut`;
+
+function construire(n){
+  if (n === 0) {
+    const e = parmi([5, 10, 20]); echelleM1 = e;
+    const nb = parmi([5, 6]), cm = profil(nb, 7), noms = nomsProfil(nb);
+    return { nom: NOMS[0], echelle: e, hmax: 7, badge: `1 cm représente ${e} m`, badgePetit: '',
+      jude: "M. Smith a dessiné un nouveau circuit à l'échelle, comme celui de mon livre. <strong>Règle</strong> la hauteur de chaque pilier sur le plan… puis on l'essaie !",
+      items: cm.map((c, k) => ({ nom: noms[k], m: c * e, texte: txtDirect(noms[k], c * e) })) };
+  }
+  if (n === 1) {
+    const e = parmi([2, 5, 10, 20].filter(x => x !== echelleM1));
+    const cm = profil(6, 8), noms = nomsProfil(6), S = cm[0];
+    const items = cm.map((c, k) => ({ nom: noms[k], m: c * e, texte: txtDirect(noms[k], c * e) }));
+    // les deux bosses deviennent des énigmes (la valeur s'adapte si besoin à l'énigme choisie)
+    [2, 4].forEach(k => {
+      const creux = cm[k - 1], haut = Math.min(k === 4 ? cm[2] : S, S) - 1;
+      const choix = parmi(['moitie', 'double', 'moins']);
+      let type = 'moins';
+      if (choix === 'moitie' && (S / 2) % PAS === 0 && S / 2 >= creux + 1 && S / 2 <= haut) { cm[k] = S / 2; type = 'moitie'; }
+      else if (choix === 'double' && creux * 2 >= creux + 1 && creux * 2 <= haut) { cm[k] = creux * 2; type = 'double'; }
+      const m = cm[k] * e; items[k].m = m;
+      if (type === 'moitie') { items[k].texte = `La ${items[k].nom} fait la moitié du départ`; items[k].calc = `${fmtM(S * e)} m ÷ 2 = ${fmtM(m)} m`; }
+      else if (type === 'double') { items[k].texte = `La ${items[k].nom} fait le double du creux juste avant`; items[k].calc = `${fmtM(creux * e)} m × 2 = ${fmtM(m)} m`; }
+      else { const d = (S - cm[k]) * e; items[k].texte = `${items[k].nom} : ${fmtM(d)} m plus bas que le départ`; items[k].calc = `${fmtM(S * e)} m − ${fmtM(d)} m = ${fmtM(m)} m`; }
+    });
+    // l'arrivée aussi, une fois sur deux
+    if (Math.random() < 0.5 && cm[5] > cm[3]) { const d = (cm[5] - cm[3]) * e; items[5].texte = `Quai d'arrivée : ${fmtM(d)} m plus haut que le ${noms[3]}`; items[5].calc = `${fmtM(cm[3] * e)} m + ${fmtM(d)} m = ${fmtM(cm[5] * e)} m`; }
+    return { nom: NOMS[1], echelle: e, hmax: 8, badge: `1 cm représente ${e} m`, badgePetit: '',
+      jude: "Attention, ce plan-ci est dessiné à une <strong>autre échelle</strong> ! Et M. Smith a écrit sa commande comme une énigme…", items };
+  }
+  // n === 2 : échelle écrite en fraction + looping
+  const N = parmi([500, 1000, 2000]), e = N / 100;
+  const S = hasard(6.5, 8), L = hasard(0.5, 1.5), d = hasard(1.5, Math.max(1.5, S - L - 2.5)), B = hasard(2, S - 2), A = hasard(0.5, 1.5);
+  return { nom: NOMS[2], echelle: e, hmax: 8, badge: `Échelle 1/${N.toLocaleString('fr-BE')}`, badgePetit: `1 cm sur le plan = ${N.toLocaleString('fr-BE')} cm en vrai`, fraction: N,
+    jude: "Le clou du spectacle : un <strong>looping</strong> ! Mais s'il est trop grand, le wagon n'aura pas assez d'élan pour faire le tour…",
+    items: [
+      { nom: 'Départ', m: S * e, texte: `Départ à ${fmtM(S * e)} m de haut` },
+      { nom: 'Bas du looping', m: L * e, texte: `Bas du looping à ${fmtM(L * e)} m du sol` },
+      { nom: 'Looping', m: d * e, texte: `Looping de ${fmtM(d * e)} m de diamètre`, looping: true },
+      { nom: 'Bosse', m: B * e, texte: `Bosse après le looping : ${fmtM(B * e)} m` },
+      { nom: 'Arrivée', m: A * e, texte: `Quai d'arrivée à ${fmtM(A * e)} m` }
+    ] };
+}
+
+/* Tire une commande et vérifie avec la vraie physique que la bonne réponse fait bien arriver le wagon */
+function genererManche(n){
+  for (let essai = 0; essai < 300; essai++) {
+    const cand = construire(n);
+    cand.pas = PAS;
+    M = cand; etat = { n, v: cand.items.map(it => it.m / cand.echelle), sel: 0 };
+    const sim = simuler();
+    const vmin = Math.min(...sim.pts.slice(1).map(p => p.v2));
+    if (!sim.raison && vmin >= 6) return cand;
+  }
+  const c = construire(n); c.pas = PAS; return c;   // très improbable
+}
+
+/* ════════════════ DESSIN DU PLAN ════════════════ */
+const W = 860, G = 70, D = 30, CM = 42;            // largeur, marge gauche, marge droite, pixels par cm
+
+
+const fmtM = n => String(Math.round(n * 100) / 100).replace('.', ',');
+let M, etat;   // manche courante et son état
+
+function hauteurSVG(){ return 40 + M.hmax * CM + 30; }
+function sol(){ return hauteurSVG() - 30; }
+function piliers(){ return M.items.filter(it => !it.looping); }
+function xPilier(i){ const n = piliers().length; return G + 40 + i * (W - G - D - 70) / (n - 1); }
+function yPlan(cm){ return sol() - cm * CM; }
+
+/* Courbe lisse qui passe par le haut des piliers (Catmull-Rom → Bézier) */
+function segments(pts){
+  const s = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    s.push([p1, { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 }, { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 }, p2]);
+  }
+  return s;
+}
+function bez(seg, t){
+  const [a, b, c, d] = seg, u = 1 - t;
+  return { x: u*u*u*a.x + 3*u*u*t*b.x + 3*u*t*t*c.x + t*t*t*d.x,
+           y: Math.min(sol(), u*u*u*a.y + 3*u*u*t*b.y + 3*u*t*t*c.y + t*t*t*d.y) };
+}
+function pointsRail(){ return piliers().map((it, i) => ({ x: xPilier(i), y: yPlan(etat.v[M.items.indexOf(it)]) })); }
+function indexLooping(){ return M.items.findIndex(it => it.looping); }
+
+function dessiner(){
+  const H = hauteurSVG(), y0 = sol();
+  let g = '';
+  // papier quadrillé : traits fins tous les 0,5 cm, plus marqués tous les cm
+  for (let c = 0; c <= M.hmax; c += 0.5) {
+    const y = yPlan(c), fort = Number.isInteger(c);
+    g += `<line x1="${G}" x2="${W - D}" y1="${y}" y2="${y}" stroke="${fort ? '#d9cfc9' : '#efe9e5'}" stroke-width="1"/>`;
+    if (fort) g += `<text x="${G - 10}" y="${y + 5}" text-anchor="end" font-size="18" font-weight="600" font-family="Montserrat" fill="#5d524b">${c} cm</text>`;
+  }
+  for (let x = G; x <= W - D + 0.5; x += CM / 2) g += `<line x1="${x}" x2="${x}" y1="${yPlan(M.hmax)}" y2="${y0}" stroke="#f3eeea" stroke-width="1"/>`;
+  g += `<line x1="${G}" x2="${G}" y1="${yPlan(M.hmax)}" y2="${y0}" stroke="#000" stroke-width="2"/>`;
+  g += `<line x1="${G}" x2="${W}" y1="${y0}" y2="${y0}" stroke="#000" stroke-width="2.5"/>`;   // le sol commence à l'axe : il ne barre plus « 0 cm »
+  g += `<text x="${G - 10}" y="${y0 + 24}" text-anchor="end" font-size="16" font-family="Montserrat" fill="#8a7c73">sol</text>`;
+
+  const pts = pointsRail();
+  // piliers
+  pts.forEach(p => { g += `<line x1="${p.x}" x2="${p.x}" y1="${p.y}" y2="${y0}" stroke="#d1495b" stroke-width="3" opacity=".55"/>`; });
+  // rail (double trait, comme le dessin du manuel)
+  const segs = segments(pts);
+  const d = 'M' + pts[0].x + ' ' + pts[0].y + segs.map(s => ` C${s[1].x} ${s[1].y} ${s[2].x} ${s[2].y} ${s[3].x} ${s[3].y}`).join('');
+  g += `<path d="${d}" fill="none" stroke="#d1495b" stroke-width="10" stroke-linecap="round" opacity=".25"/>`;
+  g += `<path d="${d}" fill="none" stroke="#d1495b" stroke-width="3.5" stroke-linecap="round"/>`;
+  // looping
+  const il = indexLooping();
+  if (il >= 0) {
+    const base = pts[piliers().indexOf(M.items[il - 1])];
+    const r = etat.v[il] * CM / 2;
+    g += `<circle cx="${base.x}" cy="${base.y - r}" r="${r}" fill="none" stroke="#d1495b" stroke-width="10" opacity=".25"/>`;
+    g += `<circle cx="${base.x}" cy="${base.y - r}" r="${r}" fill="none" stroke="#d1495b" stroke-width="3.5"/>`;
+    const sel = etat.sel === il;
+    g += `<g class="poignee" data-i="${il}" style="cursor:ns-resize">
+      <circle cx="${base.x}" cy="${base.y - 2 * r}" r="${sel ? 15 : 12}" fill="${sel ? '#6b4f3b' : '#fff'}" stroke="#6b4f3b" stroke-width="3"/>
+      <text x="${base.x}" y="${base.y - 2 * r - 22}" text-anchor="middle" font-size="17" font-weight="700" font-family="Montserrat" fill="#6b4f3b">Looping</text></g>`;
+  }
+  // poignées des piliers
+  piliers().forEach((it, k) => {
+    const i = M.items.indexOf(it), p = pts[k], sel = etat.sel === i;
+    g += `<g class="poignee" data-i="${i}" style="cursor:ns-resize">
+      <circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${sel ? 13 : 10}" fill="${sel ? '#6b4f3b' : '#fff'}" stroke="#6b4f3b" stroke-width="3"/>
+      <text x="${p.x}" y="${y0 + 24}" text-anchor="middle" font-size="18" font-weight="700" font-family="Montserrat" fill="#000">${k + 1}</text></g>`;
+  });
+  g += `<g id="wagon" style="display:none">
+    <rect x="-17" y="-15" width="34" height="13" rx="4" fill="#f2c230" stroke="#000" stroke-width="2"/>
+    <rect x="-11" y="-21" width="10" height="7" rx="2" fill="#7b5cc4" stroke="#000" stroke-width="1.5"/>
+    <rect x="3" y="-21" width="10" height="7" rx="2" fill="#7b5cc4" stroke="#000" stroke-width="1.5"/>
+    <circle cx="-10" cy="-1" r="3.5" fill="#000"/><circle cx="10" cy="-1" r="3.5" fill="#000"/></g>`;
+  g += `<g id="bulle-wagon"></g>`;
+  $('#svg').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  $('#svg').innerHTML = g;
+}
+
+/* ════════════════ ÉCRANS ════════════════ */
+let mrTotal = 0, mrResultats = [];
+function mrAccueil(){ setPhase(-1);
+  mrTotal = 0; mrResultats = [];
+  main.innerHTML = `
+    <div class="card">
+      <div class="titre-jeu">Les montagnes russes de Funland</div>
+      <div class="jude">M. Smith veut construire trois nouvelles attractions à Funland, et il nous confie les plans ! Mais sur un plan, tout est <strong>plus petit</strong> qu'en vrai… <strong>Règle</strong> chaque pilier à la bonne hauteur grâce à l'échelle, puis <strong>lance</strong> le wagon. S'il manque d'élan, il restera coincé !</div>
+      <p><strong>3 manches</strong> : le premier circuit, le grand huit, puis le looping. Plus tes réglages sont précis, plus tu gagnes de points.</p>
+      <div class="actions"><button class="btn btn-accent" onclick="manche(0)">C'est parti !</button></div>
+    </div>`;
+}
+
+function manche(n){
+  M = genererManche(n);
+  etat = { n, v: M.items.map(() => 0), sel: 0, lance: false, t0: performance.now() };
+  // valeurs de départ volontairement fausses : tout au même niveau
+  M.items.forEach((it, i) => etat.v[i] = it.looping ? 1 : 2);
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut">
+        <span class="titre-jeu">${M.nom}</span>
+        <span class="pastilles">${NOMS.map((m, k) => `<span class="${k < n ? 'ok' : k === n ? 'ici' : ''}">Manche ${k + 1}</span>`).join('')}</span>
+        <span class="pts">${mrTotal} pts</span>
+      </div>
+      <div class="jude">${M.jude}</div>
+      <div class="jeu">
+        <div>
+          <div class="plan"><svg id="svg" role="img" aria-label="Plan du circuit à l'échelle"></svg>
+            <div class="echelle">${M.badge}${M.badgePetit ? `<small>${M.badgePetit}</small>` : ''}</div></div>
+          <div class="reglage">
+            <button class="ctrl" onclick="regler(-1)">− ${fmtM(M.pas)} cm</button>
+            <div class="val" id="val"></div>
+            <button class="ctrl" onclick="regler(1)">+ ${fmtM(M.pas)} cm</button>
+          </div>
+        </div>
+        <div class="commande">
+          <h3>Bon de commande de M. Smith</h3>
+          <ol id="liste"></ol>
+        </div>
+      </div>
+      <div class="retour-jeu" id="retour"></div>
+      <div class="actions" id="actions"><button class="btn btn-accent" id="lancer" onclick="lancerWagon()">Lancer le wagon</button></div>
+    </div>`;
+  brancherGlisser();
+  maj();
+}
+
+function maj(){
+  dessiner();
+  $('#liste').innerHTML = M.items.map((it, i) => {
+    const r = etat.fini ? resultatItem(i) : null;   // corrections seulement quand le wagon a fini son tour
+    return `<li class="${etat.sel === i && !etat.lance ? 'sel' : ''} ${r ? (r.ok ? 'bon' : 'faux') : ''}" onclick="choisir(${i})">
+      <b>${it.looping ? 'Looping' : 'Pilier ' + (piliers().indexOf(it) + 1)} · ${it.nom}</b>${it.texte}
+      ${r ? `<span class="corr">${r.html}</span>` : ''}</li>`;
+  }).join('');
+  const it = M.items[etat.sel];
+  $('#val').innerHTML = etat.lance ? '' : `${it.looping ? 'Diamètre du looping' : 'Pilier ' + (piliers().indexOf(it) + 1) + ' · ' + it.nom} :<br><strong>${fmtM(etat.v[etat.sel])} cm</strong> sur le plan`;
+}
+
+function choisir(i){ if (etat.lance) return; etat.sel = i; maj(); }
+function borne(i, v){
+  const it = M.items[i];
+  if (it.looping) {   // le looping doit tenir sous le haut du plan
+    const base = etat.v[i - 1];
+    return Math.max(0.5, Math.min(v, M.hmax - base));
+  }
+  return Math.max(0, Math.min(M.hmax, v));
+}
+function regler(sens){
+  if (etat.lance) return;
+  etat.v[etat.sel] = borne(etat.sel, Math.round((etat.v[etat.sel] + sens * M.pas) / M.pas) * M.pas);
+  maj();
+}
+
+/* Glisser les poignées au doigt ou à la souris */
+function brancherGlisser(){
+  const svg = $('#svg');
+  let actif = null;
+  const versCm = ev => {
+    const r = svg.getBoundingClientRect();
+    const y = (ev.clientY - r.top) * hauteurSVG() / r.height;
+    return (sol() - y) / CM;
+  };
+  svg.addEventListener('pointerdown', ev => {
+    if (etat.lance) return;
+    const p = ev.target.closest('.poignee');
+    if (!p) return;
+    actif = Number(p.dataset.i); etat.sel = actif;
+    svg.setPointerCapture(ev.pointerId);
+    bouger(ev);
+  });
+  const bouger = ev => {
+    if (actif === null) return;
+    let cm = versCm(ev);
+    const it = M.items[actif];
+    if (it.looping) cm = cm - etat.v[actif - 1];   // la poignée est au sommet du looping
+    etat.v[actif] = borne(actif, Math.round(cm / M.pas) * M.pas);
+    maj();
+  };
+  svg.addEventListener('pointermove', bouger);
+  svg.addEventListener('pointerup', () => { actif = null; });
+  svg.addEventListener('pointercancel', () => { actif = null; });
+}
+
+/* ════════════════ CORRECTION ════════════════ */
+function cible(it){ return it.m / M.echelle; }
+function resultatItem(i){
+  const it = M.items[i], c = cible(it), v = etat.v[i], ecart = Math.abs(v - c);
+  const calc = (it.calc ? it.calc + ', puis ' : '') + (M.fraction ? `(1/${M.fraction.toLocaleString('fr-BE')} : 1 cm = ${M.echelle} m) ` : '')
+    + `${fmtM(it.m)} m ÷ ${M.echelle} = <strong>${fmtM(c)} cm</strong>`;
+  if (ecart < 0.01) return { ok: true, part: 1, html: '✓ ' + calc };
+  if (ecart <= M.pas + 0.01) return { ok: false, part: 0.5, html: `Presque : tu as mis ${fmtM(v)} cm. ${calc}` };
+  return { ok: false, part: 0, html: `Tu as mis ${fmtM(v)} cm. Il fallait ${calc}` };
+}
+
+/* ════════════════ PHYSIQUE DU WAGON ════════════════
+   On suit le rail point par point. Vitesse (énergie) : v² = v0² + 2g(h0 − h) − frottements.
+   Échec si v² < 0 (pas assez d'élan) ou si, en haut du looping, v² < g × rayon (le wagon tombe). */
+const g = 9.81, V0 = 3, FROTTEMENT = 0.035;
+function trajet(){
+  const pts = pointsRail(), segs = segments(pts), il = indexLooping();
+  const baseLoop = il >= 0 ? piliers().indexOf(M.items[il - 1]) : -1;
+  const out = [];
+  segs.forEach((s, k) => {
+    for (let t = 0; t < 1; t += 1 / 40) out.push(bez(s, t));
+    if (k + 1 === baseLoop) {           // tour complet du looping au point bas
+      const b = pts[baseLoop], r = etat.v[il] * CM / 2;
+      for (let a = 0; a <= 2 * Math.PI + 1e-6; a += Math.PI / 40)
+        out.push({ x: b.x + r * Math.sin(a), y: b.y - r + r * Math.cos(a), loop: true, haut: Math.abs(a - Math.PI) < Math.PI / 80 });
+    }
+  });
+  out.push(pts[pts.length - 1]);
+  // conversion en mètres réels + distance parcourue
+  const mParPx = M.echelle / CM;
+  let s = 0;
+  out.forEach((p, k) => {
+    p.h = (sol() - p.y) * mParPx;
+    if (k) s += Math.hypot(p.x - out[k - 1].x, p.y - out[k - 1].y) * mParPx;
+    p.s = s;
+  });
+  return out;
+}
+function simuler(){
+  const pts = trajet(), h0 = pts[0].h, il = indexLooping();
+  const r = il >= 0 ? etat.v[il] * M.echelle / 2 : 0;
+  for (let k = 0; k < pts.length; k++) {
+    const p = pts[k];
+    p.v2 = V0 * V0 + 2 * g * (h0 - p.h) - 2 * FROTTEMENT * g * p.s;
+    if (p.v2 < 0) return { pts, fin: k, raison: p.loop ? 'looping' : 'elan' };
+    if (p.haut && p.v2 < g * r) return { pts, fin: k, raison: 'looping' };
+  }
+  return { pts, fin: pts.length - 1, raison: null };
+}
+
+/* ════════════════ LANCER ════════════════ */
+function lancerWagon(){
+  etat.lance = true;
+  etat.duree = (performance.now() - etat.t0) / 1000;
+  $('#lancer').disabled = true;
+  maj();
+  const sim = simuler();
+  const w = $('#wagon'); w.style.display = '';
+  let k = 0, f = 0, dernier = performance.now();
+  const angle = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  const pose = (p, ang) => w.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang})`);
+  function pas(t){
+    const dt = Math.min(0.05, (t - dernier) / 1000); dernier = t;
+    const p = sim.pts[k];
+    const v = Math.sqrt(Math.max(0.8, p.v2));
+    f += v * dt * 2.2;                       // 2,2 × plus vite que la réalité
+    while (k < sim.fin && sim.pts[k + 1].s - sim.pts[k].s <= f) { f -= sim.pts[k + 1].s - sim.pts[k].s; k++; }
+    const a = sim.pts[k], b = sim.pts[Math.min(k + 1, sim.pts.length - 1)];
+    pose(a, angle(a, b));
+    if (k < sim.fin) return requestAnimationFrame(pas);
+    finTrajet(sim, a, angle(a, b));
+  }
+  requestAnimationFrame(pas);
+}
+
+function finTrajet(sim, p, ang){
+  const w = $('#wagon');
+  if (sim.raison === 'looping') {           // le wagon décroche et tombe
+    let y = p.y, vy = 0;
+    const chute = () => { vy += 0.9; y = Math.min(sol() - 2, y + vy); w.setAttribute('transform', `translate(${p.x} ${y}) rotate(${ang + 180})`); if (y < sol() - 2) requestAnimationFrame(chute); else bilan(sim); };
+    return chute();
+  }
+  if (sim.raison === 'elan') {              // il recule un peu, coincé
+    let n = 0; const recule = () => { n++; w.setAttribute('transform', `translate(${p.x - Math.sin(n / 3) * 3} ${p.y}) rotate(${ang})`); if (n < 30) requestAnimationFrame(recule); else bilan(sim); };
+    return recule();
+  }
+  bilan(sim);
+}
+
+function bilan(sim){
+  const n = etat.n, max = MAX_MANCHE[n];
+  const parts = M.items.map((_, i) => resultatItem(i).part);
+  const precision = parts.reduce((a, b) => a + b, 0) / parts.length;
+  const arrive = !sim.raison;
+  // rapidité : bonus complet sous le temps visé, puis il diminue jusqu'à 0 au triple du temps
+  const T = TEMPS_VISE[n], duree = etat.duree || 999;
+  const vite = Math.max(0, Math.min(1, (3 * T - duree) / (2 * T)));
+  const bonusVite = Math.round(max * 0.1 * precision * vite);
+  // le bonus « arrivé » dépend aussi de la précision : un circuit tout plat posé au hasard arrive toujours, mais ne rapporte presque rien
+  const gagne = Math.round(max * 0.7 * precision) + (arrive ? Math.round(max * 0.2 * precision) : 0) + bonusVite;
+  mrTotal += gagne;
+  mrResultats.push({ nom: M.nom, gagne, max, arrive, bons: parts.filter(x => x === 1).length, nb: parts.length });
+  etat.fini = true;
+  const ou = $('#wagon').getAttribute('transform');   // le plan est redessiné : on remet le wagon là où il s'est arrêté
+  maj();
+  if (ou) { $('#wagon').setAttribute('transform', ou); $('#wagon').style.display = ''; }
+  const r = $('#retour');
+  const msg = arrive
+    ? (precision === 1 ? "<strong>Parfait !</strong> Le wagon arrive au quai et tout correspond à la commande. M. Smith est ravi !" : "<strong>Le wagon arrive au quai !</strong> Mais certaines hauteurs ne correspondent pas à la commande : regarde les corrections.")
+    : sim.raison === 'looping' ? "<strong>Aïe !</strong> Le looping est trop grand : le wagon n'avait plus assez d'élan en haut et il est tombé." : "<strong>Le wagon reste coincé !</strong> Une bosse est trop haute : il n'a pas assez d'élan pour la passer.";
+  r.className = 'retour-jeu on ' + (arrive && precision === 1 ? 'bien' : 'mal');
+  r.innerHTML = msg + ` <strong>+${gagne} pts</strong>` + (bonusVite ? ` (dont ${bonusVite} pts de rapidité)` : '');
+  $('#actions').innerHTML = `<button class="btn btn-ghost" onclick="manche(${n})">Recommencer la manche</button>` +
+    (n + 1 < NOMS.length ? `<button class="btn btn-accent" onclick="manche(${n + 1})">Manche suivante</button>` : `<button class="btn btn-accent" onclick="fin()">Voir mon score</button>`);
+  // « Recommencer » annule les points de cette manche
+  window._annuler = gagne;
+}
+const _manche = manche;
+manche = function(n){ if (etat && etat.lance && n === etat.n && window._annuler) { mrTotal -= window._annuler; mrResultats.pop(); } window._annuler = 0; _manche(n); };
+
+function fin(){
+  const parfait = mrTotal >= 360;
+  finish(JEUX[2], mrTotal, mrResultats.map(r => [r.nom + (r.arrive ? '' : ' (accident)'), r.gagne + ' / ' + r.max]),
+    parfait ? "Quel ingénieur ! M. Smith veut que tu dessines toutes les attractions de Funland."
+    : mrTotal >= 200 ? "Beau travail ! Vérifie bien l'échelle de chaque plan : elle change d'une manche à l'autre."
+    : "Rappelle-toi : du réel au plan, je divise par l'échelle. Relis l'aide (?) et retente ta chance !");
+}
+
+
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+</script>
+</body>
+</html>

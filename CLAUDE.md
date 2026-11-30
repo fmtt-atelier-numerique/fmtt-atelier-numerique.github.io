@@ -19,33 +19,57 @@ Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN (Fédérati
 - Nov. 2026 : on est reparti de zéro. Les anciennes pages (Apprentissage automatique, Tinkercad, Bureau virtuel, Défi aléatoire, Rosas de compétences) ont été supprimées ; elles restent dans l'historique git si besoin (commit `e30ad9c`).
 - Le site a été renommé « FMTT - Mr. Van Damme » (ancien nom : Techlab).
 
-## Projet en cours : modules de dépassement
+## Modules de dépassement et mini-jeux — règles de Denis (à respecter pour chaque nouveau TP)
 
-Petits exercices pour les élèves qui ont terminé une activité en classe.
+Petits jeux pour les élèves qui ont terminé leur TP en classe. Ils **complètent** la section « Pour aller plus loin » du manuel, sans la recopier.
 
-- **Nom obligatoire (demande de Denis)** : toujours « **Dépassement TP X.Y : Nom du TP** », avec le nom exact du TP dans le manuel (ex. « Dépassement TP 1.6 : Utilisation du pied à coulisse »). Ne jamais utiliser « J'ai fini ! » (ancien nom de travail). Fichier `depassement-tpX-Y.html`.
-- Format prévu par défaut : mélange de quiz à choix multiples, exercices d'association / remise en ordre, et un mini-défi pratique ; correction automatique ; deux niveaux de difficulté.
-- Accès : depuis l'accueil, une carte par module, regroupé par activité.
-- Les thèmes des exercices restent à fournir par Denis (activités de son manuel FMTT).
-- Le manuel a déjà une section « Pour aller plus loin » dans chaque TP : les modules de dépassement doivent la **compléter** (révision ludique, auto-corrigée), pas la recopier.
-- **Modèle établi (nov. 2026)** : `depassement-tp1-6.html` (pied à coulisse ; `jai-fini-tp1-6.html` n'est plus qu'une redirection vers l'ancienne adresse déjà partagée). Carte sur l'accueil avec l'étiquette violette « Dépassement » + année + chantier. Structure : écran d'accueil avec Jude (👽, pas les illustrations du manuel) → choix niveau 1 « Je m'entraîne » / niveau 2 « Je suis expert » → 4 étapes (Quiz · Légende/association · Remise en ordre · Défi pratique) → score avec étoiles + « Montre ton score à ton professeur ». Bouton `?` = rappel de la notion. Thème clair du site (pas le thème sombre de l'ancien skill fmttn-outils), zones tactiles ≥ 44 px, testé en taille iPad.
-- **Quiz (demande de Denis)** : la bonne réponse ne doit jamais se repérer à sa forme. Toutes les propositions ont une longueur proche, la bonne n'est jamais la seule plus longue, et les mauvaises réponses sont crédibles (erreurs que font vraiment les élèves). Vérifier les longueurs avant de publier.
-- Ne jamais copier de texte, d'images ou de corrigés du manuel dans le site (dépôt public, ouvrage protégé par le droit d'auteur) : s'en inspirer et réécrire.
-- Cette année (2026-2027), Denis donne aussi les TP du chantier 1 en 2e : les cartes du TP 1.6 ont `data-tags="1sec 2sec"`.
+### Nom et page
+- Toujours « **Dépassement TP X.Y : Nom du TP** », avec le nom exact du TP dans le manuel. Jamais « J'ai fini ! ». Fichier `depassement-tpX-Y.html`, une seule page par TP avec tous ses jeux.
+- Partir de la page d'un TP existant (choix de la classe, menu des jeux, écran de score, tableau des scores, QR, aide `?`). Modèles : `depassement-tp1-6.html` (4 jeux, plus ancien) et `depassement-tp1-2.html` (3 jeux, nouvelle formule).
+- Ajouter le TP sur l'accueil (ligne `a.tp` sous sa bande de chantier, compteur « N activités ») et dans `TP_JEUX` de `classement.js` (+ augmenter `?v=N` partout). Cette année, les TP du chantier 1 sont aussi donnés en 2e : `data-tags="1sec 2sec"`.
 
-## Mini-jeux et classement des classes (demande de Denis, nov. 2026)
+### Trois jeux par TP (depuis le TP 1.2)
+1. **Un classique ★ (200 pts)** : des questions, comme « Le parcours » du TP 1.6 (quiz, légende/association, calculs ou lecture…).
+2. **Un original, plus dur ★★ (300 pts)** : il doit être nettement plus exigeant que le classique (Denis a trouvé la 1re version de l'inspecteur « trop simple »). Mélanger plusieurs tâches (mesurer, compter, calculer une surface…), faire **changer les conditions en cours de partie** (ex. nouvelle échelle à chaque plan), ajouter des intrus.
+3. **Un vraiment ludique, plus complexe ★★★ (400 pts)** : un vrai jeu (action, animation, petites catastrophes quand on se trompe), dans l'univers de Jude / Funland.
+- Le TP 1.6 garde ses 4 jeux tant que Denis n'a pas demandé de le ramener à 3.
+- **Lire les pages du TP dans le manuel avant d'inventer les jeux** et partir de ses situations (ex. TP 1.2 : plan de classe à 1/50 et sa légende, rollercoaster « 1 cm représente 10 m », maison à 1/200). Proposer des idées à Denis avant de construire.
+- Consulter la banque de mini-jeux Notion pour ne pas répéter une mécanique ; y ajouter chaque jeu publié.
 
-- **Chaque module de dépassement = 4 mini-jeux** dans la seule page `depassement-tpX-Y.html` (« Dépassement TP X.Y : Nom du TP ») : **1 classique** (📝 Le parcours : quiz, légende, ordre, lecture, 2 niveaux) + **3 originaux**, jeux courts (1-2 min) à points pour éviter l'ennui. Une seule carte sur l'accueil (étiquettes « Dépassement » + « 🏆 4 mini-jeux »).
-- Modèle : `depassement-tp1-6.html` — 📝 Le parcours, 🎯 Le bon réglage (faire glisser le vernier sur une valeur demandée, bonus rapidité), ⏱️ Lecture express (60 s, QCM, multiplicateur ×1 à ×5), 🚀 Mission réparation (choisir les bons becs puis lire la mesure). `jeux-tp1-6.html` et `jai-fini-tp1-6.html` ne sont plus que des redirections.
-- **Barème au pro rata de la difficulté (demande de Denis)** : chaque jeu a un maximum fixe pour une partie parfaite, selon sa difficulté : ★ = 200 pts, ★★ = 300 pts, ★★★ = 400 pts (objet `BAREME`). TP 1.6 : parcours niveau 1 ★ 200 · Lecture express ★★ 300 (plafonné, même pour un élève très rapide) · Mission réparation ★★ 300 · parcours niveau 2 ★★★ 400 · Le bon réglage ★★★ 400. Les points se gagnent au prorata de la réussite. Sur les cartes de jeu, **seulement les étoiles** (Denis ne veut pas afficher les points) ; le système est expliqué dans un petit « ? » à côté du titre « Classement des classes » (`Classement.boutonAide()`, accueil + page du TP). Un jeu court ne doit jamais rapporter plus qu'un jeu difficile. Vérifier les maxima avec une partie parfaite simulée avant de publier.
-- **Classement par classe, pas par élève** : à l'ouverture, l'élève choisit sa classe (1A à 1H, 2A à 2I). Seuls la classe et les points sont envoyés (aucune donnée personnelle). Score d'une classe sur un TP = total des points de toutes ses parties ; **classement général** = somme sur tous les TP de la liste `TP_JEUX` de `classement.js` (ajouter une ligne à chaque nouveau TP). Affichage commun `Classement.bloc()` (accueil + page du TP) : le **classement général s'affiche d'abord**, puis des onglets-pastilles défilants « 🌍 Général · TP 1.6 · TP 1.7… » permettent de passer d'un TP à l'autre (demande de Denis).
-- **« Mr Van Damme »** : choix supplémentaire réservé au professeur (id `MVD`), protégé par un code que Denis connaît. Seule son empreinte SHA-256 figure dans le code (dépôt public) ; le script Google vérifie aussi le code. Ne jamais écrire le code en clair dans le dépôt.
-- **QR code** : uniquement le bouton QR dans l'en-tête de chaque page de TP (Denis ne veut ni lien « Afficher le QR code » sous les jeux, ni explication ni adresse sous le QR). Dans un jeu, le QR ouvre directement ce jeu (`depassement-tpX-Y.html#reglage`) après le choix de la classe ; sinon il ouvre la page du TP. Bibliothèque `qrcode-generator` chargée depuis jsdelivr.
-- Technique : `classement.js` (commun) ; les points vont dans une feuille Google Sheets de Denis via le script `prof/classement-google.gs` (application Web Apps Script, requêtes GET `action=lire|ajouter`, TP au format `TP 1.6`, plafond 3000 pts par partie, 40 parties/min/classe). Si `CLASSEMENT_URL` est vide : **mode essai** (points stockés seulement sur l'appareil).
-- Modifier le script Google : Denis colle le nouveau code dans Apps Script puis **Déployer › Gérer les déploiements › ✏️ › Version : Nouvelle version** (garde la même adresse ; un « Nouveau déploiement » changerait l'adresse).
-- **Robustesse** (testé nov. 2026 : 40 lectures simultanées OK en ~1,4 s) : l'envoi des points réessaie seul en cas de coupure (3 essais : tout de suite, +2 s, +5 s), jamais en cas de refus du serveur ; ensuite seulement, bouton « Réessayer ». Quand il y aura une dizaine de TP, regrouper le classement général en une seule requête (action `tous` à ajouter au script Google).
-- **Cache** : les pages chargent `classement.js?v=N`. À chaque modification de `classement.js`, augmenter `N` dans **toutes** les pages qui l'incluent (sinon les iPad gardent l'ancienne version ~10 min).
-- Remise à zéro d'un classement : Denis supprime les lignes du TP dans l'onglet « Parties » de sa feuille.
+### Points : cohérents et jamais « farmables » (exigence de Denis pour TOUS les jeux)
+- Barème fixe selon la difficulté (`BAREME`) : ★ 200, ★★ 300, ★★★ 400 pour une partie parfaite. Rien ne peut dépasser ce maximum (bonus de rapidité compris : plafonné, et seulement si les réponses sont justes). Sur les cartes : **seulement les étoiles**, jamais les points.
+- **Bonne rejouabilité obligatoire** : valeurs, échelles, plans, énoncés et ordre tirés **au hasard à chaque partie et à chaque « Recommencer »**. Une réponse retenue par cœur ne doit pas resservir.
+- **Cliquer au hasard ne doit presque rien rapporter** : quand un choix pourrait se deviner (tampon conforme/erreur, etc.), exiger d'abord la mesure ou le calcul, et ne compter le choix que si cette valeur est juste. Un bonus « réussite » (ex. wagon arrivé) dépend aussi de la précision.
+- Ce qu'on peut apprendre par cœur (questions de compréhension, symboles) vaut au maximum environ **un tiers** des points ; les calculs et mesures tirés au hasard pèsent le plus.
+- Avant de montrer un jeu à Denis : simuler une partie parfaite (= maximum exact), une partie au hasard (≈ 0-15 %), une partie « apprise par cœur », et tirer des centaines de parties pour vérifier qu'elles sont toutes faisables et différentes.
+
+### Contenu et consignes
+- Consignes qui commencent par un **verbe d'action en gras** (« **Lis** la mesure », « **Règle** le pilier »), phrases complètes avec leurs **articles** (« La cuisine mesure… », pas « Cuisine mesure… »).
+- **Quiz (insistance de Denis)** :
+  - la bonne réponse ne doit **jamais être (toujours) la plus longue** ni se repérer à sa forme : longueurs proches, et parfois c'est la plus courte. Vérifier par script avant de montrer (aucune question où la bonne réponse est seule la plus longue) ;
+  - **de vrais pièges** qui obligent à réfléchir : erreurs que font vraiment les élèves, confusions proches (légende ↔ échelle, ×2 ↔ ÷2, cm ↔ m, multiplier ↔ diviser, conventions de tracé…). Jamais de réponses absurdes ou rigolotes (« pour décorer le plan ») qui s'éliminent toutes seules ;
+  - des questions **fabriquées avec des nombres au hasard** en plus d'une réserve de questions de compréhension.
+- **Ne pas trop aider** : pas de flèche ou d'indice qui donne la réponse (ex. l'inspecteur ne montre pas la cote à mesurer). Les élèves doivent penser eux-mêmes aux bonnes pratiques.
+- **Plans réalistes (remarques de Denis)** : pas de maison (des extincteurs y seraient bizarres) mais des bâtiments scolaires, une usine, le bâtiment technique de Funland… Chaque pièce a une porte. Les symboles muraux (prises, interrupteurs, extincteurs, gaz, trousse de secours) sont **réellement collés au mur**, l'interrupteur **à côté de la porte** ; les lampes sont au plafond, **au milieu de la pièce** (exception rare : une applique au mur). Rien n'est posé au hasard.
+- **Mesures sur un plan : entre les murs** (face intérieure à face intérieure), avec des murs bien visibles ; tolérance de 1 mm sur le plan (latte graduée au mm).
+- Corrections détaillées après chaque réponse (le calcul complet, ex. « 3,7 cm × 2 = 7,4 m »).
+- **Calculatrice** : les jeux avec de longs calculs (surfaces, conversions en série…) proposent un bouton « Calculatrice » (objet `Calc` : petite fenêtre déplaçable au doigt, virgule, priorité de × et ÷, bouton « Mettre dans ma réponse »). Pas de calculatrice quand le calcul est justement la compétence travaillée (ex. jeu 1 et montagnes russes du TP 1.2).
+- Ne jamais copier de texte, d'image ou de corrigé du manuel dans le site (dépôt public, droit d'auteur), sauf les dessins de Jude autorisés par Denis (voir DA).
+- Vérifier la lisibilité (aucun texte barré par une ligne, ex. « 0 cm » sur l'axe) et tester **au format iPad** (glisser au doigt, boutons larges ≥ 44 px).
+
+### Mode test
+- Tant que Denis teste, la page a `MODE_TEST = true` : un bandeau « Version de test » s'affiche et **aucun point n'est envoyé**. Passer `MODE_TEST = false` (et retirer le bandeau) seulement au moment de la publication validée par Denis.
+
+### Classement des classes
+- **Par classe, pas par élève** : l'élève choisit sa classe (1A à 1H, 2A à 2I). Seuls la classe et les points sont envoyés (aucune donnée personnelle). Points d'une partie envoyés **une seule fois, à la fin**.
+- Score d'une classe sur un TP = total des points de ses parties ; **classement général** = somme sur tous les TP de `TP_JEUX`. Le général s'affiche d'abord, puis des onglets-pastilles « Général · TP 1.2 · TP 1.6… ».
+- **« Mr Van Damme »** : choix réservé au professeur (id `MVD`), protégé par un code que Denis connaît. Seule son empreinte SHA-256 figure dans le dépôt (public) ; le script Google vérifie aussi le code. Ne jamais écrire le code en clair. Son stagiaire joue avec ce même compte (Denis n'a pas voulu d'un compte « Mr Reiff »). Changer le code demande de modifier aussi le script Google au même moment (idée reportée : lui faire lire un `profs.json` sur le site).
+- **QR code** : uniquement le bouton QR de l'en-tête (ni lien, ni explication, ni adresse sous le QR). Dans un jeu, il ouvre directement ce jeu (`#id`) après le choix de la classe.
+- Technique : `classement.js` (commun) ; points dans la feuille Google Sheets de Denis via `prof/classement-google.gs` (Apps Script, GET `action=lire|ajouter`, TP au format `TP 1.2`, plafond 3000 pts par partie, 40 parties/min/classe). Modifier le script : **Déployer › Gérer les déploiements › ✏️ › Nouvelle version** (garde l'adresse).
+- Robustesse : envoi réessayé seul en cas de coupure (3 essais), jamais en cas de refus. Quand il y aura une dizaine de TP, regrouper le classement général en une requête (action `tous`).
+- **Cache** : `classement.js?v=N` ; augmenter `N` dans **toutes** les pages à chaque modification.
+- Remise à zéro : Denis supprime les lignes du TP dans l'onglet « Parties » de sa feuille.
+- Points d'équilibre connus : « Lecture express » (TP 1.6) rapporte vite (300 pts en 1 min) ; à rééquilibrer si Denis le demande.
 
 ## Contexte pédagogique : manuel « Manora » (FMTT, 1re secondaire)
 
@@ -86,8 +110,12 @@ Denis trouvait que le site « faisait IA » : tout le site (accueil, mini-jeux, 
 
 ## Façon de travailler
 
-- Montrer à Denis un aperçu de chaque nouvelle page **avant** de la pousser sur `main`.
+- **Ne jamais publier (push) sans avoir montré l'aperçu local à Denis et obtenu son accord.** Aperçu : petit serveur PowerShell sur http://localhost:8080 (le panneau Navigateur peut ouvrir des copies figées des fichiers : les fermer et utiliser l'adresse localhost).
 - Messages de commit en français.
+- Si une décision importante est prise, **mettre à jour ce fichier** (Denis ne veut pas devoir se répéter).
+- Répondre à Denis en français simple (il n'est pas développeur), avec des réponses courtes et concrètes ; lui dire honnêtement ce qui n'a pas pu être vérifié.
+- Faire tester Denis avant de publier ; faire évoluer les jeux selon ses retours (il teste souvent en sélectionnant un élément de la page).
+- Le gérant informatique de l'école doit autoriser l'adresse du site dans le filtre : Denis s'en occupe lui-même.
 
 ## Notion (suivi du site, décidé le 29/11/2026)
 

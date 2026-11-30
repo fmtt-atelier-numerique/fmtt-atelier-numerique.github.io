@@ -23,6 +23,7 @@ function nomClasse(c) { return c === PROF.id ? PROF.nom : c; }
 /* Tous les TP qui ont des mini-jeux (pour le classement général et l'accueil).
    ► Ajouter une ligne à chaque nouveau TP. */
 const TP_JEUX = [
+  { tp: '1.2', nom: 'Respect des conventions', lien: 'depassement-tp1-2.html' },
   { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'depassement-tp1-6.html' }
 ];
 
