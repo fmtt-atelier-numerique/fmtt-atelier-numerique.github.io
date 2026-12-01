@@ -148,6 +148,12 @@
     .ecran .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
     .ecran .cl-aide-btn { color: #1f4450; }
 
+    /* ── Lien discret vers la boîte à idées (idees.html) ── */
+    .lien-idee { margin-top: 2.4rem; text-align: center; }
+    .lien-idee a { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun);
+      text-decoration: none; border-bottom: 2px solid var(--taupe); padding-bottom: 2px; }
+    .lien-idee a:hover, .lien-idee a:focus { border-color: var(--brun); }
+
     footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif;
       font-size: 13px; color: var(--encre-douce); }
 
@@ -189,10 +195,13 @@
     <div id="classements"></div>
   </section>
 
+  <p class="lien-idee"><a href="idees.html">Une idée ? Propose-la ›</a></p>
+
   <footer>Cours de FMTT - Mr. Van Damme</footer>
 </div>
 
 <script src="classement.js?v=11"></script>
+<script src="signalement.js?v=1"></script>
 <script>
   let maClasseAccueil = null;
   try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}

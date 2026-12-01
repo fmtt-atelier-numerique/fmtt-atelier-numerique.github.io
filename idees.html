@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FMTT - Boîte à idées</title>
+  <meta name="description" content="Propose une idée de jeu ou d’amélioration pour l’atelier numérique du cours de FMTT — Mr. Van Damme" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <meta property="og:title" content="FMTT - Boîte à idées" />
+  <meta property="og:description" content="Une idée de jeu ou pour améliorer le site ? Propose-la à Mr. Van Damme." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/idees.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --papier: #f8f4f2;
+      --encre: #000000;
+      --encre-douce: #6f625a;
+      --brun: #6b4f3b;
+      --taupe: #cfc1b9;
+      --taupe-clair: #f0eae6;
+      --vert: #4ea62e;
+    }
+    body {
+      background: var(--papier); color: var(--encre);
+      font-family: 'Open Sans', sans-serif; font-size: 16px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 640px; margin: 0 auto; padding: 1.6rem 1.4rem 3rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); text-decoration: none; }
+    h1 {
+      font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em;
+      font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 1.2rem 0 1.2rem; text-align: center;
+    }
+
+    /* Jude en médaillon + bande taupe (comme sur l'accueil) */
+    .consigne-jude { display: flex; align-items: center; margin-bottom: 1.6rem; }
+    .rond-jude {
+      width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%;
+      border: 7px solid var(--taupe); background: #fff url(jude-rond.png) center / cover no-repeat;
+      position: relative; z-index: 1;
+    }
+    .consigne-jude p {
+      flex: 1; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -30px;
+      padding: 12px 20px 12px 42px; font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.45;
+    }
+
+    .idees-boite { background: var(--taupe-clair); padding: 18px 20px 22px; border-radius: 0 22px 22px 22px; }
+    label.titre-champ { display: block; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+    label.titre-champ:first-child { margin-top: 0; }
+    .idees-types { display: flex; flex-wrap: wrap; gap: 6px; }
+    .idees-types button {
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500;
+      padding: 10px 16px; border-radius: 99px; border: 2px solid var(--taupe); cursor: pointer;
+      background: #fff; color: var(--encre); -webkit-tap-highlight-color: transparent;
+    }
+    .idees-types button.active { background: var(--brun); border-color: var(--brun); color: #fff; }
+    select, textarea {
+      font-family: 'Open Sans', sans-serif; font-size: 16px; color: var(--encre);
+      border: 2px solid var(--taupe); border-radius: 12px; background: #fff; padding: 10px 12px;
+    }
+    select { min-width: 140px; }
+    textarea { width: 100%; min-height: 130px; resize: vertical; display: block; }
+    textarea:focus, select:focus { outline: none; border-color: var(--brun); }
+    .idees-compte { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--encre-douce); margin-top: 4px; }
+    .idees-attention { font-size: 13px; color: var(--encre-douce); margin-top: 8px; }
+    .idees-attention b { color: var(--encre); }
+    .idees-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .idees-envoyer {
+      margin-top: 16px; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700;
+      padding: 13px 26px; border-radius: 99px; border: 0; cursor: pointer;
+      background: var(--vert); color: #fff; -webkit-tap-highlight-color: transparent;
+    }
+    .idees-envoyer:disabled { opacity: .45; cursor: default; }
+    .idees-message { margin-top: 12px; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; }
+    .idees-message.ok { color: var(--vert); }
+    .idees-message.erreur { color: #b3261e; }
+
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+
+  <h1>Une idée ?</h1>
+
+  <div class="consigne-jude">
+    <div class="rond-jude" role="img" aria-label="Jude"></div>
+    <p>Une idée de jeu, ou pour améliorer le site ? <b>Propose-la</b> : Mr. Van Damme lit toutes les idées sérieuses.</p>
+  </div>
+
+  <form class="idees-boite" id="idees-form" autocomplete="off">
+    <label class="titre-champ">C’est une idée de…</label>
+    <div class="idees-types" id="idees-types">
+      <button type="button" data-type="Jeu">Jeu</button>
+      <button type="button" data-type="Amélioration du site">Amélioration du site</button>
+      <button type="button" data-type="Autre">Autre</button>
+    </div>
+
+    <label class="titre-champ" for="idees-classe">Ta classe</label>
+    <select id="idees-classe">
+      <option value="">Choisis…</option>
+    </select>
+
+    <label class="titre-champ" for="idees-texte">Ton idée</label>
+    <textarea id="idees-texte" maxlength="300" placeholder="Explique ton idée en une ou deux phrases."></textarea>
+    <div class="idees-compte"><span id="idees-conseil"></span><span><span id="idees-nb">0</span> / 300</span></div>
+    <p class="idees-attention"><b>N’écris pas ton nom</b>, ni celui d’un camarade.</p>
+
+    <div class="idees-piege" aria-hidden="true"><input type="text" id="idees-site" tabindex="-1"></div>
+
+    <button type="submit" class="idees-envoyer" id="idees-envoyer" disabled>Envoyer mon idée</button>
+    <div class="idees-message" id="idees-message" role="status"></div>
+  </form>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</div>
+
+<script src="classement.js?v=11"></script>
+<script src="signalement.js?v=1"></script>
+<script>
+  /* ── Boîte à idées : l'idée part vers le script Google (même adresse que le classement),
+        qui la trie puis la range dans Notion. Seuls le type, la classe et le texte sont envoyés. ── */
+  (() => {
+    const form = document.getElementById('idees-form');
+    const texte = document.getElementById('idees-texte');
+    const classe = document.getElementById('idees-classe');
+    const bouton = document.getElementById('idees-envoyer');
+    const message = document.getElementById('idees-message');
+    const conseil = document.getElementById('idees-conseil');
+    const CLE_ATTENTE = 'fmtt-idee-envoyee';
+    const ATTENTE_MS = 60000;   // une idée par minute sur un même appareil
+    const MIN_CAR = 15, MIN_MOTS = 3;
+    let type = '';
+
+    let maClasse = null;
+    try { maClasse = localStorage.getItem('fmtt-classe'); } catch (e) {}
+    [...CLASSES[1], ...CLASSES[2]].forEach(c => classe.add(new Option(c, c)));
+    if (maClasse && classe.querySelector(`option[value="${maClasse}"]`)) classe.value = maClasse;
+
+    document.querySelectorAll('#idees-types button').forEach(b => b.addEventListener('click', () => {
+      type = b.dataset.type;
+      document.querySelectorAll('#idees-types button').forEach(x => x.classList.toggle('active', x === b));
+      verifier();
+    }));
+
+    const nbMots = t => (t.match(/[a-zA-ZÀ-ÿ]{2,}/g) || []).length;
+    function verifier() {
+      const t = texte.value.trim();
+      document.getElementById('idees-nb').textContent = texte.value.length;
+      const assez = t.length >= MIN_CAR && nbMots(t) >= MIN_MOTS;
+      conseil.textContent = t && !assez ? 'Explique un peu plus (au moins une petite phrase).' : '';
+      bouton.disabled = !(type && classe.value && assez);
+    }
+    texte.addEventListener('input', verifier);
+    classe.addEventListener('change', verifier);
+
+    function afficher(t, ok) { message.textContent = t; message.className = 'idees-message ' + (ok ? 'ok' : 'erreur'); }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (bouton.disabled) return;
+      let derniere = 0;
+      try { derniere = Number(localStorage.getItem(CLE_ATTENTE)) || 0; } catch (err) {}
+      if (Date.now() - derniere < ATTENTE_MS) { afficher('Attends une minute avant d’envoyer une autre idée.', false); return; }
+
+      bouton.disabled = true;
+      afficher('Envoi en cours…', true);
+      const ctrl = new AbortController();
+      const minuterie = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const rep = await fetch(CLASSEMENT_URL.trim(), {
+          method: 'POST', signal: ctrl.signal,
+          body: JSON.stringify({ action: 'idee', type, classe: classe.value, texte: texte.value.trim(), site: document.getElementById('idees-site').value })
+        });
+        const json = await rep.json();
+        if (!json.ok) throw new Error(json.erreur || 'refusé');
+        try { localStorage.setItem(CLE_ATTENTE, String(Date.now())); } catch (err) {}
+        texte.value = '';
+        afficher('Merci ! Ton idée est bien arrivée chez Mr. Van Damme.', true);
+      } catch (err) {
+        afficher(/trop/.test(err.message) ? 'Ta classe a déjà envoyé beaucoup d’idées. Réessaie plus tard.'
+                                          : 'Oups, l’idée n’est pas partie. Vérifie ta connexion et réessaie.', false);
+      } finally {
+        clearTimeout(minuterie);
+        verifier();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

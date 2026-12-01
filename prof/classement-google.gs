@@ -74,6 +74,173 @@ function ajouter(p) {
   return lire(tp);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   Boîte à idées des élèves (page idees.html, lien « Une idée ? » de l'accueil)
+   Chaque idée est notée dans l'onglet « Idées » de cette feuille
+   (copie de secours) puis envoyée dans la base Notion « Idées des élèves ».
+
+   ► La clé Notion n'est JAMAIS écrite ici : elle est rangée dans
+     ⚙️ Paramètres du projet › Propriétés du script › NOTION_TOKEN.
+   ═══════════════════════════════════════════════════════════════ */
+const NOTION_BASE = '42906c6a91f581fdbb4afbf43bd3a1c8';   // base « Idées des élèves »
+const TYPES_IDEE = ['Jeu', 'Amélioration du site', 'Autre'];
+const IDEE_MAX_CAR = 300;
+const IDEES_PAR_CLASSE = 5;     // par tranche de 10 minutes
+const IDEES_PAR_JOUR = 80;      // pour tout le site
+
+function doPost(e) {
+  let res;
+  try {
+    const p = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (p.action === 'idee') res = ajouterIdee(p);
+    else if (p.action === 'bug') res = ajouterBug(p);            // voir « Signalements de bugs » en bas
+    else if (p.action === 'lireBugs') res = lireBugs(p);
+    else if (p.action === 'marquerBugs') res = marquerBugs(p);
+    else res = { ok: false, erreur: 'action inconnue' };
+  } catch (err) {
+    res = { ok: false, erreur: String(err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(res))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function ajouterIdee(p) {
+  const type = String(p.type || '');
+  const classe = String(p.classe || '').toUpperCase();
+  const texte = String(p.texte || '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ').trim().slice(0, IDEE_MAX_CAR);
+  if (p.site) return { ok: true };                       // case piège remplie par un robot : on ignore
+  if (TYPES_IDEE.indexOf(type) < 0 || CLASSES.indexOf(classe) < 0 || texte.length < 5) {
+    return { ok: false, erreur: 'refusé' };
+  }
+  const cache = CacheService.getScriptCache();
+  const cleClasse = 'idees-' + classe;
+  const cleJour = 'idees-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
+  const nClasse = Number(cache.get(cleClasse) || 0);
+  const nJour = Number(cache.get(cleJour) || 0);
+  if (nClasse >= IDEES_PAR_CLASSE || nJour >= IDEES_PAR_JOUR) return { ok: false, erreur: 'trop d\'idées' };
+  cache.put(cleClasse, String(nClasse + 1), 600);
+  cache.put(cleJour, String(nJour + 1), 21600);
+
+  // Tri automatique. L'élève reçoit toujours « merci » : il ne sait pas si son idée a été écartée.
+  const propre = masquerCoordonnees(texte);
+  let raison = trierIdee(propre);
+  const cleDoublon = 'idee-' + empreinte(normaliser(propre)).slice(0, 32);
+  if (!raison && cache.get(cleDoublon)) raison = 'doublon (même texte déjà reçu aujourd\'hui)';
+  cache.put(cleDoublon, '1', 21600);
+  // Idée écartée : elle ne va PAS dans Notion (choix de Mr Van Damme). Seule trace : une ligne
+  // dans l'onglet « Idées » de cette feuille, avec la raison, au cas où il faudrait vérifier.
+  const envoyee = raison ? false : envoyerANotion(type, classe, propre, 'Nouvelle', '');
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('Idées');
+  if (!sh) {
+    sh = ss.insertSheet('Idées');
+    sh.appendRow(['Date', 'Classe', 'Type', 'Idée', 'Tri automatique', 'Dans Notion']);
+    sh.setFrozenRows(1);
+  }
+  // L'apostrophe devant le texte empêche une « formule » tapée par un élève de s'exécuter.
+  sh.appendRow([new Date(), classe, type, "'" + propre, raison ? 'écartée : ' + raison : 'gardée', raison ? '—' : (envoyee ? 'oui' : 'NON')]);
+  return { ok: true };
+}
+
+/* ── Tri automatique des idées ────────────────────────────────────
+   Renvoie la raison si l'idée est à écarter, sinon '' (idée gardée).
+   Les idées écartées ne vont pas dans Notion : elles restent seulement
+   dans l'onglet « Idées » de la feuille (colonne « Tri automatique »). */
+
+// Mots grossiers ou insultes : comparés MOT PAR MOT (« con » n'attrape pas « construire »).
+const MOTS_GROSSIERS = ['con', 'cons', 'conne', 'connes', 'pute', 'putes', 'putain', 'pd', 'pede', 'tg', 'ftg', 'fdp', 'ntm', 'nique', 'niquer', 'nik',
+  'salope', 'salaud', 'bite', 'bites', 'teub', 'zizi', 'couille', 'couilles', 'cul', 'chier', 'abruti', 'abrutis', 'debile', 'debiles', 'gogol', 'mongol',
+  'fuck', 'shit', 'bitch', 'porn', 'porno', 'sexe', 'caca', 'prout', 'nichon', 'nichons', 'zgeg', 'bouffon', 'bouffons'];
+// Débuts de mots grossiers (« connard », « connasse », « enculé », « merdique »…).
+const DEBUTS_GROSSIERS = ['connar', 'connas', 'conas', 'encul', 'niqu', 'batar', 'salop', 'merd', 'enfoir', 'petass', 'pouffi', 'branl', 'pedal', 'tapette'];
+// « nul / pourri » ne comptent que dans un texte très court : « le jeu des paires est nul, il faudrait… » reste une remarque utile.
+const MOTS_MOQUEURS = ['nul', 'nulle', 'pourri', 'pourrie', 'naze', 'lol', 'mdr', 'ptdr'];
+
+function normaliser(t) {
+  return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/@/g, 'a').replace(/\$/g, 's')
+    .replace(/([a-z])\1+/g, '$1');                     // « merdeeee » → « merde », « connard » → « conard »
+}
+
+function trierIdee(texte) {
+  const n = normaliser(texte);
+  const mots = n.match(/[a-z]+/g) || [];
+  const grossiers = MOTS_GROSSIERS.map(normaliser);
+  const debuts = DEBUTS_GROSSIERS.map(normaliser);
+  const moqueurs = MOTS_MOQUEURS.map(normaliser);
+  for (const m of mots) {
+    if (grossiers.indexOf(m) >= 0 || debuts.some(function (d) { return m.indexOf(d) === 0; })) return 'mot grossier (« ' + m + ' »)';
+  }
+  if (mots.length <= 5) {
+    const moq = mots.filter(function (m) { return moqueurs.indexOf(m) >= 0; });
+    if (moq.length) return 'moquerie, pas une idée (« ' + moq[0] + ' »)';
+  }
+  const lettres = n.replace(/[^a-z]/g, '');
+  const vraisMots = mots.filter(function (m) { return m.length >= 2; });
+  if (lettres.length < 12 || vraisMots.length < 3) return 'trop court pour être une idée';
+  if (new Set(lettres.split('')).size < 7) return 'charabia (trop peu de lettres différentes)';
+  const longs = mots.filter(function (m) { return m.length >= 4; });
+  const bizarres = longs.filter(function (m) { return !/[aeiouy]/.test(m) || /[^aeiouy]{5,}/.test(m); });
+  if (longs.length && bizarres.length / longs.length >= 0.4) return 'charabia (mots qui n\'existent pas)';
+  const compte = {};
+  let max = 0;
+  vraisMots.forEach(function (m) { compte[m] = (compte[m] || 0) + 1; max = Math.max(max, compte[m]); });
+  if (vraisMots.length >= 4 && max / vraisMots.length >= 0.5) return 'le même mot répété';
+  return '';
+}
+
+// Si un élève écrit une adresse e-mail, un numéro de téléphone ou un lien, on le cache avant de l'enregistrer.
+function masquerCoordonnees(t) {
+  return t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[e-mail masqué]')
+          .replace(/https?:\/\/\S+|www\.\S+/gi, '[lien masqué]')
+          .replace(/(\+|\b0)[\d .\/-]{7,}\d/g, '[numéro masqué]');
+}
+
+/* ► Pour tester le tri sans rien envoyer : choisis « testerTri » puis ▶ Exécuter. */
+function testerTri() {
+  ['Un jeu où on doit retrouver les outils de l\'atelier avec un chrono',
+   'Ajouter un mode sombre sur le site pour les yeux',
+   'le jeu des paires est nul, il faudrait plus de temps',
+   'c nul', 'sqdfgh jklmpo azerty', 'lol lol lol lol lol', 't con', 'Mr Van Damme est un connard', 'merdeeee ce site'
+  ].forEach(function (t) { console.log((trierIdee(t) || 'GARDÉE') + '  ←  ' + t); });
+}
+
+function envoyerANotion(type, classe, texte, statut, note) {
+  const cle = PropertiesService.getScriptProperties().getProperty('NOTION_TOKEN');
+  if (!cle) return false;
+  try {
+    const rep = UrlFetchApp.fetch('https://api.notion.com/v1/pages', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + cle, 'Notion-Version': '2022-06-28' },
+      muteHttpExceptions: true,
+      payload: JSON.stringify({
+        parent: { database_id: NOTION_BASE },
+        properties: {
+          'Idée': { title: [{ text: { content: texte } }] },
+          'Statut': { select: { name: statut || 'Nouvelle' } },
+          'Type': { select: { name: type } },
+          'Classe': { select: { name: classe } },
+          'Mes notes': { rich_text: note ? [{ text: { content: note } }] : [] }
+        }
+      })
+    });
+    if (rep.getResponseCode() !== 200) console.log('Notion a refusé : ' + rep.getContentText());
+    return rep.getResponseCode() === 200;
+  } catch (err) {
+    console.log('Notion injoignable : ' + err);
+    return false;
+  }
+}
+
+/* ► À lancer UNE fois à la main (bouton ▶ Exécuter) après avoir mis la clé :
+     Google demande l'autorisation, puis une idée « Test » apparaît dans Notion. */
+function testerNotion() {
+  const ok = envoyerANotion('Autre', '1A', 'Test de Mr Van Damme : tu peux supprimer cette ligne.');
+  console.log(ok ? 'Ça marche : regarde dans Notion.' : 'Notion a refusé : vérifie la clé et la connexion de la base (voir le journal).');
+}
+
 function lire(tp) {
   if (!tpValide(tp)) return { ok: false, erreur: 'TP inconnu' };
   const cache = CacheService.getScriptCache();
@@ -93,4 +260,128 @@ function lire(tp) {
   const res = { ok: true, tp: tp, classes: classes };
   cache.put('lire-' + tp, JSON.stringify(res), 20);
   return res;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Signalements de bugs (bouton « Signaler un bug » de toutes les pages)
+   Chaque signalement devient une ligne de l'onglet « Signalements » :
+   N° | Date | Classe | Page | Jeu | Écran | Appareil | Genre | Message | Navigateur | Bug (Notion)
+
+   Rien ne part vers Notion ici. C'est Claude qui lit cet onglet, regroupe les
+   messages qui parlent du même problème dans la base Notion « 🐞 Bugs répertoriés »,
+   puis écrit le nom du bug dans la dernière colonne.
+
+   ► Seul Claude peut LIRE les signalements, avec une clé secrète rangée dans
+     ⚙️ Paramètres du projet › Propriétés du script › CLE_LECTURE
+     (créée par la fonction creerCleBugs ci-dessous). Jamais écrite ici.
+   ═══════════════════════════════════════════════════════════════ */
+const GENRES_BUG = ['Un bouton ne marche pas', 'L\'affichage est bizarre', 'Mes points ne comptent pas', 'Autre'];
+const APPAREILS_BUG = ['iPad', 'Téléphone', 'Ordinateur', 'Autre'];
+const BUG_MAX_CAR = 400;
+const BUGS_PAR_CLASSE = 5;      // par tranche de 10 minutes
+const BUGS_PAR_JOUR = 60;       // pour tout le site
+const COLONNES_BUG = ['N°', 'Date', 'Classe', 'Page', 'Jeu', 'Écran', 'Appareil', 'Genre', 'Message', 'Navigateur', 'Bug (Notion)'];
+
+function feuilleBugs() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('Signalements');
+  if (!sh) {
+    sh = ss.insertSheet('Signalements');
+    sh.appendRow(COLONNES_BUG);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, COLONNES_BUG.length).setFontWeight('bold');
+  }
+  return sh;
+}
+
+/* Texte propre, longueur limitée, apostrophe devant pour qu'une « formule »
+   tapée par un élève ne s'exécute jamais dans la feuille. */
+function texteBug(v, max) {
+  const t = String(v || '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ').trim().slice(0, max);
+  return t ? "'" + t : '';
+}
+
+function ajouterBug(p) {
+  if (p.site) return { ok: true };                       // case piège remplie par un robot : on ignore
+  const classe = String(p.classe || '').toUpperCase();
+  const genre = String(p.genre || '');
+  const appareil = APPAREILS_BUG.indexOf(String(p.appareil)) >= 0 ? String(p.appareil) : 'Autre';
+  const message = String(p.message || '').trim();
+  if (GENRES_BUG.indexOf(genre) < 0 || (classe && classe !== PROF && CLASSES.indexOf(classe) < 0) || message.length < 5) {
+    return { ok: false, erreur: 'refusé' };
+  }
+  const cache = CacheService.getScriptCache();
+  const cleClasse = 'bugs-' + (classe || 'sans-classe');
+  const cleJour = 'bugs-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
+  const nClasse = Number(cache.get(cleClasse) || 0);
+  const nJour = Number(cache.get(cleJour) || 0);
+  if (nClasse >= BUGS_PAR_CLASSE || nJour >= BUGS_PAR_JOUR) return { ok: false, erreur: 'trop de signalements' };
+  cache.put(cleClasse, String(nClasse + 1), 600);
+  cache.put(cleJour, String(nJour + 1), 21600);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = feuilleBugs();
+    const numero = sh.getLastRow();                      // ligne 1 = titres → 1er signalement = n° 1
+    sh.appendRow([
+      numero, new Date(), classe,
+      texteBug(p.page, 60), texteBug(p.jeu, 30), texteBug(p.ecran, 80),
+      appareil, genre, texteBug(message, BUG_MAX_CAR), texteBug(p.navigateur, 60), ''
+    ]);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+function cleBugsValide(p) {
+  const cle = PropertiesService.getScriptProperties().getProperty('CLE_LECTURE');
+  return !!cle && String(p.cle || '') === cle;
+}
+
+/* Réservé à Claude → les signalements pas encore triés (ou tous, avec tous: true) */
+function lireBugs(p) {
+  if (!cleBugsValide(p)) return { ok: false, erreur: 'refusé' };
+  const lignes = feuilleBugs().getDataRange().getDisplayValues();
+  const res = [];
+  for (let i = 1; i < lignes.length; i++) {
+    if (!p.tous && lignes[i][10]) continue;
+    const o = {};
+    COLONNES_BUG.forEach(function (c, j) { o[c] = lignes[i][j]; });
+    res.push(o);
+  }
+  return { ok: true, signalements: res };
+}
+
+/* Réservé à Claude. p.groupes = { "nom du bug dans Notion": [n°, n°, …], … } */
+function marquerBugs(p) {
+  if (!cleBugsValide(p)) return { ok: false, erreur: 'refusé' };
+  const sh = feuilleBugs();
+  const lignes = sh.getDataRange().getValues();
+  let n = 0;
+  Object.keys(p.groupes || {}).forEach(function (nom) {
+    const numeros = (p.groupes[nom] || []).map(Number);
+    for (let i = 1; i < lignes.length; i++) {
+      if (numeros.indexOf(Number(lignes[i][0])) >= 0) {
+        sh.getRange(i + 1, 11).setValue(texteBug(nom, 120));
+        n++;
+      }
+    }
+  });
+  return { ok: true, marques: n };
+}
+
+/* ► À lancer UNE fois à la main (choisir creerCleBugs puis ▶ Exécuter) :
+     crée l'onglet « Signalements » et la clé secrète, affichée dans le journal d'exécution.
+     Copier cette clé et la donner à Claude (à personne d'autre). */
+function creerCleBugs() {
+  const props = PropertiesService.getScriptProperties();
+  let cle = props.getProperty('CLE_LECTURE');
+  if (!cle) {
+    cle = Utilities.getUuid() + Utilities.getUuid();
+    props.setProperty('CLE_LECTURE', cle);
+  }
+  feuilleBugs();
+  console.log('Clé de lecture pour Claude : ' + cle);
 }
