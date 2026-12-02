@@ -78,6 +78,47 @@
     .consigne-jude p b { font-weight: 700; }
     @media (max-width: 560px) { .rond-jude { width: 84px; height: 84px; } .consigne-jude p { font-size: 15px; } }
 
+    /* ── Deux parties bien séparées : Auto-évaluation puis Mini-jeux ── */
+    .rubrique { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; color: var(--brun);
+      display: flex; align-items: center; gap: 12px; margin: 0 0 1rem; }
+    .rubrique::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    .partie-jeux { margin-top: 2.6rem; }
+
+    /* ── Auto-évaluation (BookWidgets) : encadré gris du manuel + bouton qui déplie la liste ── */
+    .autoeval { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 18px 20px 20px; }
+    .autoeval .rubrique { margin-bottom: .5rem; }
+    .autoeval > p { font-size: 15px; margin-bottom: 12px; }
+    .autoeval > p b { font-weight: 700; }
+    .autoeval-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+      font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 600; color: var(--encre);
+      background: #fff; border: 2px solid var(--taupe); border-left: 8px solid var(--vert);
+      border-radius: 0 16px 16px 16px; cursor: pointer;
+      padding: 14px 20px; text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .autoeval-btn .fleche { font-size: 26px; color: var(--vert); transition: transform .2s; }
+    .autoeval-btn[aria-expanded="true"] .fleche { transform: rotate(90deg); }
+    .autoeval-btn:hover, .autoeval-btn:focus { border-color: #c6b3a9; border-left-color: var(--vert); }
+    .autoeval-liste { margin-top: 12px; }
+    .autoeval-liste[hidden] { display: none; }
+    .autoeval-liste p { font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--encre-douce); margin: 0 0 6px 4px; }
+    .widget { display: grid; grid-template-columns: 96px 1fr auto; margin-top: 6px; text-decoration: none; color: var(--encre);
+      font-family: 'Montserrat', sans-serif; font-size: 16px; background: #fff; border: 2px solid var(--taupe); }
+    .widget > * { padding: 12px 18px; display: flex; align-items: center; }
+    .widget .num { font-weight: 600; border-right: 2px solid var(--taupe); }
+    .widget .nom { flex-direction: column; align-items: flex-start; justify-content: center; }
+    .widget .nom b { font-weight: 600; }
+    .widget .nom span { font-size: 13px; color: var(--encre-douce); margin-top: 2px; }
+    .widget .go { font-size: 14px; font-weight: 600; color: var(--vert); white-space: nowrap; }
+    .widget:hover, .widget:focus { background: var(--papier); }
+    @media (max-width: 560px) {
+      .autoeval { padding: 16px 14px 16px; }
+      .autoeval-btn { font-size: 16px; padding: 14px 16px; }
+      .widget { grid-template-columns: 80px 1fr; }
+      .widget .go { grid-column: 1 / -1; padding-top: 0; justify-content: flex-end; }
+    }
+
     /* ── Choix de l'année ── */
     .annees { display: flex; gap: 6px; justify-content: center; margin-bottom: 1.6rem; }
     .annees button {
@@ -171,6 +212,24 @@
 
   <h1>L’atelier numérique</h1>
 
+  <!-- Partie 1 — Auto-évaluations BookWidgets : seulement les TP qui en ont une. Pour en ajouter : copier une ligne a.widget. -->
+  <section class="autoeval">
+    <h2 class="rubrique">Auto-évaluation</h2>
+    <p>Ton prof t’a demandé de t’auto-évaluer ? <b>Ouvre</b> la liste et <b>choisis</b> ton TP.</p>
+    <button class="autoeval-btn" type="button" aria-expanded="false" aria-controls="autoeval-liste">
+      <span>Choisir mon auto-évaluation</span>
+      <span class="fleche" aria-hidden="true">›</span>
+    </button>
+    <div class="autoeval-liste" id="autoeval-liste" hidden>
+      <p><b>Vérifie</b> le nom du TP avant de cliquer : ça s’ouvre sur BookWidgets.</p>
+      <a class="widget" href="https://www.bookwidgets.com/play/fX_XjCGU-iQAE6e8KGQAAA/SJPC2SS/tpb-1-1-dessi?teacher_id=6231624367734784" target="_blank" rel="noopener"><span class="num">TPB 1.1</span><span class="nom"><b>Dessin à l’équerre</b><span>Auto-évaluation BookWidgets</span></span><span class="go">Ouvrir ›</span></a>
+      <a class="widget" href="https://www.bookwidgets.com/play/7eFiYPeO-iQAFBet56QAAA/QJNXGQW/tp1-6-utilisa?teacher_id=6231624367734784" target="_blank" rel="noopener"><span class="num">TP 1.6</span><span class="nom"><b>Utilisation du pied à coulisse</b><span>Auto-évaluation BookWidgets</span></span><span class="go">Ouvrir ›</span></a>
+    </div>
+  </section>
+
+  <!-- Partie 2 — Mini-jeux -->
+  <h2 class="rubrique partie-jeux">Mini-jeux</h2>
+
   <div class="consigne-jude">
     <div class="rond-jude" role="img" aria-label="Jude, avec sa tablette"></div>
     <p>Tu as fini ton TP ? <b>Choisis</b>-le ci-dessous : des mini-jeux t’attendent. Chaque point que tu gagnes compte pour ta classe !</p>
@@ -207,6 +266,13 @@
   try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}
   const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true });
   document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
+
+  const btnAutoeval = document.querySelector('.autoeval-btn');
+  btnAutoeval.addEventListener('click', () => {
+    const ouvert = btnAutoeval.getAttribute('aria-expanded') === 'true';
+    btnAutoeval.setAttribute('aria-expanded', String(!ouvert));
+    document.getElementById('autoeval-liste').hidden = ouvert;
+  });
 
   document.querySelectorAll('.annees button').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.annees button').forEach(b => b.classList.toggle('active', b === btn));
