@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattraper le TP 1.2 : le plan à l'échelle - FMTT</title>
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="Fiche de rattrapage du TP 1.2 : lire et utiliser un plan à l'échelle, la légende et ses symboles. Avec un petit test." />
+  <meta property="og:title" content="Rattraper le TP 1.2 : le plan à l'échelle" />
+  <meta property="og:description" content="Fiche de rattrapage du TP 1.2 : lire et utiliser un plan à l'échelle, la légende et ses symboles. Avec un petit test." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/rattraper-tp1-2.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══ Fiche « Rattraper » — même modèle pour toutes les fiches (copier ce bloc <style> tel quel) ═══ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .barre-in .aller-test { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; background: var(--brun);
+      border-radius: var(--coin); padding: 10px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.8rem 1.4rem 3rem; }
+
+    /* En-tête de la fiche : bande taupe comme les titres de TP du manuel */
+    .bande-tp { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 12px 28px 12px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 1rem 0 .6rem; }
+    .chapeau { color: var(--encre-douce); font-size: 17px; }
+    .etat-revise { display: inline-block; margin-top: .8rem; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      background: #e6f2e0; color: #2f6b1a; border-radius: 99px; padding: 5px 12px; }
+    .etat-revise[hidden] { display: none; }
+
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--brun); color: #fff; font-size: 16px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; }
+    h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
+
+    /* L'essentiel : encadré gris du manuel */
+    .essentiel { background: var(--taupe-clair); border-radius: var(--coin); padding: 18px 22px; }
+    .essentiel ul { list-style: none; }
+    .essentiel li { position: relative; padding: 8px 0 8px 30px; border-bottom: 2px solid #fff; }
+    .essentiel li:last-child { border-bottom: 0; }
+    .essentiel li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 12px; height: 12px; border-radius: 0 5px 5px 5px; background: var(--brun); }
+    .formule { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; background: #fff; border: 2px solid var(--taupe);
+      border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+
+    /* Bulle de Jude (signée, sans dessin) */
+    .bulle { background: #fff; border: 2.5px solid #000; border-radius: 26px; padding: 14px 20px; font-family: 'Andika', sans-serif; font-size: 17px;
+      margin: 1.2rem 0; position: relative; }
+    .bulle .signe { display: block; text-align: right; font-weight: 700; margin-top: 4px; }
+
+    /* Vocabulaire */
+    .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .mot span { font-size: 15px; }
+
+    /* Encadré blanc pour les exemples et les outils interactifs */
+    .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .carte + .carte { margin-top: 12px; }
+    .consigne { margin-bottom: 10px; }
+    figure { margin: 0; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+    figcaption { font-size: 14px; color: var(--encre-douce); text-align: center; margin-top: 6px; }
+
+    /* ── Petit test ── */
+    .test { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px; }
+    .test-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); }
+    .points { display: flex; gap: 6px; }
+    .points span { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--taupe); }
+    .points span.ok { background: var(--vert); border-color: var(--vert); }
+    .points span.ko { background: var(--rouge); border-color: var(--rouge); }
+    .points span.ici { border-color: var(--brun); }
+    .question { background: #fff; border-radius: var(--coin); padding: 18px 18px 16px; }
+    .question .enonce { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .reponses { grid-template-columns: 1fr; } }
+    .reponses button { font: inherit; font-size: 16px; text-align: left; color: var(--encre); background: var(--papier); cursor: pointer;
+      border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 14px 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
+    .reponses button:hover:not(:disabled), .reponses button:focus-visible { border-color: var(--taupe); }
+    .reponses button:disabled { cursor: default; }
+    .reponses button.bonne { background: #e6f2e0; border-color: var(--vert); box-shadow: inset 6px 0 0 var(--vert); }
+    .reponses button.fausse { background: #f6e3e0; border-color: var(--rouge); box-shadow: inset 6px 0 0 var(--rouge); }
+    .explication { margin-top: 14px; padding: 12px 16px; border-radius: var(--coin); background: var(--papier); font-size: 16px; }
+    .explication b.ok { color: #2f6b1a; } .explication b.ko { color: var(--rouge); }
+    .bouton { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: var(--brun); border: 0; cursor: pointer;
+      border-radius: var(--coin); padding: 12px 22px; min-height: 48px; margin-top: 14px; }
+    .bouton.clair { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .resultat { text-align: center; padding: 10px 6px 4px; }
+    .resultat .score { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 44px; color: var(--brun); line-height: 1.1; }
+    .resultat p { margin-top: 6px; }
+    .resultat .bouton { margin: 14px 6px 0; }
+
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+
+    /* ── Propre à cette fiche : le convertisseur d'échelle ── */
+    .conv { display: grid; gap: 12px; }
+    .conv-echelles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .conv-echelles button { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; padding: 10px 18px; min-height: 46px; cursor: pointer;
+      border-radius: 99px; border: 2px solid var(--taupe); background: #fff; color: var(--encre); }
+    .conv-echelles button[aria-pressed="true"] { background: var(--brun); border-color: var(--brun); color: #fff; }
+    .conv-ligne { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+    .conv label { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--encre-douce); display: block; margin-bottom: 4px; }
+    .conv input { width: 100%; font: 600 20px 'Montserrat', sans-serif; padding: 10px 12px; border: 2px solid var(--taupe); border-radius: 12px; background: var(--papier); }
+    .conv input:focus { outline: none; border-color: var(--brun); background: #fff; }
+    .conv .egal { font: 700 24px 'Montserrat', sans-serif; padding-bottom: 10px; color: var(--brun); }
+    .conv-phrase { background: var(--papier); border-radius: 12px; padding: 10px 14px; font-size: 16px; }
+    @media (max-width: 560px) { .conv-ligne { grid-template-columns: 1fr; } .conv .egal { display: none; } }
+  </style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html#atelier" id="retour">‹ Retour à l’atelier</a>
+    <a class="aller-test" href="#test-titre">Teste-toi ›</a>
+  </div>
+</header>
+
+<main class="page">
+  <span class="bande-tp">Rattraper · Chantier I · TP 1.2</span>
+  <h1>Le plan à l’échelle</h1>
+  <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b> l’essentiel, <b>essaie</b> le convertisseur, puis <b>teste-toi</b>.</p>
+  <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+
+  <h2><span class="n">1</span>L’essentiel</h2>
+  <div class="essentiel">
+    <ul>
+      <li>Un <b>plan</b> est un dessin vu <b>du dessus</b> : une pièce, une maison, un atelier…</li>
+      <li>Une pièce est trop grande pour être dessinée en vrai. On la dessine donc <b>en plus petit</b>, mais en gardant les <b>mêmes proportions</b> : c’est un plan <b>à l’échelle</b>.</li>
+      <li>L’<b>échelle</b> s’écrit comme une fraction. <span class="formule">1/50</span> veut dire : <b>1 cm sur le plan = 50 cm en réalité</b>.</li>
+      <li>Pour passer de la réalité au plan, on <b>divise</b> par 50 (au 1/50). Pour passer du plan à la réalité, on <b>multiplie</b> par 50.</li>
+      <li>Plus le nombre sous la barre est <b>grand</b>, plus le dessin est <b>petit</b> : une même pièce est plus petite au 1/200 qu’au 1/50.</li>
+      <li>La <b>légende</b> explique chaque symbole du plan. Certains symboles sont <b>conventionnels</b> : tout le monde les utilise, donc tout le monde comprend le plan de la même façon.</li>
+    </ul>
+  </div>
+
+  <div class="bulle">
+    Mon astuce : <b>avant de mesurer, convertis tout en centimètres</b>. 4 m, c’est 400 cm. Au 1/50, 400 ÷ 50 = 8 cm sur le plan. Facile !
+    <span class="signe">— Jude</span>
+  </div>
+
+  <h2><span class="n">2</span>Les mots du TP</h2>
+  <div class="mots">
+    <div class="mot"><b>Plan</b><span>Dessin d’un lieu vu du dessus, qui montre la place de chaque chose.</span></div>
+    <div class="mot"><b>Échelle</b><span>Rapport entre une longueur sur le plan et la même longueur en réalité.</span></div>
+    <div class="mot"><b>Légende</b><span>Liste qui explique ce que veut dire chaque symbole ou chaque couleur du plan.</span></div>
+    <div class="mot"><b>Symbole</b><span>Petit dessin simple qui représente un objet : une lampe, une prise, un extincteur…</span></div>
+    <div class="mot"><b>Convention</b><span>Règle sur laquelle tout le monde s’est mis d’accord, pour se comprendre.</span></div>
+    <div class="mot"><b>Cote</b><span>Mesure écrite sur un plan, entre deux petites flèches, en réalité (pas en taille du dessin).</span></div>
+  </div>
+
+  <h2><span class="n">3</span>Un exemple</h2>
+  <div class="carte">
+    <p class="consigne"><b>Observe</b> ce petit local de 4 m sur 3 m, dessiné au <b>1/50</b>. Sur le plan, il mesure donc 8 cm sur 6 cm.</p>
+    <figure>
+      <!-- Plan d'exemple dessiné pour le site (pas une image du manuel) : 1 cm du plan = 50 unités SVG -->
+      <svg viewBox="0 0 620 420" role="img" aria-label="Plan d’un local de 4 m sur 3 m au 1/50, avec une porte, une fenêtre, un point lumineux et les cotes">
+        <defs>
+          <marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#000"/></marker>
+        </defs>
+        <!-- murs (8 cm x 6 cm = 400 x 300) -->
+        <rect x="110" y="40" width="400" height="300" fill="#fff" stroke="#000" stroke-width="10"/>
+        <!-- fenêtre en haut -->
+        <rect x="250" y="33" width="120" height="14" fill="#fff" stroke="#000" stroke-width="2"/>
+        <line x1="250" y1="40" x2="370" y2="40" stroke="#000" stroke-width="1.5"/>
+        <!-- porte en bas à gauche : ouverture + arc -->
+        <line x1="150" y1="340" x2="230" y2="340" stroke="#fff" stroke-width="12"/>
+        <line x1="150" y1="340" x2="150" y2="262" stroke="#000" stroke-width="3"/>
+        <path d="M150 262 A78 78 0 0 1 228 340" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- point lumineux (symbole conventionnel : cercle barré d'une croix) -->
+        <circle cx="310" cy="190" r="14" fill="#fff" stroke="#000" stroke-width="2.5"/>
+        <line x1="300" y1="180" x2="320" y2="200" stroke="#000" stroke-width="2.5"/><line x1="320" y1="180" x2="300" y2="200" stroke="#000" stroke-width="2.5"/>
+        <!-- établi -->
+        <rect x="380" y="230" width="110" height="90" fill="#f0eae6" stroke="#000" stroke-width="2"/>
+        <text x="435" y="281" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="15">Établi</text>
+        <!-- cotes -->
+        <line x1="110" y1="380" x2="510" y2="380" stroke="#000" stroke-width="1.5" marker-start="url(#fl)" marker-end="url(#fl)"/>
+        <line x1="110" y1="348" x2="110" y2="392" stroke="#000" stroke-width="1"/><line x1="510" y1="348" x2="510" y2="392" stroke="#000" stroke-width="1"/>
+        <text x="310" y="372" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18">4 m</text>
+        <line x1="70" y1="40" x2="70" y2="340" stroke="#000" stroke-width="1.5" marker-start="url(#fl)" marker-end="url(#fl)"/>
+        <line x1="58" y1="40" x2="102" y2="40" stroke="#000" stroke-width="1"/><line x1="58" y1="340" x2="102" y2="340" stroke="#000" stroke-width="1"/>
+        <text x="58" y="196" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" transform="rotate(-90 58 196)">3 m</text>
+        <!-- échelle + légende -->
+        <text x="530" y="60" font-family="Montserrat, sans-serif" font-weight="700" font-size="16">Échelle</text>
+        <text x="530" y="82" font-family="Montserrat, sans-serif" font-size="16">1/50</text>
+        <circle cx="541" cy="128" r="9" fill="#fff" stroke="#000" stroke-width="2"/>
+        <line x1="535" y1="122" x2="547" y2="134" stroke="#000" stroke-width="2"/><line x1="547" y1="122" x2="535" y2="134" stroke="#000" stroke-width="2"/>
+        <text x="556" y="133" font-family="Open Sans, sans-serif" font-size="13">lampe</text>
+        <path d="M532 172 A16 16 0 0 1 548 156" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="532" y1="172" x2="532" y2="156" stroke="#000" stroke-width="2"/>
+        <text x="556" y="168" font-family="Open Sans, sans-serif" font-size="13">porte</text>
+        <rect x="530" y="190" width="20" height="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="556" y="198" font-family="Open Sans, sans-serif" font-size="13">fenêtre</text>
+      </svg>
+      <figcaption>Les cotes (4 m, 3 m) donnent les mesures <b>réelles</b>, même si le dessin est 50 fois plus petit.</figcaption>
+    </figure>
+  </div>
+
+  <h2><span class="n">4</span>Essaie le convertisseur</h2>
+  <div class="carte conv">
+    <p class="consigne"><b>Choisis</b> une échelle, puis <b>écris</b> une mesure d’un côté : l’autre se calcule toute seule.</p>
+    <div class="conv-echelles" role="group" aria-label="Échelle">
+      <button type="button" data-e="50" aria-pressed="true">1/50</button>
+      <button type="button" data-e="100" aria-pressed="false">1/100</button>
+      <button type="button" data-e="200" aria-pressed="false">1/200</button>
+    </div>
+    <div class="conv-ligne">
+      <div><label for="conv-reel">En réalité (en m)</label><input id="conv-reel" type="text" inputmode="decimal" value="4" autocomplete="off"></div>
+      <div class="egal">⇄</div>
+      <div><label for="conv-plan">Sur le plan (en cm)</label><input id="conv-plan" type="text" inputmode="decimal" value="8" autocomplete="off"></div>
+    </div>
+    <p class="conv-phrase" id="conv-phrase" aria-live="polite"></p>
+  </div>
+
+  <h2 id="test-titre"><span class="n">5</span>Teste-toi</h2>
+  <p class="consigne">5 questions, tirées au hasard. Pas de points pour la classe : c’est juste pour toi. Tu peux recommencer autant que tu veux.</p>
+  <section class="test" id="test" aria-live="polite"></section>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</main>
+
+<script>
+  /* ═══ Identité de la fiche ═══ */
+  const FICHE = { tp: '1.2' };
+
+  /* Banque de questions : chaque entrée est une fonction qui fabrique une question (les nombres changent à chaque partie).
+     { q: énoncé, bonne: bonne réponse, faux: [3 mauvaises], expl: explication montrée après la réponse } */
+  const nb = x => (Math.round(x * 100) / 100).toLocaleString('fr-BE');
+  const hasard = t => t[Math.floor(Math.random() * t.length)];
+  const BANQUE = [
+    () => {
+      const e = hasard([50, 100, 200]);
+      return { q: `Au 1/${e}, 1 cm sur le plan représente…`, bonne: `${nb(e)} cm en réalité`,
+        faux: [`${nb(e)} m en réalité`, `${nb(e / 10)} cm en réalité`, `1 cm en réalité`],
+        expl: `1/${e} : 1 cm sur le plan = ${e} cm en vrai${e >= 100 ? `, soit ${nb(e / 100)} m` : ''}.` };
+    },
+    () => {
+      const m = hasard([2, 3, 4, 5, 6]), e = 50, cm = m * 100 / e;
+      return { q: `Un mur mesure ${m} m. Au 1/50, combien mesure-t-il sur le plan ?`, bonne: `${nb(cm)} cm`,
+        faux: [`${nb(m * 50)} cm`, `${nb(cm * 10)} cm`, `${nb(m)} cm`].filter(f => f !== `${nb(cm)} cm`),
+        expl: `${m} m = ${m * 100} cm. Réalité → plan : on divise. ${m * 100} ÷ 50 = ${nb(cm)} cm.` };
+    },
+    () => {
+      const cm = hasard([3, 4, 5, 7]), e = 100, m = cm * e / 100;
+      return { q: `Sur un plan au 1/100, une table mesure ${cm} cm. Quelle est sa longueur réelle ?`, bonne: `${nb(m)} m`,
+        faux: [`${nb(cm * 10)} m`, `${nb(cm)} cm`, `${nb(m / 10)} m`],
+        expl: `Plan → réalité : on multiplie. ${cm} × 100 = ${cm * 100} cm, soit ${nb(m)} m.` };
+    },
+    () => ({ q: 'La même classe est dessinée au 1/50 et au 1/200. Quel dessin est le plus grand ?', bonne: 'Celui au 1/50',
+      faux: ['Celui au 1/200', 'Ils ont la même taille', 'On ne peut pas savoir'],
+      expl: 'Plus le nombre sous la barre est petit, moins on a réduit : le dessin au 1/50 est 4 fois plus grand que celui au 1/200.' }),
+    () => ({ q: 'À quoi sert la légende d’un plan ?', bonne: 'À expliquer ce que veut dire chaque symbole',
+      faux: ['À donner le nom de la personne qui a dessiné', 'À écrire l’échelle en grand', 'À décorer le plan'],
+      expl: 'Sans légende, on ne sait pas ce que représente chaque symbole ou chaque couleur.' }),
+    () => ({ q: 'Pourquoi utilise-t-on des symboles conventionnels ?', bonne: 'Pour que tout le monde comprenne le plan de la même façon',
+      faux: ['Parce qu’ils sont plus jolis', 'Pour gagner de la place sur la feuille', 'Parce que c’est plus rapide à colorier'],
+      expl: 'Une convention, c’est une règle commune : un électricien, un architecte ou un élève lisent le même symbole de la même façon.' }),
+    () => ({ q: 'Sur un plan, ce symbole ⊗ représente souvent…', bonne: 'Un point lumineux (une lampe)',
+      faux: ['Une prise de courant', 'Une sortie de secours', 'Une poubelle'],
+      expl: 'Le cercle barré d’une croix est le symbole conventionnel d’un point lumineux.' }),
+    () => ({ q: 'Que montrent les cotes écrites sur un plan ?', bonne: 'Les mesures réelles de l’objet',
+      faux: ['Les mesures du dessin sur la feuille', 'Le prix des objets', 'Le numéro des pièces'],
+      expl: 'Une cote donne toujours la mesure en vrai, même si le dessin est réduit.' }),
+  ];
+
+  /* ═══ Moteur du petit test — commun à toutes les fiches ═══ */
+  const NB_QUESTIONS = 5, SEUIL_REVISE = 4, CLE = 'fmtt-rattraper';
+  const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+  const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zone = document.getElementById('test');
+  let serie = [], rang = 0, resultats = [];
+
+  function lireRevises() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  function afficherEtat() { document.getElementById('etat-revise').hidden = !lireRevises()[FICHE.tp]; }
+
+  function nouvellePartie() {
+    serie = melanger(BANQUE.slice()).slice(0, NB_QUESTIONS).map(f => f());
+    rang = 0; resultats = [];
+    montrerQuestion();
+  }
+  function enteteTest() {
+    const pts = serie.map((_, i) => `<span class="${resultats[i] === true ? 'ok' : resultats[i] === false ? 'ko' : i === rang ? 'ici' : ''}"></span>`).join('');
+    return `<div class="test-haut"><span>Question ${Math.min(rang + 1, serie.length)} sur ${serie.length}</span><span class="points" aria-hidden="true">${pts}</span></div>`;
+  }
+  function montrerQuestion() {
+    const Q = serie[rang];
+    const choix = melanger([Q.bonne, ...Q.faux.slice(0, 3)]);
+    zone.innerHTML = enteteTest() + `<div class="question"><p class="enonce">${echapper(Q.q)}</p><div class="reponses">` +
+      choix.map(c => `<button type="button">${echapper(c)}</button>`).join('') + `</div><div id="suite"></div></div>`;
+    zone.querySelectorAll('.reponses button').forEach(b => b.addEventListener('click', () => repondre(b, Q)));
+  }
+  function repondre(bouton, Q) {
+    const juste = bouton.textContent === Q.bonne;
+    resultats[rang] = juste;
+    zone.querySelectorAll('.reponses button').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === Q.bonne) b.classList.add('bonne');
+    });
+    if (!juste) bouton.classList.add('fausse');
+    zone.querySelector('.test-haut').outerHTML = enteteTest();
+    const dernier = rang === serie.length - 1;
+    document.getElementById('suite').innerHTML =
+      `<div class="explication">${juste ? '<b class="ok">Bravo !</b>' : '<b class="ko">Pas tout à fait.</b>'} ${echapper(Q.expl)}</div>` +
+      `<button type="button" class="bouton" id="suivant">${dernier ? 'Voir mon résultat ›' : 'Question suivante ›'}</button>`;
+    document.getElementById('suivant').addEventListener('click', () => { rang++; dernier ? montrerResultat() : montrerQuestion(); });
+  }
+  function montrerResultat() {
+    const score = resultats.filter(Boolean).length;
+    const reussi = score >= SEUIL_REVISE;
+    if (reussi) {
+      const r = lireRevises(); r[FICHE.tp] = new Date().toISOString().slice(0, 10);
+      try { localStorage.setItem(CLE, JSON.stringify(r)); } catch (e) {}
+      afficherEtat();
+    }
+    const message = score === serie.length ? 'Parfait ! Tu maîtrises ce TP.'
+      : reussi ? 'Très bien ! Ce TP est noté « Révisé » sur ta tablette.'
+      : score >= 2 ? '<b>Relis</b> l’essentiel, puis <b>réessaie</b> : il en faut 4 sur 5.'
+      : '<b>Relis</b> calmement la fiche depuis le début, puis <b>réessaie</b>.';
+    zone.innerHTML = `<div class="question resultat"><div class="score">${score} / ${serie.length}</div><p>${message}</p>` +
+      `<button type="button" class="bouton" id="rejouer">Recommencer avec d’autres questions</button>` +
+      (reussi ? '' : `<a class="bouton clair" href="#haut-fiche" style="display:inline-block;text-decoration:none">Relire l’essentiel</a>`) + `</div>`;
+    document.getElementById('rejouer').addEventListener('click', nouvellePartie);
+  }
+
+  /* ═══ Convertisseur d'échelle (propre à cette fiche) ═══ */
+  let echelle = 50;
+  const reel = document.getElementById('conv-reel'), plan = document.getElementById('conv-plan'), phrase = document.getElementById('conv-phrase');
+  const lireNombre = s => { const v = parseFloat(String(s).replace(',', '.').replace(/\s/g, '')); return isFinite(v) && v >= 0 ? v : null; };
+  function expliquer(m, cm) {
+    phrase.innerHTML = (m === null || cm === null) ? '<b>Écris</b> un nombre (par exemple 4 ou 2,5).'
+      : `${nb(m)} m = ${nb(m * 100)} cm. Au 1/${echelle} : ${nb(m * 100)} ÷ ${echelle} = <b>${nb(cm)} cm</b> sur le plan.`;
+  }
+  reel.addEventListener('input', () => { const m = lireNombre(reel.value); const cm = m === null ? null : m * 100 / echelle; if (cm !== null) plan.value = nb(cm); expliquer(m, cm); });
+  plan.addEventListener('input', () => { const cm = lireNombre(plan.value); const m = cm === null ? null : cm * echelle / 100; if (m !== null) reel.value = nb(m); expliquer(m, cm); });
+  document.querySelectorAll('.conv-echelles button').forEach(b => b.addEventListener('click', () => {
+    echelle = +b.dataset.e;
+    document.querySelectorAll('.conv-echelles button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    reel.dispatchEvent(new Event('input'));
+  }));
+
+
+  document.querySelector('main').id = 'haut-fiche';
+  afficherEtat();
+  reel.dispatchEvent(new Event('input'));
+  nouvellePartie();
+</script>
+<script src="classement.js?v=13"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=1"></script>
+</body>
+</html>

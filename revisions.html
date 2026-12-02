@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Révisions : Les mots de l'atelier</title>
+  <script src="fermeture.js?v=1"></script>
   <meta name="description" content="Révisions interchantiers : 2 mini-jeux sur le vocabulaire de l'atelier. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Révisions : Les mots de l'atelier" />
   <meta property="og:description" content="Révise le vocabulaire de l'atelier, chantier par chantier, et fais gagner des points à ta classe !" />
@@ -64,7 +65,7 @@
     button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 
     /* ── HEADER ── */
-    header { max-width: 760px; margin: 0 auto; padding: 1.25rem 1.25rem 0; display: flex; align-items: center; gap: 12px; }
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
     .back {
       display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
       background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
@@ -76,12 +77,12 @@
       width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
       font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
     }
-    .classbar { max-width: 760px; margin: 10px auto 0; padding: 0 1.25rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
     .classbar strong { color: var(--accent); }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
 
     /* ── PHASES (parcours) ── */
-    .phases { max-width: 760px; margin: 0.75rem auto 0; padding: 0 1.25rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .phase {
       font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
       border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -89,10 +90,10 @@
     .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
     .phase.done { color: var(--green); }
     .phase.done::before { content: '✓ '; }
-    .scorebar { max-width: 760px; margin: 8px auto 0; padding: 0 1.25rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
 
     /* ── MAIN ── */
-    main { max-width: 760px; margin: 0 auto; padding: 0.75rem 1.25rem 3rem; }
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 3rem; }
     .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
     .card + .card { margin-top: 12px; }
     .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
@@ -170,7 +171,7 @@
 
     /* ── VERNIER ── */
     .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
-    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .svg-wrap svg { width: 100%; max-width: 760px; margin: 0 auto; height: auto; display: block; }   /* pas plus grand que l’ancienne largeur : tient sur un iPad en paysage */
     .svg-wrap.drag svg { touch-action: none; cursor: grab; }
     .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
@@ -267,7 +268,7 @@
 
     /* En-tête = bande brune du manuel */
     header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
-      max-width: calc(760px - 2.5rem); }
+      max-width: calc(1320px - 2.8rem); }
     @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
     header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
     header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
@@ -427,8 +428,10 @@
     .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
     .class-btn.sel { background: var(--brun); color: #fff; }
     .tip { background: var(--taupe-clair); color: var(--ink); }
-  /* ═════════ JEUX DE RÉVISION ═════════ */
-    .bandeau-test { max-width: calc(760px - 2.5rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+/* ═════════ JEUX DE RÉVISION ═════════ */
+    .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
     @media (max-width: 800px) { .bandeau-test { margin-left: 1.25rem; margin-right: 1.25rem; } }
     .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .titre-jeu { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
@@ -495,16 +498,15 @@
       <div class="class-grid" id="grid1"></div>
       <div class="class-year">2e secondaire</div>
       <div class="class-grid" id="grid2"></div>
-      <div class="class-year">Professeur</div>
-      <button class="class-btn" id="profBtn" style="width:100%;" onclick="pickClass(PROF.id)">Mr Van Damme</button>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
       <div id="codebox" style="display:none;margin-top:8px;">
         <div class="answer-row" style="margin-top:0;">
-          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
         </div>
         <p class="hint" id="codemsg" style="margin-top:6px;"></p>
       </div>
-      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
-      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
     </div>
   </div>
 
@@ -560,7 +562,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=12"></script>
+<script src="classement.js?v=13"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '0.1';   // révisions : « TP 0.1 » dans la feuille Google, onglet « Révisions »

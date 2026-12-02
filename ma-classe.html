@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les carnets de l'atelier - FMTT</title>
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="Les statistiques des mini-jeux : tout l'atelier ou ta classe. Parties jouées, points, records, jeux préférés et activité semaine après semaine." />
+  <meta property="og:title" content="Les carnets de l'atelier" />
+  <meta property="og:description" content="Les statistiques des mini-jeux : tout l'atelier ou ta classe. Parties jouées, points, records, jeux préférés et activité semaine après semaine." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/ma-classe.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --coin: 0 22px 22px 22px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.8rem 1.4rem 3rem; }
+
+    .bande { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 12px 28px 12px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 1rem 0 .6rem; }
+    .chapeau { color: var(--encre-douce); font-size: 17px; }
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.4rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+
+    /* ── Choix : tout l'atelier ou une classe ── */
+    .choix { background: var(--taupe-clair); border-radius: var(--coin); padding: 16px 18px; margin-top: 1.4rem; }
+    .choix-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .choix-ligne + .choix-ligne { margin-top: 10px; }
+    .choix-annee { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: var(--brun); width: 34px; }
+    .choix button { font: 700 16px 'Montserrat', sans-serif; min-width: 52px; min-height: 46px; padding: 8px 12px; cursor: pointer;
+      border-radius: 99px; border: 2px solid var(--taupe); background: #fff; color: var(--encre); -webkit-tap-highlight-color: transparent; }
+    .choix button.tout { padding: 8px 20px; }
+    .choix button[aria-pressed="true"] { background: var(--brun); border-color: var(--brun); color: #fff; }
+    .choix-sep { height: 2px; background: #fff; border-radius: 2px; margin: 12px 0; }
+
+    /* ── Chiffres clés ── */
+    .tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 760px) { .tuiles { grid-template-columns: repeat(2, 1fr); } }
+    .tuile { background: #fff; border-radius: var(--coin); padding: 16px 18px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .tuile .lib { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--encre-douce); }
+    .tuile .val { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.15; margin: 4px 0 6px;
+      font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tuile .val small { font-size: 15px; font-weight: 600; color: var(--encre-douce); }
+    .tuile .comp { font-size: 13px; color: var(--encre-douce); line-height: 1.35; }
+    .tuile .comp b { color: var(--encre); }
+    @media (max-width: 480px) { .tuile { padding: 14px; } .tuile .val { font-size: 26px; white-space: nowrap; } .tuile .val small { font-size: 13px; } }
+
+    .rang { margin-top: 12px; background: #fff; border-radius: var(--coin); padding: 14px 18px; display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .rang .num { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 30px; color: var(--brun); min-width: 60px; text-align: center; }
+
+    .bulle { background: #fff; border: 2.5px solid #000; border-radius: 26px; padding: 14px 20px; font-family: 'Andika', sans-serif; font-size: 17px; margin: 1.2rem 0 0; }
+    .bulle { display: flow-root; }
+    /* Signature sur la même ligne que la fin du texte (à droite), pas sur une ligne à part */
+    .bulle .signe { float: right; margin-left: 1.2em; font-weight: 700; white-space: nowrap; }
+
+    /* ── Graphique des semaines ── */
+    .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .graph { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; align-items: end; height: 190px;
+      border-bottom: 1.5px solid var(--taupe); padding-top: 26px; }
+    .col { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; }
+    .col .b { width: min(70%, 38px); background: var(--brun); border-radius: 4px 4px 0 0; min-height: 0; }
+    .col.vide .b { background: transparent; }
+    .col.cette .b { background: var(--vert); }
+    .col:hover .b, .col.actif .b { filter: brightness(1.25); }
+    .col .etiq { position: absolute; left: 50%; transform: translateX(-50%); font: 700 13px 'Montserrat', sans-serif; color: var(--encre);
+      white-space: nowrap; pointer-events: none; }
+    .axe { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin-top: 6px; }
+    .axe span { text-align: center; font-size: 12px; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+    .info { position: absolute; top: 0; transform: translateX(-50%); background: var(--encre); color: #fff; font-size: 13px; line-height: 1.3;
+      padding: 6px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; z-index: 5; }
+    .info[hidden] { display: none; }
+    .legende { font-size: 13px; color: var(--encre-douce); margin-top: 10px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .legende i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+    /* ── Listes à barres (jeux, TP, années) ── */
+    .liste { display: grid; gap: 12px; }
+    .ligne-b .haut { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .ligne-b .nom { font-weight: 600; }
+    .ligne-b .nom small { display: block; font-size: 13px; color: var(--encre-douce); font-weight: 400; }
+    .ligne-b .chiffre { font-family: 'Montserrat', sans-serif; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+    .ligne-b .chiffre small { font-weight: 500; color: var(--encre-douce); font-size: 12px; }
+    .piste { height: 10px; border-radius: 99px; background: var(--taupe-clair); margin-top: 6px; overflow: hidden; }
+    .piste span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--brun); }
+    @media (max-width: 480px) { .ligne-b .haut { flex-direction: column; gap: 0; } .ligne-b .chiffre { text-align: left; } }
+
+    /* ── Tableau des classes (vue « Tout l'atelier ») ── */
+    .tableau { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .tableau th { font: 600 12px 'Montserrat', sans-serif; color: var(--encre-douce); text-align: right; padding: 0 8px 8px; }
+    .tableau th:first-child, .tableau td:first-child { text-align: left; }
+    .tableau td { text-align: right; padding: 10px 8px; border-top: 1.5px solid var(--taupe-clair); font-size: 15px; }
+    .tableau td:first-child { font: 700 16px 'Montserrat', sans-serif; }
+    .tableau tr.cl { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .tableau tr.cl:hover td { background: var(--papier); }
+    .tableau .muet { color: var(--encre-douce); }
+    .tableau .fleche { color: var(--brun); font-weight: 700; }
+    @media (max-width: 480px) { .tableau .large { display: none; } .tableau td, .tableau th { padding-left: 4px; padding-right: 4px; } }
+
+    /* ── Petites cartes (champions, jeux à essayer, plus difficile / plus facile) ── */
+    .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .mini { background: #fff; border-radius: var(--coin); padding: 14px 18px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06);
+      display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .mini .lib { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--encre-douce); }
+    .mini .gros { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--brun); }
+    .mini .titre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3; }
+    .mini .det { font-size: 14px; color: var(--encre-douce); }
+    a.mini { border-left: 5px solid var(--vert); }
+    a.mini:hover { background: #fbfaf9; }
+    a.mini .jouer { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: var(--vert); margin-top: 4px; }
+    .bravo { background: #e6f2e0; color: #2f6b1a; border-radius: var(--coin); padding: 14px 18px; font-weight: 600; }
+
+    .vide-msg { padding: 18px; text-align: center; color: var(--encre-douce); border: 2px dashed var(--taupe); border-radius: var(--coin); }
+    .note { font-size: 13px; color: var(--encre-douce); margin-top: 10px; }
+    .essai { font-size: 13px; color: #7a4a00; background: #fff4e0; border-radius: 10px; padding: 8px 12px; margin-top: 1rem; }
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+  </style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+  </div>
+</header>
+
+<main class="page">
+  <span class="bande">Statistiques</span>
+  <h1>Les carnets de l’atelier</h1>
+  <p class="chapeau"><b>Regarde</b> les chiffres de tout l’atelier, ou <b>choisis</b> ta classe pour ouvrir son carnet.</p>
+
+  <div class="choix" id="choix" aria-label="Choisir tout l’atelier ou une classe"></div>
+  <div id="essai"></div>
+
+  <div id="contenu"><p class="note" style="margin-top:1.4rem">Chargement des statistiques…</p></div>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</main>
+
+<script src="classement.js?v=13"></script>
+<script src="signalement.js?v=1"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   Les carnets de l'atelier — statistiques de tout l'atelier et de chaque classe
+   Les chiffres viennent du script Google (action « stats ») : seulement des
+   totaux par classe, aucune donnée d'élève. Rien n'est envoyé depuis cette page.
+   ► Ajouter ici CHAQUE NOUVEAU JEU (clé = « TP x.y|id du jeu ») avec son nom et
+     ses points maximum (BAREME du jeu). Sinon il n'apparaît pas dans « pas encore essayés »
+     ni dans « le plus difficile ».
+   ► Aperçu avec des chiffres inventés : ajouter ?demo à l'adresse.
+   ► Lien direct : ma-classe.html#tout (tout l'atelier) ou ma-classe.html#2B (une classe).
+   ═══════════════════════════════════════════════════════════════ */
+const NOMS_JEUX = {
+  'TP 1.2|plan':       { nom: 'Le plan de Jude', max: 200 },
+  'TP 1.2|inspecteur': { nom: "L'inspecteur de chantier", max: 300 },
+  'TP 1.2|montagnes':  { nom: 'Les montagnes russes de Funland', max: 400 },
+  'TP 1.6|parcours':   { nom: 'Le parcours', max: 400 },          // niveau 1 = 200 pts max, niveau 2 = 400
+  'TP 1.6|reglage':    { nom: 'Le bon réglage', max: 400 },
+  'TP 1.6|express':    { nom: 'Lecture express', max: 300 },
+  'TP 1.6|reparation': { nom: 'Mission réparation', max: 300 },
+  'TP 0.1|paires':     { nom: 'Le chrono des paires', max: 300 },
+  'TP 0.1|pluie':      { nom: 'La pluie de mots', max: 400 }
+};
+const nomJeu = cle => NOMS_JEUX[cle] ? NOMS_JEUX[cle].nom : cle.split('|')[1];
+const lienJeu = cle => { const [tp, id] = cle.split('|'); const t = TP_JEUX.find(x => 'TP ' + x.tp === tp); return t ? t.lien + '#' + id : null; };
+const NB_SEMAINES = 10;
+const DEMO = new URLSearchParams(location.search).has('demo');
+const TOUTES = [...CLASSES[1], ...CLASSES[2]];
+const TOUT = 'tout';
+
+const nb = n => Math.round(n).toLocaleString('fr-BE');
+const pluriel = (n, mot) => `${nb(n)} ${mot}${n > 1 ? 's' : ''}`;
+const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nomTP = tp => { const t = TP_JEUX.find(x => 'TP ' + x.tp === tp); return t ? (t.onglet || tp) : tp; };
+const nomTPlong = tp => { const t = TP_JEUX.find(x => 'TP ' + x.tp === tp); return t ? (t.onglet ? t.nom : tp + ' : ' + t.nom) : tp; };
+const ordinal = n => `${n}<sup>${n === 1 ? 're' : 'e'}</sup>`;
+
+function lundi(d) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+  return x;
+}
+const cleSemaine = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+/* ── Données ── */
+async function chargerStats() {
+  if (DEMO) return demo();
+  if (!Classement.enLigne()) return {};
+  const ctrl = new AbortController();
+  const minuterie = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const rep = await fetch(CLASSEMENT_URL.trim() + '?action=stats', { signal: ctrl.signal, cache: 'no-store' });
+    const json = await rep.json();
+    if (!json.ok || !json.classes) throw new Error(json.erreur || 'pas de statistiques');
+    return json.classes;
+  } finally { clearTimeout(minuterie); }
+}
+
+/* Chiffres inventés pour l'aperçu (?demo) — jamais utilisés en vrai */
+function demo() {
+  let graine = 7;
+  const hasard = () => (graine = (graine * 9301 + 49297) % 233280) / 233280;
+  const tousJeux = Object.keys(NOMS_JEUX);
+  const res = {};
+  TOUTES.forEach(c => {
+    if (hasard() < 0.15) return;                       // quelques classes n'ont pas encore joué
+    const jeux = tousJeux.filter(() => hasard() > 0.2); // et n'ont pas essayé tous les jeux
+    if (!jeux.length) jeux.push(tousJeux[0]);
+    const s = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} };
+    const n = 20 + Math.floor(hasard() * 160);
+    for (let i = 0; i < n; i++) {
+      const cle = jeux[Math.floor(Math.pow(hasard(), 1.6) * jeux.length)];
+      const tp = cle.split('|')[0];
+      const pts = Math.round(60 + hasard() * 340);
+      s.parties++; s.points += pts; s.record = Math.max(s.record, pts);
+      (s.tp[tp] = s.tp[tp] || { parties: 0, points: 0 }).parties++; s.tp[tp].points += pts;
+      (s.jeux[cle] = s.jeux[cle] || { parties: 0, points: 0 }).parties++; s.jeux[cle].points += pts;
+      const d = lundi(new Date()); d.setDate(d.getDate() - 7 * Math.floor(Math.pow(hasard(), 0.8) * 8));
+      const k = cleSemaine(d); s.semaines[k] = (s.semaines[k] || 0) + 1;
+    }
+    res[c] = s;
+  });
+  return res;
+}
+
+/* Additionne plusieurs classes (le compte prof n'est jamais compté) */
+function additionner(liste) {
+  const t = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} };
+  liste.forEach(s => {
+    t.parties += s.parties; t.points += s.points; t.record = Math.max(t.record, s.record || 0);
+    ['tp', 'jeux'].forEach(k => Object.entries(s[k] || {}).forEach(([cle, v]) => {
+      const x = t[k][cle] || (t[k][cle] = { parties: 0, points: 0 });
+      x.parties += v.parties; x.points += v.points;
+    }));
+    Object.entries(s.semaines || {}).forEach(([k, v]) => { t.semaines[k] = (t.semaines[k] || 0) + v; });
+  });
+  return t;
+}
+
+/* ── Choix ── */
+let stats = null;
+let vue = null;
+try { vue = localStorage.getItem('fmtt-classe'); } catch (e) {}
+const ancre = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+if (ancre === 'TOUT') vue = TOUT; else if (TOUTES.includes(ancre)) vue = ancre;
+if (vue !== TOUT && !TOUTES.includes(vue)) vue = TOUT;      // le compte prof n'a pas de carnet : on montre tout l'atelier
+
+function choisir(v, monter) {
+  vue = v;
+  history.replaceState(null, '', '#' + v);
+  dessinerChoix(); afficher();
+  if (monter) document.getElementById('choix').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function dessinerChoix() {
+  const el = document.getElementById('choix');
+  el.innerHTML = `<div class="choix-ligne"><button class="tout" data-c="${TOUT}" aria-pressed="${vue === TOUT}">Tout l’atelier</button></div>
+    <div class="choix-sep"></div>` +
+    [1, 2].map(a => `<div class="choix-ligne"><span class="choix-annee">${ordinal(a)}</span>` +
+    CLASSES[a].map(c => `<button data-c="${c}" aria-pressed="${c === vue}">${c}</button>`).join('') + '</div>').join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => choisir(b.dataset.c));
+}
+
+/* ── Morceaux communs aux deux vues ── */
+function blocSemaines(s, qui) {
+  const semaines = [];
+  const l0 = lundi(new Date());
+  for (let i = NB_SEMAINES - 1; i >= 0; i--) { const d = new Date(l0); d.setDate(d.getDate() - 7 * i); semaines.push(d); }
+  const valeurs = semaines.map(d => s.semaines[cleSemaine(d)] || 0);
+  const maxSem = Math.max(1, ...valeurs);
+  const iMax = valeurs.indexOf(Math.max(...valeurs));
+  const html = `
+    <h2>Parties semaine après semaine</h2>
+    <div class="carte">
+      <div class="graph" id="graph" role="img" aria-label="Nombre de parties de ${qui} pendant les ${NB_SEMAINES} dernières semaines : ${valeurs.join(', ')}">
+        ${valeurs.map((v, i) => `<div class="col ${v ? '' : 'vide'} ${i === NB_SEMAINES - 1 ? 'cette' : ''}" data-i="${i}">
+          ${(i === iMax && v) || (i === NB_SEMAINES - 1 && v) ? `<span class="etiq" style="bottom:calc(${v / maxSem * 100}% + 4px)">${nb(v)}</span>` : ''}
+          <span class="b" style="height:${v / maxSem * 100}%"></span></div>`).join('')}
+        <div class="info" id="info" hidden></div>
+      </div>
+      <div class="axe">${semaines.map(d => `<span>${d.getDate()}/${d.getMonth() + 1}</span>`).join('')}</div>
+      <div class="legende"><span><i style="background:var(--brun)"></i>Parties d’une semaine (date du lundi)</span>
+        <span><i style="background:var(--vert)"></i>Cette semaine</span></div>
+      <p class="note">Touche une colonne pour voir son nombre de parties.</p>
+    </div>`;
+  const brancher = () => {
+    const info = document.getElementById('info');
+    const graph = document.getElementById('graph');
+    graph.querySelectorAll('.col').forEach(col => {
+      const montrer = () => {
+        const i = +col.dataset.i, v = valeurs[i], d = semaines[i];
+        graph.querySelectorAll('.col').forEach(x => x.classList.toggle('actif', x === col));
+        info.innerHTML = `Semaine du ${d.getDate()}/${d.getMonth() + 1} : <b>${pluriel(v, 'partie')}</b>`;
+        info.hidden = false;
+        const g = graph.getBoundingClientRect(), r = col.getBoundingClientRect();
+        info.style.left = Math.min(Math.max(r.left - g.left + r.width / 2, 90), g.width - 90) + 'px';
+      };
+      col.addEventListener('click', montrer);
+      col.addEventListener('mouseenter', montrer);
+    });
+    graph.addEventListener('mouseleave', () => { info.hidden = true; graph.querySelectorAll('.col').forEach(x => x.classList.remove('actif')); });
+  };
+  return { html, brancher };
+}
+
+function blocJeux(s, titre) {
+  const jeux = Object.entries(s.jeux).sort((a, b) => b[1].parties - a[1].parties);
+  const max = jeux.length ? jeux[0][1].parties : 1;
+  return `<h2>${titre}</h2>
+    <div class="carte"><div class="liste">
+      ${jeux.map(([cle, j]) => { const [tp, id] = cle.split('|'); return `<div class="ligne-b">
+        <div class="haut"><span class="nom">${echapper(nomJeu(cle))}<small>${echapper(nomTPlong(tp))}</small></span>
+          <span class="chiffre">${nb(j.parties)} <small>partie${j.parties > 1 ? 's' : ''} · ${nb(j.points / j.parties)} pts en moyenne</small></span></div>
+        <div class="piste"><span style="width:${Math.max(3, j.parties / max * 100)}%"></span></div></div>`; }).join('')}
+    </div></div>`;
+}
+
+function blocTP(s) {
+  const tps = Object.entries(s.tp).sort((a, b) => b[1].points - a[1].points);
+  const max = tps.length ? tps[0][1].points : 1;
+  return `<h2>Les points par TP</h2>
+    <div class="carte"><div class="liste">
+      ${tps.map(([tp, t]) => `<div class="ligne-b">
+        <div class="haut"><span class="nom">${echapper(nomTP(tp))}<small>${echapper(nomTPlong(tp))}</small></span>
+          <span class="chiffre">${nb(t.points)} <small>pts · ${pluriel(t.parties, 'partie')}</small></span></div>
+        <div class="piste"><span style="width:${Math.max(3, t.points / max * 100)}%"></span></div></div>`).join('')}
+    </div></div>`;
+}
+
+/* Jeux pas encore essayés par une classe (seulement les jeux connus de NOMS_JEUX et d'un TP de TP_JEUX) */
+function blocAEssayer(c, s) {
+  const manquants = Object.keys(NOMS_JEUX).filter(cle => !(s.jeux[cle] && s.jeux[cle].parties) && lienJeu(cle));
+  return `<h2>Les jeux pas encore essayés</h2>` + (manquants.length
+    ? `<div class="cartes">${manquants.map(cle => `<a class="mini" href="${lienJeu(cle)}">
+        <span class="lib">${echapper(nomTPlong(cle.split('|')[0]))}</span>
+        <span class="titre">${echapper(nomJeu(cle))}</span>
+        <span class="jouer">Essayer ›</span></a>`).join('')}</div>
+      <p class="note">Personne de la ${c} n’a encore joué à ${manquants.length > 1 ? 'ces jeux' : 'ce jeu'}. Sois le premier !</p>`
+    : `<p class="bravo">Bravo : la ${c} a essayé tous les jeux de l’atelier !</p>`);
+}
+
+/* Champion de chaque TP : la classe qui a le plus de points sur ce TP */
+function blocChampions() {
+  const cartes = TP_JEUX.map(t => {
+    const tp = 'TP ' + t.tp;
+    const rang = Object.entries(stats).filter(([c]) => TOUTES.includes(c))
+      .map(([c, s]) => [c, (s.tp[tp] || {}).points || 0]).filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
+    const top = rang.length ? rang[0][1] : 0;
+    const champions = rang.filter(([, p]) => p === top).map(([c]) => c);      // ex aequo possibles
+    const suivante = rang.find(([, p]) => p < top);
+    return `<div class="mini"><span class="lib">${echapper(nomTPlong(tp))}</span>` + (rang.length
+      ? `<span class="gros">${champions.join(', ')}</span><span class="det">${nb(top)} pts${suivante ? ` · devant la ${suivante[0]} (${nb(suivante[1])} pts)` : ''}</span>`
+      : `<span class="titre">Pas encore de champion</span><span class="det">Personne n’a encore joué.</span>`) + `</div>`;
+  });
+  return `<h2>Le champion de chaque TP</h2><div class="cartes">${cartes.join('')}</div>`;
+}
+
+/* Jeu le plus difficile / le plus facile : réussite moyenne = points moyens ÷ points maximum du jeu */
+const MIN_PARTIES_DIFFICULTE = 5;
+function blocDifficulte(t) {
+  const jeux = Object.entries(t.jeux)
+    .filter(([cle, j]) => NOMS_JEUX[cle] && j.parties >= MIN_PARTIES_DIFFICULTE)
+    .map(([cle, j]) => [cle, Math.min(100, Math.round(j.points / j.parties / NOMS_JEUX[cle].max * 100)), j.parties])
+    .sort((a, b) => a[1] - b[1]);
+  if (jeux.length < 2) return '';
+  const carte = (titre, [cle, pct, parties]) => `<div class="mini">
+    <span class="lib">${titre}</span><span class="titre">${echapper(nomJeu(cle))}</span>
+    <span class="gros">${pct} %</span><span class="det">des points en moyenne · ${pluriel(parties, 'partie')} · ${echapper(nomTP(cle.split('|')[0]))}</span></div>`;
+  return `<h2>Le plus difficile, le plus facile</h2>
+    <div class="cartes">${carte('Le jeu le plus difficile', jeux[0])}${carte('Le jeu le plus facile', jeux[jeux.length - 1])}</div>
+    <p class="note">On compare les points gagnés en moyenne aux points maximum de chaque jeu. Seuls les jeux joués au moins ${MIN_PARTIES_DIFFICULTE} fois comptent.</p>`;
+}
+
+/* Classement général (mêmes règles que la tablette : seulement les TP de TP_JEUX) */
+function classementGeneral() {
+  const tps = TP_JEUX.map(t => 'TP ' + t.tp);
+  return Object.entries(stats).filter(([c]) => TOUTES.includes(c))
+    .map(([c, x]) => [c, tps.reduce((t, tp) => t + ((x.tp[tp] || {}).points || 0), 0)])
+    .filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
+}
+
+/* ── Vue « Tout l'atelier » ── */
+function vueTout() {
+  const classes = Object.entries(stats).filter(([c, s]) => TOUTES.includes(c) && s.parties > 0);
+  if (!classes.length) return { html: `<h2>Tout l’atelier</h2><p class="vide-msg">Personne n’a encore joué. <b>Lance</b> un mini-jeu pour ouvrir les carnets !</p>` };
+  const t = additionner(classes.map(([, s]) => s));
+  const recordClasses = classes.filter(([, s]) => s.record === t.record).map(([c]) => c);
+  const cette = t.semaines[cleSemaine(lundi(new Date()))] || 0;
+  const annees = [1, 2].map(a => {
+    const cl = classes.filter(([c]) => c[0] === String(a));
+    const s = additionner(cl.map(([, x]) => x));
+    return { a, n: cl.length, total: CLASSES[a].length, s };
+  });
+  const maxAnnee = Math.max(1, ...annees.map(x => x.s.parties));
+  const general = classementGeneral();
+  const rangDe = c => general.findIndex(([x]) => x === c) + 1;
+  const lignes = TOUTES.map(c => [c, stats[c]]).sort((a, b) => {
+    const ra = rangDe(a[0]) || 99, rb = rangDe(b[0]) || 99;
+    return ra - rb || a[0].localeCompare(b[0]);
+  });
+  const semaines = blocSemaines(t, 'tout l’atelier');
+
+  const html = `
+    <h2>Tout l’atelier en chiffres</h2>
+    <div class="tuiles">
+      <div class="tuile"><div class="lib">Parties jouées</div><div class="val">${nb(t.parties)}</div><div class="comp">dont <b>${nb(cette)}</b> cette semaine</div></div>
+      <div class="tuile"><div class="lib">Points au total</div><div class="val">${nb(t.points)} <small>pts</small></div><div class="comp">Toutes les classes ensemble</div></div>
+      <div class="tuile"><div class="lib">Classes qui ont joué</div><div class="val">${classes.length} <small>/ ${TOUTES.length}</small></div>
+        <div class="comp">${classes.length === TOUTES.length ? '<b>Toutes les classes ont joué !</b>' : `Encore <b>${TOUTES.length - classes.length}</b> à lancer`}</div></div>
+      <div class="tuile"><div class="lib">Record de l’atelier</div><div class="val">${nb(t.record)} <small>pts</small></div>
+        <div class="comp">Détenu par la <b>${recordClasses.join(', ')}</b></div></div>
+    </div>
+    <div class="bulle">${phraseToutJude(t, general)}<span class="signe">— Jude</span></div>
+
+    ${blocChampions()}
+
+    ${semaines.html}
+
+    <h2><span>1<sup>re</sup> ou 2<sup>e</sup> année ?</span></h2>
+    <div class="carte"><div class="liste">
+      ${annees.map(x => `<div class="ligne-b">
+        <div class="haut"><span class="nom">${ordinal(x.a)} année<small>${x.n} classe${x.n > 1 ? 's' : ''} sur ${x.total} ont joué</small></span>
+          <span class="chiffre">${nb(x.s.parties)} <small>partie${x.s.parties > 1 ? 's' : ''}${x.s.parties ? ' · ' + nb(x.s.points / x.s.parties) + ' pts en moyenne' : ''}</small></span></div>
+        <div class="piste"><span style="width:${Math.max(x.s.parties ? 3 : 0, x.s.parties / maxAnnee * 100)}%"></span></div></div>`).join('')}
+    </div></div>
+
+    <h2>Toutes les classes</h2>
+    <div class="carte">
+      <table class="tableau">
+        <thead><tr><th>Classe</th><th>Rang</th><th>Parties</th><th class="large">Moyenne des points</th><th>Record</th><th></th></tr></thead>
+        <tbody>
+          ${lignes.map(([c, s]) => s && s.parties ? `<tr class="cl" data-c="${c}">
+              <td>${c}</td><td>${rangDe(c) ? ordinal(rangDe(c)) : '<span class="muet">–</span>'}</td><td>${nb(s.parties)}</td>
+              <td class="large">${nb(s.points / s.parties)}</td><td>${nb(s.record)}</td><td class="fleche">›</td></tr>`
+            : `<tr class="cl" data-c="${c}"><td>${c}</td><td colspan="4" class="muet" style="text-align:left">Pas encore joué</td><td class="fleche">›</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <p class="note">Touche une classe pour ouvrir son carnet. Le rang est celui du classement général.</p>
+    </div>
+
+    ${blocDifficulte(t)}
+    ${blocJeux(t, 'Les jeux les plus joués')}
+    ${blocTP(t)}`;
+  return { html, brancher: () => {
+    semaines.brancher();
+    document.querySelectorAll('.tableau tr.cl').forEach(tr => tr.onclick = () => choisir(tr.dataset.c, true));
+  } };
+}
+
+function phraseToutJude(t, general) {
+  if (!general.length) return `Les carnets sont presque vides. <b>Lance</b> un mini-jeu pour faire gagner ta classe !`;
+  const [premiere, pts] = general[0];
+  const deuxieme = general[1];
+  if (deuxieme && pts - deuxieme[1] < pts * 0.05) return `La course est serrée : la <b>${premiere}</b> mène, mais la <b>${deuxieme[0]}</b> est juste derrière !`;
+  return `La <b>${premiere}</b> mène le classement général. Qui va la rattraper ?`;
+}
+
+/* ── Vue d'une classe ── */
+function moyenneAutres(classe, champ) {
+  const autres = Object.entries(stats).filter(([c, s]) => c !== classe && TOUTES.includes(c) && s.parties > 0);
+  if (!autres.length) return null;
+  return autres.reduce((t, [, s]) => t + champ(s), 0) / autres.length;
+}
+
+function phraseClasseJude(c, s, rang) {
+  if (rang === 1) return `La ${c} est <b>première</b> du classement général ! Continuez comme ça, les autres classes vous courent après.`;
+  const cette = s.semaines[cleSemaine(lundi(new Date()))] || 0;
+  if (cette === 0) return `Pas encore de partie cette semaine pour la ${c}. <b>Lance</b> un jeu pour réveiller ta classe !`;
+  if (rang && rang <= 3) return `La ${c} est sur le podium ! Encore un petit effort pour la première place.`;
+  return `Chaque partie compte pour ta classe. <b>Rejoue</b> un jeu où tu peux encore gagner des points !`;
+}
+
+function vueClasse(c) {
+  const s = stats[c];
+  if (!s || !s.parties) return { html: `<h2>La ${c}</h2><p class="vide-msg">La ${c} n’a pas encore joué. <b>Lance</b> un mini-jeu pour remplir son carnet !</p>` };
+  const general = classementGeneral();
+  const rang = general.findIndex(([x]) => x === c) + 1;
+  const mParties = moyenneAutres(c, x => x.parties);
+  const mPoints = moyenneAutres(c, x => x.points);
+  const mMoy = moyenneAutres(c, x => x.points / x.parties);
+  const meilleurRecord = Math.max(...Object.entries(stats).filter(([x]) => TOUTES.includes(x)).map(([, x]) => x.record || 0));
+  const comp = v => v === null ? 'Pas encore d’autre classe pour comparer.' : `Moyenne des autres classes : <b>${nb(v)}</b>`;
+  const semaines = blocSemaines(s, 'la ' + c);
+  const html = `
+    <h2>La ${c} en chiffres</h2>
+    <div class="tuiles">
+      <div class="tuile"><div class="lib">Parties jouées</div><div class="val">${nb(s.parties)}</div><div class="comp">${comp(mParties)}</div></div>
+      <div class="tuile"><div class="lib">Points au total</div><div class="val">${nb(s.points)} <small>pts</small></div><div class="comp">${comp(mPoints)}</div></div>
+      <div class="tuile"><div class="lib">Moyenne des points par partie</div><div class="val">${nb(s.points / s.parties)} <small>pts</small></div><div class="comp">${comp(mMoy)}</div></div>
+      <div class="tuile"><div class="lib">Record sur une partie</div><div class="val">${nb(s.record)} <small>pts</small></div>
+        <div class="comp">${s.record >= meilleurRecord ? '<b>Meilleur record de toutes les classes !</b>' : `Meilleur record : <b>${nb(meilleurRecord)}</b>`}</div></div>
+    </div>
+    ${rang ? `<div class="rang"><span class="num">${ordinal(rang)}</span>
+      <span>au <b>classement général</b>, sur ${general.length} classe${general.length > 1 ? 's' : ''} qui ont des points.</span></div>` : ''}
+    <div class="bulle">${phraseClasseJude(c, s, rang)}<span class="signe">— Jude</span></div>
+    ${semaines.html}
+    ${blocJeux(s, 'Les jeux préférés de la ' + c)}
+    ${blocAEssayer(c, s)}
+    ${blocTP(s)}
+    <p class="note">Les chiffres se mettent à jour environ une minute après chaque partie.</p>`;
+  return { html, brancher: semaines.brancher };
+}
+
+function afficher() {
+  if (!stats) return;
+  const v = vue === TOUT ? vueTout() : vueClasse(vue);
+  document.getElementById('contenu').innerHTML = v.html;
+  if (v.brancher) v.brancher();
+}
+
+dessinerChoix();
+if (DEMO) document.getElementById('essai').innerHTML = '<p class="essai">Aperçu avec des chiffres inventés (adresse avec ?demo).</p>';
+chargerStats().then(data => { stats = data || {}; afficher(); }).catch(() => {
+  document.getElementById('contenu').innerHTML = '<p class="vide-msg" style="margin-top:1.4rem">Statistiques indisponibles pour l’instant (pas de connexion ?). Réessaie un peu plus tard.</p>';
+});
+</script>
+</body>
+</html>

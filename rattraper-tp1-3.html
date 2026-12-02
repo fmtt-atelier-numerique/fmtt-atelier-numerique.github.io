@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattraper le TP 1.3 : le rapport de manipulation - FMTT</title>
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="Fiche de rattrapage du TP 1.3 : les parties d’un rapport de manipulation, outils et consommables, étapes de réalisation. Avec un petit test." />
+  <meta property="og:title" content="Rattraper le TP 1.3 : le rapport de manipulation" />
+  <meta property="og:description" content="Fiche de rattrapage du TP 1.3 : les parties d’un rapport de manipulation, outils et consommables, étapes de réalisation. Avec un petit test." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/rattraper-tp1-3.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══ Fiche « Rattraper » — même modèle pour toutes les fiches (copier ce bloc <style> tel quel) ═══ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .barre-in .aller-test { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; background: var(--brun);
+      border-radius: var(--coin); padding: 10px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.8rem 1.4rem 3rem; }
+
+    /* En-tête de la fiche : bande taupe comme les titres de TP du manuel */
+    .bande-tp { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 12px 28px 12px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 1rem 0 .6rem; }
+    .chapeau { color: var(--encre-douce); font-size: 17px; }
+    .etat-revise { display: inline-block; margin-top: .8rem; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      background: #e6f2e0; color: #2f6b1a; border-radius: 99px; padding: 5px 12px; }
+    .etat-revise[hidden] { display: none; }
+
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--brun); color: #fff; font-size: 16px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; }
+    h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
+
+    /* L'essentiel : encadré gris du manuel */
+    .essentiel { background: var(--taupe-clair); border-radius: var(--coin); padding: 18px 22px; }
+    .essentiel ul { list-style: none; }
+    .essentiel li { position: relative; padding: 8px 0 8px 30px; border-bottom: 2px solid #fff; }
+    .essentiel li:last-child { border-bottom: 0; }
+    .essentiel li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 12px; height: 12px; border-radius: 0 5px 5px 5px; background: var(--brun); }
+    .formule { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; background: #fff; border: 2px solid var(--taupe);
+      border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+
+    /* Bulle de Jude (signée, sans dessin) */
+    .bulle { background: #fff; border: 2.5px solid #000; border-radius: 26px; padding: 14px 20px; font-family: 'Andika', sans-serif; font-size: 17px;
+      margin: 1.2rem 0; position: relative; }
+    .bulle .signe { display: block; text-align: right; font-weight: 700; margin-top: 4px; }
+
+    /* Vocabulaire */
+    .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .mot span { font-size: 15px; }
+
+    /* Encadré blanc pour les exemples et les outils interactifs */
+    .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .carte + .carte { margin-top: 12px; }
+    .consigne { margin-bottom: 10px; }
+    figure { margin: 0; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+    figcaption { font-size: 14px; color: var(--encre-douce); text-align: center; margin-top: 6px; }
+
+    /* ── Petit test ── */
+    .test { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px; }
+    .test-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); }
+    .points { display: flex; gap: 6px; }
+    .points span { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--taupe); }
+    .points span.ok { background: var(--vert); border-color: var(--vert); }
+    .points span.ko { background: var(--rouge); border-color: var(--rouge); }
+    .points span.ici { border-color: var(--brun); }
+    .question { background: #fff; border-radius: var(--coin); padding: 18px 18px 16px; }
+    .question .enonce { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .reponses { grid-template-columns: 1fr; } }
+    .reponses button { font: inherit; font-size: 16px; text-align: left; color: var(--encre); background: var(--papier); cursor: pointer;
+      border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 14px 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
+    .reponses button:hover:not(:disabled), .reponses button:focus-visible { border-color: var(--taupe); }
+    .reponses button:disabled { cursor: default; }
+    .reponses button.bonne { background: #e6f2e0; border-color: var(--vert); box-shadow: inset 6px 0 0 var(--vert); }
+    .reponses button.fausse { background: #f6e3e0; border-color: var(--rouge); box-shadow: inset 6px 0 0 var(--rouge); }
+    .explication { margin-top: 14px; padding: 12px 16px; border-radius: var(--coin); background: var(--papier); font-size: 16px; }
+    .explication b.ok { color: #2f6b1a; } .explication b.ko { color: var(--rouge); }
+    .bouton { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: var(--brun); border: 0; cursor: pointer;
+      border-radius: var(--coin); padding: 12px 22px; min-height: 48px; margin-top: 14px; }
+    .bouton.clair { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .resultat { text-align: center; padding: 10px 6px 4px; }
+    .resultat .score { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 44px; color: var(--brun); line-height: 1.1; }
+    .resultat p { margin-top: 6px; }
+    .resultat .bouton { margin: 14px 6px 0; }
+
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+
+    /* ── Propre à cette fiche : le modèle de rapport et le tri outils / consommables ── */
+    .rapport { border: 2.5px solid #000; border-radius: 4px; background: #fff; overflow: hidden; }
+    .rapport .titre-partie { background: var(--taupe-clair); border-bottom: 2px solid #000; font-family: 'Montserrat', sans-serif; font-weight: 700;
+      text-align: center; padding: 8px 12px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+    .rapport .titre-partie .n { width: 26px; height: 26px; border-radius: 50%; background: var(--brun); color: #fff; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; }
+    .rapport .titre-partie small { font-weight: 400; font-size: 13px; color: var(--encre-douce); }
+    .rapport .contenu { padding: 10px 16px 12px; border-bottom: 2px solid #000; }
+    .rapport .contenu:last-child { border-bottom: 0; }
+    .rapport .deux { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid #000; }
+    .rapport .deux > div + div { border-left: 2px solid #000; }
+    .rapport .deux .titre-partie { border-bottom: 2px solid #000; }
+    .rapport .deux .contenu { border-bottom: 0; }
+    .rapport ul { padding-left: 20px; } .rapport ol { padding-left: 22px; }
+    .rapport .aide { display: block; font-size: 14px; color: var(--encre-douce); margin-top: 4px; }
+    .rapport svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 4px auto 0; }
+    .tri-ligne { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 2px solid var(--taupe-clair); }
+    .tri-ligne:last-child { border-bottom: 0; }
+    .tri-ligne .objet { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .tri-ligne button { font: 600 15px 'Montserrat', sans-serif; padding: 10px 14px; min-height: 46px; cursor: pointer; border-radius: var(--coin);
+      border: 2px solid var(--taupe); background: var(--papier); color: var(--encre); }
+    .tri-ligne button.bonne { background: #e6f2e0; border-color: var(--vert); }
+    .tri-ligne button.fausse { background: #f6e3e0; border-color: var(--rouge); }
+    .tri-ligne button:disabled { cursor: default; }
+    .tri-bilan { margin-top: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--brun); }
+    @media (max-width: 560px) { .rapport .deux { grid-template-columns: 1fr; } .rapport .deux > div + div { border-left: 0; border-top: 2px solid #000; }
+      .tri-ligne { grid-template-columns: 1fr 1fr; } .tri-ligne .objet { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html#atelier" id="retour">‹ Retour à l’atelier</a>
+    <a class="aller-test" href="#test-titre">Teste-toi ›</a>
+  </div>
+</header>
+
+<main class="page">
+  <span class="bande-tp">Rattraper · Chantier I · TP 1.3</span>
+  <h1>Le rapport de manipulation</h1>
+  <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b> l’essentiel, <b>observe</b> l’exemple, <b>trie</b> le matériel, puis <b>teste-toi</b>.</p>
+  <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+
+  <h2><span class="n">1</span>L’essentiel</h2>
+  <div class="essentiel">
+    <ul>
+      <li>Un <b>rapport de manipulation</b> explique comment réaliser un travail, <b>étape par étape</b>, comme une <b>recette de cuisine</b>.</li>
+      <li>Tout le monde utilise <b>le même modèle</b> : on se comprend plus vite, et quelqu’un d’autre peut refaire le travail sans aide.</li>
+      <li>L’<b>objectif</b> vient toujours en premier : c’est le <b>but</b>, ce qu’on veut obtenir à la fin.</li>
+      <li>Le <b>matériel</b> est séparé en deux : les <b>outils</b> (ce qui sert à travailler, on les récupère à la fin) et les <b>consommables</b> (les matières qu’on utilise et qui deviennent l’objet).</li>
+      <li>Les <b>étapes de réalisation</b> (on dit aussi « mode opératoire ») sont <b>numérotées</b>, dans l’ordre. Chaque étape commence par un <b>verbe d’action</b>.</li>
+      <li>Le <b>schéma</b> montre le résultat à obtenir. Il aide beaucoup, mais il n’est <b>pas toujours obligatoire</b>.</li>
+      <li>Parfois, une partie <b>analyse</b> sert à expliquer un point de matière à partir du travail réalisé. Elle n’est pas dans tous les rapports.</li>
+    </ul>
+  </div>
+
+  <div class="bulle">
+    Mon astuce : <b>commence chaque étape par un verbe</b> : Tracer, Découper, Percer… Comme ça, on sait tout de suite quoi faire, et dans quel ordre !
+    <span class="signe">— Jude</span>
+  </div>
+
+  <h2><span class="n">2</span>Les mots du TP</h2>
+  <div class="mots">
+    <div class="mot"><b>Rapport de manipulation</b><span>Document qui explique comment réaliser un travail, étape par étape.</span></div>
+    <div class="mot"><b>Objectif</b><span>Le but du travail : ce qu’on veut obtenir à la fin, et pourquoi.</span></div>
+    <div class="mot"><b>Outil</b><span>Objet qui sert à travailler (mesurer, tracer, couper…). On le récupère à la fin.</span></div>
+    <div class="mot"><b>Consommable</b><span>Matière qu’on utilise pour fabriquer. Elle est transformée ou utilisée : on ne la récupère pas.</span></div>
+    <div class="mot"><b>Étapes de réalisation</b><span>Liste numérotée des actions à faire, dans l’ordre. On dit aussi « mode opératoire ».</span></div>
+    <div class="mot"><b>Schéma</b><span>Dessin simple qui montre le résultat à obtenir.</span></div>
+  </div>
+
+  <h2><span class="n">3</span>Un exemple complet</h2>
+  <p class="consigne"><b>Observe</b> ce rapport : il explique comment fabriquer un marque-page.</p>
+  <div class="rapport">
+    <div class="titre-partie"><span class="n">1</span>Objectif</div>
+    <div class="contenu">Réaliser un marque-page en carton pour retrouver facilement sa page dans un livre.</div>
+    <div class="deux">
+      <div><div class="titre-partie"><span class="n">2</span>Outils</div>
+        <div class="contenu"><ul><li>Une latte</li><li>Un crayon</li><li>Des ciseaux</li><li>Une perforatrice</li></ul></div></div>
+      <div><div class="titre-partie">Consommables</div>
+        <div class="contenu"><ul><li>Une feuille de carton fin</li><li>Un ruban de 20 cm</li></ul></div></div>
+    </div>
+    <div class="titre-partie"><span class="n">3</span>Étapes de réalisation</div>
+    <div class="contenu"><ol>
+      <li>Tracer un rectangle de 5 cm sur 15 cm sur le carton, à l’aide de la latte.</li>
+      <li>Découper le rectangle aux ciseaux, en suivant le trait.</li>
+      <li>Percer un trou en haut du marque-page, au milieu, avec la perforatrice.</li>
+      <li>Passer le ruban dans le trou et faire un nœud.</li>
+    </ol></div>
+    <div class="titre-partie"><span class="n">4</span>Schéma <small>(pas toujours obligatoire)</small></div>
+    <div class="contenu">
+      <!-- Schéma dessiné pour le site (pas une image du manuel) -->
+      <svg viewBox="0 0 360 250" role="img" aria-label="Schéma du marque-page : un rectangle de 5 cm sur 15 cm, avec un trou et un ruban en haut">
+        <defs><marker id="fl2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#000"/></marker></defs>
+        <rect x="70" y="95" width="240" height="80" rx="4" fill="#f0eae6" stroke="#000" stroke-width="2.5"/>
+        <circle cx="95" cy="135" r="7" fill="#fff" stroke="#000" stroke-width="2"/>
+        <path d="M95 135 C 60 120, 50 90, 30 70 M95 135 C 70 150, 45 160, 22 185" fill="none" stroke="#6b4f3b" stroke-width="3" stroke-linecap="round"/>
+        <line x1="70" y1="205" x2="310" y2="205" stroke="#000" stroke-width="1.5" marker-start="url(#fl2)" marker-end="url(#fl2)"/>
+        <line x1="70" y1="182" x2="70" y2="215" stroke="#000"/><line x1="310" y1="182" x2="310" y2="215" stroke="#000"/>
+        <text x="190" y="228" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="15">15 cm</text>
+        <line x1="335" y1="95" x2="335" y2="175" stroke="#000" stroke-width="1.5" marker-start="url(#fl2)" marker-end="url(#fl2)"/>
+        <line x1="316" y1="95" x2="345" y2="95" stroke="#000"/><line x1="316" y1="175" x2="345" y2="175" stroke="#000"/>
+        <text x="350" y="139" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="15" transform="rotate(-90 350 139)">5 cm</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2><span class="n">4</span>Outil ou consommable ?</h2>
+  <div class="carte">
+    <p class="consigne"><b>Range</b> chaque objet : est-ce un outil ou un consommable ?</p>
+    <div id="tri"></div>
+    <p class="tri-bilan" id="tri-bilan" aria-live="polite"></p>
+    <button type="button" class="bouton clair" id="tri-rejouer" hidden>Recommencer avec d’autres objets</button>
+  </div>
+
+  <h2 id="test-titre"><span class="n">5</span>Teste-toi</h2>
+  <p class="consigne">5 questions, tirées au hasard. Pas de points pour la classe : c’est juste pour toi. Tu peux recommencer autant que tu veux.</p>
+  <section class="test" id="test" aria-live="polite"></section>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</main>
+
+<script>
+  /* ═══ Identité de la fiche ═══ */
+  const FICHE = { tp: '1.3' };
+
+  const hasard = t => t[Math.floor(Math.random() * t.length)];
+  const PARTIES = ['L’objectif', 'Les outils', 'Les consommables', 'Les étapes de réalisation', 'Le schéma'];
+  const OUTILS = ['des ciseaux', 'une latte', 'un tournevis', 'un marteau', 'une pince', 'une scie à métaux'];
+  const CONSOS = ['une feuille de carton', 'de la colle', 'des vis', 'une feuille d’aluminium', 'des clous', 'un fil de cuivre'];
+  const BANQUE = [
+    () => ({ q: 'À quoi sert un rapport de manipulation ?', bonne: 'À expliquer comment réaliser un travail, étape par étape',
+      faux: ['À donner une note au travail', 'À raconter sa journée en classe', 'À faire la liste des élèves du groupe'],
+      expl: 'Le rapport fonctionne comme une recette : quelqu’un qui le lit peut refaire le travail.' }),
+    () => ({ q: 'Quelle partie vient en premier dans un rapport ?', bonne: 'L’objectif',
+      faux: ['Les étapes de réalisation', 'Le schéma', 'L’analyse'],
+      expl: 'On commence par le but : il faut savoir ce qu’on veut obtenir avant de choisir le matériel et les étapes.' }),
+    () => ({ q: 'Que trouve-t-on dans l’objectif ?', bonne: 'Le but : ce qu’on veut obtenir à la fin',
+      faux: ['La liste des outils', 'Les étapes dans l’ordre', 'Le dessin du résultat'],
+      expl: 'L’objectif dit ce qu’on va réaliser et pourquoi. Le reste vient dans les autres parties.' }),
+    () => { const o = hasard(OUTILS); return { q: `Dans un rapport, où ranges-tu ${o} ?`, bonne: 'Dans les outils',
+      faux: ['Dans les consommables', 'Dans l’objectif', 'Dans le schéma'],
+      expl: `${o.charAt(0).toUpperCase() + o.slice(1)} sert à travailler, et on le récupère à la fin : c’est un outil.` }; },
+    () => { const c = hasard(CONSOS); return { q: `Dans un rapport, où ranges-tu ${c} ?`, bonne: 'Dans les consommables',
+      faux: ['Dans les outils', 'Dans l’objectif', 'Dans les étapes de réalisation'],
+      expl: `${c.charAt(0).toUpperCase() + c.slice(1)} est utilisé pour fabriquer et ne se récupère pas : c’est un consommable.` }; },
+    () => ({ q: 'Quelle partie explique ce qu’il faut faire, dans l’ordre ?', bonne: 'Les étapes de réalisation',
+      faux: ['L’objectif', 'Le matériel', 'Le schéma'],
+      expl: 'Les étapes de réalisation (ou mode opératoire) sont numérotées, dans l’ordre où on les fait.' }),
+    () => ({ q: 'Le schéma est-il obligatoire dans chaque rapport ?', bonne: 'Non, mais il aide à voir le résultat à obtenir',
+      faux: ['Oui, toujours, sinon le rapport est faux', 'Non, il est interdit', 'Oui, et il doit être en couleur'],
+      expl: 'Le schéma n’est pas toujours demandé, mais il montre clairement à quoi on doit arriver.' }),
+    () => ({ q: 'Quelle étape est la mieux écrite ?', bonne: 'Tracer un rectangle de 5 cm sur 15 cm.',
+      faux: ['Le rectangle.', 'Après, il faut peut-être faire un rectangle.', 'Rectangle 5 × 15 ?'],
+      expl: 'Une bonne étape commence par un verbe d’action et donne les mesures : on sait exactement quoi faire.' }),
+    () => ({ q: 'Lequel de ces textes est un objectif ?', bonne: 'Réaliser un porte-clés en aluminium pour accrocher ses clés.',
+      faux: ['Une cisaille et une lime.', 'Découper la plaque, puis ébavurer.', 'Un dessin du porte-clés.'],
+      expl: 'L’objectif dit ce qu’on veut obtenir et pourquoi. Les autres textes vont dans le matériel, les étapes ou le schéma.' }),
+  ];
+
+  /* ═══ Moteur du petit test — commun à toutes les fiches ═══ */
+  const NB_QUESTIONS = 5, SEUIL_REVISE = 4, CLE = 'fmtt-rattraper';
+  const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+  const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zone = document.getElementById('test');
+  let serie = [], rang = 0, resultats = [];
+
+  function lireRevises() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  function afficherEtat() { document.getElementById('etat-revise').hidden = !lireRevises()[FICHE.tp]; }
+
+  function nouvellePartie() {
+    serie = melanger(BANQUE.slice()).slice(0, NB_QUESTIONS).map(f => f());
+    rang = 0; resultats = [];
+    montrerQuestion();
+  }
+  function enteteTest() {
+    const pts = serie.map((_, i) => `<span class="${resultats[i] === true ? 'ok' : resultats[i] === false ? 'ko' : i === rang ? 'ici' : ''}"></span>`).join('');
+    return `<div class="test-haut"><span>Question ${Math.min(rang + 1, serie.length)} sur ${serie.length}</span><span class="points" aria-hidden="true">${pts}</span></div>`;
+  }
+  function montrerQuestion() {
+    const Q = serie[rang];
+    const choix = melanger([Q.bonne, ...Q.faux.slice(0, 3)]);
+    zone.innerHTML = enteteTest() + `<div class="question"><p class="enonce">${echapper(Q.q)}</p><div class="reponses">` +
+      choix.map(c => `<button type="button">${echapper(c)}</button>`).join('') + `</div><div id="suite"></div></div>`;
+    zone.querySelectorAll('.reponses button').forEach(b => b.addEventListener('click', () => repondre(b, Q)));
+  }
+  function repondre(bouton, Q) {
+    const juste = bouton.textContent === Q.bonne;
+    resultats[rang] = juste;
+    zone.querySelectorAll('.reponses button').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === Q.bonne) b.classList.add('bonne');
+    });
+    if (!juste) bouton.classList.add('fausse');
+    zone.querySelector('.test-haut').outerHTML = enteteTest();
+    const dernier = rang === serie.length - 1;
+    document.getElementById('suite').innerHTML =
+      `<div class="explication">${juste ? '<b class="ok">Bravo !</b>' : '<b class="ko">Pas tout à fait.</b>'} ${echapper(Q.expl)}</div>` +
+      `<button type="button" class="bouton" id="suivant">${dernier ? 'Voir mon résultat ›' : 'Question suivante ›'}</button>`;
+    document.getElementById('suivant').addEventListener('click', () => { rang++; dernier ? montrerResultat() : montrerQuestion(); });
+  }
+  function montrerResultat() {
+    const score = resultats.filter(Boolean).length;
+    const reussi = score >= SEUIL_REVISE;
+    if (reussi) {
+      const r = lireRevises(); r[FICHE.tp] = new Date().toISOString().slice(0, 10);
+      try { localStorage.setItem(CLE, JSON.stringify(r)); } catch (e) {}
+      afficherEtat();
+    }
+    const message = score === serie.length ? 'Parfait ! Tu maîtrises ce TP.'
+      : reussi ? 'Très bien ! Ce TP est noté « Révisé » sur ta tablette.'
+      : score >= 2 ? '<b>Relis</b> l’essentiel, puis <b>réessaie</b> : il en faut 4 sur 5.'
+      : '<b>Relis</b> calmement la fiche depuis le début, puis <b>réessaie</b>.';
+    zone.innerHTML = `<div class="question resultat"><div class="score">${score} / ${serie.length}</div><p>${message}</p>` +
+      `<button type="button" class="bouton" id="rejouer">Recommencer avec d’autres questions</button>` +
+      (reussi ? '' : `<a class="bouton clair" href="#haut-fiche" style="display:inline-block;text-decoration:none">Relire l’essentiel</a>`) + `</div>`;
+    document.getElementById('rejouer').addEventListener('click', nouvellePartie);
+  }
+
+  /* ═══ Tri outils / consommables (propre à cette fiche) ═══ */
+  const zoneTri = document.getElementById('tri'), bilanTri = document.getElementById('tri-bilan'), rejouerTri = document.getElementById('tri-rejouer');
+  function nouveauTri() {
+    const objets = melanger([...melanger(OUTILS.slice()).slice(0, 4).map(o => [o, 'outil']), ...melanger(CONSOS.slice()).slice(0, 4).map(c => [c, 'conso'])]);
+    let faits = 0, justes = 0;
+    bilanTri.textContent = ''; rejouerTri.hidden = true;
+    zoneTri.innerHTML = objets.map(([o, t], i) => `<div class="tri-ligne" data-t="${t}"><span class="objet">${o.charAt(0).toUpperCase() + o.slice(1)}</span>` +
+      `<button type="button" data-r="outil">Outil</button><button type="button" data-r="conso">Consommable</button></div>`).join('');
+    zoneTri.querySelectorAll('.tri-ligne').forEach(l => l.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.r === l.dataset.t;
+      l.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.r === l.dataset.t) x.classList.add('bonne'); });
+      if (!ok) b.classList.add('fausse');
+      faits++; if (ok) justes++;
+      if (faits === objets.length) {
+        bilanTri.textContent = `${justes} sur ${objets.length} bien rangés. ` + (justes === objets.length ? 'Parfait !' : 'Regarde les cases vertes : ce sont les bonnes réponses.');
+        rejouerTri.hidden = false;
+      }
+    })));
+  }
+  rejouerTri.addEventListener('click', nouveauTri);
+
+
+  document.querySelector('main').id = 'haut-fiche';
+  afficherEtat();
+  nouveauTri();
+  nouvellePartie();
+</script>
+<script src="classement.js?v=13"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=1"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@ const CLASSES = {
 };
 
 /* « Classe » du professeur : protégée par un code (seule son empreinte SHA-256 est ici) */
-const PROF = { id: 'MVD', nom: 'Mr Van Damme', empreinte: '251cd2d8d9d3d6281a8bf72251a7af1f3c4d323906806474772960f3968a7342' };
+const PROF = { id: 'MVD', nom: 'Mr Van Damme', empreinte: '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044' };
 function nomClasse(c) { return c === PROF.id ? PROF.nom : c; }
 
 /* Tous les TP qui ont des mini-jeux (pour le classement général et l'accueil).

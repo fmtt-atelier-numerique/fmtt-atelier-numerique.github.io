@@ -14,7 +14,7 @@
 const CLASSES = ['1A','1B','1C','1D','1E','1F','1G','1H',
                  '2A','2B','2C','2D','2E','2F','2G','2H','2I'];
 const PROF = 'MVD';             // « Mr Van Damme » : accepté seulement avec le bon code
-const EMPREINTE_CODE_PROF = '251cd2d8d9d3d6281a8bf72251a7af1f3c4d323906806474772960f3968a7342';
+const EMPREINTE_CODE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044';
 const MAX_POINTS = 3000;        // une partie ne peut pas rapporter plus (anti-triche)
 const MAX_PAR_MINUTE = 40;      // parties maximum par minute et par classe
 
@@ -22,7 +22,9 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   let res;
   try {
-    res = p.action === 'ajouter' ? ajouter(p) : lire(String(p.tp || ''));
+    res = p.action === 'ajouter' ? ajouter(p)
+        : p.action === 'stats' ? statistiques()
+        : lire(String(p.tp || ''));
   } catch (err) {
     res = { ok: false, erreur: String(err) };
   }
@@ -259,6 +261,45 @@ function lire(tp) {
   }
   const res = { ok: true, tp: tp, classes: classes };
   cache.put('lire-' + tp, JSON.stringify(res), 20);
+  return res;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Statistiques des classes (page ma-classe.html, « Le carnet de ma classe »)
+   Une seule lecture de l'onglet « Parties », résumée par classe.
+   Rien de nouveau n'est enregistré : seulement des totaux par classe.
+   ═══════════════════════════════════════════════════════════════ */
+function statistiques() {
+  const cache = CacheService.getScriptCache();
+  const enCache = cache.get('stats');
+  if (enCache) return JSON.parse(enCache);
+
+  const lignes = feuille().getDataRange().getValues();
+  const classes = {};
+  for (let i = 1; i < lignes.length; i++) {
+    const l = lignes[i];
+    const tp = String(l[1]), c = String(l[2]), jeu = String(l[3]);
+    const pts = Number(l[4]) || 0;
+    if (!tpValide(tp) || !c) continue;
+    const s = classes[c] || (classes[c] = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} });
+    s.parties += 1;
+    s.points += pts;
+    if (pts > s.record) s.record = pts;
+    const t = s.tp[tp] || (s.tp[tp] = { parties: 0, points: 0 });
+    t.parties += 1; t.points += pts;
+    const cleJeu = tp + '|' + jeu;
+    const j = s.jeux[cleJeu] || (s.jeux[cleJeu] = { parties: 0, points: 0 });
+    j.parties += 1; j.points += pts;
+    if (l[0] instanceof Date) {
+      // Semaine = date du lundi (heure belge)
+      const jour = Number(Utilities.formatDate(l[0], 'Europe/Brussels', 'u'));   // 1 = lundi … 7 = dimanche
+      const lundi = new Date(l[0].getTime() - (jour - 1) * 86400000);
+      const sem = Utilities.formatDate(lundi, 'Europe/Brussels', 'yyyy-MM-dd');
+      s.semaines[sem] = (s.semaines[sem] || 0) + 1;
+    }
+  }
+  const res = { ok: true, classes: classes };
+  try { cache.put('stats', JSON.stringify(res), 60); } catch (e) {}   // trop gros pour le cache : tant pis
   return res;
 }
 

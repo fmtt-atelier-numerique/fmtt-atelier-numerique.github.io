@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FMTT - Atelier numérique</title>
-  <meta name="description" content="L’atelier numérique du cours de FMTT : des mini-jeux de dépassement pour la 1re et la 2e secondaire — Mr. Van Damme" />
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="L’atelier numérique du cours de FMTT : auto-évaluations, mini-jeux et fiches pour rattraper un TP, pour la 1re et la 2e secondaire — Mr. Van Damme" />
 
   <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
   <meta name="apple-mobile-web-app-title" content="FMTT" />
@@ -37,170 +38,219 @@
       --encre: #000000;
       --encre-douce: #6f625a;
       --brun: #6b4f3b;
+      --brun-fonce: #5a4231;
       --taupe: #cfc1b9;
       --taupe-clair: #f0eae6;
-      --vert: #4ea62e;          /* vert des réponses du manuel */
-      --jude: #27a688;          /* vert de Jude */
-      --ecran: #93cfcf;         /* écran de la tablette de Jude */
+      --vert: #4ea62e;
+      --jude: #27a688;
+      --ecran: #93cfcf;
       --metal: #86a4ac;
+      --coin: 0 22px 22px 22px;   /* coin carré en haut à gauche : la signature des encadrés du manuel */
     }
-    body {
-      background: var(--papier);
-      color: var(--encre);
-      font-family: 'Open Sans', sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif;
+      font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 0 1.4rem 3rem; }
+    .etroit { max-width: none; }
+    /* Grand écran (PC) : on utilise la largeur au lieu de laisser du vide sur les côtés */
+    .consigne-jude { max-width: none; }
+    #scores .ecran { max-width: 1000px; margin-left: auto; margin-right: auto; }
+    @media (min-width: 1000px) {
+      .questions { display: grid; grid-template-columns: 1fr 1.45fr; gap: 14px; align-items: stretch; }
+      .questions .question { margin-bottom: 0; }
+      .questions.une-seule { grid-template-columns: 1fr; }
+      .faq .liste { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
     }
-    .page { max-width: 760px; margin: 0 auto; padding: 2.2rem 1.4rem 3rem; }
+    b { font-weight: 700; }
 
-    /* ── En-tête ── */
-    .haut { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-      font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
-    .haut b { color: var(--encre); font-weight: 600; }
-    h1 {
-      font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em;
-      font-size: clamp(30px, 7vw, 46px); line-height: 1.15;
-      margin: 1.2rem 0 1.4rem; text-align: center; color: var(--encre);
-    }
+    /* ── 1. Barre du haut (collante) ── */
+    .barre { position: sticky; top: 0; z-index: 60; background: rgba(248,244,242,.94);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 2px solid var(--taupe-clair);
+      transition: transform .45s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+    .barre.cachee { transform: translateY(-100%); }   /* glisse doucement vers le haut quand on descend */
+    @media (prefers-reduced-motion: reduce) { .barre { transition: none; } }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); margin-right: auto; }
+    .logo-pastille { width: 40px; height: 40px; border-radius: 50%; background: var(--brun) url(icone-192.png) center / cover; flex-shrink: 0; }
+    .logo b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; display: block; line-height: 1.1; }
+    .logo span span { font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--encre-douce); }
+    .barre nav { display: flex; gap: 4px; }
+    .barre nav a { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--encre);
+      text-decoration: none; padding: 8px 12px; border-radius: 99px; }
+    .barre nav a:hover, .barre nav a:focus-visible { background: var(--taupe-clair); }
+    .btn-qr { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
+      color: var(--brun); background: transparent; border: 2px solid var(--brun); border-radius: 99px; padding: 8px 16px;
+      cursor: pointer; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+    .btn-qr svg { width: 18px; height: 18px; }
+    .btn-qr:hover, .btn-qr:focus-visible { background: var(--brun); color: #fff; }
+    .barre nav a, .btn-qr, .logo b { white-space: nowrap; }
+    @media (max-width: 860px) { .barre nav a { padding: 8px 8px; font-size: 13px; } }
+    @media (max-width: 700px) { .barre nav { display: none; } .logo span span { display: none; } }
 
-    /* ── Jude en médaillon + bande taupe (comme les consignes de Jude dans le manuel, p. 8) ── */
-    .consigne-jude { display: flex; align-items: center; margin-bottom: 2rem; }
-    .rond-jude {
-      width: 104px; height: 104px; flex-shrink: 0; border-radius: 50%;
-      border: 8px solid var(--taupe); background: #fff url(jude-rond.png) center / cover no-repeat;
-      position: relative; z-index: 1;
-    }
-    .consigne-jude p {
-      flex: 1; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -34px;
-      padding: 14px 22px 14px 48px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.45; color: var(--encre);
-    }
-    .consigne-jude p b { font-weight: 700; }
+    /* ── 2. Ouverture ── */
+    .ouverture { padding: 2.6rem 0 1rem; }
+    .surtitre { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--brun); margin-bottom: .5rem; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em;
+      font-size: clamp(34px, 7vw, 54px); line-height: 1.1; margin-bottom: 1.4rem; }
+    .consigne-jude { display: flex; align-items: center; margin-bottom: 1.4rem; }
+    .rond-jude { width: 104px; height: 104px; flex-shrink: 0; border-radius: 50%; border: 8px solid var(--taupe);
+      background: #fff url(jude-rond.png) center / cover no-repeat; position: relative; z-index: 1; }
+    .consigne-jude p { flex: 1; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -34px;
+      padding: 14px 22px 14px 48px; font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.45; }
     @media (max-width: 560px) { .rond-jude { width: 84px; height: 84px; } .consigne-jude p { font-size: 15px; } }
 
-    /* ── Deux parties bien séparées : Auto-évaluation puis Mini-jeux ── */
-    .rubrique { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; color: var(--brun);
-      display: flex; align-items: center; gap: 12px; margin: 0 0 1rem; }
+    /* ── Titres de partie ── */
+    .partie { margin-top: 3rem; }
+    .rubrique { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 26px; color: var(--encre);
+      display: flex; align-items: center; gap: 12px; margin: .2rem 0 .4rem; }
     .rubrique::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
-    .partie-jeux { margin-top: 2.6rem; }
+    .chapeau { color: var(--encre-douce); margin-bottom: 1.2rem; }
 
-    /* ── Auto-évaluation (BookWidgets) : encadré gris du manuel + bouton qui déplie la liste ── */
-    .autoeval { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 18px 20px 20px; }
-    .autoeval .rubrique { margin-bottom: .5rem; }
-    .autoeval > p { font-size: 15px; margin-bottom: 12px; }
-    .autoeval > p b { font-weight: 700; }
-    .autoeval-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-      font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 600; color: var(--encre);
-      background: #fff; border: 2px solid var(--taupe); border-left: 8px solid var(--vert);
-      border-radius: 0 16px 16px 16px; cursor: pointer;
-      padding: 14px 20px; text-align: left;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .autoeval-btn .fleche { font-size: 26px; color: var(--vert); transition: transform .2s; }
-    .autoeval-btn[aria-expanded="true"] .fleche { transform: rotate(90deg); }
-    .autoeval-btn:hover, .autoeval-btn:focus { border-color: #c6b3a9; border-left-color: var(--vert); }
-    .autoeval-liste { margin-top: 12px; }
-    .autoeval-liste[hidden] { display: none; }
-    .autoeval-liste p { font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--encre-douce); margin: 0 0 6px 4px; }
-    .widget { display: grid; grid-template-columns: 96px 1fr auto; margin-top: 6px; text-decoration: none; color: var(--encre);
-      font-family: 'Montserrat', sans-serif; font-size: 16px; background: #fff; border: 2px solid var(--taupe); }
-    .widget > * { padding: 12px 18px; display: flex; align-items: center; }
-    .widget .num { font-weight: 600; border-right: 2px solid var(--taupe); }
-    .widget .nom { flex-direction: column; align-items: flex-start; justify-content: center; }
-    .widget .nom b { font-weight: 600; }
-    .widget .nom span { font-size: 13px; color: var(--encre-douce); margin-top: 2px; }
-    .widget .go { font-size: 14px; font-weight: 600; color: var(--vert); white-space: nowrap; }
-    .widget:hover, .widget:focus { background: var(--papier); }
-    @media (max-width: 560px) {
-      .autoeval { padding: 16px 14px 16px; }
-      .autoeval-btn { font-size: 16px; padding: 14px 16px; }
-      .widget { grid-template-columns: 80px 1fr; }
-      .widget .go { grid-column: 1 / -1; padding-top: 0; justify-content: flex-end; }
-    }
+    /* ── 3. Les questions ── */
+    .question { background: #fff; border-radius: var(--coin); padding: 18px 20px 20px; margin-bottom: 14px;
+      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .question h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .question h3 .n { width: 30px; height: 30px; border-radius: 50%; background: var(--brun); color: #fff;
+      font-size: 15px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .question.repondue h3 .n { background: var(--vert); }
+    .question > p { font-size: 14px; color: var(--encre-douce); margin: 4px 0 14px 40px; }
+    .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    /* 4 choix pour « Qu’est-ce que tu veux faire ? » : 4 côte à côte sur grand écran, 2 × 2 sur iPad, 1 par ligne sur téléphone */
+    .question[data-q="envie"] .choix { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 900px) { .question[data-q="envie"] .choix { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .question[data-q="envie"] .choix { grid-template-columns: 1fr; } }
+    .choix button { text-align: left; background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: var(--coin);
+      padding: 14px 16px; cursor: pointer; font: inherit; color: var(--encre); min-height: 64px;
+      display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; align-items: center; -webkit-tap-highlight-color: transparent; }
+    .choix button:hover, .choix button:focus-visible { border-color: var(--taupe); }
+    .choix button[aria-pressed="true"] { background: #fff; border-color: var(--brun); box-shadow: inset 6px 0 0 var(--brun); }
+    .choix .ico { grid-row: span 2; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+    .choix .ico svg { width: 34px; height: 34px; }
+    .choix .ico.chiffre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 30px; color: var(--brun); }
+    .choix b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; }
+    .choix b:last-child { grid-row: span 2; }  /* choix sans petite ligne en dessous : titre centré */
+    .choix small { font-size: 13px; color: var(--encre-douce); line-height: 1.35; }
 
-    /* ── Choix de l'année ── */
-    .annees { display: flex; gap: 6px; justify-content: center; margin-bottom: 1.6rem; }
-    .annees button {
-      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500;
-      padding: 9px 18px; border-radius: 99px; border: 0; cursor: pointer;
-      background: var(--taupe-clair); color: var(--encre);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .annees button.active { background: var(--brun); color: #fff; }
+    /* ── 4. Le résultat ── */
+    .resultat { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px 20px 22px; margin-top: 1.6rem; }
+    .resultat .surtitre { margin-bottom: .2rem; }
+    .resultat h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .etat { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); margin: 2px 0 14px; }
+    .vide { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: var(--coin); padding: 16px 18px; }
+    .vide .mini-jude { width: 64px; height: 64px; border-radius: 50%; border: 5px solid var(--taupe); flex-shrink: 0;
+      background: #fff url(jude-rond.png) center / cover no-repeat; }
+    .vide b { font-family: 'Montserrat', sans-serif; display: block; }
+    .vide p { font-size: 14px; color: var(--encre-douce); }
 
-    /* ── Sommaire façon manuel ── */
-    .chantier {
-      background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 24px; margin-top: 1.6rem;
-      font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 400;
-    }
+    /* ── 5. Cartes d'activité (catalogue + résultat) ── */
+    .chantier { background: var(--brun); color: #fff; border-radius: var(--coin); display: flex; justify-content: space-between;
+      align-items: center; padding: 14px 22px; margin: 1.6rem 0 12px; font-family: 'Montserrat', sans-serif; font-size: 18px; }
     .chantier small { font-size: 14px; opacity: .8; }
-    .tp { display: grid; grid-template-columns: 96px 1fr auto; margin-top: 6px;
-      font-family: 'Montserrat', sans-serif; font-size: 16px; text-decoration: none; color: var(--encre); }
-    .tp > * { padding: 14px 18px; display: flex; align-items: center; }
-    .tp .num { border-right: 4px solid var(--papier); }
-    .tp:nth-of-type(odd) > * { background: var(--taupe); }
-    .tp .go { font-size: 14px; font-weight: 600; color: var(--vert); gap: 6px; white-space: nowrap; }
-    a.tp:hover > *, a.tp:focus > * { background: #c6b3a9; }
-    a.tp .titre b { font-weight: 600; }
-    a.tp .titre span { display: block; font-size: 13px; color: var(--encre-douce); margin-top: 2px; }
-    .en-ecriture { margin-top: 6px; padding: 14px 18px; border: 2px dashed var(--taupe);
-      font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--encre-douce); }
-    a.tp > * { background: var(--taupe) !important; }
-    a.tp .num { font-weight: 600; }
-    a.tp:hover > *, a.tp:focus > * { background: #c6b3a9 !important; }
-    .titre { flex-direction: column; align-items: flex-start !important; justify-content: center; }
-
-    /* ── Tableau des scores : l'écran de Jude ── */
-    .ecran {
-      margin-top: 3rem;
-      /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .carte { display: flex; flex-direction: column; background: #fff; border-radius: var(--coin); padding: 16px 18px 14px;
+      text-decoration: none; color: var(--encre); border: 2px solid transparent; position: relative;
+      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .carte:hover, .carte:focus-visible { border-color: var(--taupe); }
+    .carte .haut-carte { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .carte .num { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #fff; background: var(--brun);
+      border-radius: 0 10px 10px 10px; padding: 4px 10px; white-space: nowrap; }
+    .carte.autoeval .num { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .carte h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3; margin-bottom: 12px; }
+    .carte p { font-size: 14px; color: var(--encre-douce); margin: 4px 0 10px; }
+    .etiquettes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .etiquettes span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px;
+      background: var(--taupe-clair); color: var(--encre-douce); }
+    .etiquettes span.vert { background: #e6f2e0; color: #2f6b1a; }
+    .etiquettes span.annee { background: var(--brun); color: #fff; }
+    .etiquettes span.revise { background: #e6f2e0; color: #2f6b1a; }
+    .carte .go { margin-top: auto; padding-top: 10px; border-top: 2px solid var(--taupe-clair);
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--vert); }
+    .en-ecriture { display: flex; align-items: center; justify-content: center; text-align: center; border: 2px dashed var(--taupe);
+      border-radius: var(--coin); padding: 16px; font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--encre-douce); min-height: 120px; }
+    .resultat .grille { margin-top: 4px; }
+    /* Onglets « Auto-évaluations » / « Mini-jeux » : un seul visible à la fois, chacun rangé par chantier */
+    .onglets { display: flex; flex-wrap: wrap; gap: 10px; margin: .4rem 0 1.2rem; }
+    .onglet { display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; min-height: 54px; min-width: 230px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; color: var(--encre-douce);
+      background: #fff; border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 8px 20px 8px 10px;
+      -webkit-tap-highlight-color: transparent; }
+    .onglet:hover, .onglet:focus-visible { border-color: var(--taupe); }
+    .onglet[aria-selected="true"] { color: var(--brun); border-color: var(--brun); box-shadow: inset 5px 0 0 var(--brun); }
+    .badge { width: 36px; height: 36px; flex-shrink: 0; border-radius: 0 11px 11px 11px; background: var(--taupe); color: #fff;
+      display: flex; align-items: center; justify-content: center; }
+    .onglet[aria-selected="true"] .badge { background: var(--brun); }
+    .badge svg { width: 24px; height: 24px; }
+    .panneau[hidden] { display: none; }
+    .panneau > .chapeau { margin-bottom: 0; }
+    @media (max-width: 900px) { .onglets { display: grid; grid-template-columns: repeat(3, 1fr); } .onglet { min-width: 0; font-size: 16px; padding: 8px 10px; } }
+    @media (max-width: 560px) { .onglets { grid-template-columns: 1fr; } }
+    /* ── 6. Tableau des scores : l'écran de Jude (inchangé) ── */
+    .ecran { margin-top: 1rem; position: relative;
       background:
         linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
         linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
         linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
       border: 10px solid transparent; border-radius: 22px;
-      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18);
-      padding: 18px 20px 20px;
-    }
-    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
-    .ecran { position: relative; }
-    .ecran::before, .ecran::after {
-      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
-    }
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); padding: 18px 20px 20px; }
+    .ecran::before, .ecran::after { content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none;
+      background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
     .ecran::before { left: -57px; background-image: url(jude-main-gauche.png); }
     .ecran::after { right: -59px; background-image: url(jude-main-droite.png); }
-    body { overflow-x: hidden; }
     @media (max-width: 820px) { .ecran::before, .ecran::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .ecran::before { left: -36px; } .ecran::after { right: -38px; } }
     .ecran h2 { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 24px; color: #1f4450;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .ecran h2 a { font-size: 14px; color: #1f4450; font-weight: 400; }
-    /* habillage du classement (classement.js) */
     .ecran .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
     .ecran .cl-tab.active, .ecran .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
     .ecran .cl-titre { color: #3f6672; }
     .ecran .cl-titre a { color: var(--vert); }
-    .ecran .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; }
-    .ecran .cl-row { grid-template-columns: 34px 128px 1fr auto; }
+    .ecran .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
     .ecran .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
     .ecran .cl-barre span { background: var(--jude); }
     .ecran .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
     .ecran .cl-aide-btn { color: #1f4450; }
+    .lien-carnets { display: flex; align-items: center; gap: 14px; margin: 48px auto 0; max-width: 520px; background: #fff;
+      border-radius: var(--coin); border-left: 5px solid var(--jude); padding: 14px 18px; min-height: 64px; color: var(--encre);
+      text-decoration: none; box-shadow: 0 1px 0 var(--taupe-clair); -webkit-tap-highlight-color: transparent; }
+    .lien-carnets svg { width: 30px; height: 30px; color: var(--jude); flex-shrink: 0; }
+    .lien-carnets b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; display: block; }
+    .lien-carnets small { font-size: 14px; color: var(--encre-douce); }
+    .lien-carnets .fleche { margin-left: auto; font-size: 28px; color: var(--brun); line-height: 1; }
+    .lien-carnets:active { background: var(--taupe-clair); }
 
-    /* ── Lien discret vers la boîte à idées (idees.html) ── */
-    .lien-idee { margin-top: 2.4rem; text-align: center; }
-    .lien-idee a { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun);
-      text-decoration: none; border-bottom: 2px solid var(--taupe); padding-bottom: 2px; }
-    .lien-idee a:hover, .lien-idee a:focus { border-color: var(--brun); }
+    /* ── 7. Questions fréquentes ── */
+    .faq .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
+    .faq details { background: #fff; border-radius: var(--coin); margin-bottom: 8px; box-shadow: 0 1px 0 var(--taupe-clair); }
+    .faq summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-size: 24px; font-weight: 400; color: var(--brun); line-height: 1; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq .rep { padding: 0 20px 16px; font-size: 15px; }
+    .faq .rep a { color: var(--brun); font-weight: 600; }
 
-    /* ── Bouton QR code (bas à droite) + grand QR code à projeter ── */
-    .qr-btn { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 60px; height: 60px; border-radius: 50%;
-      border: 0; background: var(--brun); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,.25); -webkit-tap-highlight-color: transparent; }
-    .qr-btn svg { width: 30px; height: 30px; }
-    .qr-btn:hover, .qr-btn:focus-visible { background: #5a4231; }
+    /* ── 8. Pied de page ── */
+    .pied { margin-top: 3.4rem; background: var(--brun); color: #fff; }
+    .pied-in { max-width: 1320px; margin: 0 auto; padding: 2rem 1.4rem; display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 2rem; align-items: start; }
+    .pied .col-bug { justify-self: end; }
+    .pied h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: .4rem; }
+    .pied p { font-size: 15px; opacity: .9; }
+    .pied .btn-bug { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
+      color: #fff; background: transparent; border: 2px solid rgba(255,255,255,.6); border-radius: var(--coin); padding: 10px 18px; min-height: 44px; cursor: pointer; }
+    .pied .btn-bug svg { width: 20px; height: 20px; }
+    .pied .btn-bug:hover, .pied .btn-bug:focus-visible { background: rgba(255,255,255,.12); border-color: #fff; }
+    .faq .rep button { font: inherit; font-weight: 600; color: var(--brun); background: none; border: 0; border-bottom: 2px solid var(--taupe); cursor: pointer; padding: 0; }
+    .pied .btn-idee { display: inline-block; margin-top: 14px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
+      color: var(--brun); background: var(--papier); text-decoration: none; border-radius: var(--coin); padding: 12px 20px; }
+    .pied .liens { font-family: 'Montserrat', sans-serif; font-size: 14px; }
+    .pied .liens b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
+    .pied .liens a { display: block; color: #fff; text-decoration: none; padding: 4px 0; }
+    .pied .signature { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.25); padding-top: 1rem;
+      font-family: 'Montserrat', sans-serif; font-size: 13px; opacity: .8; text-align: center; }
+    @media (max-width: 640px) { .pied-in { grid-template-columns: 1fr; } .pied .col-bug { justify-self: start; } }
+
+    /* ── Fenêtre QR code + étapes pour installer le site sur iPad (reprise de l’accueil actuel) ── */
     .qr-fond { position: fixed; inset: 0; z-index: 90; background: rgba(20,20,30,.55); display: flex;
       align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
     .qr-fond[hidden] { display: none; }
@@ -226,78 +276,244 @@
     .qr-ipad .fin { font-size: 14px; margin: 2px 0 0; }
     .qr-fermer { margin-top: 1rem; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; padding: 10px 26px;
       border-radius: 99px; border: 0; background: var(--brun); color: #fff; cursor: pointer; min-height: 44px; }
-
-    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif;
-      font-size: 13px; color: var(--encre-douce); }
-
-    @media (max-width: 560px) {
-      .tp { grid-template-columns: 70px 1fr; }
-      .tp .go { grid-column: 1 / -1; padding-top: 0; justify-content: flex-end; }
-      .tp .num { border-right: 0; }
-      .chantier { font-size: 17px; padding: 14px 18px; }
-      .bulle { font-size: 16px; }
-    }
   </style>
 </head>
 <body>
-<div class="page">
 
-  <h1>L’atelier numérique</h1>
-
-  <!-- Partie 1 — Auto-évaluations BookWidgets : seulement les TP qui en ont une. Pour en ajouter : copier une ligne a.widget. -->
-  <section class="autoeval">
-    <h2 class="rubrique">Auto-évaluation</h2>
-    <p>Ton prof t’a demandé de t’auto-évaluer ? <b>Ouvre</b> la liste et <b>choisis</b> ton TP.</p>
-    <button class="autoeval-btn" type="button" aria-expanded="false" aria-controls="autoeval-liste">
-      <span>Choisir mon auto-évaluation</span>
-      <span class="fleche" aria-hidden="true">›</span>
+<!-- 1. Barre du haut -->
+<header class="barre">
+  <div class="barre-in">
+    <a class="logo" href="#haut"><span class="logo-pastille" aria-hidden="true"></span><span><b>L’atelier numérique</b><span>Cours de FMTT</span></span></a>
+    <nav aria-label="Parties de la page">
+      <a href="#trouver">Trouver</a>
+      <a href="#atelier">Tout l’atelier</a>
+      <a href="#scores">Scores</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <button class="btn-qr" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5z"/><path d="M13 13h2v2h-2zM15 15h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM13 17h2v2h-2zM17 17h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+      QR code
     </button>
-    <div class="autoeval-liste" id="autoeval-liste" hidden>
-      <p><b>Vérifie</b> le nom du TP avant de cliquer : ça s’ouvre sur BookWidgets.</p>
-      <a class="widget" href="https://www.bookwidgets.com/play/fX_XjCGU-iQAE6e8KGQAAA/SJPC2SS/tpb-1-1-dessi?teacher_id=6231624367734784" target="_blank" rel="noopener"><span class="num">TPB 1.1</span><span class="nom"><b>Dessin à l’équerre</b><span>Auto-évaluation BookWidgets</span></span><span class="go">Ouvrir ›</span></a>
-      <a class="widget" href="https://www.bookwidgets.com/play/7eFiYPeO-iQAFBet56QAAA/QJNXGQW/tp1-6-utilisa?teacher_id=6231624367734784" target="_blank" rel="noopener"><span class="num">TP 1.6</span><span class="nom"><b>Utilisation du pied à coulisse</b><span>Auto-évaluation BookWidgets</span></span><span class="go">Ouvrir ›</span></a>
+  </div>
+</header>
+
+<div class="page" id="haut">
+
+  <!-- 2. Ouverture -->
+  <section class="ouverture etroit">
+    <h1>L’atelier numérique</h1>
+    <div class="consigne-jude">
+      <div class="rond-jude" role="img" aria-label="Jude, avec sa tablette"></div>
+      <p>Bienvenue dans l’atelier numérique du cours de FMTT ! Ici, tu trouves des <b>mini-jeux</b> pour aller plus loin après tes TP, tes <b>auto-évaluations</b>, de quoi <b>réviser</b> les mots de l’atelier et des fiches pour <b>rattraper</b> un TP si tu étais absent ou si tu as oublié. Chaque point que tu gagnes compte pour ta classe !</p>
     </div>
   </section>
 
-  <!-- Partie 2 — Mini-jeux -->
-  <h2 class="rubrique partie-jeux">Mini-jeux</h2>
+  <!-- 3. Deux questions -->
+  <section class="partie etroit" id="trouver">
+    <h2 class="rubrique">Trouve ton activité</h2>
+    <p class="chapeau" id="chapeau-questions">Deux questions, et la liste se fait toute seule.</p>
 
-  <div class="consigne-jude">
-    <div class="rond-jude" role="img" aria-label="Jude, avec sa tablette"></div>
-    <p>Tu as fini ton TP ? <b>Choisis</b>-le ci-dessous : des mini-jeux t’attendent. Chaque point que tu gagnes compte pour ta classe !</p>
-  </div>
+    <div class="questions">
+    <div class="question" data-q="annee">
+      <h3><span class="n">1</span>Tu es en quelle année ?</h3>
+      <p>Celle de ta classe cette année.</p>
+      <div class="choix">
+        <button type="button" data-val="1sec" aria-pressed="false"><span class="ico chiffre">1</span><b>1re secondaire</b></button>
+        <button type="button" data-val="2sec" aria-pressed="false"><span class="ico chiffre">2</span><b>2e secondaire</b></button>
+      </div>
+    </div>
 
-  <div class="annees">
-    <button class="active" data-filter="all">Tout</button>
-    <button data-filter="1sec">1re secondaire</button>
-    <button data-filter="2sec">2e secondaire</button>
-  </div>
+    <div class="question" data-q="envie">
+      <h3><span class="n">2</span>Qu’est-ce que tu veux faire ?</h3>
+      <p>Demande à ton prof si tu hésites.</p>
+      <div class="choix">
+        <button type="button" data-val="autoeval" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>
+          <b>M’auto-évaluer</b><small>Mon prof me l’a demandé</small></button>
+        <button type="button" data-val="jeu" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg></span>
+          <b>Jouer</b><small>Des mini-jeux après mon TP</small></button>
+        <button type="button" data-val="revision" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="15" height="19" rx="2" transform="rotate(-8 12 18)"/><rect x="12" y="5" width="15" height="19" rx="2"/><path d="M16 11h7M16 15h7M16 19h4"/></svg></span>
+          <b>Réviser</b><small>Les mots de l’atelier</small></button>
+        <button type="button" data-val="rattraper" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg></span>
+          <b>Rattraper</b><small>J’étais absent ou j’ai oublié</small></button>
+      </div>
+    </div>
 
-  <div class="chantier">Chantier I : L'atterrissage <small>2 activités</small></div>
-  <a class="tp" href="depassement-tp1-2.html" data-tags="1sec 2sec"><span class="num">TP 1.2</span><span class="titre"><b>Respect des conventions</b><span>Dépassement · 3 mini-jeux</span></span><span class="go">Jouer ›</span></a>
-  <a class="tp" href="depassement-tp1-6.html" data-tags="1sec 2sec"><span class="num">TP 1.6</span><span class="titre"><b>Utilisation du pied à coulisse</b><span>Dépassement · 4 mini-jeux</span></span><span class="go">Jouer ›</span></a>
-  <div class="en-ecriture">D’autres jeux sont en cours d’écriture…</div>
+    </div>
 
-  <div class="chantier">Révisions interchantiers <small>1 activité</small></div>
-  <a class="tp" href="revisions.html" data-tags="1sec 2sec"><span class="num">Mots</span><span class="titre"><b>Les mots de l’atelier</b><span>Révisions · 2 mini-jeux · coche tes chantiers</span></span><span class="go">Jouer ›</span></a>
-
-  <section class="ecran" id="classement">
-    <h2><span>Tableau des scores <span id="cl-aide"></span></span><a href="#classement" onclick="blocClassement.actualiser();return false;">Actualiser</a></h2>
-    <div id="classements"></div>
+    <div class="resultat" id="resultat" aria-live="polite">
+      <p class="surtitre">Pour toi</p>
+      <h3>Tes activités</h3>
+      <p class="etat" id="etat">0 question sur 2 répondue.</p>
+      <div id="resultat-contenu"></div>
+    </div>
   </section>
 
-  <p class="lien-idee"><a href="idees.html">Une idée ? Propose-la ›</a></p>
+  <!-- 4. Tout l'atelier (catalogue) : deux onglets, chacun rangé par chantier.
+       Pour ajouter un TP : copier une carte a.carte dans le bon onglet, sous la bonne bande, et changer le lien, le code, le titre et les étiquettes.
+       Mettre à jour le compteur « N activité(s) » de la bande. -->
+  <section class="partie" id="atelier">
+    <h2 class="rubrique">Tout l’atelier</h2>
+    <p class="chapeau">Tout ce qui est en ligne, rangé comme dans ton manuel. Seuls les TP qui ont déjà des activités apparaissent.</p>
 
-  <footer>Cours de FMTT - Mr. Van Damme</footer>
+    <div class="onglets" role="tablist" aria-label="Type d’activité">
+      <button class="onglet" type="button" role="tab" id="onglet-autoeval" aria-controls="panneau-autoeval" aria-selected="true"><span class="badge" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>Auto-évaluations</button>
+      <button class="onglet" type="button" role="tab" id="onglet-jeux" aria-controls="panneau-jeux" aria-selected="false"><span class="badge" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg></span>Mini-jeux</button>
+      <button class="onglet" type="button" role="tab" id="onglet-rattraper" aria-controls="panneau-rattraper" aria-selected="false"><span class="badge" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg></span>Rattraper</button>
+    </div>
+
+    <div class="panneau" id="panneau-autoeval" role="tabpanel" aria-labelledby="onglet-autoeval">
+      <p class="chapeau">Elles s’ouvrent sur BookWidgets, dans une nouvelle page. <b>Vérifie</b> le nom du TP avant de cliquer.</p>
+      <div class="chantier">Chantier I : L’atterrissage <small>2 activités</small></div>
+      <div class="grille">
+      <a class="carte autoeval" href="https://www.bookwidgets.com/play/fX_XjCGU-iQAE6e8KGQAAA/SJPC2SS/tpb-1-1-dessi?teacher_id=6231624367734784" target="_blank" rel="noopener" data-annee="1sec 2sec" data-envie="autoeval">
+        <div class="haut-carte"><span class="num">TPB 1.1</span></div>
+        <h4>Dessin à l’équerre</h4>
+        <div class="etiquettes"><span>Auto-évaluation</span></div>
+        <span class="go">Ouvrir ›</span>
+      </a>
+      <a class="carte autoeval" href="https://www.bookwidgets.com/play/7eFiYPeO-iQAFBet56QAAA/QJNXGQW/tp1-6-utilisa?teacher_id=6231624367734784" target="_blank" rel="noopener" data-annee="1sec 2sec" data-envie="autoeval">
+        <div class="haut-carte"><span class="num">TP 1.6</span></div>
+        <h4>Utilisation du pied à coulisse</h4>
+        <div class="etiquettes"><span>Auto-évaluation</span></div>
+        <span class="go">Ouvrir ›</span>
+      </a>
+      </div>
+    </div>
+
+    <div class="panneau" id="panneau-jeux" role="tabpanel" aria-labelledby="onglet-jeux" hidden>
+      <div class="chantier">Chantier I : L’atterrissage <small>2 activités</small></div>
+      <div class="grille">
+      <a class="carte" href="depassement-tp1-2.html" data-annee="1sec 2sec" data-envie="jeu">
+        <div class="haut-carte"><span class="num">TP 1.2</span></div>
+        <h4>Respect des conventions</h4>
+        <div class="etiquettes"><span class="vert">3 mini-jeux</span></div>
+        <span class="go">Jouer ›</span>
+      </a>
+      <a class="carte" href="depassement-tp1-6.html" data-annee="1sec 2sec" data-envie="jeu">
+        <div class="haut-carte"><span class="num">TP 1.6</span></div>
+        <h4>Utilisation du pied à coulisse</h4>
+        <div class="etiquettes"><span class="vert">4 mini-jeux</span></div>
+        <span class="go">Jouer ›</span>
+      </a>
+      <div class="en-ecriture">D’autres jeux sont en cours d’écriture…</div>
+      </div>
+      <div class="chantier">Révisions interchantiers <small>1 activité</small></div>
+      <div class="grille">
+      <a class="carte" href="revisions.html" data-annee="1sec 2sec" data-envie="revision jeu">
+        <div class="haut-carte"><span class="num">Mots</span></div>
+        <h4>Les mots de l’atelier</h4>
+        <div class="etiquettes"><span class="vert">2 mini-jeux</span><span>Coche tes chantiers</span></div>
+        <span class="go">Jouer ›</span>
+      </a>
+      </div>
+    </div>
+
+    <!-- Rattraper : une fiche par TP (l'essentiel, le vocabulaire, une vidéo, un petit test sans points) + les fiches outils.
+         Pour ajouter une fiche : une carte a.carte avec data-envie="rattraper", sous la bonne bande de chantier. -->
+    <div class="panneau" id="panneau-rattraper" role="tabpanel" aria-labelledby="onglet-rattraper" hidden>
+      <p class="chapeau">Tu étais absent ou tu as oublié quelque chose ? Retrouve l’essentiel de chaque TP et <b>teste-toi</b> avec quelques questions.</p>
+      <div class="chantier">Chantier I : L’atterrissage <small>3 fiches</small></div>
+      <div class="grille">
+        <a class="carte rattraper" href="rattraper-tp1-2.html" data-annee="1sec 2sec" data-envie="rattraper" data-tp="1.2">
+          <div class="haut-carte"><span class="num">TP 1.2</span></div>
+          <h4>Le plan à l’échelle</h4>
+          <div class="etiquettes"><span>Fiche</span><span>Convertisseur</span><span>Test de 5 questions</span></div>
+          <span class="go">Rattraper ›</span>
+        </a>
+        <a class="carte rattraper" href="rattraper-tp1-3.html" data-annee="1sec 2sec" data-envie="rattraper" data-tp="1.3">
+          <div class="haut-carte"><span class="num">TP 1.3</span></div>
+          <h4>Le rapport de manipulation</h4>
+          <div class="etiquettes"><span>Fiche</span><span>Exemple complet</span><span>Test de 5 questions</span></div>
+          <span class="go">Rattraper ›</span>
+        </a>
+        <a class="carte rattraper" href="rattraper-tp1-6.html" data-annee="1sec 2sec" data-envie="rattraper" data-tp="1.6">
+          <div class="haut-carte"><span class="num">TP 1.6</span></div>
+          <h4>Lire un pied à coulisse</h4>
+          <div class="etiquettes"><span>Fiche</span><span>Simulateur</span><span>Test de 5 questions</span></div>
+          <span class="go">Rattraper ›</span>
+        </a>
+        <div class="en-ecriture">D’autres fiches sont en préparation…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Scores -->
+  <section class="partie etroit" id="scores">
+    <h2 class="rubrique">Les scores</h2>
+    <p class="chapeau">Les points de toutes les classes, mis à jour à chaque partie.</p>
+    <div class="ecran">
+      <h2><span>Tableau des scores <span id="cl-aide"></span></span><a href="#scores" onclick="blocClassement.actualiser();return false;">Actualiser</a></h2>
+      <div id="classements"></div>
+    </div>
+    <a class="lien-carnets" href="ma-classe.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span><b>Les carnets de l’atelier</b><small>Les chiffres de ta classe et de tout l’atelier</small></span>
+      <span class="fleche" aria-hidden="true">›</span>
+    </a>
+  </section>
+
+  <!-- 6. Questions fréquentes -->
+  <section class="partie etroit faq" id="questions">
+    <h2 class="rubrique">Tu te demandes…</h2>
+    <div class="liste">
+    <details>
+      <summary>Comment mes points comptent pour ma classe ?</summary>
+      <div class="rep">Au début d’une partie, tu <b>choisis</b> ta classe : à la fin, tes points s’ajoutent à son total dans le tableau des scores.</div>
+    </details>
+    <details>
+      <summary>Est-ce qu’on envoie mon nom ?</summary>
+      <div class="rep">Non. Le site envoie seulement ta classe et tes points. Pas de nom, pas de compte, pas de mot de passe.</div>
+    </details>
+    <details>
+      <summary>Comment installer le site sur mon iPad ?</summary>
+      <div class="rep">
+        <b>Ouvre</b> le site dans Safari, <b>touche</b> le bouton Partager en haut à droite, puis la flèche « En voir plus ». <b>Choisis</b> « Sur l’écran d’accueil » et <b>touche</b> « Ajouter ». L’icône FMTT apparaît sur ton écran d’accueil.
+      </div>
+    </details>
+    <details>
+      <summary>Je ne trouve pas mon TP. C’est normal ?</summary>
+      <div class="rep">Oui : seuls les TP qui ont déjà des activités sont ici. D’autres arrivent au fil de l’année.</div>
+    </details>
+    <details>
+      <summary>Un jeu ne marche pas. Je fais quoi ?</summary>
+      <div class="rep"><button type="button" onclick="Signalement.ouvrir()">Signale le bug ici</button> : choisis le problème et explique-le en quelques mots. N’écris pas ton nom.</div>
+    </details>
+    <details>
+      <summary>J’ai une idée de jeu. Je peux la proposer ?</summary>
+      <div class="rep">Bien sûr ! <a href="idees.html">Propose-la ici ›</a></div>
+    </details>
+    </div>
+  </section>
 </div>
 
-<!-- Bouton QR code : affiche en grand le QR code de l'adresse du site (dessiné par qrcode.js, sans connexion extérieure) -->
-<button class="qr-btn" type="button" aria-label="Afficher le QR code du site" title="QR code du site">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5z"/>
-    <path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM13 13h2v2h-2zM15 15h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM13 17h2v2h-2zM17 17h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/>
-  </svg>
-</button>
+<!-- 7. Pied de page -->
+<!-- Pied de page : une div (pas une balise footer), sinon signalement.js ajoute un 2e bouton « bug » tout seul -->
+<div class="pied" role="contentinfo">
+  <div class="pied-in">
+    <div>
+      <h2>Une idée pour l’atelier ?</h2>
+      <p>Tu as imaginé un nouveau jeu, ou une façon de rendre un jeu encore plus amusant ? <b>Écris</b> ton idée : Jude la lira.</p>
+      <a class="btn-idee" href="idees.html">Proposer une idée ›</a>
+    </div>
+    <div class="liens">
+      <b>Sur cette page</b>
+      <a href="#trouver">Trouve ton activité</a>
+      <a href="#atelier">Tout l’atelier</a>
+      <a href="#scores">Les scores</a>
+      <a href="#questions">Questions fréquentes</a>
+      <a href="ma-classe.html">Les carnets de l’atelier</a>
+    </div>
+    <div class="col-bug">
+      <button class="btn-bug" type="button" onclick="Signalement.ouvrir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9"/><path d="M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/><path d="M12 20v-9M6 13H2M22 13h-4M3 21c0-2.1 1.7-3.9 3.8-4M21 21c0-2.1-1.7-3.9-3.8-4M3 5c0 2.1 1.6 3.8 3.5 4M21 5c0 2.1-1.6 3.8-3.5 4"/></svg> Signaler un bug</button>
+    </div>
+    <p class="signature">Cours de FMTT - Mr. Van Damme</p>
+  </div>
+</div>
+
 <div class="qr-fond" id="qr-fond" hidden role="dialog" aria-modal="true" aria-labelledby="qr-titre">
   <div class="qr-boite">
     <div class="qr-contenu">
@@ -325,47 +541,125 @@
   </div>
 </div>
 
-<script src="classement.js?v=12"></script>
-<script src="signalement.js?v=1"></script>
+<script src="classement.js?v=13"></script>
 <script src="qrcode.js"></script>
+<script src="signalement.js?v=1"></script>
 <script>
+  // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
   try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}
   const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true });
   document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
 
-  // QR code de l'adresse du site, dessiné une seule fois à la première ouverture
+  // Toutes les cartes du catalogue (servent au filtre des questions)
+  const cartes = [...document.querySelectorAll('#atelier a.carte')];
+  const pourAnnee = (c, a) => c.dataset.annee.split(' ').includes(a);
+
+  // Fiches « Rattraper » déjà réussies sur cette tablette (≥ 4/5 au petit test) : étiquette « Révisé ✓ »
+  let fichesRevisees = {};
+  try { fichesRevisees = JSON.parse(localStorage.getItem("fmtt-rattraper")) || {}; } catch (e) {}
+  cartes.forEach(c => { if (c.dataset.tp && fichesRevisees[c.dataset.tp]) c.querySelector(".etiquettes").insertAdjacentHTML("afterbegin", "<span class=\"revise\">Révisé ✓</span>"); });
+
+  // Étiquette d'année seulement pour une activité réservée à UNE année (sinon elle n'apprend rien à l'élève)
+  cartes.forEach(c => {
+    const un = pourAnnee(c, '1sec'), deux = pourAnnee(c, '2sec');
+    if (un !== deux) c.querySelector('.etiquettes').insertAdjacentHTML('afterbegin', `<span class="annee">${un ? '1re' : '2e'} seulement</span>`);
+  });
+
+  // La question « Tu es en quelle année ? » ne sert que si au moins une activité est réservée à une seule année.
+  // Tant que tout est pour la 1re ET la 2e, elle est cachée et il ne reste qu'une question.
+  const anneeUtile = cartes.some(c => pourAnnee(c, '1sec') !== pourAnnee(c, '2sec'));
+  const qAnnee = document.querySelector('.question[data-q="annee"]');
+  if (!anneeUtile) {
+    qAnnee.hidden = true;
+    document.querySelector('.questions').classList.add('une-seule');
+    document.querySelector('.question[data-q="envie"] .n').textContent = '1';
+    document.getElementById('chapeau-questions').textContent = 'Une question, et la liste se fait toute seule.';
+  }
+  const aRepondre = anneeUtile ? ['annee', 'envie'] : ['envie'];
+
+  // Réponses → liste filtrée. Elles vont aussi dans l'adresse (#1sec-jeu, ou #jeu sans année).
+  const reponses = { annee: null, envie: null };
+  const textesEnvie = { jeu: 'jouer', autoeval: 't’auto-évaluer', revision: 'réviser', rattraper: 'rattraper' };
+  function afficher() {
+    document.querySelectorAll('.question').forEach(q => {
+      const v = reponses[q.dataset.q];
+      q.classList.toggle('repondue', !!v);
+      q.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === v)));
+    });
+    const total = aRepondre.length;
+    const n = aRepondre.filter(k => reponses[k]).length;
+    const contenu = document.getElementById('resultat-contenu');
+    if (n < total) {
+      document.getElementById('etat').textContent = `${n} question sur ${total} répondue${n > 1 ? 's' : ''}.`;
+      const aide = n === 0 ? (total === 1 ? 'Réponds à la question au-dessus.' : 'Réponds aux deux questions au-dessus.') : 'Encore une question, et c’est prêt.';
+      contenu.innerHTML = `<div class="vide"><div class="mini-jude" aria-hidden="true"></div><div><b>Pas encore de liste</b><p>${aide}</p></div></div>`;
+      history.replaceState(null, '', location.pathname + location.search);
+      return false;
+    }
+    const trouvees = cartes.filter(c => (!anneeUtile || pourAnnee(c, reponses.annee)) && c.dataset.envie.split(' ').includes(reponses.envie));
+    const enAnnee = anneeUtile ? ` en ${reponses.annee === '1sec' ? '1re' : '2e'}` : '';
+    document.getElementById('etat').textContent = trouvees.length
+      ? `${trouvees.length} activité${trouvees.length > 1 ? 's' : ''} pour ${textesEnvie[reponses.envie]}${enAnnee}.`
+      : 'Rien pour l’instant.';
+    contenu.innerHTML = trouvees.length
+      ? '<div class="grille">' + trouvees.map(c => c.outerHTML).join('') + '</div>'
+      : `<div class="vide"><div class="mini-jude" aria-hidden="true"></div><div><b>Pas encore d’activité ici</b><p>Elles arrivent au fil de l’année. Regarde « Tout l’atelier » en dessous.</p></div></div>`;
+    history.replaceState(null, '', '#' + (anneeUtile ? reponses.annee + '-' : '') + reponses.envie);
+    return true;
+  }
+  // Dès que la liste est prête, « Trouve ton activité » se place en haut de l'écran (choix de Denis) : la question et la liste restent visibles
+  const allerAuResultat = () => document.getElementById('trouver').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.question').forEach(q => q.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    reponses[q.dataset.q] = reponses[q.dataset.q] === b.dataset.val ? null : b.dataset.val;
+    if (afficher() && reponses[q.dataset.q]) allerAuResultat();
+  }));
+  const m = location.hash.match(/^#(?:(1sec|2sec)-)?(jeu|autoeval|revision|rattraper)$/);
+  if (m) { reponses.annee = m[1] || null; reponses.envie = m[2]; }
+  if (afficher() && m) document.getElementById('trouver').scrollIntoView();
+
+  // Onglets de « Tout l’atelier »
+  const onglets = document.querySelectorAll(".onglet");
+  onglets.forEach(o => o.addEventListener("click", () => {
+    onglets.forEach(x => {
+      const actif = x === o;
+      x.setAttribute("aria-selected", String(actif));
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !actif;
+    });
+    // « Tout l’atelier » se place en haut de l’écran (choix de Denis)
+    document.getElementById("atelier").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  // QR code
   const qrFond = document.getElementById('qr-fond');
-  const ouvrirQR = () => {
+  document.querySelector('.btn-qr').addEventListener('click', () => {
     const boite = document.getElementById('qr-code');
     if (!boite.firstChild) {
-      const qr = qrcode(0, 'M');
-      qr.addData('https://fmtt-atelier-numerique.github.io/');
-      qr.make();
+      const qr = qrcode(0, 'M'); qr.addData('https://fmtt-atelier-numerique.github.io/'); qr.make();
       boite.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
     }
     qrFond.hidden = false;
-  };
+  });
   const fermerQR = () => { qrFond.hidden = true; };
-  document.querySelector('.qr-btn').addEventListener('click', ouvrirQR);
   document.querySelector('.qr-fermer').addEventListener('click', fermerQR);
   qrFond.addEventListener('click', e => { if (e.target === qrFond) fermerQR(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerQR(); });
 
-  const btnAutoeval = document.querySelector('.autoeval-btn');
-  btnAutoeval.addEventListener('click', () => {
-    const ouvert = btnAutoeval.getAttribute('aria-expanded') === 'true';
-    btnAutoeval.setAttribute('aria-expanded', String(!ouvert));
-    document.getElementById('autoeval-liste').hidden = ouvert;
-  });
-
-  document.querySelectorAll('.annees button').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.annees button').forEach(b => b.classList.toggle('active', b === btn));
-    const f = btn.dataset.filter;
-    document.querySelectorAll('a.tp').forEach(tp => {
-      tp.style.display = (f === 'all' || (tp.dataset.tags || '').includes(f)) ? '' : 'none';
-    });
-  }));
+  /* Barre du haut : glisse vers le haut quand on descend, revient dès qu'on remonte un peu */
+  (function () {
+    const barre = document.querySelector('.barre');
+    let dernierY = window.scrollY, attente = false;
+    function verifier() {
+      attente = false;
+      const y = window.scrollY, ecart = y - dernierY;
+      if (y < 80) barre.classList.remove('cachee');                      // tout en haut : toujours visible
+      else if (ecart > 8) barre.classList.add('cachee');                // on descend
+      else if (ecart < -8) barre.classList.remove('cachee');            // on remonte
+      if (Math.abs(ecart) > 8 || y < 80) dernierY = y;
+    }
+    window.addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(verifier); } }, { passive: true });
+  })();
 </script>
 </body>
 </html>
