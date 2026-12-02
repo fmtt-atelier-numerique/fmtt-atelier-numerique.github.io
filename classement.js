@@ -211,7 +211,12 @@ const Classement = (() => {
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       el.querySelectorAll('.cl-tab').forEach(b => b.onclick = () => { vue = b.dataset.vue; afficher(); });
       const actif = el.querySelector('.cl-tab.active');
-      if (actif && actif.scrollIntoView) actif.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      // Fait défiler seulement la rangée d'onglets (jamais la page : sinon l'accueil s'ouvrait déjà descendu sur iPad)
+      const barre = el.querySelector('.cl-tabs');
+      if (actif && barre) {
+        const a = actif.getBoundingClientRect(), b = barre.getBoundingClientRect();
+        barre.scrollLeft += (a.left - b.left) - (b.width - a.width) / 2;
+      }
       const zone = el.querySelector('.cl-tableau');
       const demande = vue;
       try {

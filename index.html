@@ -195,6 +195,38 @@
       text-decoration: none; border-bottom: 2px solid var(--taupe); padding-bottom: 2px; }
     .lien-idee a:hover, .lien-idee a:focus { border-color: var(--brun); }
 
+    /* ── Bouton QR code (bas à droite) + grand QR code à projeter ── */
+    .qr-btn { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 60px; height: 60px; border-radius: 50%;
+      border: 0; background: var(--brun); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.25); -webkit-tap-highlight-color: transparent; }
+    .qr-btn svg { width: 30px; height: 30px; }
+    .qr-btn:hover, .qr-btn:focus-visible { background: #5a4231; }
+    .qr-fond { position: fixed; inset: 0; z-index: 90; background: rgba(20,20,30,.55); display: flex;
+      align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+    .qr-fond[hidden] { display: none; }
+    .qr-boite { background: var(--papier); border-radius: 0 26px 26px 26px; padding: 1.4rem 1.4rem 1.2rem; text-align: center;
+      width: min(94vw, 900px); margin: auto; display: flex; flex-direction: column; align-items: center; }
+    .qr-contenu { display: flex; gap: 1.6rem; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; }
+    .qr-gauche { display: flex; flex-direction: column; align-items: center; }
+    .qr-boite h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: .8rem; }
+    .qr-code { background: #fff; border: 2px solid var(--taupe); border-radius: 12px; padding: 10px;
+      width: min(80vw, 62vh, 420px); aspect-ratio: 1; }
+    .qr-code svg { display: block; width: 100%; height: 100%; }
+    .qr-adresse { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 17px; margin-top: .8rem; word-break: break-all; }
+    /* Encadré « Installer sur iPad » (style encadré gris du manuel) */
+    .qr-ipad { flex: 1 1 300px; max-width: 400px; text-align: left; background: var(--taupe-clair); border-radius: 0 18px 18px 18px; padding: 16px 18px; }
+    .qr-ipad h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; color: var(--brun); margin-bottom: 4px; }
+    .qr-ipad > p { font-size: 14px; color: var(--encre-douce); margin-bottom: 10px; }
+    .qr-ipad ol { list-style: none; counter-reset: etape; }
+    .qr-ipad li { counter-increment: etape; position: relative; padding: 0 0 12px 40px; font-size: 15px; line-height: 1.45; }
+    .qr-ipad li::before { content: counter(etape); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brun); color: #fff; font: 700 14px/28px 'Montserrat', sans-serif; text-align: center; }
+    .qr-ipad li b { font-weight: 700; }
+    .qr-ipad .ico { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; color: #1a73e8; }
+    .qr-ipad .fin { font-size: 14px; margin: 2px 0 0; }
+    .qr-fermer { margin-top: 1rem; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; padding: 10px 26px;
+      border-radius: 99px; border: 0; background: var(--brun); color: #fff; cursor: pointer; min-height: 44px; }
+
     footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif;
       font-size: 13px; color: var(--encre-douce); }
 
@@ -259,13 +291,66 @@
   <footer>Cours de FMTT - Mr. Van Damme</footer>
 </div>
 
-<script src="classement.js?v=11"></script>
+<!-- Bouton QR code : affiche en grand le QR code de l'adresse du site (dessiné par qrcode.js, sans connexion extérieure) -->
+<button class="qr-btn" type="button" aria-label="Afficher le QR code du site" title="QR code du site">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5z"/>
+    <path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM13 13h2v2h-2zM15 15h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM13 17h2v2h-2zM17 17h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/>
+  </svg>
+</button>
+<div class="qr-fond" id="qr-fond" hidden role="dialog" aria-modal="true" aria-labelledby="qr-titre">
+  <div class="qr-boite">
+    <div class="qr-contenu">
+      <div class="qr-gauche">
+        <h2 id="qr-titre">Scanne pour ouvrir le site</h2>
+        <div class="qr-code" id="qr-code"></div>
+        <p class="qr-adresse">fmtt-atelier-numerique.github.io</p>
+      </div>
+      <div class="qr-ipad">
+        <h3>Installe le site sur ton iPad</h3>
+        <p>Il s’ouvrira comme une application, avec l’icône de Jude.</p>
+        <ol>
+          <li><b>Ouvre</b> le site dans <b>Safari</b>.</li>
+          <li><b>Touche</b> le bouton Partager
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="(carré avec une flèche vers le haut)"><path d="M8 9H6v12h12V9h-2"/><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/></svg>
+            en haut à droite de l’écran.</li>
+          <li><b>Touche</b> la flèche « En voir plus ».</li>
+          <li><b>Choisis</b> « Sur l’écran d’accueil ».</li>
+          <li><b>Touche</b> « Ajouter », en haut à droite.</li>
+        </ol>
+        <p class="fin">L’icône <b>FMTT</b> apparaît sur ton écran d’accueil.</p>
+      </div>
+    </div>
+    <button class="qr-fermer" type="button">Fermer</button>
+  </div>
+</div>
+
+<script src="classement.js?v=12"></script>
 <script src="signalement.js?v=1"></script>
+<script src="qrcode.js"></script>
 <script>
   let maClasseAccueil = null;
   try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}
   const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true });
   document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
+
+  // QR code de l'adresse du site, dessiné une seule fois à la première ouverture
+  const qrFond = document.getElementById('qr-fond');
+  const ouvrirQR = () => {
+    const boite = document.getElementById('qr-code');
+    if (!boite.firstChild) {
+      const qr = qrcode(0, 'M');
+      qr.addData('https://fmtt-atelier-numerique.github.io/');
+      qr.make();
+      boite.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+    }
+    qrFond.hidden = false;
+  };
+  const fermerQR = () => { qrFond.hidden = true; };
+  document.querySelector('.qr-btn').addEventListener('click', ouvrirQR);
+  document.querySelector('.qr-fermer').addEventListener('click', fermerQR);
+  qrFond.addEventListener('click', e => { if (e.target === qrFond) fermerQR(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerQR(); });
 
   const btnAutoeval = document.querySelector('.autoeval-btn');
   btnAutoeval.addEventListener('click', () => {
