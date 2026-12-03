@@ -93,7 +93,7 @@
     .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
 
     /* ── MAIN ── */
-    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 3rem; }
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
     .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
     .card + .card { margin-top: 12px; }
     .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
@@ -348,7 +348,7 @@
     .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
     .card.tablette + .card, .card.final + .card { margin-top: 44px; }
     @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
-    body { overflow-x: hidden; }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
     .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
     .tablette .link-btn { color: #1f4450; }
     .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
@@ -379,7 +379,7 @@
     .contrat-score { font-size: 30px; font-weight: 700; }
     .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
     .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
-    .apres-contrat { margin-bottom: 64px; }   /* place pour les mains de Jude qui tiennent la tablette en dessous */
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
     .apres-contrat .btn-row { margin-top: 10px; }
     @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
 
@@ -423,6 +423,36 @@
 
     /* Fenêtres */
     .modal { border-radius: 22px; background: var(--bg); }
+    .modal.modal-classement { max-width: 760px; }  /* fenêtre du classement : plus large pour les barres */
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: 1.6fr 1fr; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
     .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
     .w-emoji { display: none; }
     .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
@@ -469,6 +499,18 @@
       <p id="qrUrl" style="display:none;"></p>    </div>
   </div>
 
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <div class="modal modal-classement">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="row-between" style="margin:0 44px 12px 0;">
+        <h2 style="margin:0;">Classement des classes</h2>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>
+  </div>
+
   <!-- ── AIDE (?) ── -->
   <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
     <div class="modal">
@@ -499,6 +541,10 @@
     </div>
     <button class="help-btn" onclick="showQR()" aria-label="QR code pour partager" title="QR code pour partager">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+    </button>
+    <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
     </button>
     <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
   </header>
@@ -676,17 +722,14 @@ function showHub(){
             <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
             <span class="g-go">Jouer ›</span>
           </button>`).join('')}
-      </div>    </div>
-    <div class="card tablette">
-      <div class="row-between" style="margin-bottom:12px;">
-        <span class="section-label">Tableau des scores${Classement.boutonAide()}</span>
-        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
-      </div>
-      <div id="board"></div>
-    </div>`;
-  blocHub = Classement.bloc($('#board'), maClasse, {});
+      </div>    </div>`;
 }
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
 let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, {});   // recréé à chaque ouverture : la classe a pu changer
+}
 async function loadBoard(target = 'board', limite){
   const el = document.getElementById(target);
   if (!el) return;
@@ -729,7 +772,8 @@ function finish(jeu, points, lignes, message){
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
-    <div class="card tablette">
+    <!-- Classement caché sous le bilan (demande de Denis : le tableau des scores n’est plus sur les pages de jeux ; il reste dans la fenêtre du bouton coupe). Gardé dans la page car les scripts d’assemblage et l’envoi des points s’en servent. -->
+    <div class="card tablette" hidden>
       <div class="section-label" style="margin-bottom:12px;">Tableau des scores · TP 1.6</div>
       <div id="board2"><p class="hint">Chargement…</p></div>
     </div>`;
@@ -1012,7 +1056,10 @@ function renderLabels(checked){
     <div class="card">
       <div class="step-title">La légende</div>
       <div class="jude"><span>Sur ma planète, cet outil n'existe pas ! <strong>Touche un nom</strong>, puis <strong>touche le numéro</strong> qui lui correspond.</span></div>
+      <div class="duo"><div class="duo-g">
       <div class="svg-wrap">${caliperSVG(labelIds)}</div>
+      <div class="feedback" id="fb"></div>
+      </div><div class="duo-d">
       <div class="chips">
         ${pool.map(id => `<button class="chip ${selectedChip === id ? 'sel' : ''}" onclick="pickChip('${id}')" ${checked ? 'disabled' : ''}>${esc(partName(id))}</button>`).join('') || '<span class="hint">Tous les noms sont placés. Tu peux vérifier !</span>'}
       </div>
@@ -1026,7 +1073,7 @@ function renderLabels(checked){
           return `<button class="slot ${cls}" onclick="dropOn(${n})" ${checked ? 'disabled' : ''}><span class="num">${n}</span><span>${txt}</span></button>`;
         }).join('')}
       </div>
-      <div class="feedback" id="fb"></div>
+      </div></div>
       <div class="btn-row">
         ${checked
           ? `<button class="btn btn-accent" onclick="startOrder()">Étape suivante →</button>`
@@ -1074,17 +1121,20 @@ function renderOrder(checked){
     <div class="card">
       <div class="step-title">Dans le bon ordre</div>
       <div class="jude"><span>J'ai mélangé les étapes pour mesurer un objet… <strong>Touche</strong>-les <strong>dans l'ordre</strong>. Tu t'es trompé ? Touche une étape déjà placée pour la retirer.</span></div>
+      <div class="duo"><div class="duo-g">
       <div class="label-small">Ton ordre</div>
       <div class="order-list">
         ${chosen.length ? chosen.map((si, pos) => {
           let cls = '';
           if (checked) cls = si === pos ? 'good' : 'bad';
           return `<button class="order-item ${cls}" onclick="unchoose(${pos})" ${checked ? 'disabled' : ''}><span class="num">${pos + 1}</span><span>${esc(steps[si])}</span></button>`;
-        }).join('') : '<div class="order-empty">Touche une étape ci-dessous pour commencer.</div>'}
+        }).join('') : '<div class="order-empty">Touche une étape pour commencer.</div>'}
       </div>
+      </div><div class="duo-d">
       ${pool.length ? `<div class="label-small">Étapes à placer</div>
       <div class="pool">${pool.map(si => `<button class="opt" onclick="choose(${si})">${esc(steps[si])}</button>`).join('')}</div>` : ''}
       <div class="feedback" id="fb"></div>
+      </div></div>
       <div class="btn-row">
         ${checked
           ? `<button class="btn btn-accent" onclick="startChallenge()">Étape suivante →</button>`
@@ -1585,6 +1635,62 @@ function nextPiece(){
 }
 
 /* ════════════════ DÉMARRAGE ════════════════ */
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page.
+   Quand l'écran affiché est plus haut que la fenêtre, on réduit la plus grande zone de dessin
+   (dessin SVG, ciel de la pluie de mots, canvas…) juste de ce qu'il faut ; quand il y a de nouveau
+   de la place, elle reprend sa taille. Les dessins gardent leurs proportions (pas de déformation). */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de dessin (px)
+function zonesSouples(){
+  return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
+    if (!e.getClientRects().length) return false;                                   // caché
+    if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
+    if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
+    return e.getBoundingClientRect().height >= 120 || e.dataset.h0;
+  });
+}
+function reglerZone(e, h){
+  e.style.height = h + 'px';
+  if (e.classList.contains('ciel')) return;
+  e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
+  e.style.maxWidth = '100%';
+  if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
+  e.style.marginLeft = e.style.marginRight = 'auto';
+}
+let ajustEnCours = false;
+function ajusterHauteur(){
+  if (ajustEnCours) return;
+  ajustEnCours = true;
+  try {
+    for (let essai = 0; essai < 4; essai++) {
+      const trop = document.documentElement.scrollHeight - window.innerHeight;
+      const zones = zonesSouples();
+      if (!zones.length) break;
+      zones.forEach(e => { if (!e.dataset.h0) e.dataset.h0 = Math.round(e.getBoundingClientRect().height); });
+      if (trop > 1) {
+        // on réduit la plus haute zone (puis la suivante au tour d'après si ça ne suffit pas)
+        const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+        const h = z.getBoundingClientRect().height;
+        const cible = Math.max(AJUST.min, Math.floor(h - trop));
+        if (cible >= h - 0.5) break;
+        reglerZone(z, cible);
+      } else if (trop < -4) {
+        // de la place est revenue (rotation de l'iPad…) : on regrandit, sans dépasser la taille d'origine
+        const z = zones.find(e => e.getBoundingClientRect().height < +e.dataset.h0 - 1);
+        if (!z) break;
+        const h = z.getBoundingClientRect().height;
+        reglerZone(z, Math.min(+z.dataset.h0, Math.floor(h - trop - 4)));
+      } else break;
+    }
+  } finally { ajustEnCours = false; }
+}
+new MutationObserver(muts => {
+  if (muts.every(m => m.target.closest && m.target.closest('.ciel'))) return;   // les mots qui tombent ne comptent pas
+  ajusterHauteur();
+}).observe(main, { childList: true, subtree: true });
+window.addEventListener('resize', ajusterHauteur);
+window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+
 buildClassGrid();
 if (maClasse) { $('#classname').textContent = pourQui(); }
 </script>
