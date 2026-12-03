@@ -88,7 +88,12 @@
     @media (max-width: 700px) { .barre nav { display: none; } .logo span span { display: none; } }
 
     /* ── 2. Ouverture ── */
-    .ouverture { padding: 2.6rem 0 1rem; }
+    /* Bandeau d’accueil : image sur toute la largeur de l’écran, sur tous les appareils */
+    .bandeau { width: 100%; margin: 0; }
+    .bandeau img { display: block; width: 100%; height: auto;
+      /* léger fondu en bas : le fond clair de l’image se fond dans le papier du site, sans ligne de séparation */
+      -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+    .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .surtitre { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase; color: var(--brun); margin-bottom: .5rem; }
     h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em;
@@ -297,16 +302,13 @@
   </div>
 </header>
 
-<div class="page" id="haut">
+<!-- 2. Ouverture : bandeau illustré, sur toute la largeur de l’écran (image fournie par Denis). Le titre reste dans la page pour les lecteurs d’écran. -->
+<section class="bandeau" id="haut">
+  <h1 class="invisible">L’atelier numérique</h1>
+  <img src="bandeau-accueil-1600.jpg?v=2" srcset="bandeau-accueil-1600.jpg?v=2 1600w, bandeau-accueil.jpg?v=2 3200w" sizes="100vw" width="3200" height="1031" alt="Des outils de l’atelier (équerre, pied à coulisse, plan, lunettes, circuit, perceuse, fer à souder). Jude explique : des auto-évaluations pour tester tes acquis, des mini-jeux pour aller plus loin, de quoi réviser les mots de l’atelier et des fiches pour rattraper un TP.">
+</section>
 
-  <!-- 2. Ouverture -->
-  <section class="ouverture etroit">
-    <h1>L’atelier numérique</h1>
-    <div class="consigne-jude">
-      <div class="rond-jude" role="img" aria-label="Jude, avec sa tablette"></div>
-      <p>Bienvenue dans l’atelier numérique du cours de FMTT ! Ici, tu trouves des <b>mini-jeux</b> pour aller plus loin après tes TP, tes <b>auto-évaluations</b>, de quoi <b>réviser</b> les mots de l’atelier et des fiches pour <b>rattraper</b> un TP si tu étais absent ou si tu as oublié. Chaque point que tu gagnes compte pour ta classe !</p>
-    </div>
-  </section>
+<div class="page">
 
   <!-- 3. Deux questions -->
   <section class="partie etroit" id="trouver">
