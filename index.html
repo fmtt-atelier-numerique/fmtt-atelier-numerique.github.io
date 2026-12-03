@@ -119,6 +119,15 @@
     .question h3 .n { width: 30px; height: 30px; border-radius: 50%; background: var(--brun); color: #fff;
       font-size: 15px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .question.repondue h3 .n { background: var(--vert); }
+    /* pastille « commence ici » (une seule question) : main qui touche et qui pulse, puis coche verte */
+    .question h3 .n.icone { width: 36px; height: 36px; }
+    .n.icone svg { width: 22px; height: 22px; }
+    .n.icone .ok { display: none; }
+    .question.repondue h3 .n.icone .tap { display: none; }
+    .question.repondue h3 .n.icone .ok { display: block; }
+    .question:not(.repondue) h3 .n.icone { animation: invite 1.6s ease-in-out infinite; }
+    @keyframes invite { 0%, 100% { box-shadow: 0 0 0 0 rgba(107,79,59,.45); } 50% { box-shadow: 0 0 0 9px rgba(107,79,59,0); } }
+    @media (prefers-reduced-motion: reduce) { .question h3 .n.icone { animation: none !important; } }
     .question > p { font-size: 14px; color: var(--encre-douce); margin: 4px 0 14px 40px; }
     .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
     /* 4 choix pour « Qu’est-ce que tu veux faire ? » : 4 côte à côte sur grand écran, 2 × 2 sur iPad, 1 par ligne sur téléphone */
@@ -150,7 +159,12 @@
     /* ── 4. Le résultat ── */
     .resultat { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px 20px 22px; margin-top: 1.6rem; }
     .resultat .surtitre { margin-bottom: .2rem; }
-    .resultat h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .resultat h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+    /* main de « Tes activités » : grise tant qu’il n’y a pas de liste, brune et qui pulse quand les cartes apparaissent */
+    .resultat h3 .n { width: 36px; height: 36px; border-radius: 50%; background: var(--taupe); color: #fff; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; }
+    .resultat.pret h3 .n { background: var(--brun); animation: invite 1.6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .resultat.pret h3 .n { animation: none; } }
     .etat { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); margin: 2px 0 14px; }
     .vide { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: var(--coin); padding: 16px 18px; }
     .vide .mini-jude { width: 64px; height: 64px; border-radius: 50%; border: 5px solid var(--taupe); flex-shrink: 0;
@@ -357,8 +371,7 @@
     </div>
 
     <div class="resultat" id="resultat" aria-live="polite">
-      <p class="surtitre">Pour toi</p>
-      <h3>Tes activités</h3>
+      <h3><span class="n icone" aria-hidden="true"></span>Tes activités</h3>
       <p class="etat" id="etat">0 question sur 2 répondue.</p>
       <div id="resultat-contenu"></div>
     </div>
@@ -580,12 +593,20 @@
 
   // La question « Tu es en quelle année ? » ne sert que si au moins une activité est réservée à une seule année.
   // Tant que tout est pour la 1re ET la 2e, elle est cachée et il ne reste qu'une question.
+  // Petite main qui touche (« c'est ici ») : pastille de la question, puis pastille de « Tes activités » quand les cartes apparaissent
+  const ICONE_MAIN = '<svg class="tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/><path d="M6 4.5 4.5 3M12 2.5V1M17.5 4.5 19 3"/></svg>';
+  document.querySelector('#resultat h3 .n').innerHTML = ICONE_MAIN;
+
   const anneeUtile = cartes.some(c => pourAnnee(c, '1sec') !== pourAnnee(c, '2sec'));
   const qAnnee = document.querySelector('.question[data-q="annee"]');
   if (!anneeUtile) {
     qAnnee.hidden = true;
     document.querySelector('.questions').classList.add('une-seule');
-    document.querySelector('.question[data-q="envie"] .n').textContent = '1';
+    // une seule question : pas de numéro mais une main qui touche (« commence ici »), puis une coche une fois le choix fait
+    const pastille = document.querySelector('.question[data-q="envie"] .n');
+    pastille.classList.add('icone');
+    pastille.setAttribute('aria-hidden', 'true');
+    pastille.innerHTML = ICONE_MAIN + '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     document.getElementById('chapeau-questions').textContent = 'Une question, et la liste se fait toute seule.';
   }
   const aRepondre = anneeUtile ? ['annee', 'envie'] : ['envie'];
@@ -606,6 +627,7 @@
       document.getElementById('etat').textContent = `${n} question sur ${total} répondue${n > 1 ? 's' : ''}.`;
       const aide = n === 0 ? (total === 1 ? 'Réponds à la question au-dessus.' : 'Réponds aux deux questions au-dessus.') : 'Encore une question, et c’est prêt.';
       contenu.innerHTML = `<div class="vide"><div class="mini-jude" aria-hidden="true"></div><div><b>Pas encore de liste</b><p>${aide}</p></div></div>`;
+      document.getElementById('resultat').classList.remove('pret');
       history.replaceState(null, '', location.pathname + location.search);
       return false;
     }
@@ -618,6 +640,7 @@
       ? '<div class="grille">' + trouvees.map(c => c.outerHTML).join('') + '</div>'
       : `<div class="vide"><div class="mini-jude" aria-hidden="true"></div><div><b>Pas encore d’activité ici</b><p>Elles arrivent au fil de l’année. Regarde « Tout l’atelier » en dessous.</p></div></div>`;
     history.replaceState(null, '', '#' + (anneeUtile ? reponses.annee + '-' : '') + reponses.envie);
+    document.getElementById('resultat').classList.toggle('pret', trouvees.length > 0);   // la main de « Tes activités » pulse : choisis une carte
     return true;
   }
   // Après le choix : « Trouve ton activité » en haut de l'écran… mais si la liste « Tes activités » ne tient pas en entier
