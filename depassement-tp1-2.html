@@ -628,7 +628,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=13"></script>
+<script src="classement.js?v=14"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '1.2';
@@ -826,12 +826,12 @@ async function sendPoints(){
   try {
     const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
     envoi.fait = true;
-    const lignes = Object.entries(data).filter(([, v]) => v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    // classement des classes seulement : le compte prof n'y figure jamais
+    const lignes = Object.entries(data).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
     const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
-    const r = rang === 1 ? '1er' : rang + 'e';
     el.className = 'send ok';
     el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
-      + (maClasse === PROF.id ? `Tu es <strong>${r}</strong>` : `Ta classe est <strong>${rang === 1 ? '1re' : r}</strong>`) + ` sur ${lignes.length}.`;
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length}.`);
     $('#board2').innerHTML = Classement.html(data, maClasse, 8);
   } catch (e) {
     el.className = 'send ko';

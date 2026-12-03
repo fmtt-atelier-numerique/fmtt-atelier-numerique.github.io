@@ -159,8 +159,9 @@ const Classement = (() => {
 
   function html(data, maClasse, limite) {
     styles();
+    // Le compte « Mr Van Damme » n'apparaît jamais dans le tableau (demande de Denis) : seules les classes sont classées
     const lignes = Object.entries(data || {})
-      .filter(([, v]) => v && v.points > 0)
+      .filter(([c, v]) => c !== PROF.id && v && v.points > 0)
       .sort((a, b) => b[1].points - a[1].points);
     let out = '';
     if (!lignes.length) {
@@ -183,7 +184,7 @@ const Classement = (() => {
           <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small></span>
         </div>`;
       }).join('') + '</div>';
-      if (maClasse && !lignes.some(([c]) => c === maClasse)) {
+      if (maClasse && maClasse !== PROF.id && !lignes.some(([c]) => c === maClasse)) {
         out += `<p class="cl-note">${maClasse === PROF.id ? PROF.nom + " n'a" : 'La ' + maClasse + " n'a"} pas encore de points.</p>`;
       }
     }
