@@ -127,7 +127,7 @@
     @media (max-width: 480px) { .question[data-q="envie"] .choix { grid-template-columns: 1fr; } }
     .choix button { text-align: left; background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: var(--coin);
       padding: 14px 16px; cursor: pointer; font: inherit; color: var(--encre); min-height: 64px;
-      display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; align-items: center; -webkit-tap-highlight-color: transparent; }
+      display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; gap: 2px 12px; align-items: center; align-content: center;  /* titre et petite phrase collés, centrés dans la case */ -webkit-tap-highlight-color: transparent; }
     .choix button:hover, .choix button:focus-visible { border-color: var(--taupe); }
     .choix button[aria-pressed="true"] { background: #fff; border-color: var(--brun); box-shadow: inset 6px 0 0 var(--brun); }
     .choix .ico { grid-row: span 2; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
@@ -136,6 +136,16 @@
     .choix b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; }
     .choix b:last-child { grid-row: span 2; }  /* choix sans petite ligne en dessous : titre centré */
     .choix small { font-size: 13px; color: var(--encre-douce); line-height: 1.35; }
+    .choix b { align-self: end; } .choix small { align-self: start; } .choix b:last-child { align-self: center; }
+    /* iPad couché : le bandeau + « Trouve ton activité » et ses 4 cases doivent tenir dans le premier écran */
+    @media (orientation: landscape) and (max-height: 900px) and (min-width: 700px) {
+      #trouver { margin-top: 1rem; }
+      #trouver .rubrique { margin-bottom: 0; }
+      #trouver .chapeau { margin-bottom: .6rem; }
+      #trouver .question { padding: 12px 18px 14px; }
+      #trouver .question > p { margin-bottom: 8px; }
+      #trouver .choix button { padding: 10px 14px; }
+    }
 
     /* ── 4. Le résultat ── */
     .resultat { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px 20px 22px; margin-top: 1.6rem; }
@@ -610,8 +620,14 @@
     history.replaceState(null, '', '#' + (anneeUtile ? reponses.annee + '-' : '') + reponses.envie);
     return true;
   }
-  // Dès que la liste est prête, « Trouve ton activité » se place en haut de l'écran (choix de Denis) : la question et la liste restent visibles
-  const allerAuResultat = () => document.getElementById('trouver').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Après le choix : « Trouve ton activité » en haut de l'écran… mais si la liste « Tes activités » ne tient pas en entier
+  // en dessous (iPad), on descend jusqu'à ce que sa dernière carte soit visible (demande de Denis).
+  const allerAuResultat = () => {
+    const barre = document.querySelector('.barre'), hBarre = barre ? barre.getBoundingClientRect().height : 0;
+    const yTitre = document.getElementById('trouver').getBoundingClientRect().top + window.scrollY - hBarre - 12;
+    const yListe = document.getElementById('resultat').getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 16;
+    window.scrollTo({ top: Math.max(yTitre, yListe), behavior: 'smooth' });
+  };
   document.querySelectorAll('.question').forEach(q => q.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     reponses[q.dataset.q] = reponses[q.dataset.q] === b.dataset.val ? null : b.dataset.val;

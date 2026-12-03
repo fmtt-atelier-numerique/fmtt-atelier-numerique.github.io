@@ -171,7 +171,7 @@
 
     /* ── VERNIER ── */
     .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
-    .svg-wrap svg { width: 100%; max-width: 760px; margin: 0 auto; height: auto; display: block; }   /* pas plus grand que l’ancienne largeur : tient sur un iPad en paysage */
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
     .svg-wrap.drag svg { touch-action: none; cursor: grab; }
     .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
@@ -423,10 +423,22 @@
 
     /* Fenêtres */
     .modal { border-radius: 22px; background: var(--bg); }
-    .modal.modal-classement { max-width: 760px; }  /* fenêtre du classement : plus large pour les barres */
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
     /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
     .duo { display: grid; gap: 0 18px; }
-    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: 1.6fr 1fr; } }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
     /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
     @media (max-height: 820px), (max-width: 860px) {
       header { margin-top: 8px; padding: 6px 12px; }
@@ -501,10 +513,11 @@
 
   <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
   <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
-    <div class="modal modal-classement">
+    <!-- même habillage que l'accueil : écran turquoise de la tablette de Jude, tenue par ses mains -->
+    <div class="modal modal-classement card tablette">
       <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
-      <div class="row-between" style="margin:0 44px 12px 0;">
-        <h2 style="margin:0;">Classement des classes</h2>
+      <div class="row-between" style="margin:0 48px 12px 0;">
+        <span class="section-label">Tableau des scores</span>
         <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
       </div>
       <div id="board"></div>
@@ -1056,7 +1069,7 @@ function renderLabels(checked){
     <div class="card">
       <div class="step-title">La légende</div>
       <div class="jude"><span>Sur ma planète, cet outil n'existe pas ! <strong>Touche un nom</strong>, puis <strong>touche le numéro</strong> qui lui correspond.</span></div>
-      <div class="duo"><div class="duo-g">
+      <div class="duo duo-pile"><div class="duo-g">
       <div class="svg-wrap">${caliperSVG(labelIds)}</div>
       <div class="feedback" id="fb"></div>
       </div><div class="duo-d">
@@ -1635,61 +1648,91 @@ function nextPiece(){
 }
 
 /* ════════════════ DÉMARRAGE ════════════════ */
-/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN (iPad) ════════════════
-   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page.
-   Quand l'écran affiché est plus haut que la fenêtre, on réduit la plus grande zone de dessin
-   (dessin SVG, ciel de la pluie de mots, canvas…) juste de ce qu'il faut ; quand il y a de nouveau
-   de la place, elle reprend sa taille. Les dessins gardent leurs proportions (pas de déformation). */
-const AJUST = { min: 150 };                       // hauteur minimale d'une zone de dessin (px)
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page,
+   ET ce que l'élève manipule doit être le plus grand possible.
+   La zone de jeu principale (le plus grand dessin SVG, le canvas ou le ciel de la pluie de mots)
+   prend toute la hauteur libre de l'écran : elle grandit s'il reste de la place, rétrécit si ça déborde.
+   Elle garde ses proportions : sa largeur ne dépasse jamais celle de sa colonne. */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de jeu (px)
 function zonesSouples(){
   return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
     if (!e.getClientRects().length) return false;                                   // caché
     if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
     if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
-    return e.getBoundingClientRect().height >= 120 || e.dataset.h0;
+    if (e.closest('.modal-bg')) return false;
+    return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
   });
 }
+function proportion(e){                           // largeur / hauteur du dessin (0 = pas de limite)
+  const t = e.tagName.toLowerCase();
+  if (t === 'svg') { const vb = e.viewBox && e.viewBox.baseVal; if (vb && vb.width && vb.height) return vb.width / vb.height; }
+  if (t === 'canvas' && e.height) return e.width / e.height;
+  return 0;
+}
+function largeurDispo(e){                         // largeur intérieure du parent
+  const p = e.parentElement, cs = getComputedStyle(p);
+  return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
 function reglerZone(e, h){
-  e.style.height = h + 'px';
+  e.style.height = Math.round(h) + 'px';
+  e.dataset.souple = '1';
   if (e.classList.contains('ciel')) return;
   e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
   e.style.maxWidth = '100%';
   if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
   e.style.marginLeft = e.style.marginRight = 'auto';
 }
+/* Écrans de jeu SANS dessin (questions, cases à placer…) : on agrandit tout l'écran (texte, cases, boutons)
+   jusqu'à remplir la hauteur libre, au plus 1,5 fois. Pas sur la liste des jeux. */
+const ZOOM_MAX = 1.5;
+function zoomerEcran(){
+  main.style.zoom = '';
+  if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  const haut = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.getBoundingClientRect().height;
+  if (!h) return;
+  let z = Math.min(ZOOM_MAX, (window.innerHeight - haut - 2) / h);
+  if (z <= 1.03) return;
+  main.style.zoom = z.toFixed(3);
+  // sécurité : si ça déborde quand même (texte qui passe à la ligne), on réduit un peu
+  for (let i = 0; i < 6 && main.getBoundingClientRect().bottom + window.scrollY > window.innerHeight + 1 && z > 1; i++) {
+    z = Math.max(1, z - 0.05); main.style.zoom = z.toFixed(3);
+  }
+}
 let ajustEnCours = false;
 function ajusterHauteur(){
   if (ajustEnCours) return;
   ajustEnCours = true;
   try {
+    if (!zonesSouples().length) { zoomerEcran(); return; }   // écran sans dessin (quiz, étapes…) : on agrandit tout l'écran
+    main.style.zoom = '';
     for (let essai = 0; essai < 4; essai++) {
-      const trop = document.documentElement.scrollHeight - window.innerHeight;
       const zones = zonesSouples();
       if (!zones.length) break;
-      zones.forEach(e => { if (!e.dataset.h0) e.dataset.h0 = Math.round(e.getBoundingClientRect().height); });
-      if (trop > 1) {
-        // on réduit la plus haute zone (puis la suivante au tour d'après si ça ne suffit pas)
-        const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
-        const h = z.getBoundingClientRect().height;
-        const cible = Math.max(AJUST.min, Math.floor(h - trop));
-        if (cible >= h - 0.5) break;
-        reglerZone(z, cible);
-      } else if (trop < -4) {
-        // de la place est revenue (rotation de l'iPad…) : on regrandit, sans dépasser la taille d'origine
-        const z = zones.find(e => e.getBoundingClientRect().height < +e.dataset.h0 - 1);
-        if (!z) break;
-        const h = z.getBoundingClientRect().height;
-        reglerZone(z, Math.min(+z.dataset.h0, Math.floor(h - trop - 4)));
-      } else break;
+      // bas réel du contenu (la page fait toujours au moins la hauteur de l'écran : on ne peut pas se fier à scrollHeight)
+      const bas = main.getBoundingClientRect().bottom + window.scrollY;
+      const ecart = window.innerHeight - 4 - bas; // > 0 : place libre ; < 0 : ça déborde (4 px de marge de sécurité)
+      if (Math.abs(ecart) < 2) break;
+      const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+      const h = z.getBoundingClientRect().height;
+      const r = proportion(z);
+      const hMaxLargeur = r ? largeurDispo(z) / r : Infinity;                       // plus haut, il serait trop large
+      const hMaxEcran = window.innerHeight * 0.75;                                  // jamais tout l'écran pour une seule zone
+      const cible = Math.max(AJUST.min, Math.min(h + ecart, hMaxLargeur, hMaxEcran));
+      if (Math.abs(cible - h) < 2) break;
+      reglerZone(z, cible);
     }
   } finally { ajustEnCours = false; }
 }
 new MutationObserver(muts => {
-  if (muts.every(m => m.target.closest && m.target.closest('.ciel'))) return;   // les mots qui tombent ne comptent pas
+  if (muts.every(m => m.target.closest && (m.target.closest('.ciel') || m.target.closest('svg')))) return;   // ce qui bouge DANS un dessin ne compte pas
   ajusterHauteur();
 }).observe(main, { childList: true, subtree: true });
 window.addEventListener('resize', ajusterHauteur);
 window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterHauteur);   // les polices changent la hauteur des textes
+window.addEventListener('load', ajusterHauteur);
 
 buildClassGrid();
 if (maClasse) { $('#classname').textContent = pourQui(); }
