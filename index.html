@@ -363,7 +363,7 @@
           <b>Jouer</b><small>Des mini-jeux après mon TP</small></button>
         <button type="button" data-val="revision" aria-pressed="false">
           <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="15" height="19" rx="2" transform="rotate(-8 12 18)"/><rect x="12" y="5" width="15" height="19" rx="2"/><path d="M16 11h7M16 15h7M16 19h4"/></svg></span>
-          <b>Réviser</b><small>Les mots de l’atelier</small></button>
+          <b>Réviser</b><small>Tous les mots du cours</small></button>
         <button type="button" data-val="rattraper" aria-pressed="false">
           <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg></span>
           <b>Rattraper</b><small>J’étais absent ou j’ai oublié</small></button>
@@ -428,12 +428,20 @@
       </a>
       <div class="en-ecriture">D’autres jeux sont en cours d’écriture…</div>
       </div>
-      <div class="chantier">Révisions interchantiers <small>1 activité</small></div>
+      <!-- Lexique : un jeu = une carte (cartes de mots façon Quizlet). Pour un nouveau jeu de lexique : copier une carte,
+           changer le lien (revisions.html#id-du-jeu), le titre et les étiquettes, et mettre à jour le compteur de la bande. -->
+      <div class="chantier">Lexique : tous les mots du cours <small>2 activités</small></div>
       <div class="grille">
-      <a class="carte" href="revisions.html" data-annee="1sec 2sec" data-envie="revision jeu">
-        <div class="haut-carte"><span class="num">Mots</span></div>
-        <h4>Les mots de l’atelier</h4>
-        <div class="etiquettes"><span class="vert">2 mini-jeux</span><span>Coche tes chantiers</span></div>
+      <a class="carte" href="revisions.html#paires" data-annee="1sec 2sec" data-envie="revision">
+        <div class="haut-carte"><span class="num">Lexique</span></div>
+        <h4>Le chrono des paires</h4>
+        <div class="etiquettes"><span class="vert">Relie mot et définition</span><span>Coche tes chantiers</span></div>
+        <span class="go">Jouer ›</span>
+      </a>
+      <a class="carte" href="revisions.html#pluie" data-annee="1sec 2sec" data-envie="revision">
+        <div class="haut-carte"><span class="num">Lexique</span></div>
+        <h4>La pluie de mots</h4>
+        <div class="etiquettes"><span class="vert">Attrape le bon mot</span><span>Coche tes chantiers</span></div>
         <span class="go">Jouer ›</span>
       </a>
       </div>
@@ -566,7 +574,7 @@
   </div>
 </div>
 
-<script src="classement.js?v=14"></script>
+<script src="classement.js?v=15"></script>
 <script src="qrcode.js"></script>
 <script src="signalement.js?v=1"></script>
 <script>

@@ -22,12 +22,12 @@ function nomClasse(c) { return c === PROF.id ? PROF.nom : c; }
 
 /* Tous les TP qui ont des mini-jeux (pour le classement général et l'accueil).
    ► Ajouter une ligne à chaque nouveau TP.
-   Les révisions interchantiers sont rangées sous « TP 0.1 » dans la feuille Google
-   (le script n'accepte que le format « TP x.y ») mais s'affichent « Révisions » (onglet). */
+   Les jeux de lexique (tous les mots du cours) sont rangés sous « TP 0.1 » dans la feuille Google
+   (le script n'accepte que le format « TP x.y ») mais s'affichent « Lexique » (onglet). */
 const TP_JEUX = [
   { tp: '1.2', nom: 'Respect des conventions', lien: 'depassement-tp1-2.html' },
   { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'depassement-tp1-6.html' },
-  { tp: '0.1', nom: "Les mots de l'atelier (révisions)", lien: 'revisions.html', onglet: 'Révisions' }
+  { tp: '0.1', nom: 'Lexique : tous les mots du cours', lien: 'revisions.html', onglet: 'Lexique' }
 ];
 const nomOnglet = t => t.onglet || 'TP ' + t.tp;
 
