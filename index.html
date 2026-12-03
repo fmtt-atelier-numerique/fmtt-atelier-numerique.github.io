@@ -56,7 +56,7 @@
     .consigne-jude { max-width: none; }
     #scores .ecran { max-width: 1000px; margin-left: auto; margin-right: auto; }
     @media (min-width: 1000px) {
-      .questions { display: grid; grid-template-columns: 1fr 1.45fr; gap: 14px; align-items: stretch; }
+      .questions { display: grid; grid-template-columns: 1fr 1.45fr; gap: 14px; align-items: start; }
       .questions .question { margin-bottom: 0; }
       .questions.une-seule { grid-template-columns: 1fr; }
       .faq .liste { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
@@ -134,8 +134,10 @@
     .question[data-q="envie"] .choix { grid-template-columns: repeat(4, 1fr); }
     @media (max-width: 900px) { .question[data-q="envie"] .choix { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 480px) { .question[data-q="envie"] .choix { grid-template-columns: 1fr; } }
+    /* Hauteur FIXE des cases de choix (demande de Denis : sur iPad, elles s’étiraient parfois en hauteur) */
+    .choix { grid-auto-rows: 80px; align-items: stretch; }
     .choix button { text-align: left; background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: var(--coin);
-      padding: 14px 16px; cursor: pointer; font: inherit; color: var(--encre); min-height: 64px;
+      padding: 10px 16px; cursor: pointer; font: inherit; color: var(--encre); height: 80px; min-height: 0; max-height: 80px; overflow: hidden; box-sizing: border-box;
       display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; gap: 2px 12px; align-items: center; align-content: center;  /* titre et petite phrase collés, centrés dans la case */ -webkit-tap-highlight-color: transparent; }
     .choix button:hover, .choix button:focus-visible { border-color: var(--taupe); }
     .choix button[aria-pressed="true"] { background: #fff; border-color: var(--brun); box-shadow: inset 6px 0 0 var(--brun); }
