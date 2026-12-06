@@ -213,44 +213,44 @@
       background: #fff url(jude-rond.png) center / cover no-repeat; }
     .vide b { font-family: 'Montserrat', sans-serif; display: block; }
     .vide p { font-size: 14px; color: var(--encre-douce); }
-    /* ── Vue « Liste fine » (choix de Denis, 2026-12-06) : un encadré blanc par chantier, une ligne par TP,
+    /* ── Vue « Liste fine » (choix de Denis, 2026-12-06), SEULEMENT pour « Parcourir » (classe .parcourir sur #atelier ; les 4 autres cases gardent les cartes) : un encadré blanc par chantier, une ligne par TP,
           boutons en colonnes alignées : M’auto-évaluer | Jouer | Rattraper (une case vide si le TP n’a pas cette activité) ── */
-    .chantier { padding: 10px 20px; margin: 1rem 0 8px; font-size: 17px; }
-    .grille-tp { display: block; background: #fff; border-radius: var(--coin); padding: 2px 14px;
+    .vue.parcourir .chantier { padding: 10px 20px; margin: 1rem 0 8px; font-size: 17px; }
+    .vue.parcourir .grille-tp { display: block; background: #fff; border-radius: var(--coin); padding: 2px 14px;
       box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 200px 200px 200px;
+    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 200px 200px 200px;
       column-gap: 8px; align-items: center; padding: 8px 0; }
-    .grille-tp > .tp:not([hidden]) ~ .tp:not([hidden]) { border-top: 1px solid var(--taupe-clair); }  /* trait entre deux lignes visibles */
-    .tp > * { grid-row: 1; }
-    .tp-titre { grid-column: 1; min-width: 0; padding: 0; }
-    .act[data-envie="autoeval"] { grid-column: 2; }
-    .act[data-envie="jeu"] { grid-column: 3; }
-    .act[data-envie="rattraper"] { grid-column: 4; }
-    .act[data-envie="revision"]:nth-of-type(1) { grid-column: 3; }   /* Lexique : ses jeux dans les colonnes 3 et 4 */
-    .act[data-envie="revision"]:nth-of-type(2) { grid-column: 4; }
-    .act { min-height: 48px; padding: 4px 12px 4px 5px; gap: 10px; border-radius: 0 14px 14px 14px; }
-    .badge-act { width: 36px; height: 36px; border-radius: 0 10px 10px 10px; }
-    .badge-act svg { width: 22px; height: 22px; }
-    .act-txt b { font-size: 15px; }
-    .act[data-envie="revision"] .act-txt b { font-size: 14px; line-height: 1.2; }
-    .act-txt small, .act .fl { display: none; }
+    .vue.parcourir .grille-tp > .tp:not([hidden]) ~ .tp:not([hidden]) { border-top: 1px solid var(--taupe-clair); }  /* trait entre deux lignes visibles */
+    .vue.parcourir .tp > * { grid-row: 1; }
+    .vue.parcourir .tp-titre { grid-column: 1; min-width: 0; padding: 0; }
+    .vue.parcourir .act[data-envie="autoeval"] { grid-column: 2; }
+    .vue.parcourir .act[data-envie="jeu"] { grid-column: 3; }
+    .vue.parcourir .act[data-envie="rattraper"] { grid-column: 4; }
+    .vue.parcourir .act[data-envie="revision"]:nth-of-type(1) { grid-column: 3; }   /* Lexique : ses jeux dans les colonnes 3 et 4 */
+    .vue.parcourir .act[data-envie="revision"]:nth-of-type(2) { grid-column: 4; }
+    .vue.parcourir .act { min-height: 48px; padding: 4px 12px 4px 5px; gap: 10px; border-radius: 0 14px 14px 14px; }
+    .vue.parcourir .badge-act { width: 36px; height: 36px; border-radius: 0 10px 10px 10px; }
+    .vue.parcourir .badge-act svg { width: 22px; height: 22px; }
+    .vue.parcourir .act-txt b { font-size: 15px; }
+    .vue.parcourir .act[data-envie="revision"] .act-txt b { font-size: 14px; line-height: 1.2; }
+    .vue.parcourir .act-txt small, .vue.parcourir .act .fl { display: none; }
     /* « Nouveau » : trait vert à gauche de la ligne + étiquette verte après le titre (plus de banderole en coin) */
-    .tp.nouveau { overflow: visible; box-shadow: inset 4px 0 0 var(--vert); padding-left: 12px; }
-    .tp.nouveau .tp-titre { padding-right: 0; }
-    .tp .banderole, .act .etiq.neuf { display: none; }
-    .tp.nouveau h4::after { content: 'Nouveau'; display: inline-block; margin-left: 8px; vertical-align: 2px; background: var(--vert); color: #fff;
+    .vue.parcourir .tp.nouveau { overflow: visible; box-shadow: inset 4px 0 0 var(--vert); padding-left: 12px; }
+    .vue.parcourir .tp.nouveau .tp-titre { padding-right: 0; }
+    .vue.parcourir .tp .banderole, .vue.parcourir .act .etiq.neuf { display: none; }
+    .vue.parcourir .tp.nouveau h4::after { content: 'Nouveau'; display: inline-block; margin-left: 8px; vertical-align: 2px; background: var(--vert); color: #fff;
       font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
     /* Écran plus étroit : le titre au-dessus, les boutons en dessous (toujours alignés) ; téléphone : un bouton par ligne */
     @media (max-width: 900px) {
-      .tp { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
-      .tp-titre { grid-column: 1 / -1; }
-      .tp > .act { grid-row: 2; }
-      .act[data-envie="autoeval"] { grid-column: 1; } .act[data-envie="jeu"] { grid-column: 2; } .act[data-envie="rattraper"] { grid-column: 3; }
-      .act[data-envie="revision"]:nth-of-type(1) { grid-column: 1; } .act[data-envie="revision"]:nth-of-type(2) { grid-column: 2; }
+      .vue.parcourir .tp { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
+      .vue.parcourir .tp-titre { grid-column: 1 / -1; }
+      .vue.parcourir .tp > .act { grid-row: 2; }
+      .vue.parcourir .act[data-envie="autoeval"] { grid-column: 1; } .vue.parcourir .act[data-envie="jeu"] { grid-column: 2; } .vue.parcourir .act[data-envie="rattraper"] { grid-column: 3; }
+      .vue.parcourir .act[data-envie="revision"]:nth-of-type(1) { grid-column: 1; } .vue.parcourir .act[data-envie="revision"]:nth-of-type(2) { grid-column: 2; }
     }
     @media (max-width: 560px) {
-      .tp { grid-template-columns: 1fr; }
-      .tp > *, .tp > .act { grid-row: auto; grid-column: 1 !important; }
+      .vue.parcourir .tp { grid-template-columns: 1fr; }
+      .vue.parcourir .tp > *, .vue.parcourir .tp > .act { grid-row: auto; grid-column: 1 !important; }
     }
 
     /* ── 6. Tableau des scores : l'écran de Jude (inchangé) ── */
@@ -627,6 +627,7 @@
   function afficher() {
     question.querySelectorAll('.choix button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === envie)));
     boiteAnnees.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.annee === annee)));
+    document.getElementById('atelier').classList.toggle('parcourir', envie === 'tout');   // liste fine seulement pour Parcourir
     let n = 0;
     acts.forEach(a => {
       const ok = (envie === 'tout' || a.dataset.envie === envie) && (!annee || pourAnnee(a, annee));
