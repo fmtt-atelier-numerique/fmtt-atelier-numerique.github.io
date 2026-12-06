@@ -592,6 +592,9 @@ function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { con
 function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function fmt(n){ return String(n).replace('.', ','); }
+/* Exemple grisé dans une case : jamais égal à la bonne réponse */
+function exemple(rep, cands){ const c = cands.find(x => Math.abs(x - rep) > 1e-6); return 'ex. ' + fmt(c === undefined ? cands[0] : c); }
+function exempleLecture(t, unit){ return unit === 'cm' ? exemple(t / 100, [2.36, 3.12]) : exemple(t / 10, [23.6, 31.2]); }
 function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
 function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
 function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
@@ -1214,7 +1217,7 @@ function renderReading(){
       <div class="svg-wrap">${vernierSVG(r.tenths, { highlight: help })}</div>
       <p style="margin-top:12px;">${question}</p>
       <div class="answer-row">
-        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 23,6" onkeydown="if(event.key==='Enter')checkReading()">
+        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${exempleLecture(r.tenths, r.unit)}" onkeydown="if(event.key==='Enter')checkReading()">
         <span class="unit">${r.unit}</span>
       </div>
       <div class="feedback" id="fb"></div>
@@ -1597,7 +1600,7 @@ function renderLecture(){
       <div class="jude"><span><strong>${esc(p.nom)}</strong> : voici ce qu'indique le pied à coulisse. <strong>Lis</strong> la mesure.${p.unit === 'cm' ? ' Réponds en <strong>centimètres</strong> !' : ''}</span></div>
       <div class="svg-wrap">${vernierSVG(p.t)}</div>
       <div class="answer-row">
-        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${p.unit === 'cm' ? 'ex. 2,36' : 'ex. 23,6'}" onkeydown="if(event.key==='Enter')checkLecture()">
+        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${exempleLecture(p.t, p.unit)}" onkeydown="if(event.key==='Enter')checkLecture()">
         <span class="unit">${p.unit}</span>
       </div>
       <div class="feedback" id="fb"></div>
