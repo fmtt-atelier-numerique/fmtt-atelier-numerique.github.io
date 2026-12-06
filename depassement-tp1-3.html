@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dépassement TP 1.3 : Mon premier rapport de manipulation</title>
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="Dépassement TP 1.3 : 3 mini-jeux sur le rapport de manipulation. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 1.3 : Mon premier rapport de manipulation" />
+  <meta property="og:description" content="Tu as terminé le TP 1.3 ? 3 mini-jeux sur le rapport de manipulation, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp1-3.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(1320px - 2.8rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+/* ═════════ JEUX DU TP 1.2 ═════════ */
+    .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+    @media (max-width: 800px) { .bandeau-test { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    .slot svg { flex-shrink: 0; }
+    .plan { position: relative; max-width: 760px; margin-left: auto; margin-right: auto; background: #fff; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .plan svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .echelle { position: absolute; top: 10px; right: 10px; background: #22406a; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 14px 0 14px 14px; line-height: 1.3; text-align: center; }
+    .echelle small { display: block; font-weight: 400; font-size: 12px; opacity: .85; }
+    .tampon-ok, .tampon-ko { flex: 1; min-width: 140px; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: .08em; border-radius: 10px; background: #fff; }
+    .tampon-ok { color: #2f6b1c; border: 3px solid #4ea62e; }
+    .tampon-ko { color: #b5452b; border: 3px solid #b5452b; }
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .titre-jeu { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .pastilles { display: flex; gap: 6px; }
+    .pastilles span { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .pastilles span.ok { background: var(--green-soft); color: #2f6b1c; }
+    .pastilles span.ici { background: var(--brun); color: #fff; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .jeu { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    /* iPad couché : le circuit à gauche, le bon de commande à droite (tout tient sans faire défiler) */
+    @media (min-width: 860px) and (orientation: landscape) { .jeu { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .jeu .commande { padding: 10px 12px; } .jeu .commande h3 { margin-bottom: 6px; } .jeu .commande ol { grid-template-columns: 1fr; gap: 4px; } .jeu .commande li { padding: 4px 9px; line-height: 1.2; font-size: 13px; } }
+    .commande { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 14px; }
+    .commande h3 { font-family: 'Montserrat', sans-serif; font-size: 15px; margin-bottom: 8px; }
+    .commande ol { list-style: none; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .commande li { background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 8px 10px; font-size: 14px; cursor: pointer; line-height: 1.35; }
+    .commande li b { font-family: 'Montserrat', sans-serif; display: block; font-size: 13px; color: var(--brun); }
+    .commande li.sel { border-color: var(--brun); }
+    .commande li.bon { border-color: var(--green); background: var(--green-soft); }
+    .commande li.faux { border-color: var(--red); background: var(--red-soft); }
+    .commande li .corr { display: block; font-size: 13px; margin-top: 4px; }
+    .reglage { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .reglage .val { flex: 1; min-width: 180px; font-family: 'Montserrat', sans-serif; font-size: 15px; }
+    .reglage .val strong { font-size: 22px; }
+    .reglage .ctrl { min-width: 76px; padding: 0 10px; }
+    .retour-jeu { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 15px; display: none; }
+    .retour-jeu.on { display: block; }
+    .retour-jeu.bien { background: var(--green-soft); color: #2f6b1c; }
+    .retour-jeu.mal { background: var(--red-soft); color: #7d2e1b; }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .actions .btn { flex: 1; min-width: 180px; }
+    /* Petite calculatrice (fenêtre flottante en bas à droite) */
+    #calc { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 270px; background: var(--taupe-clair); border: 2px solid var(--ink); border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-family: 'Montserrat', sans-serif; }
+    .calc-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .calc-grip { color: var(--brun); margin-right: 4px; }
+    .calc-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; font-size: 15px; }
+    .calc-ecran { background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px 10px; text-align: right; margin-bottom: 8px; min-height: 64px; }
+    #calc-expr { font-size: 20px; font-weight: 600; word-break: break-all; }
+    #calc-res { font-size: 18px; color: var(--brun); font-weight: 700; min-height: 22px; }
+    .calc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-touches button { min-height: 46px; border-radius: 10px; border: 1.5px solid var(--taupe); background: #fff; font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .calc-touches button:active { background: var(--taupe); }
+    .calc-touches .op { background: var(--taupe); }
+    .calc-touches .large { grid-column: span 2; }
+    .calc-touches .egal { background: var(--brun); color: #fff; border-color: var(--brun); }
+    .calc-rep { width: 100%; margin-top: 8px; }
+  /* ═════════ JEUX DU TP 1.3 ═════════ */
+    /* Jeu 1 : morceaux et cases */
+    .morceaux { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .morceau { font-family: 'Open Sans', sans-serif; font-size: 14px; line-height: 1.3; color: var(--ink); background: #fff; border: 2px solid var(--taupe); border-radius: 12px; padding: 7px 10px; text-align: left; min-height: 44px; max-width: 380px; cursor: pointer; }
+    .morceau.sel { background: var(--brun); border-color: var(--brun); color: #fff; }
+    .morceau.petit { font-size: 13px; padding: 5px 8px; min-height: 40px; max-width: none; width: 100%; }
+    .morceau.good { border-color: var(--green); background: var(--green-soft); }
+    .morceau.bad { border-color: var(--red); background: var(--red-soft); }
+    .morceau .corr { display: block; font-weight: 700; color: var(--red); font-size: 12px; }
+    .m-svg svg { display: block; width: 110px; height: auto; }
+    .morceau.petit .m-svg svg { width: 80px; }
+    .cases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+    @media (max-width: 860px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .case { background: var(--taupe-clair); border: 2px dashed var(--taupe); border-radius: 14px; padding: 6px; min-height: 120px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    .case.cible { border-color: var(--brun); border-style: solid; background: #fff; }
+    .case h4 { font-family: 'Montserrat', sans-serif; font-size: 13px; color: #fff; background: var(--brun); border-radius: 0 10px 10px 10px; padding: 3px 8px; align-self: flex-start; }
+    /* Jeu 1 et 3 : remettre les étapes dans l'ordre */
+    .ordre { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+    @media (max-width: 760px) { .ordre { grid-template-columns: 1fr; } }
+    .etapes-col { display: flex; flex-direction: column; gap: 6px; }
+    .etape-btn { display: flex; gap: 8px; align-items: center; text-align: left; font-family: 'Open Sans', sans-serif; font-size: 14px; line-height: 1.3; color: var(--ink); background: #fff; border: 2px solid var(--taupe); border-radius: 12px; padding: 6px 10px; min-height: 44px; cursor: pointer; }
+    .etape-btn .n, .lr .n, .suivi .n { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); min-width: 1.4em; }
+    .etape-btn.vide { border-style: dashed; background: var(--taupe-clair); cursor: default; }
+    .etape-btn.good { border-color: var(--green); background: var(--green-soft); }
+    .etape-btn.bad { border-color: var(--red); background: var(--red-soft); }
+    .etape-btn[disabled] { opacity: 1; cursor: default; }
+    /* Jeu 2 : le rapport de Rog */
+    .jeu-rog { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+    @media (min-width: 860px) and (orientation: landscape) { .jeu-rog { grid-template-columns: minmax(0, 1fr) 290px; align-items: start; } }
+    .rapport { background: #fff; border: 2px solid var(--ink); border-radius: 6px 22px 22px 22px; padding: 8px 12px; display: grid; gap: 4px; }
+    .rapport h4, .rog-panel h3 { font-family: 'Montserrat', sans-serif; font-size: 13px; }
+    .rapport h4 { display: inline-block; color: #fff; background: var(--brun); padding: 2px 10px; border-radius: 0 10px 10px 10px; margin: 2px 0 3px; }
+    .r-mat, .r-bas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .r-bas { grid-template-columns: minmax(0, 1fr) 210px; }
+    .r-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .lr { display: flex; gap: 6px; align-items: center; width: 100%; text-align: left; font-family: 'Andika', sans-serif; font-size: 15px; line-height: 1.3; color: var(--ink); background: transparent; border: 2px solid transparent; border-radius: 10px; padding: 4px 8px; min-height: 40px; cursor: pointer; }
+    .lr:active { background: var(--taupe-clair); }
+    .lr.chipr { width: auto; background: var(--taupe-clair); }
+    .lr.good { border-color: var(--green); background: var(--green-soft); }
+    .lr.bad { border-color: var(--red); background: var(--red-soft); }
+    .lr[disabled] { cursor: default; color: var(--ink); }
+    .r-schema svg { display: block; width: 100%; height: auto; max-height: 190px; }
+    .rog-panel p { font-size: 15px; margin-bottom: 6px; }
+    .rog-panel .opt { font-size: 14px; }
+    .rog-panel .retour-jeu { margin-top: 0; }
+    /* Jeu 3 : le robot */
+    .intro-robot { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+    .intro-liste { padding-left: 1.2em; display: grid; gap: 6px; }
+    .jeu-robot { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+    @media (min-width: 860px) and (orientation: landscape) { .jeu-robot { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } .jeu-robot-exec { grid-template-columns: minmax(0, 1fr) 300px; } }
+    .cmd-txt { font-size: 14px; line-height: 1.35; margin-bottom: 6px; }
+    .jeu-robot .commande svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; }
+    .bacs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .case.bac { min-height: 130px; }
+    .atelier { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+    .atelier svg { display: block; width: 100%; height: auto; }
+    .bulle-robot { position: absolute; left: 30%; top: 4%; max-width: 66%; background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; padding: 6px 12px; font-family: 'Andika', sans-serif; font-size: 16px; line-height: 1.35; opacity: 0; transition: opacity .2s; }
+    .bulle-robot.on { opacity: 1; }
+    .bulle-robot.aie { border-color: var(--red); background: var(--red-soft); }
+    #bras { transform-box: view-box; transform-origin: 122px 150px; }
+    #bras.travaille { animation: bras .3s ease-in-out 3 alternate; }
+    @keyframes bras { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+    #scene.secoue #robot { animation: secoue .12s linear 6; }
+    @keyframes secoue { 0% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } 100% { transform: translateX(0); } }
+    .fumee circle { opacity: 0; animation: fumee 1.6s ease-out forwards; }
+    .fumee circle:nth-child(2) { animation-delay: .1s; } .fumee circle:nth-child(3) { animation-delay: .2s; } .fumee circle:nth-child(4) { animation-delay: .3s; }
+    @keyframes fumee { 0% { opacity: .75; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-40px); } }
+    .choc { animation: choc .5s ease-out; transform-box: fill-box; transform-origin: center; }
+    @keyframes choc { from { transform: scale(.3); } to { transform: scale(1); } }
+    .suivi { list-style: none; display: grid; gap: 4px; }
+    .suivi li { font-size: 13px; line-height: 1.3; background: #fff; border: 2px solid transparent; border-radius: 10px; padding: 5px 8px; }
+    .suivi li.en-cours { border-color: var(--brun); }
+    .suivi li.fait { border-color: var(--green); background: var(--green-soft); }
+    .suivi li.rate { border-color: var(--red); background: var(--red-soft); }
+    .det { margin: 6px 0 0 1.1em; font-size: 14px; }
+    .confetti { animation: confetti 2.4s ease-in forwards; }
+    @keyframes confetti { to { transform: translateY(480px) rotate(540deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      
+      <h2 style="text-align:center;">Dépassement TP 1.3</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Mon premier rapport de manipulation</p>
+      <div class="jude" style="margin-bottom:0;">
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur le rapport de manipulation. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QR CODE (partage) ── -->
+  <div class="modal-bg" id="qr" onclick="if(event.target===this)closeModal('qr')">
+    <div class="modal" style="text-align:center;">
+      <button class="close" onclick="closeModal('qr')" aria-label="Fermer">✕</button>
+      <h2 id="qrTitle">Partage ce TP</h2>
+      <p id="qrSub" style="margin-bottom:12px;"></p>
+      <div id="qrBox" style="display:flex;justify-content:center;"><p class="hint">Création du QR code…</p></div>
+      <p id="qrUrl" style="display:none;"></p>    </div>
+  </div>
+
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <!-- même habillage que l'accueil : écran turquoise de la tablette de Jude, tenue par ses mains -->
+    <div class="modal modal-classement card tablette">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="row-between" style="margin:0 48px 12px 0;">
+        <span class="section-label">Tableau des scores</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>Le rapport de manipulation</h2>
+      <p>Un rapport explique comment réaliser un travail, <strong>étape par étape</strong>, comme une recette. Quelqu'un d'autre doit pouvoir le suivre sans aide.</p>
+      <h3>1. L'objectif</h3>
+      <p>Le but : ce qu'on veut obtenir, et pourquoi. Il vient toujours en premier.</p>
+      <h3>2. Le matériel</h3>
+      <p><strong>Outils</strong> : ils servent à travailler, on les récupère à la fin. <strong>Consommables</strong> : ils sont utilisés et ne reviennent pas.</p>
+      <div class="tip">Une agrafeuse est un outil, les agrafes sont des consommables. Un tournevis est un outil, les vis sont des consommables.</div>
+      <h3>3. Les étapes de réalisation</h3>
+      <p>Numérotées, dans l'ordre où on les fait. Chacune commence par un <strong>verbe d'action</strong> et donne les mesures. Chaque outil cité doit être dans la liste des outils.</p>
+      <h3>4. Le schéma</h3>
+      <p>Le dessin du résultat, avec ses cotes. Il n'est pas toujours obligatoire, mais les mesures des étapes doivent lui correspondre. <strong>Ø</strong> = diamètre ; le rayon en est la moitié.</p>
+      <h3>Le classement</h3>
+      <p>Les points de chaque partie s'ajoutent au total de ta classe. Plus vous jouez (et plus vous êtes précis), plus votre classe monte !</p>
+</div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Dépassement TP 1.3</div>
+      <h1>Mon premier rapport de manipulation</h1>
+    </div>
+    <button class="help-btn" onclick="showQR()" aria-label="QR code pour partager" title="QR code pour partager">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+    </button>
+    <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+  </div>
+
+  <div class="phases" id="phases" style="display:none;"></div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=17"></script>
+<script src="signalement.js?v=1"></script>
+<script>
+const TP = '1.3';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Arrivé par un QR code d'un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ QR CODE ════════════════ */
+const ADRESSE_SITE = 'https://fmtt-atelier-numerique.github.io/';
+let jeuCourant = null;
+function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+function chargerLibQR(){
+  if (window.qrcode) return Promise.resolve();
+  return new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+}
+async function showQR(){
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const jeu = JEUX.find(j => j.id === jeuCourant);
+  const url = ADRESSE_SITE + page + (jeu ? '#' + jeu.id : '');
+  $('#qrTitle').textContent = jeu ? jeu.nom : 'Dépassement TP 1.3';
+  $('#qrSub').textContent = jeu ? 'Ce QR code ouvre directement ce mini-jeu (après le choix de la classe).' : 'Ce QR code ouvre la page des 3 mini-jeux du TP 1.3.';
+  $('#qrUrl').textContent = url;
+  $('#qrBox').innerHTML = '<p class="hint">Création du QR code…</p>';
+  openModal('qr');
+  try {
+    await chargerLibQR();
+    const q = qrcode(0, 'M');
+    q.addData(url);
+    q.make();
+    $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    const svg = $('#qrBox svg');
+    svg.style.width = 'min(320px, 70vw)'; svg.style.height = 'auto';
+  } catch (e) {
+    $('#qrBox').innerHTML = '<p class="hint" style="word-break:break-all;">Impossible de créer le QR code (pas de connexion ?). Adresse à partager : ' + esc(url) + '</p>';
+  }
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { morceaux: 200, jude: 300, robot: 400 };
+const MODE_TEST = false;  // ► true pendant les tests (variable $modeTest de assembler-tp13.ps1) : aucun point envoyé
+const JEUX = [
+  { id: 'morceaux', nom: 'Le rapport en morceaux', tag: 'classique', diff: '★',   desc: "Range chaque morceau dans la bonne partie du rapport, remets les étapes dans l'ordre, puis réponds au quiz.", start: () => startMorceaux() },
+  { id: 'jude',     nom: 'Les rapports de Jude',      tag: 'jeu',       diff: '★★',  desc: "Jude a fait une erreur dans chacun de ses 5 rapports : trouve-la, puis corrige-la.", start: () => startRog() },
+  { id: 'robot',    nom: 'Le robot de Funland',    tag: 'jeu',       diff: '★★★', desc: "Le robot fabrique le wagon des montagnes russes en suivant ton rapport à la lettre… Gare aux catastrophes !", start: () => startRobot() }
+];
+function showHub(){
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="games">
+        ${JEUX.map((j, i) => `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>`;
+}
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
+let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
+}
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
+  main.innerHTML = `
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
+    let general = null;
+    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
+    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
+    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX DU TP 1.3 (le rapport de manipulation)
+   ══════════════════════════════════════════════════════════════ */
+const fmtN = n => String(Math.round(n * 1000) / 1000).replace('.', ',');
+const lireNombre = s => { const v = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+const pareil = (a, b) => a !== null && Math.abs(a - b) < 0.001;
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+const Maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+const sansPoint = s => s.replace(/\.$/, '');
+
+/* Barre des phases (jeu 1) : noms donnés au début du jeu */
+let phase = -1, phasesNoms = [], ptsCourant = null;
+function setPhase(p, noms){
+  const bar = $('#phases');
+  if (noms) {
+    phasesNoms = noms;
+    bar.innerHTML = noms.map((n, i) => `<div class="phase" id="ph${i}">${i + 1}. ${n}</div>`).join('');
+    bar.style.gridTemplateColumns = `repeat(${noms.length}, 1fr)`;
+  }
+  phase = p;
+  const on = p >= 0 && p < phasesNoms.length;
+  bar.style.display = on ? 'grid' : 'none';
+  phasesNoms.forEach((_, i) => {
+    const el = document.getElementById('ph' + i);
+    if (!el) return;
+    el.classList.toggle('active', i === p);
+    el.classList.toggle('done', i < p);
+  });
+  const sb = $('#scorebar');
+  if (!on || !ptsCourant) sb.style.display = 'none';
+  else { sb.style.display = 'block'; sb.textContent = ptsCourant() + ' pts'; }
+  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════════════════ LE MATÉRIEL DE L'ATELIER ════════════════
+   o: 1 = outil (on le récupère à la fin), 0 = consommable (il devient l'objet ou s'use). */
+const MAT = {
+  latte:         { nom: 'une latte', le: 'la latte', o: 1 },
+  crayon:        { nom: 'un crayon', le: 'le crayon', o: 1 },
+  equerre:       { nom: 'une équerre', le: "l'équerre", o: 1 },
+  compas:        { nom: 'un compas', le: 'le compas', o: 1 },
+  ciseaux:       { nom: 'des ciseaux', le: 'les ciseaux', o: 1 },
+  cutter:        { nom: 'un cutter', le: 'le cutter', o: 1 },
+  perforatrice:  { nom: 'une perforatrice', le: 'la perforatrice', o: 1 },
+  poincon:       { nom: 'un poinçon', le: 'le poinçon', o: 1 },
+  scie:          { nom: 'une scie à chantourner', le: 'la scie à chantourner', o: 1 },
+  lime:          { nom: 'une lime', le: 'la lime', o: 1 },
+  perceuse:      { nom: 'une perceuse', le: 'la perceuse', o: 1 },
+  pinceau:       { nom: 'un pinceau', le: 'le pinceau', o: 1 },
+  pinceCoupante: { nom: 'une pince coupante', le: 'la pince coupante', o: 1 },
+  pincePlate:    { nom: 'une pince plate', le: 'la pince plate', o: 1 },
+  tournevis:     { nom: 'un tournevis', le: 'le tournevis', o: 1 },
+  marteau:       { nom: 'un marteau', le: 'le marteau', o: 1 },
+  agrafeuse:     { nom: 'une agrafeuse', le: "l'agrafeuse", o: 1 },
+  pistolet:      { nom: 'un pistolet à colle', le: 'le pistolet à colle', o: 1 },
+  carton:        { nom: 'une feuille de carton', le: 'le carton', o: 0 },
+  cartonEpais:   { nom: 'une plaque de carton épais', le: 'le carton épais', o: 0 },
+  liege:         { nom: 'une plaque de liège', le: 'le liège', o: 0 },
+  feutrine:      { nom: 'une feuille de feutrine', le: 'la feutrine', o: 0 },
+  contreplaque:  { nom: 'une plaque de contreplaqué', le: 'le contreplaqué', o: 0 },
+  filFer:        { nom: 'du fil de fer', le: 'le fil de fer', o: 0 },
+  ruban:         { nom: 'un ruban', le: 'le ruban', o: 0 },
+  colle:         { nom: 'de la colle', le: 'la colle', o: 0 },
+  colleChaude:   { nom: 'des bâtons de colle chaude', le: 'les bâtons de colle chaude', o: 0 },
+  peinture:      { nom: 'de la peinture', le: 'la peinture', o: 0 },
+  vis:           { nom: 'des vis', le: 'les vis', o: 0 },
+  clous:         { nom: 'des clous', le: 'les clous', o: 0 },
+  agrafes:       { nom: 'des agrafes', le: 'les agrafes', o: 0 },
+  abrasif:       { nom: 'du papier abrasif', le: 'le papier abrasif', o: 0 },
+  anneau:        { nom: 'un anneau de porte-clés', le: "l'anneau", o: 0 },
+  cureDent:      { nom: 'un cure-dent', le: 'le cure-dent', o: 0 },
+  adhesif:       { nom: 'du ruban adhésif', le: 'le ruban adhésif', o: 0 }
+};
+const OUTILS_TOUS = Object.keys(MAT).filter(k => MAT[k].o);
+const CONSOS_TOUS = Object.keys(MAT).filter(k => !MAT[k].o);
+/* Un outil et « son » consommable : les vrais pièges (agrafeuse ↔ agrafes…) */
+const PAIRES = { agrafeuse: 'agrafes', pistolet: 'colleChaude', pinceau: 'peinture', marteau: 'clous', tournevis: 'vis' };
+
+/* ════════════════ LES OBJETS À FABRIQUER (jeux 1 et 2) ════════════════
+   Objets à nous (pas ceux du manuel). Mesures tirées au hasard à chaque fois.
+   apres : les étapes qui doivent être faites AVANT (un ordre est juste s'il respecte toutes ces règles). */
+const PROJETS = [
+  function marquePage(){
+    const L = rnd(14, 18), l = rnd(4, 6), r = tirer([20, 25, 30]), n = rnd(2, 5);
+    const tr = v => `Tracer ${n} rectangles de ${v} cm sur ${l} cm sur le carton, avec la latte et le crayon.`;
+    return {
+      id: 'marque', objet: 'des marque-pages', n,
+      objectif: `Réaliser ${n} marque-pages en carton pour retrouver facilement sa page dans un livre.`,
+      outils: ['latte', 'crayon', 'ciseaux', 'perforatrice'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton fin' }, { id: 'ruban', txt: `un ruban de ${n * r} cm` }],
+      etapes: [
+        { t: tr(L), c: 'Tracer les rectangles', outils: ['latte', 'crayon'], apres: [] },
+        { t: 'Découper les rectangles aux ciseaux, en suivant le trait.', c: 'Découper les rectangles', outils: ['ciseaux'], apres: [0] },
+        { t: 'Percer un trou en haut de chaque marque-page, avec la perforatrice.', c: 'Percer un trou', outils: ['perforatrice'], apres: [1] },
+        { t: `Couper ${r} cm de ruban pour chaque marque-page, avec les ciseaux.`, c: 'Couper le ruban', outils: ['ciseaux'], apres: [] },
+        { t: 'Passer un ruban dans chaque trou et faire un nœud.', c: 'Passer le ruban', outils: [], apres: [2, 3] }
+      ],
+      schema: { type: 'rectV', L, l, trou: 'haut' },
+      mesure: { etape: 0, vrai: L, texte: tr, faux: [l, L * 10, L + rnd(3, 5), 2 * (L + l)], quoi: 'la longueur du marque-page', calcul: `le schéma indique ${L} cm` },
+      quantite: { conso: 1, vrai: n * r, texte: v => `un ruban de ${v} cm`, faux: [r, n + r, (n + 1) * r, (n - 1) * r], calcul: `${n} marque-pages × ${r} cm = ${n * r} cm` }
+    };
+  },
+  function crochet(){
+    const a = rnd(3, 5), b = rnd(10, 16), c = rnd(4, 6), T = a + b + c, n = rnd(3, 6);
+    const mes = v => `Mesurer ${v} cm de fil de fer pour chaque crochet, avec la latte.`;
+    return {
+      id: 'crochet', objet: 'des crochets', n,
+      objectif: `Réaliser ${n} crochets en fil de fer pour suspendre les tabliers de l'atelier.`,
+      outils: ['latte', 'pinceCoupante', 'lime', 'pincePlate'],
+      consos: [{ id: 'filFer', txt: `${n * T} cm de fil de fer` }],
+      etapes: [
+        { t: mes(T), c: 'Mesurer le fil', outils: ['latte'], apres: [] },
+        { t: 'Couper le fil avec la pince coupante.', c: 'Couper le fil', outils: ['pinceCoupante'], apres: [0] },
+        { t: 'Limer les deux bouts du fil avec la lime.', c: 'Limer les bouts', outils: ['lime'], apres: [1] },
+        { t: 'Plier le fil avec la pince plate, comme sur le schéma.', c: 'Plier le fil', outils: ['pincePlate'], apres: [1] }
+      ],
+      schema: { type: 'crochet', a, b, c },
+      mesure: { etape: 0, vrai: T, texte: mes, faux: [a + b, b + c, b, T + a], quoi: 'la longueur de fil pour un crochet', calcul: `${a} + ${b} + ${c} = ${T} cm` },
+      quantite: { conso: 0, vrai: n * T, texte: v => `${v} cm de fil de fer`, faux: [T, n + T, (n - 1) * T, n * b], calcul: `${n} crochets × ${T} cm = ${n * T} cm` }
+    };
+  },
+  function sousVerre(){
+    const c = rnd(8, 11);
+    const tr = v => `Tracer un carré de ${v} cm de côté sur le liège, avec l'équerre et le crayon.`;
+    return {
+      id: 'sousverre', objet: 'un sous-verre', n: 1,
+      objectif: 'Réaliser un sous-verre en liège pour protéger la table des verres mouillés.',
+      outils: ['equerre', 'crayon', 'cutter'],
+      consos: [{ id: 'liege', txt: 'une plaque de liège' }, { id: 'abrasif', txt: 'du papier abrasif' }, { id: 'feutrine', txt: 'une feuille de feutrine' }, { id: 'colle', txt: 'de la colle' }],
+      etapes: [
+        { t: tr(c), c: 'Tracer le carré', outils: ['equerre', 'crayon'], apres: [] },
+        { t: 'Découper le carré au cutter, en suivant le trait.', c: 'Découper le carré', outils: ['cutter'], apres: [0] },
+        { t: 'Poncer les bords avec le papier abrasif.', c: 'Poncer les bords', outils: [], apres: [1] },
+        { t: 'Coller la feutrine sous le carré de liège.', c: 'Coller la feutrine', outils: [], apres: [1] }
+      ],
+      schema: { type: 'carre', c },
+      mesure: { etape: 0, vrai: c, texte: tr, faux: [2 * c, c * 10, 4 * c, c + rnd(3, 5)], quoi: 'le côté du carré', calcul: `le schéma indique ${c} cm` }
+    };
+  },
+  function porteCles(){
+    const L = rnd(6, 9), l = rnd(3, 4);
+    const tr = v => `Tracer un rectangle de ${v} cm sur ${l} cm sur le contreplaqué, avec la latte et le crayon.`;
+    return {
+      id: 'porte', objet: 'un porte-clés', n: 1,
+      objectif: 'Réaliser un porte-clés en bois pour ne plus perdre la clé de son casier.',
+      outils: ['latte', 'crayon', 'scie', 'perceuse'],
+      consos: [{ id: 'contreplaque', txt: 'une plaque de contreplaqué' }, { id: 'abrasif', txt: 'du papier abrasif' }, { id: 'anneau', txt: 'un anneau de porte-clés' }],
+      etapes: [
+        { t: tr(L), c: 'Tracer le rectangle', outils: ['latte', 'crayon'], apres: [] },
+        { t: 'Scier le rectangle avec la scie à chantourner.', c: 'Scier le rectangle', outils: ['scie'], apres: [0] },
+        { t: 'Percer un trou à 1 cm du bord, avec la perceuse.', c: 'Percer un trou', outils: ['perceuse'], apres: [0] },
+        { t: 'Poncer les bords et le trou avec le papier abrasif.', c: 'Poncer', outils: [], apres: [1, 2] },
+        { t: "Passer l'anneau dans le trou.", c: "Passer l'anneau", outils: [], apres: [2] }
+      ],
+      schema: { type: 'rect', L, l, trou: 'gauche' },
+      mesure: { etape: 0, vrai: L, texte: tr, faux: [l, L * 10, L + rnd(3, 4), 2 * (L + l)], quoi: 'la longueur du porte-clés', calcul: `le schéma indique ${L} cm` }
+    };
+  },
+  function toupie(){
+    const r = tirer([3, 4, 5, 6]), D = 2 * r;
+    const tr = v => `Tracer un cercle de ${v} cm de rayon sur le carton, avec le compas.`;
+    return {
+      id: 'toupie', objet: 'une toupie', n: 1,
+      objectif: 'Réaliser une toupie en carton qui tourne le plus longtemps possible.',
+      outils: ['compas', 'ciseaux', 'poincon'],
+      consos: [{ id: 'cartonEpais', txt: 'une plaque de carton épais' }, { id: 'cureDent', txt: 'un cure-dent' }, { id: 'colle', txt: 'de la colle' }],
+      etapes: [
+        { t: tr(r), c: 'Tracer le cercle', outils: ['compas'], apres: [] },
+        { t: 'Découper le cercle aux ciseaux.', c: 'Découper le cercle', outils: ['ciseaux'], apres: [0] },
+        { t: 'Percer le centre du cercle avec le poinçon.', c: 'Percer le centre', outils: ['poincon'], apres: [0] },
+        { t: 'Enfoncer le cure-dent dans le trou.', c: 'Enfoncer le cure-dent', outils: [], apres: [1, 2] },
+        { t: 'Fixer le cure-dent avec une goutte de colle.', c: 'Fixer le cure-dent', outils: [], apres: [3] }
+      ],
+      schema: { type: 'disque', D },
+      mesure: { etape: 0, vrai: r, texte: tr, faux: [D, D, 2 * D, r + 2], quoi: 'le rayon du cercle', calcul: `le schéma donne le diamètre : rayon = ${D} ÷ 2 = ${r} cm` }
+    };
+  },
+  function accrochePorte(){
+    const l = rnd(8, 10), L = rnd(20, 24), r = tirer([3, 4]);
+    const tr = v => `Tracer un rectangle de ${l} cm sur ${v} cm sur le carton, avec la latte et le crayon.`;
+    return {
+      id: 'accroche', objet: 'un accroche-porte', n: 1,
+      objectif: 'Réaliser un accroche-porte « Silence » pour la porte de la classe pendant les contrôles.',
+      outils: ['latte', 'crayon', 'compas', 'ciseaux', 'pinceau'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'peinture', txt: 'de la peinture' }],
+      etapes: [
+        { t: tr(L), c: 'Tracer le rectangle', outils: ['latte', 'crayon'], apres: [] },
+        { t: `Tracer un cercle de ${r} cm de rayon en haut du rectangle, avec le compas.`, c: 'Tracer le cercle', outils: ['compas'], apres: [0] },
+        { t: 'Découper le contour et le cercle aux ciseaux.', c: 'Découper', outils: ['ciseaux'], apres: [0, 1] },
+        { t: 'Peindre le mot « Silence » avec le pinceau.', c: 'Peindre « Silence »', outils: ['pinceau'], apres: [0] }
+      ],
+      schema: { type: 'porte', l, L, D: 2 * r },
+      mesure: { etape: 0, vrai: L, texte: tr, faux: [l, L * 10, L - rnd(4, 6), L + rnd(4, 6)], quoi: "la hauteur de l'accroche-porte", calcul: `le schéma indique ${L} cm` }
+    };
+  }
+];
+
+/* Ordre des étapes : juste si chaque étape vient après toutes celles de sa liste « apres » */
+function ordreValide(ordre, etapes){
+  const pos = {};
+  ordre.forEach((k, i) => pos[k] = i);
+  return ordre.every(k => etapes[k].apres.every(p => pos[p] < pos[k]));
+}
+function deplacer(ordre, i, j){ const o = ordre.slice(); const [x] = o.splice(i, 1); o.splice(j, 0, x); return o; }
+/* Une seule étape mal placée ? (on peut tout réparer en la déplaçant) */
+function presqueValide(ordre, etapes){
+  for (let i = 0; i < ordre.length; i++)
+    for (let j = 0; j < ordre.length; j++)
+      if (i !== j && ordreValide(deplacer(ordre, i, j), etapes)) return true;
+  return false;
+}
+/* Première règle cassée, pour l'explication : [étape, étape qui devait venir avant] */
+function regleCassee(ordre, etapes){
+  const pos = {};
+  ordre.forEach((k, i) => pos[k] = i);
+  for (const k of ordre) for (const p of etapes[k].apres) if (pos[p] > pos[k]) return [k, p];
+  return null;
+}
+
+/* ════════════════ SCHÉMAS COTÉS (nos dessins, simples) ════════════════ */
+const SC_TXT = 'font-family="Montserrat" font-size="17" font-weight="600" fill="#000"';
+function coteH(x1, x2, y, txt){
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#000" stroke-width="1.5"/>
+    <path d="M${x1} ${y} l9 -4.5 v9 z M${x2} ${y} l-9 -4.5 v9 z" fill="#000"/>
+    <text x="${(x1 + x2) / 2}" y="${y + 21}" text-anchor="middle" ${SC_TXT}>${txt}</text>`;
+}
+function coteV(x, y1, y2, txt){
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#000" stroke-width="1.5"/>
+    <path d="M${x} ${y1} l-4.5 9 h9 z M${x} ${y2} l-4.5 -9 h9 z" fill="#000"/>
+    <text x="${x - 8}" y="${(y1 + y2) / 2 + 6}" text-anchor="end" ${SC_TXT}>${txt}</text>`;
+}
+const rappel = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a7c73" stroke-width="1" stroke-dasharray="3 3"/>`;
+const TRAIT = 'fill="#f6efe6" stroke="#000" stroke-width="3"';
+function schemaSVG(s, attrs = ''){
+  let g = '', W = 340, H = 250;
+  if (s.type === 'rect' || s.type === 'carre' || s.type === 'rectV') {
+    const L = s.type === 'carre' ? s.c : s.L, l = s.type === 'carre' ? s.c : s.l;
+    const larg = s.type === 'rectV' ? l : L, haut = s.type === 'rectV' ? L : l;
+    const k = Math.min(200 / larg, 160 / haut), w = larg * k, h = haut * k;
+    const x = 100 + (200 - w) / 2, y = 20 + (170 - h) / 2;
+    g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${TRAIT}/>`;
+    if (s.trou === 'haut') g += `<circle cx="${x + w / 2}" cy="${y + 14}" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+    if (s.trou === 'gauche') g += `<circle cx="${x + 16}" cy="${y + h / 2}" r="7" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+    if (s.trou === 'coins') [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => {
+      g += `<circle cx="${a > 0 ? x + 14 : x + w - 14}" cy="${b > 0 ? y + 14 : y + h - 14}" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>`; });
+    g += rappel(x, y + h, x, y + h + 30) + rappel(x + w, y + h, x + w, y + h + 30) + coteH(x, x + w, y + h + 26, (s.type === 'rectV' ? l : L) + ' cm');
+    if (s.type !== 'carre') g += rappel(x, y, x - 30, y) + rappel(x, y + h, x - 30, y + h) + coteV(x - 26, y, y + h, (s.type === 'rectV' ? L : l) + ' cm');
+  } else if (s.type === 'disque') {
+    const cx = 170, cy = 115, r = 82;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" ${TRAIT}/><circle cx="${cx}" cy="${cy}" r="4" fill="#000"/>`;
+    g += `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#000" stroke-width="1.5"/>
+      <path d="M${cx - r} ${cy} l9 -4.5 v9 z M${cx + r} ${cy} l-9 -4.5 v9 z" fill="#000"/>
+      <text x="${cx}" y="${cy - 12}" text-anchor="middle" ${SC_TXT}>Ø ${s.D} cm</text>`;
+    g += `<text x="${cx}" y="${cy + r + 26}" text-anchor="middle" font-family="Open Sans" font-size="14" fill="#4e433c">Ø = diamètre</text>`;
+  } else if (s.type === 'crochet') {
+    const k = 9, x = 170, y = 46, A = s.a * k, B = s.b * k, C = s.c * k;
+    g += `<polyline points="${x - A},${y} ${x},${y} ${x},${y + B} ${x + C},${y + B}" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g += rappel(x - A, y, x - A, y - 18) + rappel(x, y, x, y - 18) + `<line x1="${x - A}" y1="${y - 14}" x2="${x}" y2="${y - 14}" stroke="#000" stroke-width="1.5"/>
+      <path d="M${x - A} ${y - 14} l9 -4.5 v9 z M${x} ${y - 14} l-9 -4.5 v9 z" fill="#000"/>
+      <text x="${x - A / 2}" y="${y - 22}" text-anchor="middle" ${SC_TXT}>${s.a} cm</text>`;
+    g += rappel(x, y, x + 34, y) + rappel(x, y + B, x + 34, y + B) + `<line x1="${x + 30}" y1="${y}" x2="${x + 30}" y2="${y + B}" stroke="#000" stroke-width="1.5"/>
+      <path d="M${x + 30} ${y} l-4.5 9 h9 z M${x + 30} ${y + B} l-4.5 -9 h9 z" fill="#000"/>
+      <text x="${x + 38}" y="${y + B / 2 + 6}" ${SC_TXT}>${s.b} cm</text>`;
+    g += coteH(x, x + C, y + B + 22, s.c + ' cm');
+    H = Math.max(H, y + B + 60);
+  } else if (s.type === 'u') {
+    const k = Math.min(10, 220 / s.b), x = 170 - s.b * k / 2, y = 40, B = s.b * k, A = s.a * k * 1.4;
+    g += `<polyline points="${x},${y + A} ${x},${y} ${x + B},${y} ${x + B},${y + A}" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g += `<line x1="${x}" y1="${y - 14}" x2="${x + B}" y2="${y - 14}" stroke="#000" stroke-width="1.5"/>
+      <path d="M${x} ${y - 14} l9 -4.5 v9 z M${x + B} ${y - 14} l-9 -4.5 v9 z" fill="#000"/>
+      <text x="${x + B / 2}" y="${y - 22}" text-anchor="middle" ${SC_TXT}>${s.b} cm</text>`;
+    g += rappel(x, y + A, x - 30, y + A) + coteV(x - 26, y, y + A, s.a + ' cm');
+    g += rappel(x + B, y + A, x + B + 30, y + A) + `<line x1="${x + B + 26}" y1="${y}" x2="${x + B + 26}" y2="${y + A}" stroke="#000" stroke-width="1.5"/>
+      <path d="M${x + B + 26} ${y} l-4.5 9 h9 z M${x + B + 26} ${y + A} l-4.5 -9 h9 z" fill="#000"/>
+      <text x="${x + B + 34}" y="${y + A / 2 + 6}" ${SC_TXT}>${s.a} cm</text>`;
+    H = y + A + 40;
+  } else if (s.type === 'porte') {
+    const k = Math.min(110 / s.l, 190 / s.L), w = s.l * k, h = s.L * k, x = 170 - w / 2, y = 22, r = s.D / 2 * k;
+    g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" ${TRAIT}/><circle cx="${x + w / 2}" cy="${y + r + 12}" r="${r}" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
+    g += `<text x="${x + w / 2}" y="${y + h * 0.62}" text-anchor="middle" font-family="Montserrat" font-size="13" font-weight="700" fill="#6b4f3b" transform="rotate(-90 ${x + w / 2} ${y + h * 0.62})">SILENCE</text>`;
+    g += rappel(x, y + h, x, y + h + 30) + rappel(x + w, y + h, x + w, y + h + 30) + coteH(x, x + w, y + h + 26, s.l + ' cm');
+    g += rappel(x, y, x - 30, y) + rappel(x, y + h, x - 30, y + h) + coteV(x - 26, y, y + h, s.L + ' cm');
+    g += `<text x="${x + w + 10}" y="${y + r + 18}" font-family="Montserrat" font-size="15" font-weight="600">Ø ${s.D} cm</text>`;
+    H = y + h + 60;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" ${attrs} role="img" aria-label="Schéma coté">${g}</svg>`;
+}
+
+/* Options d'un quiz : la bonne + des pièges différents */
+function opts4(bonne, fausses){
+  const o = [bonne];
+  shuffle(fausses).forEach(f => { if (o.length < 4 && !o.includes(f) && f !== bonne) o.push(f); });
+  return o;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 1 : LE RAPPORT EN MORCEAUX (classique ★ — 200 pts)
+   1. Les cases : ranger 8 morceaux d'un rapport dans la bonne partie.
+   2. L'ordre : remettre les étapes de 2 objets dans l'ordre.
+   3. Quiz : 2 questions de compréhension + 2 questions fabriquées au hasard.
+   Points : cases 8 × 1 + ordre 2 × 3 + quiz 4 × 1 = 18 → 200 pts.
+   Ce qu'on peut apprendre par cœur (2 questions de compréhension) ≈ 22 pts.
+   ══════════════════════════════════════════════════════════════ */
+const PARTIES = [
+  { id: 'obj', nom: 'Objectif' },
+  { id: 'out', nom: 'Outils' },
+  { id: 'con', nom: 'Consommables' },
+  { id: 'eta', nom: 'Étapes de réalisation' },
+  { id: 'sch', nom: 'Schéma' }
+];
+const j1 = { got: [0, 0, 0] };
+const pts1 = () => Math.round((j1.got[0] + j1.got[1] + j1.got[2]) / 18 * BAREME.morceaux);
+
+function startMorceaux(){
+  ptsCourant = pts1;
+  j1.got = [0, 0, 0];
+  const projets = shuffle(PROJETS).map(f => f());
+  j1.cases = projets[0];
+  j1.ordres = [projets[1], projets[2]];
+  setPhase(0, ['Les cases', "L'ordre", 'Quiz']);
+  startCases();
+}
+
+/* ── 1. LES CASES ── */
+let cs;
+function startCases(){
+  const P = j1.cases;
+  const m = [];
+  m.push({ txt: P.objectif, p: 'obj' });
+  shuffle(P.outils).slice(0, 2).forEach(o => m.push({ txt: Maj(MAT[o].nom), p: 'out' }));
+  const consos = shuffle(P.consos).slice(0, 2);
+  consos.forEach(c => m.push({ txt: Maj(c.txt), p: 'con' }));
+  // s'il n'y a qu'un consommable, on ajoute le « piège » d'un outil de la liste (agrafeuse ↔ agrafes…)
+  if (consos.length < 2) m.push({ txt: Maj(MAT[tirer(['colle', 'adhesif', 'vis'])].nom), p: 'con' });
+  // une des étapes choisies cite un outil : elle reste une étape !
+  shuffle(P.etapes.filter(e => e.outils.length)).slice(0, 1).concat(shuffle(P.etapes.filter(e => !e.outils.length)).slice(0, 1))
+    .concat(shuffle(P.etapes).slice(0, 2)).filter((e, i, a) => a.indexOf(e) === i).slice(0, 2)
+    .forEach(e => m.push({ txt: e.t, p: 'eta' }));
+  m.push({ svg: schemaSVG(P.schema, 'width="110" height="80"'), txt: 'Le dessin coté', p: 'sch' });
+  cs = { morceaux: shuffle(m), place: {}, sel: null, verifie: false };
+  dessinerCases();
+}
+function dessinerCases(){
+  const libres = cs.morceaux.map((x, i) => i).filter(i => cs.place[i] === undefined);
+  const contenu = x => x.svg ? `<span class="m-svg">${x.svg}</span>` : esc(x.txt);
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Les cases du rapport</div>
+      <div class="jude"><span>Oups, j'ai renversé mon rapport pour fabriquer ${esc(j1.cases.objet)} : tout est en morceaux ! <strong>Touche un morceau</strong>, puis <strong>touche la partie</strong> du rapport où il doit aller.</span></div>
+      <div class="morceaux">${libres.map(i => `<button class="morceau ${cs.sel === i ? 'sel' : ''}" onclick="choisirMorceau(${i})">${contenu(cs.morceaux[i])}</button>`).join('') || (cs.verifie ? '' : '<span class="hint">Tous les morceaux sont placés. Tu peux encore en retirer un en le touchant.</span>')}</div>
+      <div class="cases">${PARTIES.map(p => `
+        <div class="case ${cs.sel !== null ? 'cible' : ''}" onclick="poserMorceau('${p.id}')">
+          <h4>${p.nom}</h4>
+          ${cs.morceaux.map((x, i) => cs.place[i] === p.id ? `<button class="morceau petit ${cs.verifie ? (x.p === p.id ? 'good' : 'bad') : ''}" onclick="event.stopPropagation();retirerMorceau(${i})">${contenu(x)}${cs.verifie && x.p !== p.id ? `<span class="corr">→ ${PARTIES.find(q => q.id === x.p).nom}</span>` : ''}</button>` : '').join('')}
+        </div>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row">${cs.verifie
+        ? `<button class="btn btn-accent" onclick="startOrdre(0)">Étape suivante →</button>`
+        : `<button class="btn btn-accent" onclick="verifierCases()" ${libres.length ? 'disabled' : ''}>Vérifier</button>`}</div>
+    </div>`;
+}
+function choisirMorceau(i){ if (cs.verifie) return; cs.sel = cs.sel === i ? null : i; dessinerCases(); }
+function poserMorceau(p){ if (cs.verifie || cs.sel === null) return; cs.place[cs.sel] = p; cs.sel = null; dessinerCases(); }
+function retirerMorceau(i){ if (cs.verifie) return; delete cs.place[i]; dessinerCases(); }
+function verifierCases(){
+  cs.verifie = true;
+  const justes = cs.morceaux.filter((x, i) => cs.place[i] === x.p).length;
+  j1.justes = justes;
+  j1.got[0] = Math.max(0, justes - (8 - justes) / 2);   // une erreur enlève un demi-point : ranger au hasard ne rapporte rien
+  dessinerCases();
+  const ok = justes, fb = $('#fb');
+  fb.className = 'feedback show ' + (ok === 8 ? 'ok' : 'ko');
+  fb.innerHTML = ok === 8 ? "<strong>Parfait !</strong> Chaque morceau est à sa place." :
+    `<strong>${ok} / 8</strong> bien placés (chaque erreur enlève un demi-point). Rappel : un <strong>outil</strong> sert à travailler et on le récupère ; un <strong>consommable</strong> est utilisé et ne revient pas. Une phrase qui commence par un verbe d'action est une <strong>étape</strong>, même si elle cite un outil.`;
+  setPhase(0);
+}
+
+/* ── 2. L'ORDRE DES ÉTAPES ── */
+let od;
+function startOrdre(k){
+  setPhase(1);
+  const P = j1.ordres[k];
+  let melange;
+  do { melange = shuffle(P.etapes.map((_, i) => i)); } while (ordreValide(melange, P.etapes));
+  od = { k, P, pool: melange, liste: [], verifie: false };
+  dessinerOrdre();
+}
+function dessinerOrdre(){
+  const P = od.P, n = P.etapes.length;
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">L'ordre des étapes</span><span class="pastilles"><span class="${od.k ? 'ok' : 'ici'}">Objet 1</span><span class="${od.k ? 'ici' : ''}">Objet 2</span></span></div>
+      <p class="consigne"><strong>Objectif :</strong> ${esc(P.objectif)}<br><strong>Touche les étapes</strong> dans l'ordre où on doit les faire. Touche une étape numérotée pour la retirer.</p>
+      <div class="ordre">
+        <div class="etapes-col">
+          <div class="label-small">Étapes en désordre</div>
+          ${od.pool.map(k => `<button class="etape-btn" onclick="prendreEtape(${k})" ${od.verifie ? 'disabled' : ''}>${esc(P.etapes[k].t)}</button>`).join('') || '<p class="hint">Toutes les étapes sont numérotées.</p>'}
+        </div>
+        <div class="etapes-col">
+          <div class="label-small">Étapes de réalisation</div>
+          ${Array.from({ length: n }, (_, i) => {
+            const k = od.liste[i];
+            if (k === undefined) return `<div class="etape-btn vide"><span class="n">${i + 1}.</span></div>`;
+            const cls = od.verifie ? (od.bonnes.includes(i) ? 'good' : 'bad') : '';
+            return `<button class="etape-btn ${cls}" onclick="rendreEtape(${i})" ${od.verifie ? 'disabled' : ''}><span class="n">${i + 1}.</span><span>${esc(P.etapes[k].t)}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row">${od.verifie
+        ? `<button class="btn btn-accent" onclick="${od.k === 0 ? 'startOrdre(1)' : 'startQuiz13()'}">${od.k === 0 ? 'Objet suivant →' : 'Étape suivante →'}</button>`
+        : `<button class="btn btn-accent" onclick="verifierOrdre()" ${od.pool.length ? 'disabled' : ''}>Vérifier</button>`}</div>
+    </div>`;
+}
+function prendreEtape(k){ od.pool = od.pool.filter(x => x !== k); od.liste.push(k); dessinerOrdre(); }
+function rendreEtape(i){ const [k] = od.liste.splice(i, 1); od.pool.push(k); dessinerOrdre(); }
+function verifierOrdre(){
+  const P = od.P, et = P.etapes;
+  const juste = ordreValide(od.liste, et), presque = !juste && presqueValide(od.liste, et);
+  const pts = juste ? 3 : presque ? 1 : 0;
+  j1.got[1] += pts;
+  // une étape est « bonne » si toutes celles qui doivent la précéder sont au-dessus d'elle
+  od.bonnes = od.liste.map((k, i) => et[k].apres.every(p => od.liste.indexOf(p) < i) && et.every((e, q) => !e.apres.includes(k) || od.liste.indexOf(q) > i) ? i : -1).filter(i => i >= 0);
+  od.verifie = true;
+  dessinerOrdre();
+  const fb = $('#fb');
+  fb.className = 'feedback show ' + (juste ? 'ok' : 'ko');
+  if (juste) fb.innerHTML = '<strong>Bravo !</strong> Quelqu\'un pourrait suivre ton mode opératoire sans se tromper. <strong>+3</strong>';
+  else {
+    const [k, p] = regleCassee(od.liste, et);
+    fb.innerHTML = `<strong>${presque ? 'Presque ! (+1)' : 'Pas encore.'}</strong> « ${esc(et[k].c)} » ne peut pas venir avant « ${esc(et[p].c)} ». `
+      + `Un ordre possible : ${et.map((_, i) => i).sort((a, b) => a - b).map((k2, i) => `${i + 1}. ${esc(et[k2].c)}`).join(' · ')}.`;
+  }
+  setPhase(1);
+}
+
+/* ── 3. QUIZ ── */
+/* Règles de Denis : la bonne réponse n'est jamais repérable à sa longueur, et les mauvaises sont de vrais pièges. */
+const QUIZ13 = [
+  { q: "Pourquoi tout le monde utilise-t-il le même modèle de rapport ?",
+    o: ["Pour que chacun puisse le lire et refaire le travail", "Pour que le professeur puisse corriger plus vite les fautes", "Pour que le rapport tienne toujours sur une page", "Pour qu'on n'ait plus jamais besoin de schéma"],
+    e: "Avec le même modèle, on retrouve tout de suite chaque partie : n'importe qui peut refaire le travail sans aide." },
+  { q: "Un outil, c'est…",
+    o: ["un objet qu'on récupère à la fin du travail", "une matière qui devient une partie de l'objet", "une étape qui commence par un verbe d'action", "un dessin qui montre le résultat à obtenir"],
+    e: "L'outil sert à travailler (mesurer, tracer, couper…) et on le range à la fin. La matière qui devient l'objet, c'est un consommable." },
+  { q: "Un consommable, c'est…",
+    o: ["une matière utilisée qu'on ne récupère pas", "un objet qui sert à mesurer, tracer ou couper", "un outil qu'on a oublié de ranger à la fin", "une partie du rapport qui n'est pas obligatoire"],
+    e: "Le consommable est transformé ou utilisé (carton, colle, vis…) : on ne le récupère pas." },
+  { q: "Dans quel ordre écrit-on les étapes de réalisation ?",
+    o: ["Dans l'ordre où on les fait", "De la plus facile à la plus dure", "Dans l'ordre de la liste des outils", "De la plus longue à la plus courte"],
+    e: "Les étapes sont numérotées dans l'ordre où on les fait : on ne découpe pas avant d'avoir tracé !" },
+  { q: "Par quoi commence chaque étape de réalisation ?",
+    o: ["Par un verbe d'action", "Par le nom de l'outil", "Par la mesure en cm", "Par le mot « ensuite »"],
+    e: "Un verbe d'action (Tracer, Découper, Percer…) dit tout de suite ce qu'il faut faire." },
+  { q: "Quelle partie du rapport n'est pas toujours obligatoire ?",
+    o: ["Le schéma", "L'objectif", "Les étapes", "Les outils"],
+    e: "Le schéma aide beaucoup, mais il n'est pas toujours demandé. Sans objectif, sans matériel ou sans étapes, le rapport ne sert à rien." },
+  { q: "En suivant ton rapport, un camarade découvre qu'il lui manque un outil en plein travail. Où est l'erreur ?",
+    o: ["Dans la liste des outils", "Dans l'objectif du rapport", "Dans le schéma coté", "Dans la liste des consommables"],
+    e: "Chaque outil cité dans une étape doit être préparé dans la liste des outils." },
+  { q: "Pourquoi l'objectif est-il écrit en premier ?",
+    o: ["Pour savoir ce qu'on veut obtenir au départ", "Pour savoir quels outils ranger à la fin du travail", "Parce que c'est la partie la plus longue à écrire", "Parce que c'est là qu'on note les mesures du schéma"],
+    e: "On doit d'abord savoir ce qu'on fabrique, et pourquoi. Ensuite seulement, on choisit le matériel et les étapes." },
+  { q: "Une agrafeuse et des agrafes : où les ranges-tu ?",
+    o: ["L'agrafeuse dans les outils, les agrafes dans les consommables", "Les deux dans les outils", "Les deux dans les consommables", "L'agrafeuse dans les consommables, les agrafes dans les outils"],
+    e: "L'agrafeuse sert à travailler et se range à la fin. Les agrafes restent dans le travail : ce sont des consommables." },
+  { q: "Le papier abrasif s'use quand on ponce. C'est donc…",
+    o: ["un consommable", "un outil qu'on range", "une étape du rapport", "un schéma"],
+    e: "Il s'use et finit à la poubelle : c'est un consommable, comme la colle." },
+  { q: "« Mode opératoire », c'est un autre nom pour…",
+    o: ["les étapes de réalisation", "la liste des outils à préparer", "l'objectif du travail", "le schéma avec ses cotes"],
+    e: "Le mode opératoire, ce sont les étapes numérotées : comment on opère, dans l'ordre." },
+  { q: "Le schéma d'un rapport sert surtout à…",
+    o: ["montrer le résultat à obtenir", "faire la liste des outils", "noter l'ordre des étapes", "expliquer pourquoi on le fabrique"],
+    e: "Le schéma (souvent avec ses cotes) montre à quoi doit ressembler l'objet fini." }
+];
+const GENERATEURS13 = [
+  () => {   // l'étape la mieux écrite : la bonne n'est PAS la plus longue
+    const L = rnd(8, 20), l = rnd(3, 7);
+    const avecLatte = Math.random() < 0.3 ? ', avec la latte' : '';
+    return { q: "Quelle étape est la mieux écrite ?",
+      o: opts4(`Tracer un rectangle de ${L} cm sur ${l} cm${avecLatte}.`, [
+        `Un rectangle de ${L} cm sur ${l} cm, tracé bien droit avec la latte.`,
+        `Tracer un beau rectangle bien droit, avec la latte.`,
+        `Tracer un rectangle à peu près de la bonne taille.`,
+        `Ensuite, il faudra peut-être tracer un rectangle.`]),
+      e: "Une bonne étape commence par un verbe d'action et donne les mesures exactes : personne ne peut se tromper." };
+  },
+  () => {   // quantité de consommable
+    const [obj, mat] = tirer([['marque-pages', 'ruban'], ['crochets', 'fil de fer'], ['bracelets', 'fil élastique'], ['étiquettes', 'ficelle']]);
+    const n = rnd(3, 6), r = tirer([12, 15, 18, 20, 25, 30]);
+    return { q: `Pour ${n} ${obj}, il faut ${r} cm de ${mat} par objet. Qu'écris-tu dans les consommables ?`,
+      o: opts4(`${n * r} cm de ${mat}`, [`${r} cm de ${mat}`, `${n * (r + 5)} cm de ${mat}`, `${(n + 1) * r} cm de ${mat}`, `${(n - 1) * r} cm de ${mat}`]),
+      e: `Il en faut pour chaque objet : ${n} × ${r} cm = ${n * r} cm.` };
+  },
+  () => {   // l'outil qui va avec une étape (pièges : son consommable)
+    const [etape, bon, faux] = tirer([
+      ['Fixer le support au mur avec 4 vis.', 'un tournevis', ['des vis', 'un marteau', 'une pince plate']],
+      ['Clouer la planche sur le cadre.', 'un marteau', ['des clous', 'un tournevis', 'une perceuse']],
+      ['Agrafer les deux feuilles ensemble.', 'une agrafeuse', ['des agrafes', 'une perforatrice', 'du ruban adhésif']],
+      ['Peindre le panneau en jaune.', 'un pinceau', ['de la peinture', 'un crayon', 'une latte']],
+      ['Coller les deux pièces avec de la colle chaude.', 'un pistolet à colle', ['des bâtons de colle chaude', 'un cutter', 'une pince plate']]
+    ]);
+    return { q: `Pour l'étape « ${etape} », quel objet doit être dans la liste des outils ?`, o: opts4(bon, faux),
+      e: `${Maj(bon)} sert à travailler : c'est l'outil. ${Maj(faux[0])}, c'est le consommable : il reste dans l'objet.` };
+  },
+  () => {   // rayon et diamètre
+    const D = tirer([6, 8, 10, 12, 14, 16]);
+    return { q: `Sur le schéma, la roue a un diamètre de ${D} cm (Ø ${D} cm). De combien ouvres-tu le compas ?`,
+      o: opts4(`${D / 2} cm`, [`${D} cm`, `${2 * D} cm`, `${D / 2 + 1} cm`, `${D - 2} cm`]),
+      e: `On ouvre le compas du rayon, la moitié du diamètre : ${D} ÷ 2 = ${D / 2} cm.` };
+  }
+];
+let quiz13, qi13;
+function startQuiz13(){
+  setPhase(2);
+  const items = shuffle(QUIZ13).slice(0, 2).concat(shuffle(GENERATEURS13).slice(0, 2).map(g => g()));
+  quiz13 = shuffle(items).map(it => {
+    const ordre = shuffle(it.o.map((_, i) => i));
+    return { q: it.q, o: ordre.map(i => it.o[i]), a: ordre.indexOf(0), e: it.e };
+  });
+  qi13 = 0;
+  questionQuiz13();
+}
+function questionQuiz13(){
+  const it = quiz13[qi13];
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Quiz</div>
+      <div class="q-count">Question ${qi13 + 1} / ${quiz13.length}</div>
+      <div class="q-text">${esc(it.q)}</div>
+      <div class="options">${it.o.map((t, i) => `<button class="opt" onclick="repondreQuiz13(${i})">${esc(t)}</button>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row" id="next" style="display:none;"><button class="btn btn-accent" onclick="suiteQuiz13()">${qi13 + 1 < quiz13.length ? 'Question suivante →' : 'Voir mon score'}</button></div>
+    </div>`;
+}
+function repondreQuiz13(i){
+  const it = quiz13[qi13], opts = main.querySelectorAll('.opt'), ok = i === it.a;
+  opts.forEach(b => b.disabled = true);
+  opts[it.a].classList.add('good'); if (!ok) opts[i].classList.add('bad');
+  if (ok) j1.got[2]++;
+  const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e);
+  $('#next').style.display = 'flex';
+  setPhase(2);
+}
+function suiteQuiz13(){
+  qi13++;
+  if (qi13 < quiz13.length) return questionQuiz13();
+  const total = j1.got[0] + j1.got[1] + j1.got[2];
+  finish(JEUX[0], pts1(), [['Les cases du rapport', j1.justes + ' / 8 bien placés'], ["L'ordre des étapes", j1.got[1] + ' / 6'], ['Quiz', j1.got[2] + ' / 4']],
+    total >= 16 ? "Tes rapports sont rangés comme ceux d'un vrai technicien ! Je pourrais les suivre les yeux fermés."
+    : total >= 10 ? "Bien joué ! Revois l'ordre des étapes : on trace avant de découper, on découpe avant de percer…"
+    : "Un rapport, c'est comme une recette : objectif, matériel, puis les étapes dans l'ordre. Relis l'aide (?) et réessaie !");
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 2 : LE RAPPORT DE ROG (★★ — 300 pts)
+   5 rapports, une erreur dans chacun (type tiré au hasard, objets et mesures aussi).
+   1) Toucher la ligne fautive (au hasard : environ 1 chance sur 12).
+   2) Corriger : choisir la bonne correction, ou écrire la bonne valeur (mesure, quantité).
+   Points par rapport : trouver 1 + corriger 2 (intrus : trouver = 3). 5 × 3 = 15 → 300 pts.
+   La correction n'est demandée que si la ligne a été trouvée : cliquer au hasard ne rapporte presque rien.
+   ══════════════════════════════════════════════════════════════ */
+const TYPES_ROG = ['ordre', 'outil', 'intrus', 'objectif'];
+let rog;
+const ptsRog = () => Math.round(rog.got / 15 * BAREME.jude);   // (06/12/2026) jeu renommé « Les rapports de Jude » ; le code garde les noms « rog »
+
+function startRog(){
+  const types = shuffle(['quantite', 'mesure'].concat(shuffle(TYPES_ROG).slice(0, 3)));
+  // un objet différent par rapport si possible (la quantité n'existe que pour certains objets)
+  let fabs = shuffle(PROJETS.slice());
+  const rapports = [];
+  const ordreTypes = types.slice().sort((a, b) => (b === 'quantite') - (a === 'quantite'));
+  const prevus = {};
+  ordreTypes.forEach(t => {
+    let k = fabs.findIndex(f => t !== 'quantite' || f().quantite);
+    if (k < 0) k = 0;
+    prevus[t] = fabs[k];
+    fabs.splice(k, 1);
+    if (!fabs.length) fabs = shuffle(PROJETS.slice());
+  });
+  types.forEach(t => rapports.push(fabriquerRapport(t, prevus[t]())));
+  rog = { rapports, i: 0, got: 0, detail: [] };
+  main.innerHTML = `
+    <div class="card">
+      <div class="titre-jeu">Les rapports de Jude</div>
+      <div class="jude">J'ai rédigé <strong>5 rapports</strong> à toute vitesse pour l'atelier… et je me suis trompé <strong>une fois dans chacun</strong> ! Aide-moi : <strong>Touche la ligne</strong> où se cache l'erreur, puis <strong>corrige-la</strong>. Compare bien les étapes, la liste du matériel et le schéma.</div>
+      <p>Les erreurs possibles : une étape au mauvais endroit, un outil oublié, un objet rangé dans la mauvaise liste, un objectif qui ne va pas, une mesure ou une quantité fausse.</p>
+      <div class="actions"><button class="btn btn-accent" onclick="rapportRog()">Ouvrir le premier rapport</button></div>
+    </div>`;
+}
+
+/* Fabrique un rapport avec UNE erreur du type demandé.
+   Lignes : 'obj', 'o0'…(outils), 'c0'…(consommables), 'e0'…(étapes, dans l'ordre affiché). */
+function fabriquerRapport(type, P){
+  const R = { type, P, objectif: P.objectif, outils: P.outils.map(o => Maj(MAT[o].nom)), consos: P.consos.map(c => Maj(c.txt)),
+    ordre: P.etapes.map((_, i) => i), textes: P.etapes.map(e => e.t), bonnes: [], fix: null };
+  const n = P.etapes.length;
+  if (type === 'ordre') {
+    do { R.ordre = deplacer(R.ordre, rnd(0, n - 1), rnd(0, n - 1)); } while (ordreValide(R.ordre, P.etapes));
+    // les lignes acceptées : une étape qu'on peut déplacer seule pour tout réparer
+    R.ordre.forEach((k, p) => { for (let j = 0; j < n; j++) if (j !== p && ordreValide(deplacer(R.ordre, p, j), P.etapes)) { R.bonnes.push('e' + p); break; } });
+    const [k, q] = regleCassee(R.ordre, P.etapes);
+    R.expl = `« ${P.etapes[k].c} » ne peut pas se faire avant « ${P.etapes[q].c} ».`;
+  } else if (type === 'outil') {
+    const utilises = P.outils.filter(o => P.etapes.some(e => e.outils.includes(o)));
+    const t = tirer(utilises);
+    R.outils = P.outils.filter(o => o !== t).map(o => Maj(MAT[o].nom));
+    R.ordre.forEach((k, p) => { if (P.etapes[k].outils.includes(t)) R.bonnes.push('e' + p); });
+    R.manque = t;
+    const autres = shuffle(OUTILS_TOUS.filter(o => !P.outils.includes(o))).slice(0, 3);
+    R.fix = { q: "Quel outil faut-il ajouter à la liste des outils ?", o: [t].concat(autres).map(o => Maj(MAT[o].nom)), a: 0 };
+    R.expl = `Cette étape utilise ${MAT[t].le}, mais ${MAT[t].nom.replace(/^(un|une|des) /, '')} n'est pas dans la liste des outils.`;
+    R.expl = `Cette étape utilise ${MAT[t].le}… qui n'est pas dans la liste des outils.`;
+  } else if (type === 'intrus') {
+    if (Math.random() < 0.5) {   // un consommable dans les outils (de préférence le « partenaire » d'un outil)
+      const paire = P.outils.map(o => PAIRES[o]).filter(Boolean);
+      const x = paire.length ? tirer(paire) : tirer(CONSOS_TOUS.filter(c => !P.consos.some(pc => pc.id === c)));
+      const p = rnd(0, R.outils.length);
+      R.outils.splice(p, 0, Maj(MAT[x].nom));
+      R.bonnes = ['o' + p];
+      R.expl = `${Maj(MAT[x].nom.replace(/^(un|une|des|du|de la) /, ''))} : c'est un consommable, pas un outil. On ne le récupère pas à la fin.`;
+    } else {                     // un outil dans les consommables
+      const x = tirer(OUTILS_TOUS.filter(o => !P.outils.includes(o)));
+      const p = rnd(0, R.consos.length);
+      R.consos.splice(p, 0, Maj(MAT[x].nom));
+      R.bonnes = ['c' + p];
+      R.expl = `${Maj(MAT[x].nom)} : c'est un outil, pas un consommable. Et en plus, aucune étape ne s'en sert !`;
+    }
+  } else if (type === 'objectif') {
+    const autre = PROJETS.map(f => f()).filter(Q => Q.id !== P.id);
+    const autreObj = tirer(autre).objectif;
+    const etape = tirer(P.etapes).t;
+    R.objectif = Math.random() < 0.6 ? autreObj : etape;
+    R.bonnes = ['obj'];
+    const mat = `${Maj(MAT[P.outils[0]].nom)}, ${MAT[P.outils[1]].nom} et ${P.consos[0].txt}.`;
+    const autresObj = shuffle(autre.map(Q => Q.objectif).filter(o => o !== R.objectif));
+    const pieges = R.objectif === etape ? [autresObj[0], autresObj[1], mat] : [etape, autresObj[0], mat];
+    R.fix = { q: "Quel est le bon objectif pour ce rapport ?", o: [P.objectif].concat(pieges), a: 0 };
+    R.expl = R.objectif === etape ? "Ce n'est pas un objectif : c'est une étape (elle commence par un verbe et dit quoi faire)." : "Cet objectif ne correspond pas aux étapes : ce n'est pas le bon objet !";
+  } else if (type === 'mesure') {
+    const M = P.mesure, faux = tirer(M.faux.filter(v => v !== M.vrai && v > 0));
+    R.textes[M.etape] = M.texte(faux);
+    R.bonnes = ['e' + R.ordre.indexOf(M.etape)];
+    R.fix = { nombre: M.vrai, q: `Quelle valeur faut-il écrire à la place de ${faux} cm ? (Regarde le schéma.)`, unite: 'cm' };
+    R.expl = `Cette mesure ne correspond pas au schéma (${M.quoi}).`;
+    R.calcul = Maj(M.calcul) + '.';
+  } else if (type === 'quantite') {
+    const Q = P.quantite, faux = tirer(Q.faux.filter(v => v !== Q.vrai && v > 0));
+    R.consos[Q.conso] = Maj(Q.texte(faux));
+    R.bonnes = ['c' + Q.conso];
+    R.fix = { nombre: Q.vrai, q: `Combien de cm faut-il prévoir en tout ? (Il faut en fabriquer ${P.n}.)`, unite: 'cm' };
+    R.expl = 'Cette quantité ne suffit pas (ou est trop grande) pour tous les objets à fabriquer.';
+    R.calcul = Q.calcul + '.';
+  }
+  // on garde les vraies lignes en mémoire pour la correction
+  if (R.fix && R.fix.o) {
+    const ordre = shuffle(R.fix.o.map((_, i) => i));
+    R.fix.o = ordre.map(i => R.fix.o[i]); R.fix.a = ordre.indexOf(0);
+  }
+  return R;
+}
+
+function ligneRog(id, html, cls = ''){
+  const R = rog.rapports[rog.i], e = rog.etat;
+  let c = cls;
+  if (e.touche) {
+    if (R.bonnes.includes(id)) c += ' good';
+    else if (e.touche === id) c += ' bad';
+  }
+  return `<button class="lr ${c}" onclick="toucherRog('${id}')" ${e.touche ? 'disabled' : ''}>${html}</button>`;
+}
+function rapportRog(){
+  rog.etat = { touche: null, fini: false };
+  dessinerRog();
+}
+function dessinerRog(){
+  const R = rog.rapports[rog.i], P = R.P;
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut">
+        <span class="titre-jeu">Rapport de Jude n°${rog.i + 1}</span>
+        <span class="pastilles">${rog.rapports.map((_, k) => `<span class="${k < rog.i ? 'ok' : k === rog.i ? 'ici' : ''}">${k + 1}</span>`).join('')}</span>
+        <span class="pts">${ptsRog()} pts</span>
+      </div>
+      <div class="jeu-rog">
+        <div class="rapport">
+          <div class="r-bloc r-obj"><h4>1. Objectif</h4>${ligneRog('obj', esc(R.objectif))}</div>
+          <div class="r-mat">
+            <div class="r-bloc"><h4>2. Outils</h4><div class="r-chips">${R.outils.map((t, k) => ligneRog('o' + k, esc(t), 'chipr')).join('')}</div></div>
+            <div class="r-bloc"><h4>Consommables</h4><div class="r-chips">${R.consos.map((t, k) => ligneRog('c' + k, esc(t), 'chipr')).join('')}</div></div>
+          </div>
+          <div class="r-bas">
+            <div class="r-bloc"><h4>3. Étapes de réalisation</h4>${R.ordre.map((k, p) => ligneRog('e' + p, `<span class="n">${p + 1}.</span> ${esc(R.textes[k])}`)).join('')}</div>
+            <div class="r-bloc r-schema"><h4>4. Schéma</h4>${schemaSVG(P.schema)}</div>
+          </div>
+        </div>
+        <div class="commande rog-panel" id="panneau"></div>
+      </div>
+    </div>`;
+  panneauRog();
+}
+function panneauRog(){
+  const R = rog.rapports[rog.i], e = rog.etat, pn = $('#panneau');
+  if (!e.touche) { pn.innerHTML = `<h3>À toi !</h3><p><strong>Touche la ligne</strong> du rapport où Jude s'est trompé.</p><p class="hint">Une seule chance par rapport : vérifie bien avant de toucher.</p>`; return; }
+  const trouve = R.bonnes.includes(e.touche);
+  let h = '';
+  if (!trouve) {
+    h = `<div class="retour-jeu on mal"><strong>Raté !</strong> L'erreur était sur la ligne en vert. ${esc(R.expl)}${solutionRog(R)}</div>`;
+  } else if (!R.fix) {
+    h = `<div class="retour-jeu on bien"><strong>Bien vu ! +3</strong> ${esc(R.expl)}</div>`;
+  } else if (!e.fini) {
+    h = `<div class="retour-jeu on bien"><strong>Bien vu ! +1</strong> ${esc(R.expl)}</div><h3 style="margin-top:10px">${esc(R.type === 'ordre' ? 'Où doit aller cette étape ?' : R.fix.q)}</h3>`;
+    if (R.type === 'ordre') h += optionsOrdreRog(R);
+    else if (R.fix.nombre !== undefined) h += `<div class="answer-row"><input id="ans" type="text" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')corrigerRog()"><span class="unit">${R.fix.unite}</span></div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="corrigerRog()">Corriger</button></div>`;
+    else h += `<div class="options">${R.fix.o.map((t, i) => `<button class="opt" onclick="corrigerRog(${i})">${esc(t)}</button>`).join('')}</div>`;
+  } else {
+    h = `<div class="retour-jeu on ${e.bonFix ? 'bien' : 'mal'}">${e.bonFix ? '<strong>Corrigé ! +2</strong> ' : '<strong>Mauvaise correction.</strong> '}${e.msgFix}</div>`;
+  }
+  const fini = !trouve || !R.fix || e.fini;
+  if (fini) h += `<div class="btn-row"><button class="btn btn-accent" onclick="suiteRog()">${rog.i + 1 < rog.rapports.length ? 'Rapport suivant →' : 'Voir mon score'}</button></div>`;
+  pn.innerHTML = h;
+  if (!fini && R.fix && R.fix.nombre !== undefined) setTimeout(() => { const a = $('#ans'); if (a) a.focus(); }, 50);
+}
+function solutionRog(R){
+  if (R.type === 'mesure' || R.type === 'quantite') return ` La bonne valeur : <strong>${R.fix.nombre} ${R.fix.unite}</strong> (${esc(R.calcul)})`;
+  if (R.type === 'outil') return ` Il fallait ajouter <strong>${esc(MAT[R.manque].nom)}</strong> aux outils.`;
+  if (R.type === 'objectif') return ` Le bon objectif : « ${esc(R.P.objectif)} »`;
+  return '';
+}
+/* Ordre : déplacer l'étape touchée. Options = toutes les autres places. */
+function optionsOrdreRog(R){
+  const p = Number(rog.etat.touche.slice(1)), reste = R.ordre.filter((_, q) => q !== p);
+  rog.etat.places = [];
+  for (let j = 0; j < R.ordre.length; j++) {
+    if (j === p) continue;
+    rog.etat.places.push({ j, txt: j === 0 ? 'Tout au début' : `Juste après « ${R.P.etapes[reste[j - 1]].c} »`, ok: ordreValide(deplacer(R.ordre, p, j), R.P.etapes) });
+  }
+  return `<div class="options">${rog.etat.places.map((x, i) => `<button class="opt" onclick="corrigerRog(${i})">${esc(x.txt)}</button>`).join('')}</div>`;
+}
+function toucherRog(id){
+  const R = rog.rapports[rog.i], e = rog.etat;
+  if (e.touche) return;
+  e.touche = id;
+  const trouve = R.bonnes.includes(id);
+  if (trouve) rog.got += R.fix ? 1 : 3;
+  if (!trouve || !R.fix) rog.detail.push(trouve ? 3 : 0);
+  dessinerRog();
+}
+function corrigerRog(i){
+  const R = rog.rapports[rog.i], e = rog.etat;
+  if (e.fini) return;
+  let ok;
+  if (R.type === 'ordre') {
+    ok = e.places[i].ok;
+    const bonne = e.places.find(x => x.ok);
+    e.msgFix = ok ? 'Maintenant, on peut suivre les étapes dans l\'ordre.' : `Il fallait la placer : ${esc(bonne.txt.charAt(0).toLowerCase() + bonne.txt.slice(1))}.`;
+  } else if (R.fix.nombre !== undefined) {
+    const v = lireNombre($('#ans').value);
+    if (v === null) { $('#ans').focus(); return; }
+    ok = pareil(v, R.fix.nombre);
+    e.msgFix = (ok ? '' : `Tu as écrit ${fmtN(v)} ${R.fix.unite}. `) + esc(R.calcul);
+  } else {
+    ok = i === R.fix.a;
+    e.msgFix = ok ? 'Le rapport est juste, maintenant.' : `La bonne réponse : « ${esc(R.fix.o[R.fix.a])} ».`;
+  }
+  e.fini = true; e.bonFix = ok;
+  if (ok) rog.got += 2;
+  rog.detail.push(1 + (ok ? 2 : 0));
+  dessinerRog();
+}
+function suiteRog(){
+  rog.i++;
+  if (rog.i < rog.rapports.length) return rapportRog();
+  const noms = { ordre: 'Étape mal placée', outil: 'Outil oublié', intrus: 'Objet mal rangé', objectif: 'Mauvais objectif', mesure: 'Mesure fausse', quantite: 'Quantité fausse' };
+  const pts = ptsRog();
+  finish(JEUX[1], pts, rog.rapports.map((R, k) => [`Rapport ${k + 1} · ${noms[R.type]}`, rog.detail[k] + ' / 3']),
+    pts >= 270 ? "Rien ne t'échappe ! Jude va te demander de relire tous ses rapports."
+    : pts >= 150 ? "Bon travail d'inspecteur ! Pense à comparer chaque étape avec la liste du matériel et le schéma."
+    : "Un rapport se relit ligne par ligne : chaque outil cité est-il dans la liste ? Chaque mesure est-elle celle du schéma ?");
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 3 : LE ROBOT DE FUNLAND (★★★ — 400 pts)
+   M. Smith commande un wagon pour les montagnes russes. Le robot Bricobot le fabrique
+   en suivant À LA LETTRE le rapport de l'élève : 3 pièces (plancher, roues, garde-corps).
+   Pour chaque pièce : 1) ranger le matériel (outils / consommables) dans les bacs du robot,
+   2) mettre les cartes d'étapes dans l'ordre (2 cartes pièges en plus), 3) le robot fabrique.
+   Points d'une pièce = max × (0,25 outils + 0,15 consommables + 0,6 étapes réussies).
+   Outils et consommables : (bons − en trop) ÷ attendus, jamais sous 0 : tout prendre ne rapporte rien.
+   Pour finir, le grand test : Jude fait un tour de montagnes russes dans le wagon (sans points).
+   ══════════════════════════════════════════════════════════════ */
+const MAX_PIECE = [120, 130, 150];
+const ROUES_PX = 30;   // rayon d'une roue « juste » dans le dessin
+
+const PIECES_WAGON = [
+  /* ── 1. LE PLANCHER ── */
+  function plancher(){
+    const L = tirer([20, 22, 24, 26, 28]), l = tirer([10, 12, 14]);
+    const dims = (a, b) => { const w = 230 * a / 28, h = 230 * b / 28; return { w, h, x: 400 - w / 2, y: 150 - h / 2 }; };
+    return {
+      id: 'plancher', nom: 'Le plancher', court: 'le plancher',
+      commande: `Un plancher en contreplaqué de ${L} cm sur ${l} cm, bien poncé, avec un trou dans chaque coin pour les roues.`,
+      schema: { type: 'rect', L, l, trou: 'coins' },
+      outils: ['latte', 'crayon', 'scie', 'perceuse'], consos: ['contreplaque', 'abrasif'],
+      etagere: ['ciseaux', 'marteau', 'compas', 'pinceau', 'colle', 'clous', 'peinture'],
+      cartes: [
+        { id: 'A', t: `Tracer un rectangle de ${L} cm sur ${l} cm sur le contreplaqué, avec la latte et le crayon.`, outils: ['latte', 'crayon'], consos: ['contreplaque'],
+          run: st => { st.trace = 'ok'; return { ok: true, msg: 'Je trace le rectangle, bien droit.' }; } },
+        { id: 'B', t: 'Scier le rectangle avec la scie à chantourner, en suivant le trait.', outils: ['scie'], consos: [],
+          run: st => { if (!st.trace) { st.coupe = 'tordu'; return { ok: false, msg: "Je scie… mais où ? Il n'y a aucun trait ! Le plancher est tout tordu.", choc: 'Zut !' }; }
+            st.coupe = st.trace; return { ok: true, msg: 'Je scie le long du trait.' }; } },
+        { id: 'C', t: 'Poncer les bords avec le papier abrasif.', outils: [], consos: ['abrasif'],
+          run: st => { if (!st.coupe) return { ok: false, msg: "Je ponce toute la plaque… mais le plancher n'est pas encore découpé ! J'ai poncé pour rien." };
+            st.ponce = true; return { ok: true, msg: 'Je ponce : plus aucune écharde !' }; } },
+        { id: 'D', t: 'Percer un trou dans chaque coin, avec la perceuse.', outils: ['perceuse'], consos: [],
+          run: st => { if (!st.coupe) { st.trous = 'faux'; return { ok: false, msg: "Je perce les coins de la grande plaque… Mais après le sciage, les trous ne seront plus dans les coins !", choc: 'Oups !' }; }
+            st.trous = 'ok'; return { ok: true, msg: 'Quatre trous, un dans chaque coin.' }; } }
+      ],
+      leurres: [
+        { id: 'X1', t: `Tracer un rectangle de ${L} m sur ${l} m sur le contreplaqué, avec la latte et le crayon.`, outils: ['latte', 'crayon'], consos: ['contreplaque'], leurre: true,
+          pourquoi: 'des mètres au lieu de centimètres',
+          run: () => ({ ok: false, msg: `${L} mètres ?! Ma plaque est bien trop petite. Je ne trace rien.`, choc: '?!' }) },
+        { id: 'X2', t: `Tracer un rectangle de ${l} cm sur ${l} cm sur le contreplaqué, avec la latte et le crayon.`, outils: ['latte', 'crayon'], consos: ['contreplaque'], leurre: true,
+          pourquoi: 'ce ne sont pas les mesures du schéma',
+          run: st => { st.trace = 'faux'; return { ok: false, msg: `Je trace ${l} cm sur ${l} cm, comme c'est écrit… Mais ce n'est pas la taille du schéma !` }; } },
+        { id: 'X3', t: 'Découper le rectangle aux ciseaux, en suivant le trait.', outils: ['ciseaux'], consos: [], leurre: true,
+          pourquoi: 'les ciseaux ne coupent pas le bois',
+          run: () => ({ ok: false, msg: 'CRAC ! Les ciseaux ne coupent pas le bois : ils sont cassés.', choc: 'CRAC !' }) }
+      ],
+      dessin(st){
+        const ok = dims(L, l), sq = dims(l, l), d = st.trace === 'faux' ? sq : ok;
+        let g = '';
+        if (!st.coupe) {
+          g += `<rect x="255" y="70" width="290" height="160" fill="#e7c999" stroke="#8a6a3f" stroke-width="2"/>`;
+          for (let k = 0; k < 6; k++) g += `<path d="M262 ${88 + k * 24} q70 -8 140 0 t136 0" fill="none" stroke="#c9a56d" stroke-width="1.5"/>`;
+          if (st.trace) g += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="7 5"/>`;
+          if (st.trous) [[262, 77], [538, 77], [262, 223], [538, 223]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="6" fill="#3a2a1d"/>`);
+          return g;
+        }
+        if (st.coupe === 'tordu') g += `<polygon points="300,95 350,80 410,105 470,85 515,120 490,170 520,215 440,200 380,222 320,205 290,160" fill="#e7c999" stroke="#8a6a3f" stroke-width="2"/>`;
+        else g += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="${st.ponce ? 5 : 0}" fill="#e7c999" stroke="${st.ponce ? '#b08850' : '#8a6a3f'}" stroke-width="2"/>`;
+        if (!st.ponce && st.coupe !== 'tordu') for (let k = 0; k < 7; k++) g += `<path d="M${d.x + 10 + k * (d.w - 20) / 6} ${d.y} l3 -6 l3 6" fill="none" stroke="#8a6a3f" stroke-width="1.5"/>`;
+        if (st.ponce) g += `<path d="M${d.x + 8} ${d.y + 6} h${d.w - 16}" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+        if (st.trous === 'ok' && st.coupe !== 'tordu') [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => g += `<circle cx="${a > 0 ? d.x + 13 : d.x + d.w - 13}" cy="${b > 0 ? d.y + 13 : d.y + d.h - 13}" r="6" fill="#3a2a1d"/>`);
+        if (st.trous === 'faux') [[d.x + d.w * 0.3, d.y + d.h * 0.4], [d.x + d.w * 0.75, d.y + d.h * 0.7]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="6" fill="#3a2a1d"/>`);
+        return g;
+      }
+    };
+  },
+  /* ── 2. LES QUATRE ROUES ── */
+  function roues(){
+    const D = tirer([6, 8, 10]), r = D / 2;
+    return {
+      id: 'roues', nom: 'Les quatre roues', court: 'les roues',
+      commande: `Quatre roues rondes en carton épais, de ${D} cm de diamètre, peintes en noir, avec un trou au centre pour l'axe.`,
+      schema: { type: 'disque', D },
+      outils: ['compas', 'cutter', 'poincon', 'pinceau'], consos: ['cartonEpais', 'peinture'],
+      etagere: ['latte', 'ciseaux', 'perceuse', 'marteau', 'colle', 'ruban', 'vis'],
+      cartes: [
+        { id: 'A', t: `Tracer 4 cercles de ${r} cm de rayon sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'],
+          run: st => { st.cercles = 4; st.forme = 'rond'; st.taille = 1; return { ok: true, msg: 'Je trace 4 cercles au compas.' }; } },
+        { id: 'B', t: 'Découper les 4 disques au cutter.', outils: ['cutter'], consos: [],
+          run: st => { if (!st.cercles) { st.decoupe = 'lambeaux'; return { ok: false, msg: "Découper quoi ? Rien n'est tracé ! Le carton part en lambeaux.", choc: 'Zut !' }; }
+            st.decoupe = 'ok'; return { ok: true, msg: 'Je découpe les disques.' }; } },
+        { id: 'C', t: 'Percer le centre de chaque disque avec le poinçon.', outils: ['poincon'], consos: [],
+          run: st => { if (!st.cercles) { st.trous = 'faux'; return { ok: false, msg: 'Où est le centre ? Rien n\'est tracé… Je perce au hasard !', choc: '?' }; }
+            st.trous = 'ok'; return { ok: true, msg: 'Le compas a marqué le centre : je perce pile dessus.' }; } },
+        { id: 'D', t: 'Peindre les 4 roues en noir, avec le pinceau.', outils: ['pinceau'], consos: ['peinture'],
+          run: st => { if (!st.decoupe || st.decoupe === 'lambeaux') { st.peint = 'gachis'; return { ok: false, msg: 'Je peins tout le carton… les roues ne sont pas encore découpées ! Quel gâchis.', choc: 'Splatch !' }; }
+            st.peint = 'ok'; return { ok: true, msg: 'Un beau noir brillant.' }; } }
+      ],
+      leurres: [
+        { id: 'X1', t: `Tracer 4 cercles de ${D} cm de rayon sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'], leurre: true,
+          pourquoi: `le schéma donne le diamètre : le rayon est ${D} ÷ 2 = ${r} cm`,
+          run: st => { st.cercles = 4; st.forme = 'rond'; st.taille = 2; return { ok: false, msg: `Des roues de ${D * 2} cm de diamètre ? Elles sont deux fois trop grandes !`, choc: 'Oups !' }; } },
+        { id: 'X2', t: `Tracer 1 cercle de ${r} cm de rayon sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'], leurre: true,
+          pourquoi: 'il faut 4 roues, pas une seule',
+          run: st => { st.cercles = 1; st.forme = 'rond'; st.taille = 1; return { ok: false, msg: 'Une seule roue ? Le wagon en a besoin de quatre !', choc: '?' }; } },
+        { id: 'X3', t: `Tracer 4 carrés de ${D} cm de côté sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'], leurre: true,
+          pourquoi: 'des roues carrées ne roulent pas (et un compas trace des cercles)',
+          run: st => { st.cercles = 4; st.forme = 'carre'; st.taille = 1; return { ok: false, msg: 'Des roues carrées ? Avec un compas ?! Ça va secouer…', choc: '?!' }; } }
+      ],
+      dessin(st){
+        const n = st.cercles || 0, R = ROUES_PX * (st.taille || 1);
+        const centres = n === 1 ? [[400, 150]] : [[310, 150], [370, 150], [430, 150], [490, 150]].map(([x, y], k) => st.taille === 2 ? [280 + k * 80, 150] : [x, y]);
+        const forme = (x, y, attrs) => st.forme === 'carre' ? `<rect x="${x - R}" y="${y - R}" width="${2 * R}" height="${2 * R}" ${attrs}/>` : `<circle cx="${x}" cy="${y}" r="${R}" ${attrs}/>`;
+        let g = '';
+        if (st.decoupe !== 'ok') {
+          if (st.decoupe === 'lambeaux') g += `<polygon points="260,90 330,70 360,110 420,75 470,105 540,85 520,150 545,215 470,190 420,230 360,200 290,225 270,160" fill="#cdb38b" stroke="#8a6a3f" stroke-width="2"/>`;
+          else g += `<rect x="245" y="70" width="310" height="160" fill="#cdb38b" stroke="#8a6a3f" stroke-width="2"/>`;
+          if (st.peint === 'gachis') g += `<path d="M280 110 q40 -40 90 -5 q60 -30 100 10 q50 20 30 60 q-20 50 -90 35 q-70 20 -110 -20 q-40 -30 -20 -80z" fill="#222" opacity=".9"/>`;
+          if (n && st.decoupe !== 'lambeaux') centres.forEach(([x, y]) => g += forme(x, y, 'fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6 4"'));
+        } else centres.forEach(([x, y]) => g += forme(x, y, `fill="${st.peint === 'ok' ? '#2b2b2b' : '#cdb38b'}" stroke="#000" stroke-width="2.5"`));
+        if (st.trous === 'ok' && n) centres.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="4" fill="${st.peint === 'ok' ? '#cfc1b9' : '#3a2a1d'}"/>`);
+        if (st.trous === 'faux') [[300, 100], [455, 205], [380, 180]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="4" fill="#3a2a1d"/>`);
+        if (n && st.cercles && st.decoupe !== 'lambeaux' && !st.trous && st.forme === 'rond') centres.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="1.8" fill="#333"/>`);
+        return g;
+      }
+    };
+  },
+  /* ── 3. LE GARDE-CORPS ── */
+  function gardeCorps(){
+    const a = tirer([6, 7, 8, 9]), b = tirer([14, 16, 18, 20]), T = 2 * a + b;
+    return {
+      id: 'garde', nom: 'Le garde-corps', court: 'le garde-corps',
+      commande: `Un garde-corps en fil de fer, plié en U (${a} cm, ${b} cm, ${a} cm), aux bouts limés, collé sur le plancher pour que Jude ne tombe pas !`,
+      schema: { type: 'u', a, b },
+      outils: ['latte', 'pinceCoupante', 'lime', 'pincePlate', 'pistolet'], consos: ['filFer', 'colleChaude'],
+      etagere: ['ciseaux', 'tournevis', 'marteau', 'cutter', 'vis', 'clous', 'adhesif'],
+      cartes: [
+        { id: 'A', t: `Mesurer ${T} cm de fil de fer avec la latte.`, outils: ['latte'], consos: ['filFer'],
+          run: st => { st.mesure = 'ok'; return { ok: true, msg: `Je mesure ${T} cm et je fais une marque.` }; } },
+        { id: 'B', t: 'Couper le fil avec la pince coupante, sur la marque.', outils: ['pinceCoupante'], consos: [],
+          run: st => { if (!st.mesure) { st.coupe = 'hasard'; return { ok: false, msg: "Couper… mais à quelle longueur ? Il n'y a pas de marque. Je coupe au hasard !", choc: '?' }; }
+            st.coupe = st.mesure; return { ok: true, msg: 'Clac ! Le fil est coupé sur la marque.' }; } },
+        { id: 'C', t: 'Limer les deux bouts du fil avec la lime.', outils: ['lime'], consos: [],
+          run: st => { if (!st.coupe) return { ok: false, msg: 'Je lime… le bout du rouleau entier ? Le fil n\'est pas encore coupé.' };
+            st.lime = true; return { ok: true, msg: 'Les bouts ne piquent plus.' }; } },
+        { id: 'D', t: `Plier le fil en U avec la pince plate : ${a} cm, ${b} cm, ${a} cm.`, outils: ['pincePlate'], consos: [],
+          run: st => { if (!st.coupe) { st.plie = 'rouleau'; return { ok: false, msg: "Je plie le fil… mais il n'est pas coupé : tout le rouleau est tordu !", choc: 'Zut !' }; }
+            st.plie = 'ok'; return { ok: true, msg: 'Je plie en U.' }; } },
+        { id: 'E', t: 'Coller le garde-corps sur le plancher, avec le pistolet à colle.', outils: ['pistolet'], consos: ['colleChaude'],
+          run: st => { if (st.plie !== 'ok') { st.colle = 'droit'; return { ok: false, msg: "Je colle… un fil tout droit ? Ce n'est pas un garde-corps !", choc: '?!' }; }
+            st.colle = 'ok'; return { ok: true, msg: 'Collé ! Il est bien solide.' }; } }
+      ],
+      leurres: [
+        { id: 'X1', t: `Mesurer ${a + b} cm de fil de fer avec la latte.`, outils: ['latte'], consos: ['filFer'], leurre: true,
+          pourquoi: `il faut ${a} + ${b} + ${a} = ${T} cm (deux pieds !)`,
+          run: st => { st.mesure = 'court1'; return { ok: false, msg: `${a + b} cm ? Il manque un pied : le garde-corps sera bancal !`, choc: 'Oups !' }; } },
+        { id: 'X2', t: `Mesurer ${b} cm de fil de fer avec la latte.`, outils: ['latte'], consos: ['filFer'], leurre: true,
+          pourquoi: `il faut ${a} + ${b} + ${a} = ${T} cm, pas seulement le haut du U`,
+          run: st => { st.mesure = 'court2'; return { ok: false, msg: `Seulement ${b} cm ? Il n'y aura pas de pieds du tout !`, choc: 'Oups !' }; } },
+        { id: 'X3', t: 'Couper le fil avec les ciseaux, sur la marque.', outils: ['ciseaux'], consos: [], leurre: true,
+          pourquoi: 'les ciseaux ne coupent pas le fil de fer',
+          run: () => ({ ok: false, msg: 'CRAC ! Les ciseaux ne coupent pas le fil de fer : ils sont cassés.', choc: 'CRAC !' }) }
+      ],
+      dessin(st){
+        const k = 5, A = a * k, B = b * k;
+        let g = '';
+        const longueurs = { ok: [A, B, A], court1: [A, B, 0], court2: [0, B, 0], hasard: [A * 0.4, B * 0.7, 0] };
+        const [g1, h, g2] = longueurs[st.coupe || 'ok'];
+        if (!st.coupe || st.plie === 'rouleau') {
+          // le rouleau de fil
+          if (st.plie === 'rouleau') g += `<path d="M300 150 l30 -40 l20 60 l25 -70 l20 80 l30 -60 l15 50 l40 -40 l-20 70 l60 -30" fill="none" stroke="#7d8a90" stroke-width="5" stroke-linejoin="round"/>`;
+          else {
+            g += [0, 1, 2, 3].map(i => `<ellipse cx="510" cy="150" rx="${46 - i * 9}" ry="${46 - i * 9}" fill="none" stroke="#7d8a90" stroke-width="5"/>`).join('');
+            g += `<line x1="250" y1="196" x2="510" y2="196" stroke="#7d8a90" stroke-width="5"/>`;
+            if (st.mesure) { const L = { ok: 2 * A + B, court1: A + B, court2: B }[st.mesure]; g += `<line x1="${250 + L * 0.95}" y1="184" x2="${250 + L * 0.95}" y2="208" stroke="#b5452b" stroke-width="3"/>`; }
+          }
+          return g;
+        }
+        if (st.plie === 'ok' || st.colle) {
+          const xl = 400 - h / 2, xr = 400 + h / 2, haut = 210 - A * 1.3;
+          if (st.colle === 'ok') g += `<rect x="${xl - 40}" y="210" width="${h + 80}" height="16" fill="#e7c999" stroke="#8a6a3f" stroke-width="2"/>`;
+          if (st.plie === 'ok') {
+            const pts = [g1 ? `${xl},${haut + g1 * 1.3}` : null, `${xl},${haut}`, `${xr},${haut}`, g2 ? `${xr},${haut + g2 * 1.3}` : null].filter(Boolean).join(' ');
+            g += `<polyline points="${pts}" fill="none" stroke="#7d8a90" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+          } else g += `<line x1="${400 - (g1 + h + g2) / 2}" y1="200" x2="${400 + (g1 + h + g2) / 2}" y2="200" stroke="#7d8a90" stroke-width="5" stroke-linecap="round"/>`;
+          if (st.colle === 'ok') g += `<circle cx="${xl}" cy="210" r="5" fill="#f3e9c6" stroke="#b08850"/><circle cx="${xr}" cy="210" r="5" fill="#f3e9c6" stroke="#b08850"/>`;
+        } else g += `<line x1="${400 - (g1 + h + g2) / 2}" y1="170" x2="${400 + (g1 + h + g2) / 2}" y2="170" stroke="#7d8a90" stroke-width="5" stroke-linecap="${st.lime ? 'round' : 'butt'}"/>`;
+        return g;
+      }
+    };
+  }
+];
+
+/* ════════════════ ÉTAT DE LA PARTIE ════════════════ */
+let robot;
+const ptsRobot = () => robot.res.reduce((s, r) => s + (r ? r.gagne : 0), 0);
+const attendre = ms => new Promise(ok => later(ok, ms));
+
+function startRobot(){
+  robot = { res: [] };
+  main.innerHTML = `
+    <div class="card">
+      <div class="titre-jeu">Le robot de Funland</div>
+      <div class="jude">M. Smith commande un nouveau wagon pour les montagnes russes de Funland ! C'est <strong>Bricobot</strong>, le robot de l'atelier, qui le fabrique… mais il suit ton rapport <strong>à la lettre</strong>. Un outil oublié, une étape au mauvais endroit, et c'est la catastrophe !</div>
+      <div class="intro-robot">${robotSVG(true)}
+        <ol class="intro-liste"><li><strong>Le plancher</strong>, <strong>les roues</strong>, puis <strong>le garde-corps</strong> : pour chaque pièce, prépare le matériel du robot, puis mets les étapes dans l'ordre.</li>
+        <li>Attention : deux cartes d'étapes sont des pièges. Lis bien le schéma !</li>
+        <li>À la fin, le grand test : je monte dans le wagon pour un tour de montagnes russes.</li></ol></div>
+      <div class="actions"><button class="btn btn-accent" onclick="pieceRobot(0)">C'est parti !</button></div>
+    </div>`;
+}
+function enTeteRobot(titre){
+  return `<div class="ligne-haut">
+      <span class="titre-jeu">${titre}</span>
+      <span class="pastilles">${['Plancher', 'Roues', 'Garde-corps'].map((m, k) => `<span class="${robot.res[k] ? 'ok' : k === robot.n ? 'ici' : ''}">${m}</span>`).join('')}</span>
+      <span class="pts">${ptsRobot()} pts</span>
+    </div>`;
+}
+function pieceRobot(n){
+  robot.res.length = n;                 // « Recommencer » annule les points de cette pièce
+  robot.n = n;
+  const P = PIECES_WAGON[n]();
+  robot.P = P;
+  robot.etagere = shuffle(P.outils.concat(P.consos, P.etagere));
+  robot.bacs = {};                       // objet → 'outils' | 'consos'
+  robot.sel = null;
+  robot.cartes = shuffle(P.cartes.concat(shuffle(P.leurres).slice(0, 2)));
+  robot.slots = [];
+  ecranMateriel();
+}
+
+/* ── 1. Le matériel ── */
+function ecranMateriel(){
+  const P = robot.P, libres = robot.etagere.filter(x => !robot.bacs[x]);
+  const puce = x => `<button class="morceau ${robot.sel === x ? 'sel' : ''}" onclick="choisirMat('${x}')">${esc(Maj(MAT[x].nom))}</button>`;
+  const bac = (id, nom) => `<div class="case bac ${robot.sel ? 'cible' : ''}" onclick="poserMat('${id}')"><h4>${nom}</h4>
+      ${robot.etagere.filter(x => robot.bacs[x] === id).map(x => `<button class="morceau petit" onclick="event.stopPropagation();retirerMat('${x}')">${esc(Maj(MAT[x].nom))}</button>`).join('')}</div>`;
+  main.innerHTML = `
+    <div class="card">
+      ${enTeteRobot(P.nom + ' · le matériel')}
+      <div class="jeu-robot">
+        <div class="commande">
+          <h3>Bon de commande de M. Smith</h3>
+          <p class="cmd-txt">${esc(P.commande)}</p>
+          ${schemaSVG(P.schema)}
+        </div>
+        <div>
+          <p class="consigne"><strong>Prépare</strong> le matériel du robot : <strong>touche un objet</strong> de l'étagère, puis le bon bac. Ne prends que ce qui sert : un robot trop chargé travaille mal !</p>
+          <div class="label-small">L'étagère de l'atelier</div>
+          <div class="morceaux">${libres.map(puce).join('') || '<span class="hint">Étagère vide.</span>'}</div>
+          <div class="bacs">${bac('outils', 'Outils du robot')}${bac('consos', 'Consommables du robot')}</div>
+          <div class="btn-row"><button class="btn btn-accent" onclick="ecranEtapes()">Étape suivante : les étapes →</button></div>
+        </div>
+      </div>
+    </div>`;
+}
+function choisirMat(x){ robot.sel = robot.sel === x ? null : x; ecranMateriel(); }
+function poserMat(b){ if (!robot.sel) return; robot.bacs[robot.sel] = b; robot.sel = null; ecranMateriel(); }
+function retirerMat(x){ delete robot.bacs[x]; ecranMateriel(); }
+const dansBac = b => robot.etagere.filter(x => robot.bacs[x] === b);
+
+/* ── 2. Les étapes ── */
+function ecranEtapes(){
+  const P = robot.P, N = P.cartes.length, pool = robot.cartes.filter(c => !robot.slots.includes(c));
+  main.innerHTML = `
+    <div class="card">
+      ${enTeteRobot(P.nom + ' · les étapes')}
+      <div class="jeu-robot">
+        <div class="commande">
+          <h3>Bon de commande de M. Smith</h3>
+          <p class="cmd-txt">${esc(P.commande)}</p>
+          ${schemaSVG(P.schema)}
+        </div>
+        <div>
+          <p class="consigne"><strong>Touche les cartes</strong> dans l'ordre où le robot doit les faire. ${N} étapes à remplir : deux cartes sont des pièges ! Touche une étape numérotée pour la retirer.</p>
+          <div class="ordre">
+            <div class="etapes-col">${pool.map(c => `<button class="etape-btn" onclick="poserCarte('${c.id}')">${esc(c.t)}</button>`).join('')}</div>
+            <div class="etapes-col">${Array.from({ length: N }, (_, i) => robot.slots[i]
+              ? `<button class="etape-btn" onclick="retirerCarte(${i})"><span class="n">${i + 1}.</span><span>${esc(robot.slots[i].t)}</span></button>`
+              : `<div class="etape-btn vide"><span class="n">${i + 1}.</span></div>`).join('')}</div>
+          </div>
+          <div class="btn-row"><button class="btn btn-ghost" onclick="ecranMateriel()">← Le matériel</button><button class="btn btn-accent" onclick="lancerRobot()" ${robot.slots.length < N ? 'disabled' : ''}>Lancer le robot</button></div>
+        </div>
+      </div>
+    </div>`;
+}
+function poserCarte(id){ const P = robot.P; if (robot.slots.length >= P.cartes.length) return; robot.slots.push(robot.cartes.find(c => c.id === id)); ecranEtapes(); }
+function retirerCarte(i){ robot.slots.splice(i, 1); ecranEtapes(); }
+
+/* ── 3. Le robot fabrique ── */
+function robotSVG(seul){
+  const r = `<g id="robot">
+      <line x1="80" y1="68" x2="80" y2="46" stroke="#000" stroke-width="3"/><circle id="antenne" cx="80" cy="42" r="7" fill="#4ea62e" stroke="#000" stroke-width="2.5"/>
+      <rect x="44" y="68" width="72" height="54" rx="13" fill="#cfc1b9" stroke="#000" stroke-width="3"/>
+      <circle cx="66" cy="92" r="9" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="94" cy="92" r="9" fill="#fff" stroke="#000" stroke-width="2"/>
+      <circle class="pupille" cx="68" cy="93" r="4"/><circle class="pupille" cx="96" cy="93" r="4"/>
+      <path id="bouche" d="M68 108 q12 8 24 0" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="36" y="128" width="88" height="80" rx="15" fill="#86a4ac" stroke="#000" stroke-width="3"/>
+      <rect x="56" y="144" width="48" height="28" rx="6" fill="#93cfcf" stroke="#000" stroke-width="2"/>
+      <text x="80" y="164" text-anchor="middle" font-family="Montserrat" font-size="11" font-weight="700">BRICO</text>
+      <rect x="46" y="208" width="68" height="18" rx="9" fill="#6b4f3b" stroke="#000" stroke-width="3"/>
+      <circle cx="60" cy="230" r="9" fill="#333" stroke="#000" stroke-width="2"/><circle cx="100" cy="230" r="9" fill="#333" stroke="#000" stroke-width="2"/>
+      <g id="bras"><line x1="122" y1="150" x2="176" y2="150" stroke="#000" stroke-width="8" stroke-linecap="round"/><circle cx="180" cy="150" r="8" fill="#cfc1b9" stroke="#000" stroke-width="2.5"/>
+        <text id="outil-main" x="182" y="132" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="700" fill="#6b4f3b"></text></g>
+      <text id="interro" x="128" y="62" font-family="Montserrat" font-size="40" font-weight="700" fill="#b5452b" opacity="0">?</text>
+    </g>`;
+  return seul ? `<svg class="robot-seul" viewBox="20 30 180 210" width="150" aria-hidden="true">${r}</svg>` : r;
+}
+function lancerRobot(){
+  const P = robot.P;
+  main.innerHTML = `
+    <div class="card">
+      ${enTeteRobot(P.nom + ' · le robot fabrique')}
+      <div class="jeu-robot jeu-robot-exec">
+        <div class="atelier">
+          <svg id="scene" viewBox="0 0 640 300" role="img" aria-label="Le robot fabrique la pièce">
+            <rect x="0" y="252" width="640" height="48" fill="#f0eae6"/>
+            <rect x="200" y="236" width="420" height="16" fill="#8a6a3f" stroke="#000" stroke-width="2.5"/>
+            <rect x="215" y="252" width="14" height="40" fill="#6b4f3b"/><rect x="590" y="252" width="14" height="40" fill="#6b4f3b"/>
+            ${robotSVG(false)}
+            <g id="piece"></g><g id="effets"></g>
+          </svg>
+          <div class="bulle-robot" id="bulle"></div>
+        </div>
+        <div class="commande">
+          <h3>Ton rapport</h3>
+          <ol class="suivi" id="suivi">${robot.slots.map((c, i) => `<li id="s${i}"><span class="n">${i + 1}.</span> ${esc(c.t)}</li>`).join('')}</ol>
+        </div>
+      </div>
+      <div class="retour-jeu" id="retour"></div>
+      <div class="actions" id="actions"></div>
+    </div>`;
+  executerRobot();
+}
+async function executerRobot(){
+  const P = robot.P, st = {}, faits = new Set(), outils = dansBac('outils'), consos = dansBac('consos');
+  $('#piece').innerHTML = P.dessin(st);
+  bulleRobot("C'est parti ! Je lis ton rapport…", true);
+  await attendre(1200);
+  for (let i = 0; i < robot.slots.length; i++) {
+    const c = robot.slots[i], li = $('#s' + i);
+    if (!li) return;                                     // on a quitté le jeu
+    li.className = 'en-cours';
+    const o = (c.outils || [])[0];
+    $('#outil-main').textContent = o ? Maj(MAT[o].le.replace(/^(le |la |les |l')/, '')) : '';
+    $('#bras').classList.add('travaille');
+    $('#interro').setAttribute('opacity', 0);
+    await attendre(900);
+    if (!$('#bras')) return;
+    $('#bras').classList.remove('travaille');
+    let r;
+    const manqueO = (c.outils || []).find(x => !outils.includes(x));
+    const manqueC = (c.consos || []).find(x => !consos.includes(x));
+    if (manqueO) r = { ok: false, cherche: true, msg: `Je ne trouve pas ${MAT[manqueO].le} parmi mes outils !` + (consos.includes(manqueO) ? " Tu l'as rangé avec les consommables." : '') };
+    else if (manqueC) r = { ok: false, cherche: true, msg: `Il me manque ${MAT[manqueC].le} dans mes consommables !` + (outils.includes(manqueC) ? " Tu l'as rangé avec les outils." : '') };
+    else r = c.run(st);
+    if (r.ok && !c.leurre) faits.add(c.id);
+    $('#piece').innerHTML = P.dessin(st);
+    li.className = r.ok ? 'fait' : 'rate';
+    bulleRobot(r.msg, r.ok);
+    if (!r.ok) catastrophe(r);
+    await attendre(r.ok ? 1300 : 2300);
+  }
+  bilanRobot(faits, outils, consos, st);
+}
+function bulleRobot(txt, ok){ const b = $('#bulle'); if (!b) return; b.className = 'bulle-robot on ' + (ok ? '' : 'aie'); b.textContent = txt; }
+function catastrophe(r){
+  const s = $('#scene'), fx = $('#effets');
+  if (!s) return;
+  s.classList.remove('secoue'); void s.getBoundingClientRect(); s.classList.add('secoue');
+  if (r.cherche) { $('#interro').setAttribute('opacity', 1); return; }
+  fx.innerHTML = `<g class="fumee">${[0, 1, 2, 3].map(k => `<circle cx="${360 + k * 30}" cy="${120 - (k % 2) * 20}" r="${18 + k * 3}" fill="#9a9a9a"/>`).join('')}</g>`
+    + (r.choc ? `<text class="choc" x="430" y="70" text-anchor="middle" font-family="Montserrat" font-size="34" font-weight="700" fill="#b5452b" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(r.choc)}</text>` : '');
+  later(() => { if ($('#effets')) $('#effets').innerHTML = ''; }, 1900);
+}
+function bilanRobot(faits, outils, consos, st){
+  const P = robot.P, n = robot.n, max = MAX_PIECE[n];
+  const note = (bac, attendus) => Math.max(0, (bac.filter(x => attendus.includes(x)).length - bac.filter(x => !attendus.includes(x)).length) / attendus.length);
+  const pO = note(outils, P.outils), pC = note(consos, P.consos), pE = faits.size / P.cartes.length;
+  const precision = 0.25 * pO + 0.15 * pC + 0.6 * pE;
+  const gagne = Math.round(max * precision);
+  robot.res[n] = { nom: P.nom, gagne, max, parfait: precision > 0.999 };
+  const r = $('#retour');
+  r.className = 'retour-jeu on ' + (robot.res[n].parfait ? 'bien' : 'mal');
+  const leurres = robot.slots.filter(c => c.leurre);
+  const manquantsO = P.outils.filter(x => !outils.includes(x)), tropO = outils.filter(x => !P.outils.includes(x));
+  const manquantsC = P.consos.filter(x => !consos.includes(x)), tropC = consos.filter(x => !P.consos.includes(x));
+  const liste = l => l.map(x => MAT[x].nom).join(', ');
+  let h = robot.res[n].parfait ? `<strong>Pièce parfaite !</strong> M. Smith est ravi : ${P.court} est exactement comme sur le schéma. <strong>+${gagne} pts</strong>`
+    : `<strong>${Maj(P.court)} n'est pas comme sur le schéma.</strong> <strong>+${gagne} pts</strong> (sur ${max}).`;
+  const det = [];
+  if (manquantsO.length) det.push(`Outils oubliés : ${liste(manquantsO)}.`);
+  if (tropO.length) det.push(`En trop dans les outils : ${liste(tropO)}.`);
+  if (manquantsC.length) det.push(`Consommables oubliés : ${liste(manquantsC)}.`);
+  if (tropC.length) det.push(`En trop dans les consommables : ${liste(tropC)}.`);
+  leurres.forEach(c => det.push(`Piège : « ${esc(sansPoint(c.t))} » (${esc(c.pourquoi)}).`));
+  if (!robot.res[n].parfait) det.push(`Un bon ordre : ${P.cartes.map((c, i) => `${i + 1}. ${esc(sansPoint(c.t.split(',')[0]))}`).join(' · ')}.`);
+  if (det.length) h += `<ul class="det">${det.map(d => `<li>${d}</li>`).join('')}</ul>`;
+  r.innerHTML = h;
+  $('#actions').innerHTML = `<button class="btn btn-ghost" onclick="pieceRobot(${n})">Recommencer cette pièce</button>` +
+    (n < 2 ? `<button class="btn btn-accent" onclick="pieceRobot(${n + 1})">Pièce suivante →</button>` : `<button class="btn btn-accent" onclick="grandTest()">Le grand test !</button>`);
+}
+
+/* ════════════════ LE GRAND TEST : JUDE FAIT UN TOUR ════════════════ */
+const RAIL = 'M 30 110 L 120 110 C 200 110 210 300 300 300 C 380 300 390 120 470 120 C 550 120 560 300 650 300 A 75 75 0 0 0 650 150 A 75 75 0 0 0 650 300 L 880 300';
+function wagonSVG(){
+  const [p, r, g] = [0, 1, 2].map(k => robot.res[k] && robot.res[k].parfait);
+  const roue = x => r ? `<circle cx="${x}" cy="2" r="7" fill="#2b2b2b" stroke="#000" stroke-width="2"/><circle cx="${x}" cy="2" r="2" fill="#cfc1b9"/>`
+    : `<rect x="${x - 7}" y="-5" width="14" height="14" fill="#cdb38b" stroke="#000" stroke-width="2" transform="rotate(12 ${x} 2)"/>`;
+  return `<g id="wagon">
+      <g id="passager"><image href="jude-rond.png" x="-17" y="-56" width="34" height="34"/></g>
+      ${g ? `<polyline points="-24,-12 -24,-34 24,-34 24,-12" fill="none" stroke="#7d8a90" stroke-width="4" stroke-linejoin="round"/>`
+          : `<polyline points="-24,-12 -10,-26 18,-20" fill="none" stroke="#7d8a90" stroke-width="4" stroke-linejoin="round"/>`}
+      <g id="caisse"><rect x="-30" y="-14" width="60" height="12" rx="3" fill="#e7c999" stroke="#000" stroke-width="2.5"/>
+        ${p ? '' : '<path d="M-6 -14 l5 6 l-4 6" fill="none" stroke="#000" stroke-width="2"/>'}
+        <rect x="-26" y="-24" width="52" height="10" rx="3" fill="#f2c230" stroke="#000" stroke-width="2"/></g>
+      <g id="roues">${roue(-18)}${roue(18)}</g>
+    </g>`;
+}
+function grandTest(){
+  robot.n = 3;
+  main.innerHTML = `
+    <div class="card">
+      ${enTeteRobot('Le grand test')}
+      <div class="jude" id="jude-test">Le wagon est assemblé ! Je monte dedans… Si une pièce n'est pas comme sur le schéma, je risque de le sentir passer. Prêt ?</div>
+      <div class="atelier"><svg id="circuit" viewBox="0 0 900 380" role="img" aria-label="Le wagon sur les montagnes russes">
+        <rect x="0" y="340" width="900" height="40" fill="#e7f3e0"/>
+        ${[120, 300, 470, 650, 800].map(x => `<line x1="${x}" y1="${x === 470 ? 124 : x === 120 ? 114 : 304}" x2="${x}" y2="340" stroke="#cfc1b9" stroke-width="6"/>`).join('')}
+        <path id="rail" d="${RAIL}" fill="none" stroke="#6b4f3b" stroke-width="9" stroke-linecap="round"/>
+        <path d="${RAIL}" fill="none" stroke="#cfc1b9" stroke-width="2.5" stroke-dasharray="10 8"/>
+        <rect x="20" y="110" width="100" height="10" fill="#6b4f3b"/><text x="70" y="140" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="600" fill="#6b4f3b">Départ</text>
+        ${wagonSVG()}<g id="effets2"></g>
+      </svg></div>
+      <div class="actions" id="actions"><button class="btn btn-accent" id="go" onclick="tourDeManege()">Lancer le wagon !</button></div>
+    </div>`;
+  const pos = posRail(0);
+  $('#wagon').setAttribute('transform', `translate(${pos.x} ${pos.y}) rotate(${pos.a})`);
+}
+function posRail(s){
+  const path = $('#rail'), L = path.getTotalLength(), a = path.getPointAtLength(Math.max(0, Math.min(L, s))), b = path.getPointAtLength(Math.max(0, Math.min(L, s + 2)));
+  return { x: a.x, y: a.y, a: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI };
+}
+function tourDeManege(){
+  $('#go').disabled = true;
+  const [p, r, g] = [0, 1, 2].map(k => robot.res[k] && robot.res[k].parfait);
+  const path = $('#rail'), L = path.getTotalLength(), w = $('#wagon');
+  // repères sur le rail : montée de la 1re bosse, sommet de la bosse, haut du looping
+  let sMontee = 0, sSommet = 0, sLoop = 0, yMin = 999;
+  for (let s = 0; s < L; s += 2) {
+    const q = path.getPointAtLength(s);
+    if (q.x > 330 && q.x < 470 && q.y < 220 && !sMontee) sMontee = s;
+    if (q.x > 440 && q.x < 500 && q.y < yMin) { yMin = q.y; sSommet = s; }
+    if (s > L * 0.6 && q.y < 152 && !sLoop) sLoop = s;
+  }
+  const panne = !r ? 'roues' : !g ? 'garde' : !p ? 'plancher' : null;
+  const stop = panne === 'roues' ? sMontee : panne === 'plancher' ? sLoop : L;
+  let s = 0, v = 70, t0 = performance.now(), ejecte = false;
+  const jude = t => { const j = $('#jude-test'); if (j) j.innerHTML = t; };
+  jude('Attention… c\'est parti !');
+  function pas(t){
+    if (!$('#wagon')) return;
+    const dt = Math.min(0.04, (t - t0) / 1000); t0 = t;
+    const q = posRail(s);
+    v = Math.sqrt(Math.max(400, 70 * 70 + 2 * 260 * (q.y - 100)));
+    s += v * dt;
+    if (panne === 'garde' && !ejecte && s >= sSommet) { ejecte = true; ejecterJude(q); jude("Aaaaah ! Le garde-corps n'a pas tenu !"); }
+    if (s >= stop) { robot.sStop = Math.min(s, L); return finTour(panne, q); }
+    w.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${q.a})`);
+    requestAnimationFrame(pas);
+  }
+  requestAnimationFrame(pas);
+}
+function ejecterJude(q){
+  const j = $('#passager');
+  j.remove();
+  $('#effets2').innerHTML = `<g id="vol"><image href="jude-rond.png" x="-17" y="-17" width="34" height="34"/></g>`;
+  const vol = $('#vol');
+  let x = q.x, y = q.y - 40, vx = 120, vy = -260, ang = 0, t0 = performance.now();
+  (function anim(t){
+    if (!$('#vol')) return;
+    const dt = Math.min(0.04, (t - t0) / 1000); t0 = t;
+    vy += 600 * dt; x += vx * dt; y += vy * dt; ang += 400 * dt;
+    vol.setAttribute('transform', `translate(${x} ${y}) rotate(${ang})`);
+    if (y < 330) requestAnimationFrame(anim); else vol.setAttribute('transform', `translate(${x} 330) rotate(0)`);
+  })(t0);
+}
+function finTour(panne, q){
+  const w = $('#wagon'), jude = t => { $('#jude-test').innerHTML = t; };
+  if (panne === 'roues') {
+    // le wagon recule et se balance au fond du creux
+    const path = $('#rail');
+    let sCreux = 0, yMax = 0;
+    for (let s = 0; s < path.getTotalLength() * 0.4; s += 2) { const p = path.getPointAtLength(s); if (p.y > yMax) { yMax = p.y; sCreux = s; } }
+    const s0 = robot.sStop || sCreux + 120;
+    let k = 0;
+    (function recule(){
+      if (!$('#wagon')) return;
+      k++;
+      const s2 = sCreux + (s0 - sCreux) * Math.cos(k / 14) * Math.exp(-k / 70);
+      const pp = posRail(s2); w.setAttribute('transform', `translate(${pp.x} ${pp.y}) rotate(${pp.a})`);
+      if (k < 260) requestAnimationFrame(recule);
+    })();
+    jude('Les roues ne tournent pas rond… Le wagon n\'arrive pas à monter la bosse !');
+  } else if (panne === 'plancher') {
+    $('#effets2').innerHTML = `<text x="${q.x}" y="${q.y - 30}" text-anchor="middle" font-family="Montserrat" font-size="34" font-weight="700" fill="#b5452b" stroke="#fff" stroke-width="5" paint-order="stroke">CRAC !</text>`;
+    let y = q.y, vy = 0;
+    (function tombe(){ if (!$('#wagon')) return; vy += 0.8; y = Math.min(330, y + vy); w.setAttribute('transform', `translate(${q.x} ${y}) rotate(${(y - q.y) * 0.8})`); if (y < 330) requestAnimationFrame(tombe); })();
+    jude('Crac ! Le plancher n\'était pas comme sur le schéma : il a lâché dans le looping !');
+  } else if (panne === 'garde') {
+    jude("Aïe… Je suis tombé dans les buissons. Un garde-corps, ça doit être solide et à la bonne taille !");
+  } else {
+    $('#effets2').innerHTML = Array.from({ length: 40 }, (_, i) => `<rect class="confetti" x="${600 + Math.random() * 280}" y="${-20 - Math.random() * 120}" width="8" height="14" fill="${['#4ea62e', '#f2c230', '#6b4f3b', '#93cfcf', '#b5452b'][i % 5]}" style="animation-delay:${(Math.random() * 0.8).toFixed(2)}s"/>`).join('');
+    jude('Youhouuu ! Quel wagon ! M. Smith va l\'installer à Funland dès demain. On refait un tour ?');
+  }
+  robot.panne = panne;
+  $('#actions').innerHTML = `<button class="btn btn-accent" onclick="finRobot()">Voir mon bilan</button>`;
+}
+function finRobot(){
+  const total = ptsRobot();
+  const lignes = robot.res.map(r => [r.nom + (r.parfait ? ' (parfait)' : ''), r.gagne + ' / ' + r.max]);
+  lignes.push(['Le grand test', robot.panne ? 'raté' : 'réussi']);
+  finish(JEUX[2], total, lignes,
+    total >= 360 ? "Bricobot a suivi ton rapport sans une seule erreur. Quel tour de manège !"
+    : total >= 200 ? "Pas mal ! Relis bien chaque carte : une seule mesure fausse et la pièce ne colle plus au schéma."
+    : "Un robot fait exactement ce qu'on écrit : prépare tout le matériel, et mets les étapes dans l'ordre. Réessaie !");
+}
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page,
+   ET ce que l'élève manipule doit être le plus grand possible.
+   La zone de jeu principale (le plus grand dessin SVG, le canvas ou le ciel de la pluie de mots)
+   prend toute la hauteur libre de l'écran : elle grandit s'il reste de la place, rétrécit si ça déborde.
+   Elle garde ses proportions : sa largeur ne dépasse jamais celle de sa colonne. */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de jeu (px)
+function zonesSouples(){
+  return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
+    if (!e.getClientRects().length) return false;                                   // caché
+    if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
+    if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
+    if (e.closest('.modal-bg')) return false;
+    return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
+  });
+}
+function proportion(e){                           // largeur / hauteur du dessin (0 = pas de limite)
+  const t = e.tagName.toLowerCase();
+  if (t === 'svg') { const vb = e.viewBox && e.viewBox.baseVal; if (vb && vb.width && vb.height) return vb.width / vb.height; }
+  if (t === 'canvas' && e.height) return e.width / e.height;
+  return 0;
+}
+function largeurDispo(e){                         // largeur intérieure du parent
+  const p = e.parentElement, cs = getComputedStyle(p);
+  return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function reglerZone(e, h){
+  e.style.height = Math.round(h) + 'px';
+  e.dataset.souple = '1';
+  if (e.classList.contains('ciel')) return;
+  e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
+  e.style.maxWidth = '100%';
+  if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
+  e.style.marginLeft = e.style.marginRight = 'auto';
+}
+/* Écrans de jeu SANS dessin (questions, cases à placer…) : on agrandit tout l'écran (texte, cases, boutons)
+   jusqu'à remplir la hauteur libre, au plus 1,5 fois. Pas sur la liste des jeux. */
+const ZOOM_MAX = 1.5;
+function zoomerEcran(){
+  main.style.zoom = '';
+  if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  const haut = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.getBoundingClientRect().height;
+  if (!h) return;
+  let z = Math.min(ZOOM_MAX, (window.innerHeight - haut - 2) / h);
+  if (z <= 1.03) return;
+  main.style.zoom = z.toFixed(3);
+  // sécurité : si ça déborde quand même (texte qui passe à la ligne), on réduit un peu
+  for (let i = 0; i < 6 && main.getBoundingClientRect().bottom + window.scrollY > window.innerHeight + 1 && z > 1; i++) {
+    z = Math.max(1, z - 0.05); main.style.zoom = z.toFixed(3);
+  }
+}
+let ajustEnCours = false;
+function ajusterHauteur(){
+  if (ajustEnCours) return;
+  ajustEnCours = true;
+  try {
+    if (!zonesSouples().length) { zoomerEcran(); return; }   // écran sans dessin (quiz, étapes…) : on agrandit tout l'écran
+    main.style.zoom = '';
+    for (let essai = 0; essai < 4; essai++) {
+      const zones = zonesSouples();
+      if (!zones.length) break;
+      // bas réel du contenu (la page fait toujours au moins la hauteur de l'écran : on ne peut pas se fier à scrollHeight)
+      const bas = main.getBoundingClientRect().bottom + window.scrollY;
+      const ecart = window.innerHeight - 4 - bas; // > 0 : place libre ; < 0 : ça déborde (4 px de marge de sécurité)
+      if (Math.abs(ecart) < 2) break;
+      const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+      const h = z.getBoundingClientRect().height;
+      const r = proportion(z);
+      const hMaxLargeur = r ? largeurDispo(z) / r : Infinity;                       // plus haut, il serait trop large
+      const hMaxEcran = window.innerHeight * 0.75;                                  // jamais tout l'écran pour une seule zone
+      const cible = Math.max(AJUST.min, Math.min(h + ecart, hMaxLargeur, hMaxEcran));
+      if (Math.abs(cible - h) < 2) break;
+      reglerZone(z, cible);
+    }
+  } finally { ajustEnCours = false; }
+}
+new MutationObserver(muts => {
+  if (muts.every(m => m.target.closest && (m.target.closest('.ciel') || m.target.closest('svg')))) return;   // ce qui bouge DANS un dessin ne compte pas
+  ajusterHauteur();
+}).observe(main, { childList: true, subtree: true });
+window.addEventListener('resize', ajusterHauteur);
+window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterHauteur);   // les polices changent la hauteur des textes
+window.addEventListener('load', ajusterHauteur);
+
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+</script>
+</body>
+</html>

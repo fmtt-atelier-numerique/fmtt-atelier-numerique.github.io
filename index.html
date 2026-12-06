@@ -190,6 +190,18 @@
     .act-txt b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
     .act-txt small { display: block; font-size: 13px; color: var(--encre-douce); line-height: 1.3; }
     .act .fl { font-size: 28px; line-height: 1; color: var(--vert); font-weight: 700; }
+    /* « Nouveau » (data-nouveau sur un bouton a.act, 7 jours) : banderole en coin sur la carte du TP, étiquette verte, pastille sur le filtre */
+    .tp.nouveau { position: relative; overflow: hidden; box-shadow: 0 0 0 3px var(--vert), 0 6px 18px rgba(78,166,46,.18); }
+    .tp.nouveau .tp-titre { padding-right: 70px; }
+    .banderole { position: absolute; top: 17px; right: -40px; width: 150px; transform: rotate(45deg); background: var(--vert); color: #fff;
+      text-align: center; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); pointer-events: none; animation: brille 2.4s ease-in-out infinite; }
+    @keyframes brille { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+    .etiq.neuf { background: var(--vert); }
+    .choix button { position: relative; }
+    .choix .pastille-neuf { position: absolute; top: 6px; right: 6px; background: var(--vert); color: #fff; font-family: 'Montserrat', sans-serif;
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 99px; }
+    @media (prefers-reduced-motion: reduce) { .banderole { animation: none; } }
     .etiq { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px;
       margin-left: 6px; vertical-align: 2px; background: var(--brun); color: #fff; }
     .etiq.revise { background: #e6f2e0; color: #2f6b1a; }
@@ -322,7 +334,9 @@
   <!-- 3. Trouve ton activité : 5 cases (Parcourir = tout, les 4 autres = filtres) + la vue TP par TP en dessous.
        Pour ajouter une activité à un TP déjà présent : copier un bouton a.act dans sa carte (data-envie = autoeval / jeu / rattraper).
        Pour un nouveau TP : copier toute une carte article.tp sous la bonne bande de chantier (dans l'ordre du manuel).
-       Un TP sans activité n'apparaît pas ; un TP réservé à une année : data-annee="1sec" ou "2sec" sur ses boutons. -->
+       Un TP sans activité n'apparaît pas ; un TP réservé à une année : data-annee="1sec" ou "2sec" sur ses boutons.
+       NOUVEAU : ajouter data-nouveau="AAAA-MM-JJ" (jour de la mise en ligne) sur le bouton a.act → banderole « Nouveau » sur la carte du TP,
+       étiquette sur le bouton et pastille sur la case du filtre, pendant 7 jours (puis tout disparaît seul). -->
   <section class="partie etroit" id="trouver">
     <h2 class="rubrique">Trouve ton activité</h2>
     <p class="chapeau">Tout est en dessous, TP par TP. <b>Choisis</b> une case pour ne voir qu’une sorte d’activité.</p>
@@ -371,6 +385,8 @@
           </article>
           <article class="tp">
             <div class="tp-titre"><span class="num">TP 1.3</span><h4>Mon premier rapport de manipulation</h4></div>
+            <a class="act" data-envie="jeu" data-annee="1sec 2sec" data-nouveau="2026-12-06" href="depassement-tp1-3.html">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>3 mini-jeux</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="1.3" href="rattraper-tp1-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, exemple complet, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
           </article>
@@ -506,7 +522,7 @@
   </div>
 </div>
 
-<script src="classement.js?v=16"></script>
+<script src="classement.js?v=17"></script>
 <script src="qrcode.js"></script>
 <script src="signalement.js?v=1"></script>
 <script>
@@ -540,6 +556,23 @@
   let fichesRevisees = {};
   try { fichesRevisees = JSON.parse(localStorage.getItem('fmtt-rattraper')) || {}; } catch (e) {}
   acts.forEach(a => { if (a.dataset.tp && fichesRevisees[a.dataset.tp]) a.querySelector('.act-txt b').insertAdjacentHTML('beforeend', '<span class="etiq revise">Révisé ✓</span>'); });
+
+  // « Nouveau » : bouton avec data-nouveau="AAAA-MM-JJ", affiché pendant 7 jours après cette date
+  const JOURS_NOUVEAU = 7;
+  const estNouveau = a => {
+    const d = a.dataset.nouveau && new Date(a.dataset.nouveau + 'T00:00:00');
+    return !!d && !isNaN(d) && Date.now() >= d.getTime() && Date.now() < d.getTime() + JOURS_NOUVEAU * 864e5;
+  };
+  acts.filter(estNouveau).forEach(a => {
+    a.querySelector('.act-txt b').insertAdjacentHTML('beforeend', '<span class="etiq neuf">Nouveau</span>');
+    const carte = a.closest('.tp');
+    if (carte && !carte.classList.contains('nouveau')) {
+      carte.classList.add('nouveau');
+      carte.insertAdjacentHTML('afterbegin', '<span class="banderole" aria-hidden="true">Nouveau</span>');
+    }
+    const caseFiltre = question.querySelector(`.choix button[data-val="${a.dataset.envie}"]`);
+    if (caseFiltre && !caseFiltre.querySelector('.pastille-neuf')) caseFiltre.insertAdjacentHTML('beforeend', '<span class="pastille-neuf">Nouveau</span>');
+  });
 
   // Le filtre 1re / 2e ne s'affiche que si au moins une activité est réservée à une seule année
   const anneeUtile = acts.some(a => pourAnnee(a, '1sec') !== pourAnnee(a, '2sec'));
