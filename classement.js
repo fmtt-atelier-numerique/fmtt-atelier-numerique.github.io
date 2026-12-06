@@ -28,6 +28,7 @@ const TP_JEUX = [
   { tp: '1.2', nom: 'Respect des conventions', lien: 'depassement-tp1-2.html' },
   { tp: '1.3', nom: 'Mon premier rapport de manipulation', lien: 'depassement-tp1-3.html' },
   { tp: '1.6', nom: 'Utilisation du pied à coulisse', lien: 'depassement-tp1-6.html' },
+  { tp: '2.3', nom: 'La gestion de l’établi et du poste de travail', lien: 'depassement-tp2-3.html' },
   { tp: '0.1', nom: 'Lexique : tous les mots du cours', lien: 'revisions.html', onglet: 'Lexique' }
 ];
 const nomOnglet = t => t.onglet || 'TP ' + t.tp;

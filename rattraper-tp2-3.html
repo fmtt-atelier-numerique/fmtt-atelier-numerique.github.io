@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattraper le TP 2.3 : la gestion de l’établi - FMTT</title>
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="Fiche de rattrapage du TP 2.3 : un poste de travail sûr et bien rangé, les dangers sur l’établi, le tri des déchets. Avec un petit test." />
+  <meta property="og:title" content="Rattraper le TP 2.3 : la gestion de l’établi" />
+  <meta property="og:description" content="Fiche de rattrapage du TP 2.3 : un poste de travail sûr et bien rangé, les dangers sur l’établi, le tri des déchets. Avec un petit test." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/rattraper-tp2-3.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    /* ═══ Fiche « Rattraper » — même modèle pour toutes les fiches (copier ce bloc <style> tel quel) ═══ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .barre-in .aller-test { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; background: var(--brun);
+      border-radius: var(--coin); padding: 10px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.8rem 1.4rem 3rem; }
+
+    /* En-tête de la fiche : bande taupe comme les titres de TP du manuel */
+    .bande-tp { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 12px 28px 12px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 1rem 0 .6rem; }
+    .chapeau { color: var(--encre-douce); font-size: 17px; }
+    .etat-revise { display: inline-block; margin-top: .8rem; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      background: #e6f2e0; color: #2f6b1a; border-radius: 99px; padding: 5px 12px; }
+    .etat-revise[hidden] { display: none; }
+
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--brun); color: #fff; font-size: 16px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; }
+    h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
+
+    /* L'essentiel : encadré gris du manuel */
+    .essentiel { background: var(--taupe-clair); border-radius: var(--coin); padding: 18px 22px; }
+    .essentiel ul { list-style: none; }
+    .essentiel li { position: relative; padding: 8px 0 8px 30px; border-bottom: 2px solid #fff; }
+    .essentiel li:last-child { border-bottom: 0; }
+    .essentiel li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 12px; height: 12px; border-radius: 0 5px 5px 5px; background: var(--brun); }
+    .formule { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; background: #fff; border: 2px solid var(--taupe);
+      border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+
+    /* Bulle de Jude (signée, sans dessin) */
+    .bulle { background: #fff; border: 2.5px solid #000; border-radius: 26px; padding: 14px 20px; font-family: 'Andika', sans-serif; font-size: 17px;
+      margin: 1.2rem 0; position: relative; }
+    .bulle .signe { display: block; text-align: right; font-weight: 700; margin-top: 4px; }
+
+    /* Vocabulaire */
+    .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .mot span { font-size: 15px; }
+
+    /* Encadré blanc pour les exemples et les outils interactifs */
+    .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .carte + .carte { margin-top: 12px; }
+    .consigne { margin-bottom: 10px; }
+    figure { margin: 0; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+    figcaption { font-size: 14px; color: var(--encre-douce); text-align: center; margin-top: 6px; }
+
+    /* ── Petit test ── */
+    .test { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px; }
+    .test-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); }
+    .points { display: flex; gap: 6px; }
+    .points span { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--taupe); }
+    .points span.ok { background: var(--vert); border-color: var(--vert); }
+    .points span.ko { background: var(--rouge); border-color: var(--rouge); }
+    .points span.ici { border-color: var(--brun); }
+    .question { background: #fff; border-radius: var(--coin); padding: 18px 18px 16px; }
+    .question .enonce { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .reponses { grid-template-columns: 1fr; } }
+    .reponses button { font: inherit; font-size: 16px; text-align: left; color: var(--encre); background: var(--papier); cursor: pointer;
+      border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 14px 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
+    .reponses button:hover:not(:disabled), .reponses button:focus-visible { border-color: var(--taupe); }
+    .reponses button:disabled { cursor: default; }
+    .reponses button.bonne { background: #e6f2e0; border-color: var(--vert); box-shadow: inset 6px 0 0 var(--vert); }
+    .reponses button.fausse { background: #f6e3e0; border-color: var(--rouge); box-shadow: inset 6px 0 0 var(--rouge); }
+    .explication { margin-top: 14px; padding: 12px 16px; border-radius: var(--coin); background: var(--papier); font-size: 16px; }
+    .explication b.ok { color: #2f6b1a; } .explication b.ko { color: var(--rouge); }
+    .bouton { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: var(--brun); border: 0; cursor: pointer;
+      border-radius: var(--coin); padding: 12px 22px; min-height: 48px; margin-top: 14px; }
+    .bouton.clair { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .resultat { text-align: center; padding: 10px 6px 4px; }
+    .resultat .score { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 44px; color: var(--brun); line-height: 1.1; }
+    .resultat p { margin-top: 6px; }
+    .resultat .bouton { margin: 14px 6px 0; }
+
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+
+    /* ── Propre à cette fiche : l'établi avant / après et le tri « danger ou pas » ── */
+    .avap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .avap figure { background: var(--papier); border-radius: var(--coin); padding: 10px; }
+    .avap .tag { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; background: var(--brun); border-radius: 0 12px 12px 12px; padding: 3px 12px; margin-bottom: 6px; }
+    .avap .tag.vert { background: var(--vert); }
+    .avap figure svg { max-width: none; }
+    .legende-av { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+    .legende-av div { display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+    .legende-av .num { width: 26px; height: 26px; border-radius: 50%; background: #d93025; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tri-ligne { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 2px solid var(--taupe-clair); }
+    .tri-ligne:last-child { border-bottom: 0; }
+    .tri-ligne svg { width: 44px; height: 44px; }
+    .tri-ligne .objet { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .tri-ligne button { font: 600 15px 'Montserrat', sans-serif; padding: 10px 14px; min-height: 46px; cursor: pointer; border-radius: var(--coin);
+      border: 2px solid var(--taupe); background: var(--papier); color: var(--encre); }
+    .tri-ligne button.bonne { background: #e6f2e0; border-color: var(--vert); }
+    .tri-ligne button.fausse { background: #f6e3e0; border-color: var(--rouge); }
+    .tri-ligne button:disabled { cursor: default; }
+    .tri-ligne .pourquoi { grid-column: 2 / -1; font-size: 14px; color: var(--encre-douce); }
+    .tri-bilan { margin-top: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--brun); }
+    @media (max-width: 700px) { .avap, .legende-av { grid-template-columns: 1fr; } .tri-ligne { grid-template-columns: auto 1fr; } .tri-ligne button { grid-column: span 1; } }
+
+  </style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html#atelier" id="retour">‹ Retour à l’atelier</a>
+    <a class="aller-test" href="#test-titre">Teste-toi ›</a>
+  </div>
+</header>
+
+<main class="page">
+  <span class="bande-tp">Rattraper · Chantier II · TP 2.3</span>
+  <h1>La gestion de l’établi et du poste de travail</h1>
+  <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b> l’essentiel, <b>compare</b> l’établi avant et après, <b>repère</b> les dangers, puis <b>teste-toi</b>.</p>
+  <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+
+  <h2><span class="n">1</span>L’essentiel</h2>
+  <div class="essentiel">
+    <ul>
+      <li>Le <b>poste de travail</b>, c’est ton espace de travail : l’<b>établi</b> et ce qu’il y a autour. Dans un atelier, on le <b>partage</b> : un poste mal tenu met aussi les autres en danger.</li>
+      <li><b>Avant de commencer</b>, on le prépare : on garde seulement le <b>matériel utile à la tâche</b>. Le reste est rangé : il prend de la place et peut tomber.</li>
+      <li>Ce qui <b>coupe</b> : la lame du cutter est <b>rentrée</b>, les ciseaux sont <b>fermés et rangés</b>. Le <b>verre cassé</b> est jeté tout de suite (préviens ton professeur). Les <b>lunettes de sécurité</b> protègent tes yeux des éclats et des étincelles.</li>
+      <li>Le <b>feu</b> : pas de <b>flamme allumée sans raison</b>. Les <b>liquides inflammables</b> sont bouchés et rangés <b>loin des flammes</b>. Une <b>pile</b> ne doit pas toucher du <b>métal</b> : elle peut faire des <b>étincelles</b>.</li>
+      <li>Les <b>produits</b> : les flacons sont <b>debout et bouchés</b>. Ce qui coule est essuyé tout de suite : deux produits mélangés peuvent <b>réagir</b>.</li>
+      <li>Au poste de travail, on <b>ne mange pas</b>, on <b>ne boit pas</b> et on <b>ne fume pas</b> : on a besoin de ses mains et de toute son attention.</li>
+      <li><b>À la fin</b>, on range, on nettoie et on <b>trie les déchets</b> (PMC, papier-carton, <b>compost</b>, piles, résiduels) : certains déchets mélangés peuvent réagir et provoquer un incendie. Ce qui est propre et peut resservir va au <b>réemploi</b>.</li>
+      <li><b>Pour aller plus loin</b> : un feu a besoin de trois choses, le <b>triangle du feu</b> : un <b>combustible</b>, un <b>comburant</b> (l’air) et de l’<b>énergie</b> (flamme, étincelle). Et le <b>gaz</b> : on le sent à 1 % du volume de la pièce, il peut exploser à 5 %. Si ça sent le gaz : préviens le professeur, aère, aucune flamme, ne touche à rien d’électrique, et quitte la pièce.</li>
+    </ul>
+  </div>
+
+  <div class="bulle">
+    Mon astuce : avant de travailler, je fais le tour de mon établi. Pour chaque objet, je me demande : est-ce qu’il peut <b>couper</b>, <b>brûler</b> ou <b>couler</b>… ou est-ce qu’il <b>ne sert à rien</b> pour ma tâche ?
+    <span class="signe">— Jude</span>
+  </div>
+
+  <h2><span class="n">2</span>Les mots du TP</h2>
+  <div class="mots">
+    <div class="mot"><b>Poste de travail</b><span>Ton espace de travail, avec le matériel et les consommables préparés pour la tâche.</span></div>
+    <div class="mot"><b>Établi</b><span>Table solide de l’atelier, sur laquelle on travaille.</span></div>
+    <div class="mot"><b>Danger</b><span>Ce qui peut blesser (une lame, une flamme, le gaz…).</span></div>
+    <div class="mot"><b>Risque</b><span>La possibilité qu’un accident arrive à cause d’un danger.</span></div>
+    <div class="mot"><b>Liquide inflammable</b><span>Liquide qui peut prendre feu facilement (par exemple l’alcool à brûler).</span></div>
+    <div class="mot"><b>Hypothèse</b><span>Proposition qui tente d’expliquer ce qu’on a observé. En sciences, on la vérifie par des expériences.</span></div>
+    <div class="mot"><b>Compost</b><span>Bac pour les déchets naturels qui pourrissent (trognon de pomme, copeaux de bois brut…).</span></div>
+    <div class="mot"><b>Réemploi</b><span>Donner une 2e vie à un objet propre qui peut encore servir (chute de carton, bocal…).</span></div>
+    <div class="mot"><b>Triangle du feu</b><span>Les trois choses dont un feu a besoin : un combustible (ce qui brûle), un comburant (l’air) et de l’énergie (la chaleur).</span></div>
+    <div class="mot"><b>Trier les déchets</b><span>Mettre chaque déchet dans la bonne poubelle : PMC, papier-carton, piles, déchets résiduels…</span></div>
+  </div>
+
+  <h2><span class="n">3</span>Un établi, avant et après</h2>
+  <p class="consigne"><b>Compare</b> les deux établis. Chaque numéro rouge montre un problème qui a été corrigé.</p>
+  <div class="carte">
+    <div class="avap">
+      <figure><span class="tag">Avant</span><div id="avant"></div></figure>
+      <figure><span class="tag vert">Après</span><div id="apres"></div></figure>
+    </div>
+    <div class="legende-av">
+      <div><span class="num">1</span><span>La lame du cutter était sortie : elle est <b>rentrée</b>.</span></div>
+      <div><span class="num">2</span><span>L’alcool était à côté d’une flamme : la bougie est <b>éteinte</b> et l’alcool est <b>rangé</b> loin.</span></div>
+      <div><span class="num">3</span><span>Le flacon coulait : il est <b>redressé, bouché</b>, et la flaque est essuyée.</span></div>
+      <div><span class="num">4</span><span>La pile touchait la laine de fer : elle est rangée <b>dans sa boîte</b>.</span></div>
+      <div><span class="num">5</span><span>Le paquet de chips a <b>disparu</b> : on ne mange pas en travaillant.</span></div>
+      <div><span class="num">6</span><span>Le verre cassé a été <b>jeté</b> (avec l’aide du professeur).</span></div>
+    </div>
+  </div>
+
+  <h2><span class="n">4</span>Danger ou pas ?</h2>
+  <div class="carte">
+    <p class="consigne"><b>Regarde</b> chaque objet posé sur l’établi : est-ce un danger, ou est-il sans danger ?</p>
+    <div id="tri"></div>
+    <p class="tri-bilan" id="tri-bilan" aria-live="polite"></p>
+    <button type="button" class="bouton clair" id="tri-rejouer" hidden>Recommencer avec d’autres objets</button>
+  </div>
+
+  <h2 id="test-titre"><span class="n">5</span>Teste-toi</h2>
+  <p class="consigne">5 questions, tirées au hasard. Pas de points pour la classe : c’est juste pour toi. Tu peux recommencer autant que tu veux.</p>
+  <section class="test" id="test" aria-live="polite"></section>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</main>
+
+<script>
+  /* ═══ Identité de la fiche ═══ */
+  const FICHE = { tp: '2.3' };
+
+  const hasard = t => t[Math.floor(Math.random() * t.length)];
+  const SITUATIONS = [
+    ['un cutter dont la lame est sortie', 'Je rentre la lame et je le range', ['Je le pose au bord de l’établi', 'Je le laisse ouvert pour gagner du temps']],
+    ['un flacon couché qui coule', 'Je le redresse, je le bouche et j’essuie', ['Je le laisse couché pour qu’il ne tombe plus', 'Je pose une feuille dessus et je continue']],
+    ['une bougie allumée qui ne sert à rien', 'Je l’éteins', ['Je la pousse au milieu de l’établi', 'Je la laisse : elle éclaire mon travail']],
+    ['une pile posée sur de la laine de fer', 'Je range la pile dans sa boîte', ['Je couvre la pile avec la laine de fer', 'Je la laisse : une pile neuve ne craint rien']],
+    ['un paquet de chips ouvert', 'Je le range dans mon sac', ['Je le garde ouvert à côté de moi', 'Je le finis vite avant de travailler']]
+  ];
+  const BANQUE = [
+    () => ({ q: 'Pourquoi faut-il bien gérer son poste de travail ?', bonne: 'Pour travailler en sécurité, sans gêner les autres',
+      faux: ['Pour finir son travail plus vite que les autres', 'Pour avoir tous ses outils sur l’établi', 'Pour que le professeur ne voie pas les déchets sur l’établi'],
+      expl: 'Un poste bien tenu évite les accidents, pour toi et pour ceux qui travaillent à côté de toi.' }),
+    () => ({ q: 'La lame du cutter coupe : c’est un danger. Alors, qu’est-ce qu’un risque ?', bonne: 'La possibilité qu’un accident arrive',
+      faux: ['Un objet ou une machine qui peut faire mal', 'Un accident qui est déjà arrivé dans l’atelier', 'Une règle pour éviter les accidents'],
+      expl: 'Le danger, c’est ce qui peut blesser. Le risque, c’est la possibilité que l’accident arrive : il augmente si la lame reste sortie.' }),
+    () => ({ q: 'Que veut dire « inflammable » ?', bonne: 'Qui prend feu facilement',
+      faux: ['Qui est déjà en train de brûler', 'Qui empêche le feu de prendre', 'Qui devient très chaud au soleil'],
+      expl: 'Un liquide inflammable (comme l’alcool à brûler) prend feu facilement : on le range bouché, loin des flammes.' }),
+    () => ({ q: 'Que peut-il se passer si une pile touche de la laine de fer ?', bonne: 'Elle peut faire des étincelles',
+      faux: ['La pile se recharge toute seule', 'La laine de fer devient un aimant', 'Rien : une pile neuve ne craint rien'],
+      expl: 'La pile et le métal font un court-circuit : des étincelles peuvent allumer ce qui brûle autour, comme un liquide renversé.' }),
+    () => ({ q: 'Où ranges-tu une bouteille d’alcool à brûler ?', bonne: 'Bouchée, loin de toute flamme',
+      faux: ['Près de la bougie, pour la retrouver vite', 'Sur l’établi, à côté de ton travail', 'Couchée, pour qu’elle ne tombe pas'],
+      expl: 'Un liquide inflammable reste bouché, debout et loin des flammes.' }),
+    () => ({ q: 'Pourquoi le tri des déchets est-il important pour la sécurité ?', bonne: 'Des déchets mélangés peuvent réagir et prendre feu',
+      faux: ['Des déchets triés prennent moins de place', 'Trier permet de tout garder pour plus tard', 'Un déchet trié ne peut plus blesser personne dans l’atelier'],
+      expl: 'Certains déchets réagissent entre eux. Le tri protège aussi la planète, mais ici on parle de sécurité.' }),
+    () => ({ q: 'Qu’est-ce qu’une hypothèse ?', bonne: 'Une proposition qui tente d’expliquer ce qu’on observe',
+      faux: ['Une règle de sécurité que tout le monde doit respecter', 'Le résultat d’une expérience qui a bien réussi', 'La liste du matériel nécessaire au travail'],
+      expl: 'Une hypothèse essaie d’expliquer un phénomène. En sciences, on la vérifie ensuite par des expériences.' }),
+    () => ({ q: 'Pourquoi ne mange-t-on pas à son poste de travail ?', bonne: 'On a besoin de ses mains et de son attention',
+      faux: ['Les miettes peuvent faire des étincelles', 'Le paquet pourrait prendre la place d’un outil', 'Il est interdit de manger dans toute l’école'],
+      expl: 'Au travail, on garde les mains libres et on reste concentré. On mange à la pause.' }),
+    () => ({ q: 'Ça sent le gaz dans l’atelier. Que fais-tu en premier ?', bonne: 'Je préviens le professeur et j’aère la pièce',
+      faux: ['J’allume la lumière pour trouver la fuite', 'Je cherche la fuite avec une allumette', 'Je continue : l’odeur va bien finir par partir'],
+      expl: 'Avec le gaz, aucune flamme ni étincelle (pas d’interrupteur !). On prévient, on aère et on quitte la pièce.' }),
+    () => ({ q: 'Dans quel bac jettes-tu un trognon de pomme ?', bonne: 'Dans le bac à compost',
+      faux: ['Dans le sac bleu des PMC', 'Dans la boîte papier-carton', 'Dans la boîte à piles vides'],
+      expl: 'Un trognon de pomme est un déchet naturel qui pourrit : il va au compost.' }),
+    () => ({ q: 'De quoi un feu a-t-il besoin pour démarrer ?', bonne: 'Combustible, comburant et énergie',
+      faux: ['Seulement d’une flamme et de beaucoup de bois', 'D’eau, de terre et d’un peu de vent', 'D’un liquide inflammable et d’une pile'],
+      expl: 'C’est le triangle du feu : un combustible (ce qui brûle), un comburant (l’air) et de l’énergie. Retire-en un, et le feu ne démarre pas.' }),
+    () => { const [quoi, bon, faux] = hasard(SITUATIONS); return { q: `Sur ton établi, il y a ${quoi}. Que fais-tu ?`, bonne: bon,
+      faux: [...faux, 'Je continue mon travail sans y toucher'], expl: `La bonne réaction : ${bon.charAt(0).toLowerCase() + bon.slice(1)}.` }; }
+  ];
+
+  /* ═══ Moteur du petit test — commun à toutes les fiches ═══ */
+  const NB_QUESTIONS = 5, SEUIL_REVISE = 4, CLE = 'fmtt-rattraper';
+  const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+  const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zone = document.getElementById('test');
+  let serie = [], rang = 0, resultats = [];
+
+  function lireRevises() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  function afficherEtat() { document.getElementById('etat-revise').hidden = !lireRevises()[FICHE.tp]; }
+
+  function nouvellePartie() {
+    serie = melanger(BANQUE.slice()).slice(0, NB_QUESTIONS).map(f => f());
+    rang = 0; resultats = [];
+    montrerQuestion();
+  }
+  function enteteTest() {
+    const pts = serie.map((_, i) => `<span class="${resultats[i] === true ? 'ok' : resultats[i] === false ? 'ko' : i === rang ? 'ici' : ''}"></span>`).join('');
+    return `<div class="test-haut"><span>Question ${Math.min(rang + 1, serie.length)} sur ${serie.length}</span><span class="points" aria-hidden="true">${pts}</span></div>`;
+  }
+  function montrerQuestion() {
+    const Q = serie[rang];
+    const choix = melanger([Q.bonne, ...Q.faux.slice(0, 3)]);
+    zone.innerHTML = enteteTest() + `<div class="question"><p class="enonce">${echapper(Q.q)}</p><div class="reponses">` +
+      choix.map(c => `<button type="button">${echapper(c)}</button>`).join('') + `</div><div id="suite"></div></div>`;
+    zone.querySelectorAll('.reponses button').forEach(b => b.addEventListener('click', () => repondre(b, Q)));
+  }
+  function repondre(bouton, Q) {
+    const juste = bouton.textContent === Q.bonne;
+    resultats[rang] = juste;
+    zone.querySelectorAll('.reponses button').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === Q.bonne) b.classList.add('bonne');
+    });
+    if (!juste) bouton.classList.add('fausse');
+    zone.querySelector('.test-haut').outerHTML = enteteTest();
+    const dernier = rang === serie.length - 1;
+    document.getElementById('suite').innerHTML =
+      `<div class="explication">${juste ? '<b class="ok">Bravo !</b>' : '<b class="ko">Pas tout à fait.</b>'} ${echapper(Q.expl)}</div>` +
+      `<button type="button" class="bouton" id="suivant">${dernier ? 'Voir mon résultat ›' : 'Question suivante ›'}</button>`;
+    document.getElementById('suivant').addEventListener('click', () => { rang++; dernier ? montrerResultat() : montrerQuestion(); });
+  }
+  function montrerResultat() {
+    const score = resultats.filter(Boolean).length;
+    const reussi = score >= SEUIL_REVISE;
+    if (reussi) {
+      const r = lireRevises(); r[FICHE.tp] = new Date().toISOString().slice(0, 10);
+      try { localStorage.setItem(CLE, JSON.stringify(r)); } catch (e) {}
+      afficherEtat();
+    }
+    const message = score === serie.length ? 'Parfait ! Tu maîtrises ce TP.'
+      : reussi ? 'Très bien ! Ce TP est noté « Révisé » sur ta tablette.'
+      : score >= 2 ? '<b>Relis</b> l’essentiel, puis <b>réessaie</b> : il en faut 4 sur 5.'
+      : '<b>Relis</b> calmement la fiche depuis le début, puis <b>réessaie</b>.';
+    zone.innerHTML = `<div class="question resultat"><div class="score">${score} / ${serie.length}</div><p>${message}</p>` +
+      `<button type="button" class="bouton" id="rejouer">Recommencer avec d’autres questions</button>` +
+      (reussi ? '' : `<a class="bouton clair" href="#haut-fiche" style="display:inline-block;text-decoration:none">Relire l’essentiel</a>`) + `</div>`;
+    document.getElementById('rejouer').addEventListener('click', nouvellePartie);
+  }
+
+  /* Nos dessins (recopiés des jeux du TP 2.3) */
+  const T = 'stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const DESSINS = {
+  latte: `<g transform="rotate(-20 50 50)"><rect x="6" y="40" width="88" height="20" rx="2" fill="#e9dcae" ${T}/>${[16,26,36,46,56,66,76,86].map((x, i) => `<line x1="${x}" y1="40" x2="${x}" y2="${i % 2 ? 47 : 51}" stroke="#2b2b2b" stroke-width="2"/>`).join('')}</g>`,
+  crayon: `<g transform="rotate(-35 50 50)"><path d="M14 42 h58 v16 h-58 z" fill="#f2c230" ${T}/><path d="M72 42 l16 8 l-16 8 z" fill="#f1dcc0" ${T}/><path d="M83 47.5 l5 2.5 l-5 2.5 z" fill="#2b2b2b"/><rect x="8" y="42" width="8" height="16" fill="#e58aa0" ${T}/></g>`,
+  ciseauxF: `<g transform="rotate(-30 50 50)"><path d="M44 44 L96 50 L44 56 Z" fill="#c9ced3" ${T}/><line x1="48" y1="50" x2="92" y2="50" stroke="#2b2b2b" stroke-width="1.5"/><circle cx="22" cy="40" r="10" fill="none" stroke="#c0392b" stroke-width="6"/><circle cx="22" cy="60" r="10" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M31 44 L46 49 M31 56 L46 51" stroke="#c0392b" stroke-width="6"/><circle cx="48" cy="50" r="3" fill="#2b2b2b"/></g>`,
+  ciseauxO: `<path d="M48 46 L86 8 L96 16 L54 54 Z M48 54 L86 92 L96 84 L54 46 Z" fill="#c9ced3" ${T}/><circle cx="16" cy="26" r="11" fill="none" stroke="#c0392b" stroke-width="6"/><circle cx="16" cy="74" r="11" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M24 33 L50 50 M24 67 L50 50" stroke="#c0392b" stroke-width="6"/><circle cx="50" cy="50" r="3.5" fill="#2b2b2b"/>`,
+  cutterR: `<g transform="rotate(-25 50 50)"><rect x="10" y="40" width="70" height="20" rx="6" fill="#f2c230" ${T}/><rect x="34" y="36" width="12" height="6" rx="2" fill="#555" ${T}/><path d="M80 44 h6 v12 h-6" fill="#c9ced3" ${T}/></g>`,
+  cutterS: `<g transform="rotate(-25 50 50)"><path d="M78 44 L98 44 L90 56 L78 56 Z" fill="#dfe4e8" ${T}/><line x1="84" y1="44" x2="81" y2="56" stroke="#2b2b2b" stroke-width="1.5"/><rect x="4" y="40" width="74" height="20" rx="6" fill="#f2c230" ${T}/><rect x="58" y="36" width="12" height="6" rx="2" fill="#555" ${T}/></g>`,
+  flaconD: `<rect x="42" y="8" width="16" height="14" rx="3" fill="#fff" ${T}/><path d="M36 22 h28 l6 12 v54 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 v-54 z" fill="#4a90c2" ${T}/><rect x="36" y="46" width="28" height="22" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>`,
+  flaconC: `<ellipse cx="72" cy="78" rx="24" ry="8" fill="#9cc8e6" opacity=".9"/><g transform="rotate(90 50 50)"><path d="M36 28 h28 l6 12 v48 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 v-48 z" fill="#4a90c2" ${T}/><rect x="36" y="50" width="28" height="20" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="2"/></g><path d="M84 52 q6 10 0 16" stroke="#4a90c2" stroke-width="5" fill="none"/>`,
+  alcool: `<rect x="42" y="6" width="16" height="12" rx="3" fill="#d9442b" ${T}/><path d="M44 18 h12 v10 l10 10 v50 a4 4 0 0 1 -4 4 h-24 a4 4 0 0 1 -4 -4 v-50 l10 -10 z" fill="#e9f3f7" ${T}/><rect x="34" y="50" width="32" height="20" fill="#fff" stroke="#d9442b" stroke-width="2.5"/><path d="M50 53 q-6 7 0 14 q6 -7 0 -14z" fill="#d9442b"/>`,
+  bougieA: `<path d="M50 6 q-12 16 0 28 q12 -12 0 -28z" fill="#f6a623" ${T}/><path d="M50 16 q-5 8 0 14 q5 -6 0 -14z" fill="#ffe27a"/><line x1="50" y1="34" x2="50" y2="40" stroke="#2b2b2b" stroke-width="3"/><rect x="38" y="40" width="24" height="46" rx="3" fill="#fbf6ea" ${T}/><ellipse cx="50" cy="90" rx="24" ry="6" fill="#cfc1b9" ${T}/>`,
+  bougieE: `<path d="M50 34 q-6 -8 2 -14 q6 -6 -2 -14" stroke="#9a9a9a" stroke-width="3" fill="none"/><line x1="50" y1="34" x2="50" y2="40" stroke="#2b2b2b" stroke-width="3"/><rect x="38" y="40" width="24" height="46" rx="3" fill="#fbf6ea" ${T}/><ellipse cx="50" cy="90" rx="24" ry="6" fill="#cfc1b9" ${T}/>`,
+  pile: `<g transform="rotate(-20 50 50)"><rect x="14" y="36" width="64" height="28" rx="4" fill="#2f6f3e" ${T}/><rect x="14" y="36" width="22" height="28" rx="4" fill="#d8b04a" ${T}/><rect x="78" y="43" width="8" height="14" rx="2" fill="#c9ced3" ${T}/><text x="58" y="56" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="16" fill="#fff">+</text></g>`,
+  pileUsee: `<g transform="rotate(-20 50 50)"><rect x="14" y="36" width="64" height="28" rx="4" fill="#7c8a80" ${T}/><rect x="14" y="36" width="22" height="28" rx="4" fill="#b7a882" ${T}/><rect x="78" y="43" width="8" height="14" rx="2" fill="#c9ced3" ${T}/></g><rect x="50" y="64" width="44" height="18" rx="4" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="72" y="77.5" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="12" fill="#c0392b">VIDE</text>`,
+  pileBoite: `<rect x="12" y="30" width="76" height="48" rx="6" fill="#f0eae6" ${T}/>${[24, 46, 68].map(x => `<rect x="${x - 8}" y="36" width="16" height="36" rx="3" fill="#2f6f3e" stroke="#2b2b2b" stroke-width="2"/><rect x="${x - 8}" y="36" width="16" height="10" rx="3" fill="#d8b04a" stroke="#2b2b2b" stroke-width="2"/>`).join('')}`,
+  laine: `<g fill="none" stroke="#7d848a" stroke-width="3">${[[50,52,34,20,0],[48,50,28,24,40],[52,50,32,18,80],[50,54,24,26,120],[50,50,36,16,160]].map(([x,y,a,b,r]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} 50 50)"/>`).join('')}</g><g fill="none" stroke="#4f565c" stroke-width="1.5">${[[50,50,30,12,20],[50,52,22,30,100]].map(([x,y,a,b,r]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} 50 50)"/>`).join('')}</g>`,
+  verre: `<path d="M14 70 L30 40 L40 66 Z M44 76 L58 30 L66 72 Z M70 66 L84 46 L90 74 Z M30 82 L46 80 L36 90 Z" fill="#d8eef7" ${T}/><path d="M56 40 l4 18 M80 54 l3 10" stroke="#fff" stroke-width="2"/>`,
+  sandwich: `<path d="M12 56 L50 26 L88 56 Z" fill="#e8c27a" ${T}/><path d="M12 56 L88 56 L86 66 L14 66 Z" fill="#6ab04c" ${T}/><path d="M14 66 L86 66 L84 74 L16 74 Z" fill="#d9442b" ${T}/><path d="M16 74 L84 74 L82 82 L18 82 Z" fill="#e8c27a" ${T}/>`,
+  chips: `<path d="M24 14 L76 14 L72 22 L78 30 L74 86 L26 86 L22 30 L28 22 Z" fill="#f2c230" ${T}/><ellipse cx="50" cy="54" rx="16" ry="12" fill="#e58a2b" ${T}/><text x="50" y="80" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" fill="#2b2b2b">CHIPS</text>`,
+  boisson: `<path d="M30 30 L70 30 L64 90 L36 90 Z" fill="#fff" ${T}/><path d="M33 46 L67 46 L64 88 L36 88 Z" fill="#c0392b" opacity=".8"/><path d="M56 30 L66 6 L74 8" fill="none" stroke="#2b2b2b" stroke-width="4"/><path d="M26 30 h48" ${T}/>`,
+  cigarette: `<g transform="rotate(-15 50 50)"><rect x="14" y="46" width="56" height="12" rx="2" fill="#fff" ${T}/><rect x="70" y="46" width="18" height="12" rx="2" fill="#e5a35a" ${T}/><rect x="10" y="46" width="6" height="12" fill="#d9442b"/></g><path d="M14 40 q-6 -10 2 -18 q6 -8 -2 -16" stroke="#9a9a9a" stroke-width="3" fill="none"/>`,
+  papier: `<path d="M22 30 L40 18 L62 26 L80 20 L84 44 L76 62 L82 80 L58 86 L40 78 L20 82 L24 60 L16 46 Z" fill="#fff" ${T}/><path d="M40 18 L46 44 L24 60 M62 26 L56 50 L76 62 M46 44 L56 50 L58 86" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>`,
+  carton: `<rect x="10" y="24" width="80" height="52" rx="2" fill="#c89b62" ${T}/><path d="M10 34 h80 M10 66 h80" stroke="#a87c48" stroke-width="2"/>`,
+  cartonChute: `<path d="M18 30 L70 26 L82 60 L30 72 Z" fill="#c89b62" ${T}/><path d="M24 40 L74 36" stroke="#a87c48" stroke-width="2"/>`,
+  metal: `<rect x="10" y="26" width="80" height="48" rx="2" fill="#d5dade" ${T}/><path d="M18 34 l20 -4 M60 66 l20 -4" stroke="#fff" stroke-width="3"/>`,
+  metalChute: `<path d="M20 36 L64 28 L80 56 L32 70 Z" fill="#d5dade" ${T}/><path d="M30 42 l20 -4" stroke="#fff" stroke-width="3"/>`,
+  colle: `<rect x="34" y="22" width="32" height="64" rx="6" fill="#f6f6f6" ${T}/><rect x="38" y="10" width="24" height="14" rx="3" fill="#4ea62e" ${T}/><rect x="34" y="44" width="32" height="18" fill="#4ea62e" stroke="#2b2b2b" stroke-width="2"/>`,
+  etiquette: `<path d="M16 30 H70 L88 50 L70 70 H16 Z" fill="#fff" ${T}/><circle cx="72" cy="50" r="5" fill="none" stroke="#2b2b2b" stroke-width="2.5"/><path d="M26 44 h30 M26 56 h22" stroke="#9a9a9a" stroke-width="3"/>`,
+  lunettes: `<path d="M10 40 Q10 30 22 30 H78 Q90 30 90 40 V58 Q90 70 76 68 L60 62 Q50 56 40 62 L24 68 Q10 70 10 58 Z" fill="#d8eef7" ${T}/><path d="M10 44 H2 M90 44 h8" stroke="#2b2b2b" stroke-width="4"/>`,
+  cahier: `<rect x="20" y="12" width="60" height="78" rx="3" fill="#4a90c2" ${T}/><rect x="30" y="24" width="40" height="16" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><path d="M26 12 v78" stroke="#2b2b2b" stroke-width="2"/>`,
+  bouteille: `<rect x="42" y="6" width="16" height="10" rx="3" fill="#4a90c2" ${T}/><path d="M44 16 h12 v8 q12 6 12 18 v42 a6 6 0 0 1 -6 6 h-24 a6 6 0 0 1 -6 -6 v-42 q0 -12 12 -18 z" fill="#e6f2fa" ${T}/><path d="M32 50 h36 M32 64 h36" stroke="#9cc8e6" stroke-width="3"/>`,
+  brique: `<path d="M30 22 L50 10 L70 22 V88 H30 Z" fill="#fff" ${T}/><path d="M30 22 H70" ${T}/><rect x="30" y="46" width="40" height="26" fill="#4a90c2" stroke="#2b2b2b" stroke-width="2"/><text x="50" y="64" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" fill="#fff">LAIT</text>`,
+  conserve: `<rect x="26" y="22" width="48" height="64" rx="3" fill="#c9ced3" ${T}/><ellipse cx="50" cy="22" rx="24" ry="6" fill="#dfe4e8" ${T}/><rect x="26" y="40" width="48" height="28" fill="#d9442b" stroke="#2b2b2b" stroke-width="2"/>`,
+  boiteCarton: `<path d="M16 38 L50 26 L84 38 V78 L50 90 L16 78 Z" fill="#c89b62" ${T}/><path d="M16 38 L50 50 L84 38 M50 50 V90" fill="none" ${T}/>`,
+  journal: `<rect x="14" y="20" width="72" height="60" rx="2" fill="#f4f1ea" ${T}/><rect x="20" y="28" width="28" height="20" fill="#9a9a9a"/><path d="M54 30 h26 M54 38 h26 M54 46 h26 M20 56 h60 M20 64 h60 M20 72 h46" stroke="#9a9a9a" stroke-width="3"/>`,
+  mouchoir: `<path d="M24 40 Q30 24 48 30 Q66 20 76 38 Q90 50 78 64 Q72 82 52 76 Q32 84 24 68 Q12 56 24 40 Z" fill="#fff" ${T}/><path d="M38 44 q10 8 24 0 M40 60 q10 -6 20 2" stroke="#c9c9c9" stroke-width="2" fill="none"/>`,
+  emballage: `<path d="M22 20 L78 26 L70 46 L80 70 L30 82 L36 58 L20 40 Z" fill="#f2c230" ${T}/><path d="M36 58 L70 46" stroke="#b78f12" stroke-width="2"/>`,
+  allumette: `<g transform="rotate(-30 50 50)"><rect x="16" y="47" width="62" height="7" rx="2" fill="#f1dcc0" ${T}/><ellipse cx="82" cy="50.5" rx="8" ry="6" fill="#3a3a3a" ${T}/></g>`,
+  allumettes: `<rect x="14" y="30" width="72" height="44" rx="3" fill="#d9442b" ${T}/><rect x="22" y="38" width="56" height="28" fill="#f2c230" stroke="#2b2b2b" stroke-width="2"/><path d="M40 44 q-6 8 0 16 q6 -8 0 -16z M56 44 q-6 8 0 16 q6 -8 0 -16z" fill="#d9442b"/>`,
+  bocal: `<rect x="30" y="14" width="40" height="12" rx="3" fill="#c9ced3" ${T}/><path d="M28 26 h44 q6 0 6 8 v48 q0 8 -8 8 h-40 q-8 0 -8 -8 v-48 q0 -8 6 -8 z" fill="#e6f2fa" ${T}/><path d="M34 36 v40" stroke="#fff" stroke-width="5"/>`,
+  trognon: `<path d="M50 22 q-4 -10 4 -14" fill="none" stroke="#6b4f3b" stroke-width="4" stroke-linecap="round"/><path d="M56 14 q12 -6 18 2 q-10 6 -18 -2z" fill="#4ea62e" stroke="#2b2b2b" stroke-width="2"/><path d="M34 24 q16 -6 32 0 q-8 10 -8 26 q0 16 8 26 q-16 8 -32 0 q8 -10 8 -26 q0 -16 -8 -26z" fill="#f4e6b8" ${T}/><path d="M30 25 q20 -14 40 0 q-20 6 -40 0z M30 75 q20 14 40 0 q-20 -6 -40 0z" fill="#d9442b" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="46" cy="50" rx="2.5" ry="4" fill="#5a3a22"/><ellipse cx="54" cy="50" rx="2.5" ry="4" fill="#5a3a22"/>`,
+  copeaux: `<path d="M14 72 q36 14 72 0 l-6 10 q-30 10 -60 0z" fill="#c9a675" ${T}/>${[[22,56],[44,48],[64,58],[34,66],[58,70]].map(([x, y]) => `<path d="M${x} ${y} q8 -10 16 -2 q-6 2 -4 8 q-6 -6 -12 -6z" fill="#e2c08d" stroke="#8a6a4f" stroke-width="2"/>`).join('')}`,
+};
+
+  /* ═══ Propre à cette fiche : l'établi avant / après et « Danger ou pas ? » ═══
+     Les dessins (const T et DESSINS) sont recopiés de tp23-commun.js par assembler-rattraper-tp23.ps1. */
+  const dessin = (id, x, y, t) => `<g transform="translate(${x} ${y}) scale(${t / 100})">${DESSINS[id]}</g>`;
+  const icone = id => `<svg viewBox="0 0 100 100" aria-hidden="true">${DESSINS[id]}</svg>`;
+  function etabli(objets, numeros){
+    let g = `<rect x="0" y="0" width="640" height="320" rx="14" fill="#dcbc8e"/>`;
+    objets.forEach(([id, x, y, t]) => g += dessin(id, x, y, t || 90));
+    (numeros || []).forEach(([n, x, y]) => g += `<circle cx="${x}" cy="${y}" r="15" fill="#d93025" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="17" fill="#fff">${n}</text>`);
+    return `<svg viewBox="0 0 640 320" role="img" aria-label="Établi vu du dessus">${g}</svg>`;
+  }
+  document.getElementById('avant').innerHTML = etabli(
+    [['carton', 20, 20, 120], ['latte', 150, 20], ['crayon', 250, 30, 80], ['cutterS', 350, 20], ['alcool', 470, 20], ['bougieA', 545, 20],
+     ['flaconC', 20, 170, 110], ['pile', 160, 180], ['laine', 235, 180], ['chips', 380, 175], ['verre', 500, 190]],
+    [[1, 440, 30], [2, 553, 118], [3, 30, 170], [4, 240, 170], [5, 380, 175], [6, 600, 190]]);
+  document.getElementById('apres').innerHTML = etabli(
+    [['carton', 20, 20, 120], ['latte', 150, 20], ['crayon', 250, 30, 80], ['cutterR', 350, 20], ['bougieE', 545, 20],
+     ['flaconD', 30, 175, 110], ['pileBoite', 160, 180], ['laine', 280, 180]]);
+
+  const OBJETS_TRI = [
+    ['cutterS', 'Un cutter avec la lame sortie', 1, 'La lame peut couper quelqu’un.'],
+    ['cutterR', 'Un cutter avec la lame rentrée', 0, 'La lame est protégée.'],
+    ['bougieA', 'Une bougie allumée qui ne sert à rien', 1, 'Une flamme inutile peut causer un incendie.'],
+    ['bougieE', 'Une bougie éteinte', 0, 'Sans flamme, pas de feu.'],
+    ['flaconC', 'Un flacon couché qui coule', 1, 'Le produit peut réagir avec un autre produit.'],
+    ['flaconD', 'Un flacon debout et bouché', 0, 'Rien ne peut couler.'],
+    ['pile', 'Une pile posée sur la laine de fer', 1, 'Elle peut faire des étincelles.'],
+    ['pileBoite', 'Des piles rangées dans leur boîte', 0, 'Elles ne touchent aucun métal.'],
+    ['chips', 'Un paquet de chips ouvert', 1, 'On ne mange pas en travaillant.'],
+    ['lunettes', 'Des lunettes de sécurité', 0, 'Elles protègent tes yeux.'],
+    ['verre', 'Des morceaux de verre cassé', 1, 'Les débris peuvent blesser : on les jette.'],
+    ['ciseauxF', 'Des ciseaux fermés et rangés', 0, 'Les lames sont fermées.']
+  ];
+  const zoneTri = document.getElementById('tri'), bilanTri = document.getElementById('tri-bilan'), rejouerTri = document.getElementById('tri-rejouer');
+  function nouveauTri() {
+    // 4 dangers et 4 objets sans danger, jamais la paire d'un même objet
+    const d = melanger(OBJETS_TRI.filter(o => o[2])).slice(0, 4), pris = new Set(d.map(o => o[0].slice(0, 4)));
+    const s = melanger(OBJETS_TRI.filter(o => !o[2] && !pris.has(o[0].slice(0, 4)))).slice(0, 4);
+    const objets = melanger(d.concat(s));
+    let faits = 0, justes = 0;
+    bilanTri.textContent = ''; rejouerTri.hidden = true;
+    zoneTri.innerHTML = objets.map(([id, nom, t, pq]) => `<div class="tri-ligne" data-t="${t}">${icone(id)}<span class="objet">${nom}</span>` +
+      `<button type="button" data-r="1">Danger</button><button type="button" data-r="0">Sans danger</button><span class="pourquoi" hidden>${pq}</span></div>`).join('');
+    zoneTri.querySelectorAll('.tri-ligne').forEach(l => l.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.r === l.dataset.t;
+      l.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.r === l.dataset.t) x.classList.add('bonne'); });
+      if (!ok) b.classList.add('fausse');
+      l.querySelector('.pourquoi').hidden = false;
+      faits++; if (ok) justes++;
+      if (faits === objets.length) {
+        bilanTri.textContent = `${justes} sur ${objets.length} bien vus. ` + (justes === objets.length ? 'Parfait !' : 'Regarde les cases vertes : ce sont les bonnes réponses.');
+        rejouerTri.hidden = false;
+      }
+    })));
+  }
+  rejouerTri.addEventListener('click', nouveauTri);
+
+  document.querySelector('main').id = 'haut-fiche';
+  afficherEtat();
+  nouveauTri();
+  nouvellePartie();
+</script>
+<script src="classement.js?v=18"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=1"></script>
+<script>
+  // Arrivé depuis l’aide « ? » d’un jeu : le bouton du haut ramène au jeu (pas à l’accueil)
+  (function () { const r = document.referrer, b = document.getElementById("retour");
+    if (b && r.startsWith(location.origin) && /^(depassement|jeux|apercu)-/.test(r.split("/").pop())) { b.href = r; b.textContent = "‹ Retour au jeu"; } })();
+</script>
+</body>
+</html>

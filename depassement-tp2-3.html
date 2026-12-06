@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dépassement TP 2.3 : La gestion de l'établi et du poste de travail</title>
+  <script src="fermeture.js?v=1"></script>
+  <meta name="description" content="Dépassement TP 2.3 : 3 mini-jeux sur la sécurité et le rangement du poste de travail. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 2.3 : La gestion de l'établi et du poste de travail" />
+  <meta property="og:description" content="Tu as terminé le TP 2.3 ? 3 mini-jeux sur la sécurité à l'établi, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp2-3.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(1320px - 2.8rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+/* ═════════ JEUX DU TP 1.2 ═════════ */
+    .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+    @media (max-width: 800px) { .bandeau-test { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    .slot svg { flex-shrink: 0; }
+    .plan { position: relative; max-width: 760px; margin-left: auto; margin-right: auto; background: #fff; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .plan svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .echelle { position: absolute; top: 10px; right: 10px; background: #22406a; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 14px 0 14px 14px; line-height: 1.3; text-align: center; }
+    .echelle small { display: block; font-weight: 400; font-size: 12px; opacity: .85; }
+    .tampon-ok, .tampon-ko { flex: 1; min-width: 140px; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: .08em; border-radius: 10px; background: #fff; }
+    .tampon-ok { color: #2f6b1c; border: 3px solid #4ea62e; }
+    .tampon-ko { color: #b5452b; border: 3px solid #b5452b; }
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .titre-jeu { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .pastilles { display: flex; gap: 6px; }
+    .pastilles span { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .pastilles span.ok { background: var(--green-soft); color: #2f6b1c; }
+    .pastilles span.ici { background: var(--brun); color: #fff; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .jeu { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    /* iPad couché : le circuit à gauche, le bon de commande à droite (tout tient sans faire défiler) */
+    @media (min-width: 860px) and (orientation: landscape) { .jeu { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .jeu .commande { padding: 10px 12px; } .jeu .commande h3 { margin-bottom: 6px; } .jeu .commande ol { grid-template-columns: 1fr; gap: 4px; } .jeu .commande li { padding: 4px 9px; line-height: 1.2; font-size: 13px; } }
+    .commande { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 14px; }
+    .commande h3 { font-family: 'Montserrat', sans-serif; font-size: 15px; margin-bottom: 8px; }
+    .commande ol { list-style: none; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .commande li { background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 8px 10px; font-size: 14px; cursor: pointer; line-height: 1.35; }
+    .commande li b { font-family: 'Montserrat', sans-serif; display: block; font-size: 13px; color: var(--brun); }
+    .commande li.sel { border-color: var(--brun); }
+    .commande li.bon { border-color: var(--green); background: var(--green-soft); }
+    .commande li.faux { border-color: var(--red); background: var(--red-soft); }
+    .commande li .corr { display: block; font-size: 13px; margin-top: 4px; }
+    .reglage { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .reglage .val { flex: 1; min-width: 180px; font-family: 'Montserrat', sans-serif; font-size: 15px; }
+    .reglage .val strong { font-size: 22px; }
+    .reglage .ctrl { min-width: 76px; padding: 0 10px; }
+    .retour-jeu { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 15px; display: none; }
+    .retour-jeu.on { display: block; }
+    .retour-jeu.bien { background: var(--green-soft); color: #2f6b1c; }
+    .retour-jeu.mal { background: var(--red-soft); color: #7d2e1b; }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .actions .btn { flex: 1; min-width: 180px; }
+    /* Petite calculatrice (fenêtre flottante en bas à droite) */
+    #calc { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 270px; background: var(--taupe-clair); border: 2px solid var(--ink); border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-family: 'Montserrat', sans-serif; }
+    .calc-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .calc-grip { color: var(--brun); margin-right: 4px; }
+    .calc-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; font-size: 15px; }
+    .calc-ecran { background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px 10px; text-align: right; margin-bottom: 8px; min-height: 64px; }
+    #calc-expr { font-size: 20px; font-weight: 600; word-break: break-all; }
+    #calc-res { font-size: 18px; color: var(--brun); font-weight: 700; min-height: 22px; }
+    .calc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-touches button { min-height: 46px; border-radius: 10px; border: 1.5px solid var(--taupe); background: #fff; font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .calc-touches button:active { background: var(--taupe); }
+    .calc-touches .op { background: var(--taupe); }
+    .calc-touches .large { grid-column: span 2; }
+    .calc-touches .egal { background: var(--brun); color: #fff; border-color: var(--brun); }
+    .calc-rep { width: 100%; margin-top: 8px; }
+  /* ═════════ JEUX DU TP 2.3 ═════════ */
+    .corr { display: block; font-weight: 700; color: var(--red); font-size: 12px; }
+    /* Jeu 1 : avant / après */
+    .liens { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+    .liens-col { display: flex; flex-direction: column; gap: 8px; }
+    .lien-obs { display: flex; gap: 10px; align-items: center; text-align: left; font-family: 'Open Sans', sans-serif; font-size: 15px; line-height: 1.3; color: var(--ink); background: #fff; border: 2px solid var(--taupe); border-radius: 14px; padding: 6px 10px; min-height: 64px; cursor: pointer; }
+    .lien-obs svg { flex-shrink: 0; }
+    .lien-obs.sel { border-color: var(--brun); box-shadow: 0 0 0 3px var(--taupe-clair); }
+    .lien-obs.good { border-color: var(--green); background: var(--green-soft); }
+    .lien-obs.bad { border-color: var(--red); background: var(--red-soft); }
+    .lien-obs[disabled] { opacity: 1; cursor: default; color: var(--ink); }
+    .lien-rep { display: block; font-size: 14px; color: var(--brun); margin-top: 2px; }
+    .lien-rep.vide { color: var(--ink-muted); font-style: italic; }
+    .lien-exp { text-align: left; font-family: 'Open Sans', sans-serif; font-size: 15px; line-height: 1.3; color: var(--ink); background: var(--taupe-clair); border: 2px solid var(--taupe); border-radius: 14px; padding: 8px 12px; min-height: 52px; cursor: pointer; }
+    .lien-exp.pris { opacity: .45; }
+    .lien-exp[disabled] { cursor: default; color: var(--ink); }
+    /* Jeu 1 : le tri */
+    .dechets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; min-height: 60px; }
+    .dechet { display: flex; gap: 8px; align-items: center; font-family: 'Open Sans', sans-serif; font-size: 15px; color: var(--ink); background: #fff; border: 2px solid var(--taupe); border-radius: 14px; padding: 4px 12px 4px 4px; min-height: 52px; cursor: pointer; text-align: left; }
+    .dechet.sel { background: var(--brun); border-color: var(--brun); color: #fff; }
+    .dechet.petit { font-size: 13px; padding: 2px 6px 2px 2px; min-height: 40px; width: 100%; }
+    .dechet.good { border-color: var(--green); background: var(--green-soft); }
+    .dechet.bad { border-color: var(--red); background: var(--red-soft); }
+    .poubelles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+    .poubelle { border: 3px solid var(--c); border-top-width: 14px; border-radius: 8px 8px 18px 18px; background: #fff; padding: 6px; min-height: 150px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    .poubelle.cible { box-shadow: 0 0 0 3px var(--taupe-clair); background: var(--taupe-clair); }
+    .poubelle h4 { font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .poubelle small { font-size: 12px; color: var(--ink-soft); line-height: 1.2; }
+    /* Jeu 2 : l'inspecteur */
+    .jeu-insp { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; margin-top: 8px; align-items: start; }
+    @media (orientation: portrait) and (max-width: 900px) { .jeu-insp { grid-template-columns: 1fr; } }
+    .etabli { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .etabli .obj { cursor: pointer; }
+    .insp-panel p { font-size: 15px; margin-bottom: 8px; }
+    .insp-panel .opt { font-size: 14px; }
+    .tache { background: var(--taupe-clair); border-radius: 0 14px 14px 14px; padding: 8px 12px; margin-bottom: 10px; }
+    .tache .label-small { display: block; }
+    .tache strong { font-family: 'Montserrat', sans-serif; font-size: 16px; }
+    .det { margin: 6px 0 0 1.1em; font-size: 14px; }
+    /* Jeu 3 : le grand rangement */
+    .intro-rang { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: center; }
+    .tri-intro { width: 400px; height: auto; }
+    .intro-liste { padding-left: 1.2em; display: grid; gap: 5px; font-size: 15px; }
+    .carte-rang { padding: 8px; }
+    .scene-rang { position: relative; }
+    .sc3 { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .obj3 { cursor: grab; }
+    .obj3.tenu { filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
+    .fx3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; animation: fx3 1.4s ease-out forwards; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+    .fx3.ok { fill: #1f9d55; } .fx3.ko { fill: #d93025; }
+    @keyframes fx3 { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-40px); } }
+    .clignote { animation: clignote .5s ease-in-out infinite alternate; }
+    @keyframes clignote { from { opacity: 1; } to { opacity: .55; } }
+    .flamme { transform-box: fill-box; transform-origin: bottom center; animation: flamme .25s ease-in-out infinite alternate; }
+    @keyframes flamme { from { transform: scaleY(.85) skewX(-4deg); } to { transform: scaleY(1.1) skewX(4deg); } }
+    .bulle-rang { position: absolute; left: 20.5%; top: 30%; width: 51%; background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; padding: 8px 14px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.35; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .bulle-rang.on { opacity: 1; }
+    .bulle-rang.aie { border-color: var(--red); background: var(--red-soft); }
+    .bulle-rang.fin { pointer-events: auto; top: 30%; text-align: center; }
+    .bulle-rang.fin .btn { margin-top: 10px; }
+    .bulle-rang .ko { color: var(--red); }
+    /* Jeu 3 : la fuite de gaz */
+    .gaz { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+    .piece-gaz { width: 300px; height: auto; }
+    .rep-gaz { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; }
+    .rep-gaz input { width: 170px; font: 600 20px 'Open Sans', sans-serif; padding: 10px 12px; border: 2px solid var(--taupe); border-radius: 12px; }
+    .reflexes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .reflexes .opt.choisi { background: var(--taupe-clair); border-color: var(--brun); border-width: 2.5px; font-weight: 600; }
+    .step-title small { font-weight: 400; font-size: 14px; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      
+      <h2 style="text-align:center;">Dépassement TP 2.3</h2>
+      <p style="text-align:center;margin-bottom:1rem;">La gestion de l'établi et du poste de travail</p>
+      <div class="jude" style="margin-bottom:0;">
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur la sécurité et le rangement de ton poste de travail. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── QR CODE (partage) ── -->
+  <div class="modal-bg" id="qr" onclick="if(event.target===this)closeModal('qr')">
+    <div class="modal" style="text-align:center;">
+      <button class="close" onclick="closeModal('qr')" aria-label="Fermer">✕</button>
+      <h2 id="qrTitle">Partage ce TP</h2>
+      <p id="qrSub" style="margin-bottom:12px;"></p>
+      <div id="qrBox" style="display:flex;justify-content:center;"><p class="hint">Création du QR code…</p></div>
+      <p id="qrUrl" style="display:none;"></p>    </div>
+  </div>
+
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <!-- même habillage que l'accueil : écran turquoise de la tablette de Jude, tenue par ses mains -->
+    <div class="modal modal-classement card tablette">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="row-between" style="margin:0 48px 12px 0;">
+        <span class="section-label">Tableau des scores</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>Un poste de travail sûr</h2>
+      <p>Avant de travailler, on <strong>prépare</strong> son poste. Pendant le travail, on le garde <strong>en ordre</strong>. À la fin, on <strong>range</strong> et on <strong>trie</strong> les déchets.</p>
+      <h3>1. Seulement ce qui sert</h3>
+      <p>Sur l'établi, on garde seulement le matériel utile à la tâche. Le reste est rangé : il encombre et peut tomber.</p>
+      <h3>2. Les objets qui coupent</h3>
+      <p>Lame du cutter rentrée, ciseaux fermés et rangés, verre cassé jeté tout de suite. Les lunettes de sécurité protègent tes yeux des éclats et des étincelles.</p>
+      <h3>3. Le feu</h3>
+      <p>Pas de flamme allumée sans raison. Les liquides inflammables restent loin des flammes. Une pile ne doit pas toucher du métal (étincelles).</p>
+      <div class="tip">Il faut trois choses pour faire un feu : un combustible (ce qui brûle), un comburant (l'air) et de l'énergie (la chaleur d'une flamme ou d'une étincelle). Retire-en un seul, et le feu ne peut pas démarrer.</div>
+      <h3>4. Les produits et les déchets</h3>
+      <p>Flacons debout et fermés. On ne mange pas, on ne boit pas et on ne fume pas en travaillant. Les déchets sont triés : PMC, papier-carton, compost (ce qui pourrit), piles, résiduels… et ce qui peut resservir va au réemploi.</p>
+      <h3>5. Le gaz</h3>
+      <p>On sent le gaz quand il remplit 1 % du volume de la pièce ; il peut exploser à 5 %. Si ça sent le gaz : préviens le professeur, aère, ne touche à rien d'électrique, aucune flamme, et quitte la pièce.</p>
+      <div class="vers-fiche">
+        <b>Tu ne comprends toujours pas ?</b>
+        <p>La fiche du TP 2.3 t’explique tout, pas à pas.</p>
+        <a href="rattraper-tp2-3.html">Ouvrir la fiche ›</a>
+      </div>
+</div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Dépassement TP 2.3</div>
+      <h1>La gestion de l'établi et du poste de travail</h1>
+    </div>
+    <button class="help-btn" onclick="showQR()" aria-label="QR code pour partager" title="QR code pour partager">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+    </button>
+    <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+  </div>
+
+  <div class="phases" id="phases" style="display:none;"></div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=18"></script>
+<script src="signalement.js?v=1"></script>
+<script>
+const TP = '2.3';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Arrivé par un QR code d'un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ QR CODE ════════════════ */
+const ADRESSE_SITE = 'https://fmtt-atelier-numerique.github.io/';
+let jeuCourant = null;
+function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+function chargerLibQR(){
+  if (window.qrcode) return Promise.resolve();
+  return new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.onload = ok; s.onerror = ko;
+    document.head.appendChild(s);
+  });
+}
+async function showQR(){
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const jeu = JEUX.find(j => j.id === jeuCourant);
+  const url = ADRESSE_SITE + page + (jeu ? '#' + jeu.id : '');
+  $('#qrTitle').textContent = jeu ? jeu.nom : 'Dépassement TP 2.3';
+  $('#qrSub').textContent = jeu ? 'Ce QR code ouvre directement ce mini-jeu (après le choix de la classe).' : 'Ce QR code ouvre la page des 3 mini-jeux du TP 2.3.';
+  $('#qrUrl').textContent = url;
+  $('#qrBox').innerHTML = '<p class="hint">Création du QR code…</p>';
+  openModal('qr');
+  try {
+    await chargerLibQR();
+    const q = qrcode(0, 'M');
+    q.addData(url);
+    q.make();
+    $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    const svg = $('#qrBox svg');
+    svg.style.width = 'min(320px, 70vw)'; svg.style.height = 'auto';
+  } catch (e) {
+    $('#qrBox').innerHTML = '<p class="hint" style="word-break:break-all;">Impossible de créer le QR code (pas de connexion ?). Adresse à partager : ' + esc(url) + '</p>';
+  }
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { avantapres: 200, inspecteur: 300, rangement: 400 };
+const MODE_TEST = false;  // ► true pendant les tests (variable $modeTest de assembler-tp23.ps1) : aucun point envoyé
+const JEUX = [
+  { id: 'avantapres', nom: 'Avant / après',             tag: 'classique', diff: '★',   desc: "Relie chaque changement de l'établi à sa raison, trie les déchets, puis réponds au quiz.", start: () => startAvantApres() },
+  { id: 'inspecteur', nom: "L'inspecteur de l'établi",  tag: 'jeu',       diff: '★★',  desc: "Trouve ce qui est dangereux sur 3 établis et dis pourquoi. Attention aux fausses alertes !", start: () => startInspecteur() },
+  { id: 'rangement',  nom: 'Le grand rangement de Jude', tag: 'jeu',      diff: '★★★', desc: "Les objets arrivent de plus en plus vite : range, trie, réutilise, casse le triangle du feu… puis calcule une fuite de gaz !", start: () => startRangement() }
+];
+function showHub(){
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="games">
+        ${JEUX.map((j, i) => `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>`;
+}
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
+let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
+}
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
+  main.innerHTML = `
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
+    let general = null;
+    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
+    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
+    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX DU TP 2.3 (la gestion de l'établi et du poste de travail)
+   Au TP 2.3, les élèves connaissent : le matériel de la trousse (TP 1.x), les matériaux et métaux (TP 2.1-2.2).
+   Pas encore vus : les pictogrammes (TP 2.4) et les outils d'atelier (TP 2.5) → seulement les objets du TP 2.3.
+   ══════════════════════════════════════════════════════════════ */
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+const Maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* Barre des phases (noms donnés au début du jeu) */
+let phase = -1, phasesNoms = [], ptsCourant = null;
+function setPhase(p, noms){
+  const bar = $('#phases');
+  if (noms) {
+    phasesNoms = noms;
+    bar.innerHTML = noms.map((n, i) => `<div class="phase" id="ph${i}">${i + 1}. ${n}</div>`).join('');
+    bar.style.gridTemplateColumns = `repeat(${noms.length}, 1fr)`;
+  }
+  phase = p;
+  const on = p >= 0 && p < phasesNoms.length;
+  bar.style.display = on ? 'grid' : 'none';
+  phasesNoms.forEach((_, i) => {
+    const el = document.getElementById('ph' + i);
+    if (!el) return;
+    el.classList.toggle('active', i === p);
+    el.classList.toggle('done', i < p);
+  });
+  const sb = $('#scorebar');
+  if (!on || !ptsCourant) sb.style.display = 'none';
+  else { sb.style.display = 'block'; sb.textContent = ptsCourant() + ' pts'; }
+  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Options d'un quiz : la bonne + des pièges différents */
+function opts4(bonne, fausses, n = 4){
+  const o = [bonne];
+  shuffle(fausses).forEach(f => { if (o.length < n && !o.includes(f) && f !== bonne) o.push(f); });
+  return o;
+}
+
+/* ════════════════ LES DESSINS DES OBJETS (nos dessins, boîte de 100 × 100) ════════════════ */
+const T = 'stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const DESSINS = {
+  latte: `<g transform="rotate(-20 50 50)"><rect x="6" y="40" width="88" height="20" rx="2" fill="#e9dcae" ${T}/>${[16,26,36,46,56,66,76,86].map((x, i) => `<line x1="${x}" y1="40" x2="${x}" y2="${i % 2 ? 47 : 51}" stroke="#2b2b2b" stroke-width="2"/>`).join('')}</g>`,
+  crayon: `<g transform="rotate(-35 50 50)"><path d="M14 42 h58 v16 h-58 z" fill="#f2c230" ${T}/><path d="M72 42 l16 8 l-16 8 z" fill="#f1dcc0" ${T}/><path d="M83 47.5 l5 2.5 l-5 2.5 z" fill="#2b2b2b"/><rect x="8" y="42" width="8" height="16" fill="#e58aa0" ${T}/></g>`,
+  ciseauxF: `<g transform="rotate(-30 50 50)"><path d="M44 44 L96 50 L44 56 Z" fill="#c9ced3" ${T}/><line x1="48" y1="50" x2="92" y2="50" stroke="#2b2b2b" stroke-width="1.5"/><circle cx="22" cy="40" r="10" fill="none" stroke="#c0392b" stroke-width="6"/><circle cx="22" cy="60" r="10" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M31 44 L46 49 M31 56 L46 51" stroke="#c0392b" stroke-width="6"/><circle cx="48" cy="50" r="3" fill="#2b2b2b"/></g>`,
+  ciseauxO: `<path d="M48 46 L86 8 L96 16 L54 54 Z M48 54 L86 92 L96 84 L54 46 Z" fill="#c9ced3" ${T}/><circle cx="16" cy="26" r="11" fill="none" stroke="#c0392b" stroke-width="6"/><circle cx="16" cy="74" r="11" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M24 33 L50 50 M24 67 L50 50" stroke="#c0392b" stroke-width="6"/><circle cx="50" cy="50" r="3.5" fill="#2b2b2b"/>`,
+  cutterR: `<g transform="rotate(-25 50 50)"><rect x="10" y="40" width="70" height="20" rx="6" fill="#f2c230" ${T}/><rect x="34" y="36" width="12" height="6" rx="2" fill="#555" ${T}/><path d="M80 44 h6 v12 h-6" fill="#c9ced3" ${T}/></g>`,
+  cutterS: `<g transform="rotate(-25 50 50)"><path d="M78 44 L98 44 L90 56 L78 56 Z" fill="#dfe4e8" ${T}/><line x1="84" y1="44" x2="81" y2="56" stroke="#2b2b2b" stroke-width="1.5"/><rect x="4" y="40" width="74" height="20" rx="6" fill="#f2c230" ${T}/><rect x="58" y="36" width="12" height="6" rx="2" fill="#555" ${T}/></g>`,
+  flaconD: `<rect x="42" y="8" width="16" height="14" rx="3" fill="#fff" ${T}/><path d="M36 22 h28 l6 12 v54 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 v-54 z" fill="#4a90c2" ${T}/><rect x="36" y="46" width="28" height="22" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>`,
+  flaconC: `<ellipse cx="72" cy="78" rx="24" ry="8" fill="#9cc8e6" opacity=".9"/><g transform="rotate(90 50 50)"><path d="M36 28 h28 l6 12 v48 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 v-48 z" fill="#4a90c2" ${T}/><rect x="36" y="50" width="28" height="20" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="2"/></g><path d="M84 52 q6 10 0 16" stroke="#4a90c2" stroke-width="5" fill="none"/>`,
+  alcool: `<rect x="42" y="6" width="16" height="12" rx="3" fill="#d9442b" ${T}/><path d="M44 18 h12 v10 l10 10 v50 a4 4 0 0 1 -4 4 h-24 a4 4 0 0 1 -4 -4 v-50 l10 -10 z" fill="#e9f3f7" ${T}/><rect x="34" y="50" width="32" height="20" fill="#fff" stroke="#d9442b" stroke-width="2.5"/><path d="M50 53 q-6 7 0 14 q6 -7 0 -14z" fill="#d9442b"/>`,
+  bougieA: `<path d="M50 6 q-12 16 0 28 q12 -12 0 -28z" fill="#f6a623" ${T}/><path d="M50 16 q-5 8 0 14 q5 -6 0 -14z" fill="#ffe27a"/><line x1="50" y1="34" x2="50" y2="40" stroke="#2b2b2b" stroke-width="3"/><rect x="38" y="40" width="24" height="46" rx="3" fill="#fbf6ea" ${T}/><ellipse cx="50" cy="90" rx="24" ry="6" fill="#cfc1b9" ${T}/>`,
+  bougieE: `<path d="M50 34 q-6 -8 2 -14 q6 -6 -2 -14" stroke="#9a9a9a" stroke-width="3" fill="none"/><line x1="50" y1="34" x2="50" y2="40" stroke="#2b2b2b" stroke-width="3"/><rect x="38" y="40" width="24" height="46" rx="3" fill="#fbf6ea" ${T}/><ellipse cx="50" cy="90" rx="24" ry="6" fill="#cfc1b9" ${T}/>`,
+  pile: `<g transform="rotate(-20 50 50)"><rect x="14" y="36" width="64" height="28" rx="4" fill="#2f6f3e" ${T}/><rect x="14" y="36" width="22" height="28" rx="4" fill="#d8b04a" ${T}/><rect x="78" y="43" width="8" height="14" rx="2" fill="#c9ced3" ${T}/><text x="58" y="56" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="16" fill="#fff">+</text></g>`,
+  pileUsee: `<g transform="rotate(-20 50 50)"><rect x="14" y="36" width="64" height="28" rx="4" fill="#7c8a80" ${T}/><rect x="14" y="36" width="22" height="28" rx="4" fill="#b7a882" ${T}/><rect x="78" y="43" width="8" height="14" rx="2" fill="#c9ced3" ${T}/></g><rect x="50" y="64" width="44" height="18" rx="4" fill="#fff" stroke="#c0392b" stroke-width="2.5"/><text x="72" y="77.5" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="12" fill="#c0392b">VIDE</text>`,
+  pileBoite: `<rect x="12" y="30" width="76" height="48" rx="6" fill="#f0eae6" ${T}/>${[24, 46, 68].map(x => `<rect x="${x - 8}" y="36" width="16" height="36" rx="3" fill="#2f6f3e" stroke="#2b2b2b" stroke-width="2"/><rect x="${x - 8}" y="36" width="16" height="10" rx="3" fill="#d8b04a" stroke="#2b2b2b" stroke-width="2"/>`).join('')}`,
+  laine: `<g fill="none" stroke="#7d848a" stroke-width="3">${[[50,52,34,20,0],[48,50,28,24,40],[52,50,32,18,80],[50,54,24,26,120],[50,50,36,16,160]].map(([x,y,a,b,r]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} 50 50)"/>`).join('')}</g><g fill="none" stroke="#4f565c" stroke-width="1.5">${[[50,50,30,12,20],[50,52,22,30,100]].map(([x,y,a,b,r]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} 50 50)"/>`).join('')}</g>`,
+  verre: `<path d="M14 70 L30 40 L40 66 Z M44 76 L58 30 L66 72 Z M70 66 L84 46 L90 74 Z M30 82 L46 80 L36 90 Z" fill="#d8eef7" ${T}/><path d="M56 40 l4 18 M80 54 l3 10" stroke="#fff" stroke-width="2"/>`,
+  sandwich: `<path d="M12 56 L50 26 L88 56 Z" fill="#e8c27a" ${T}/><path d="M12 56 L88 56 L86 66 L14 66 Z" fill="#6ab04c" ${T}/><path d="M14 66 L86 66 L84 74 L16 74 Z" fill="#d9442b" ${T}/><path d="M16 74 L84 74 L82 82 L18 82 Z" fill="#e8c27a" ${T}/>`,
+  chips: `<path d="M24 14 L76 14 L72 22 L78 30 L74 86 L26 86 L22 30 L28 22 Z" fill="#f2c230" ${T}/><ellipse cx="50" cy="54" rx="16" ry="12" fill="#e58a2b" ${T}/><text x="50" y="80" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" fill="#2b2b2b">CHIPS</text>`,
+  boisson: `<path d="M30 30 L70 30 L64 90 L36 90 Z" fill="#fff" ${T}/><path d="M33 46 L67 46 L64 88 L36 88 Z" fill="#c0392b" opacity=".8"/><path d="M56 30 L66 6 L74 8" fill="none" stroke="#2b2b2b" stroke-width="4"/><path d="M26 30 h48" ${T}/>`,
+  cigarette: `<g transform="rotate(-15 50 50)"><rect x="14" y="46" width="56" height="12" rx="2" fill="#fff" ${T}/><rect x="70" y="46" width="18" height="12" rx="2" fill="#e5a35a" ${T}/><rect x="10" y="46" width="6" height="12" fill="#d9442b"/></g><path d="M14 40 q-6 -10 2 -18 q6 -8 -2 -16" stroke="#9a9a9a" stroke-width="3" fill="none"/>`,
+  papier: `<path d="M22 30 L40 18 L62 26 L80 20 L84 44 L76 62 L82 80 L58 86 L40 78 L20 82 L24 60 L16 46 Z" fill="#fff" ${T}/><path d="M40 18 L46 44 L24 60 M62 26 L56 50 L76 62 M46 44 L56 50 L58 86" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>`,
+  carton: `<rect x="10" y="24" width="80" height="52" rx="2" fill="#c89b62" ${T}/><path d="M10 34 h80 M10 66 h80" stroke="#a87c48" stroke-width="2"/>`,
+  cartonChute: `<path d="M18 30 L70 26 L82 60 L30 72 Z" fill="#c89b62" ${T}/><path d="M24 40 L74 36" stroke="#a87c48" stroke-width="2"/>`,
+  metal: `<rect x="10" y="26" width="80" height="48" rx="2" fill="#d5dade" ${T}/><path d="M18 34 l20 -4 M60 66 l20 -4" stroke="#fff" stroke-width="3"/>`,
+  metalChute: `<path d="M20 36 L64 28 L80 56 L32 70 Z" fill="#d5dade" ${T}/><path d="M30 42 l20 -4" stroke="#fff" stroke-width="3"/>`,
+  colle: `<rect x="34" y="22" width="32" height="64" rx="6" fill="#f6f6f6" ${T}/><rect x="38" y="10" width="24" height="14" rx="3" fill="#4ea62e" ${T}/><rect x="34" y="44" width="32" height="18" fill="#4ea62e" stroke="#2b2b2b" stroke-width="2"/>`,
+  etiquette: `<path d="M16 30 H70 L88 50 L70 70 H16 Z" fill="#fff" ${T}/><circle cx="72" cy="50" r="5" fill="none" stroke="#2b2b2b" stroke-width="2.5"/><path d="M26 44 h30 M26 56 h22" stroke="#9a9a9a" stroke-width="3"/>`,
+  lunettes: `<path d="M10 40 Q10 30 22 30 H78 Q90 30 90 40 V58 Q90 70 76 68 L60 62 Q50 56 40 62 L24 68 Q10 70 10 58 Z" fill="#d8eef7" ${T}/><path d="M10 44 H2 M90 44 h8" stroke="#2b2b2b" stroke-width="4"/>`,
+  cahier: `<rect x="20" y="12" width="60" height="78" rx="3" fill="#4a90c2" ${T}/><rect x="30" y="24" width="40" height="16" rx="2" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><path d="M26 12 v78" stroke="#2b2b2b" stroke-width="2"/>`,
+  bouteille: `<rect x="42" y="6" width="16" height="10" rx="3" fill="#4a90c2" ${T}/><path d="M44 16 h12 v8 q12 6 12 18 v42 a6 6 0 0 1 -6 6 h-24 a6 6 0 0 1 -6 -6 v-42 q0 -12 12 -18 z" fill="#e6f2fa" ${T}/><path d="M32 50 h36 M32 64 h36" stroke="#9cc8e6" stroke-width="3"/>`,
+  brique: `<path d="M30 22 L50 10 L70 22 V88 H30 Z" fill="#fff" ${T}/><path d="M30 22 H70" ${T}/><rect x="30" y="46" width="40" height="26" fill="#4a90c2" stroke="#2b2b2b" stroke-width="2"/><text x="50" y="64" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" fill="#fff">LAIT</text>`,
+  conserve: `<rect x="26" y="22" width="48" height="64" rx="3" fill="#c9ced3" ${T}/><ellipse cx="50" cy="22" rx="24" ry="6" fill="#dfe4e8" ${T}/><rect x="26" y="40" width="48" height="28" fill="#d9442b" stroke="#2b2b2b" stroke-width="2"/>`,
+  boiteCarton: `<path d="M16 38 L50 26 L84 38 V78 L50 90 L16 78 Z" fill="#c89b62" ${T}/><path d="M16 38 L50 50 L84 38 M50 50 V90" fill="none" ${T}/>`,
+  journal: `<rect x="14" y="20" width="72" height="60" rx="2" fill="#f4f1ea" ${T}/><rect x="20" y="28" width="28" height="20" fill="#9a9a9a"/><path d="M54 30 h26 M54 38 h26 M54 46 h26 M20 56 h60 M20 64 h60 M20 72 h46" stroke="#9a9a9a" stroke-width="3"/>`,
+  mouchoir: `<path d="M24 40 Q30 24 48 30 Q66 20 76 38 Q90 50 78 64 Q72 82 52 76 Q32 84 24 68 Q12 56 24 40 Z" fill="#fff" ${T}/><path d="M38 44 q10 8 24 0 M40 60 q10 -6 20 2" stroke="#c9c9c9" stroke-width="2" fill="none"/>`,
+  emballage: `<path d="M22 20 L78 26 L70 46 L80 70 L30 82 L36 58 L20 40 Z" fill="#f2c230" ${T}/><path d="M36 58 L70 46" stroke="#b78f12" stroke-width="2"/>`,
+  allumette: `<g transform="rotate(-30 50 50)"><rect x="16" y="47" width="62" height="7" rx="2" fill="#f1dcc0" ${T}/><ellipse cx="82" cy="50.5" rx="8" ry="6" fill="#3a3a3a" ${T}/></g>`,
+  allumettes: `<rect x="14" y="30" width="72" height="44" rx="3" fill="#d9442b" ${T}/><rect x="22" y="38" width="56" height="28" fill="#f2c230" stroke="#2b2b2b" stroke-width="2"/><path d="M40 44 q-6 8 0 16 q6 -8 0 -16z M56 44 q-6 8 0 16 q6 -8 0 -16z" fill="#d9442b"/>`,
+  bocal: `<rect x="30" y="14" width="40" height="12" rx="3" fill="#c9ced3" ${T}/><path d="M28 26 h44 q6 0 6 8 v48 q0 8 -8 8 h-40 q-8 0 -8 -8 v-48 q0 -8 6 -8 z" fill="#e6f2fa" ${T}/><path d="M34 36 v40" stroke="#fff" stroke-width="5"/>`,
+  trognon: `<path d="M50 22 q-4 -10 4 -14" fill="none" stroke="#6b4f3b" stroke-width="4" stroke-linecap="round"/><path d="M56 14 q12 -6 18 2 q-10 6 -18 -2z" fill="#4ea62e" stroke="#2b2b2b" stroke-width="2"/><path d="M34 24 q16 -6 32 0 q-8 10 -8 26 q0 16 8 26 q-16 8 -32 0 q8 -10 8 -26 q0 -16 -8 -26z" fill="#f4e6b8" ${T}/><path d="M30 25 q20 -14 40 0 q-20 6 -40 0z M30 75 q20 14 40 0 q-20 -6 -40 0z" fill="#d9442b" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="46" cy="50" rx="2.5" ry="4" fill="#5a3a22"/><ellipse cx="54" cy="50" rx="2.5" ry="4" fill="#5a3a22"/>`,
+  copeaux: `<path d="M14 72 q36 14 72 0 l-6 10 q-30 10 -60 0z" fill="#c9a675" ${T}/>${[[22,56],[44,48],[64,58],[34,66],[58,70]].map(([x, y]) => `<path d="M${x} ${y} q8 -10 16 -2 q-6 2 -4 8 q-6 -6 -12 -6z" fill="#e2c08d" stroke="#8a6a4f" stroke-width="2"/>`).join('')}`,
+};
+/* Un objet dessiné, coin en haut à gauche en (x, y), de taille t */
+const dessin = (id, x, y, t, extra = '') => `<g transform="translate(${x} ${y}) scale(${t / 100})" ${extra}>${DESSINS[id]}</g>`;
+const iconeSVG = (id, t = 56) => `<svg viewBox="0 0 100 100" width="${t}" height="${t}" aria-hidden="true">${DESSINS[id]}</svg>`;
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 1 : AVANT / APRÈS (classique ★ — 200 pts) : il vérifie seulement que l'élève a compris le TP.
+   1. Avant / après : relier 4 changements de l'établi (tirés au hasard) à leur raison.
+   2. Le tri : mettre 4 déchets dans la bonne poubelle.
+   3. Quiz : 2 questions de compréhension + 2 situations tirées au hasard.
+   Points : 4 + 4 + 4 = 12 → 200 pts. Une erreur de liaison ou de tri enlève un demi-point (ranger au hasard ne rapporte rien).
+   ══════════════════════════════════════════════════════════════ */
+const j1 = { got: [0, 0, 0] };
+const pts1 = () => Math.round((j1.got[0] + j1.got[1] + j1.got[2]) / 12 * BAREME.avantapres);
+
+/* Les changements de l'établi (nos phrases ; « fam » = une seule raison de chaque famille par partie) */
+const CHANGEMENTS = [
+  { fam: 'coupe', ico: 'cutterR', obs: 'La lame du cutter est rentrée.', exp: "Une lame qui dépasse peut couper quelqu'un." },
+  { fam: 'coupe', ico: 'ciseauxF', obs: 'Les ciseaux sont fermés et rangés.', exp: "Des lames ouvertes peuvent couper quelqu'un." },
+  { fam: 'flamme', ico: 'bougieE', obs: 'La bougie est éteinte.', exp: 'Une flamme allumée sans raison peut déclencher un incendie.' },
+  { fam: 'inflam', ico: 'alcool', obs: "L'alcool est rangé loin de la flamme.", exp: 'Un liquide inflammable peut prendre feu près d’une flamme.' },
+  { fam: 'produit', ico: 'flaconD', obs: 'Les flacons sont debout et bouchés.', exp: 'Un produit qui coule peut réagir avec un autre produit.' },
+  { fam: 'debris', ico: 'verre', obs: 'Le verre cassé a été jeté.', exp: 'Des débris qui traînent peuvent blesser.' },
+  { fam: 'pile', ico: 'pileBoite', obs: 'La pile est rangée dans sa boîte.', exp: 'Une pile qui touche du métal peut faire des étincelles.' },
+  { fam: 'manger', ico: 'chips', obs: 'Le paquet de chips a disparu.', exp: 'On a besoin de ses mains et on reste concentré.' },
+  { fam: 'place', ico: 'latte', obs: 'Le matériel qui ne sert pas est rangé.', exp: 'Il reste de la place pour travailler et rien ne tombe.' },
+  { fam: 'fumer', ico: 'cigarette', obs: "Il n'y a plus de cigarette.", exp: 'Il est interdit de fumer sur son lieu de travail.' },
+  { fam: 'yeux', ico: 'lunettes', obs: 'Les lunettes de sécurité sont prêtes à côté de moi.', exp: 'Une étincelle ou un éclat peut blesser les yeux.' }
+];
+
+/* Les déchets et leur poubelle (règles du tri en Belgique) */
+const POUBELLES = [
+  { id: 'pmc', nom: 'PMC', coul: '#4a90c2', aide: 'Plastiques, Métal, Cartons à boisson' },
+  { id: 'pap', nom: 'Papier-carton', coul: '#f2c230', aide: 'Papiers et cartons propres' },
+  { id: 'pil', nom: 'Piles', coul: '#2f6f3e', aide: 'Collecte des piles usagées' },
+  { id: 'com', nom: 'Compost', coul: '#6b8e23', aide: 'Déchets naturels qui pourrissent' },
+  { id: 'res', nom: 'Déchets résiduels', coul: '#7c7c7c', aide: 'Ce qui ne se recycle pas' }
+];
+const DECHETS = [
+  { ico: 'bouteille', nom: "une bouteille d'eau vide", p: 'pmc' },
+  { ico: 'brique', nom: 'une brique de lait vide', p: 'pmc' },
+  { ico: 'conserve', nom: 'une boîte de conserve vide', p: 'pmc' },
+  { ico: 'papier', nom: 'une feuille de brouillon', p: 'pap' },
+  { ico: 'boiteCarton', nom: 'une boîte en carton', p: 'pap' },
+  { ico: 'journal', nom: 'un vieux journal', p: 'pap' },
+  { ico: 'pileUsee', nom: 'une pile usagée', p: 'pil' },
+  { ico: 'mouchoir', nom: 'un mouchoir utilisé', p: 'res' },
+  { ico: 'allumette', nom: 'une allumette brûlée', p: 'res' },
+  { ico: 'trognon', nom: 'un trognon de pomme', p: 'com' },
+  { ico: 'copeaux', nom: 'des copeaux de bois brut', p: 'com' }
+];
+
+function startAvantApres(){
+  ptsCourant = pts1;
+  j1.got = [0, 0, 0];
+  setPhase(0, ['Avant / après', 'Le tri', 'Quiz']);
+  startLiens();
+}
+
+/* ── 1. AVANT / APRÈS ── */
+let li;
+function startLiens(){
+  const fams = new Set(), choix = [];
+  shuffle(CHANGEMENTS).forEach(c => { if (choix.length < 4 && !fams.has(c.fam)) { fams.add(c.fam); choix.push(c); } });
+  li = { items: choix, exps: shuffle(choix.map((_, i) => i)), lien: {}, sel: null, verifie: false };
+  dessinerLiens();
+}
+/* Une couleur par paire reliée (ni vert ni rouge : ce sont les couleurs de la correction) */
+const COUL_LIENS = [["#3b7dd8", "#e3eefb"], ["#d98a1c", "#fbeedb"], ["#8a4fc2", "#efe4f8"], ["#1f9a9a", "#ddf2f2"]];
+const styleLien = n => `style="border-color:${COUL_LIENS[n][0]};background:${COUL_LIENS[n][1]}"`;
+function dessinerLiens(){
+  const pris = Object.values(li.lien);
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Avant / après</div>
+      <div class="jude"><span>J'ai rangé mon établi avant de travailler. <strong>Touche un changement</strong>, puis <strong>touche sa raison</strong> à droite.</span></div>
+      <div class="liens">
+        <div class="liens-col">
+          ${li.items.map((c, i) => {
+            const e = li.lien[i], cls = li.verifie ? (e === i ? 'good' : 'bad') : (li.sel === i ? 'sel' : '');
+            return `<button class="lien-obs ${cls}" ${e !== undefined && !li.verifie ? styleLien(i) : ""} onclick="choisirObs(${i})" ${li.verifie ? 'disabled' : ''}>
+              ${iconeSVG(c.ico, 48)}<span><strong>${esc(c.obs)}</strong>
+              ${e !== undefined ? `<span class="lien-rep">→ ${esc(li.items[e].exp)}</span>` : '<span class="lien-rep vide">Touche sa raison…</span>'}
+              ${li.verifie && e !== i ? `<span class="corr">La bonne raison : ${esc(c.exp)}</span>` : ''}</span></button>`;
+          }).join('')}
+        </div>
+        <div class="liens-col">
+          <div class="label-small">Les raisons</div>
+          ${li.exps.map(k => { const o = Object.keys(li.lien).find(i => li.lien[i] === k); return `<button class="lien-exp" ${o !== undefined ? styleLien(+o) : ""} onclick="choisirExp(${k})" ${li.verifie ? 'disabled' : ''}>${esc(li.items[k].exp)}</button>`; }).join('')}
+        </div>
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row">${li.verifie
+        ? `<button class="btn btn-accent" onclick="startTri()">Étape suivante →</button>`
+        : `<button class="btn btn-accent" onclick="verifierLiens()" ${Object.keys(li.lien).length < 4 ? 'disabled' : ''}>Vérifier</button>`}</div>
+    </div>`;
+}
+function choisirObs(i){ li.sel = li.sel === i ? null : i; dessinerLiens(); }
+function choisirExp(k){
+  if (li.sel === null) { const libre = li.items.findIndex((_, i) => li.lien[i] === undefined); if (libre < 0) return; li.sel = libre; }
+  Object.keys(li.lien).forEach(i => { if (li.lien[i] === k) delete li.lien[i]; });   // une raison ne sert qu'une fois
+  li.lien[li.sel] = k;
+  const libre = li.items.findIndex((_, i) => li.lien[i] === undefined);
+  li.sel = libre >= 0 ? libre : null;
+  dessinerLiens();
+}
+function verifierLiens(){
+  li.verifie = true;
+  const justes = li.items.filter((_, i) => li.lien[i] === i).length;
+  j1.liens = justes;
+  j1.got[0] = Math.max(0, justes - (4 - justes) / 2);
+  dessinerLiens();
+  const fb = $('#fb');
+  fb.className = 'feedback show ' + (justes === 4 ? 'ok' : 'ko');
+  fb.innerHTML = justes === 4 ? "<strong>Parfait !</strong> Tu as compris pourquoi chaque changement rend l'établi plus sûr."
+    : `<strong>${justes} / 4</strong> bien reliés (chaque erreur enlève un demi-point). Pour chaque changement, demande-toi : <strong>quel accident</strong> est-ce qu'il évite ?`;
+  setPhase(0);
+}
+
+/* ── 2. LE TRI ── */
+let tr;
+function startTri(){
+  setPhase(1);
+  const items = shuffle(DECHETS).slice(0, 4);
+  tr = { items, place: {}, sel: null, verifie: false };
+  dessinerTri();
+}
+function dessinerTri(){
+  const libres = tr.items.map((_, i) => i).filter(i => tr.place[i] === undefined);
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Le tri des déchets</div>
+      <div class="jude"><span>Fin du travail : je vide l'établi. <strong>Touche un déchet</strong>, puis <strong>touche la bonne poubelle</strong>.</span></div>
+      <div class="dechets">${libres.map(i => `<button class="dechet ${tr.sel === i ? 'sel' : ''}" onclick="choisirDechet(${i})">${iconeSVG(tr.items[i].ico, 60)}<span>${Maj(esc(tr.items[i].nom))}</span></button>`).join('')
+        || (tr.verifie ? '' : '<span class="hint">Tout est trié. Touche un déchet dans une poubelle pour le reprendre.</span>')}</div>
+      <div class="poubelles">${POUBELLES.map(p => `
+        <div class="poubelle ${tr.sel !== null ? 'cible' : ''}" style="--c:${p.coul}" onclick="poserDechet('${p.id}')">
+          <h4>${p.nom}</h4><small>${p.aide}</small>
+          ${tr.items.map((d, i) => tr.place[i] === p.id ? `<button class="dechet petit ${tr.verifie ? (d.p === p.id ? 'good' : 'bad') : ''}" onclick="event.stopPropagation();reprendreDechet(${i})">${iconeSVG(d.ico, 34)}<span>${Maj(esc(d.nom))}${tr.verifie && d.p !== p.id ? `<span class="corr">→ ${POUBELLES.find(q => q.id === d.p).nom}</span>` : ''}</span></button>` : '').join('')}
+        </div>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row">${tr.verifie
+        ? `<button class="btn btn-accent" onclick="startQuiz23()">Étape suivante →</button>`
+        : `<button class="btn btn-accent" onclick="verifierTri()" ${libres.length ? 'disabled' : ''}>Vérifier</button>`}</div>
+    </div>`;
+}
+function choisirDechet(i){ if (tr.verifie) return; tr.sel = tr.sel === i ? null : i; dessinerTri(); }
+function poserDechet(p){ if (tr.verifie || tr.sel === null) return; tr.place[tr.sel] = p; tr.sel = null; dessinerTri(); }
+function reprendreDechet(i){ if (tr.verifie) return; delete tr.place[i]; dessinerTri(); }
+function verifierTri(){
+  tr.verifie = true;
+  const justes = tr.items.filter((d, i) => tr.place[i] === d.p).length;
+  j1.tri = justes;
+  j1.got[1] = Math.max(0, justes - (4 - justes) / 2);
+  dessinerTri();
+  const fb = $('#fb');
+  fb.className = 'feedback show ' + (justes === 4 ? 'ok' : 'ko');
+  fb.innerHTML = justes === 4 ? '<strong>Bravo !</strong> Des déchets bien triés ne peuvent pas réagir entre eux, et ils seront recyclés.'
+    : `<strong>${justes} / 4</strong> bien triés. Rappel : les <strong>piles</strong> ont leur propre collecte (elles peuvent chauffer ou couler), et un papier <strong>sale</strong> ou un mouchoir ne se recycle pas.`;
+  setPhase(1);
+}
+
+/* ── 3. QUIZ ── */
+/* Règles de Denis : la bonne réponse n'est jamais repérable à sa longueur, et les mauvaises sont de vrais pièges. */
+const QUIZ23 = [
+  { q: 'Pourquoi le tri des déchets est-il important pour la sécurité ?',
+    o: ['Des déchets mélangés peuvent réagir et prendre feu.', 'Des déchets triés prennent moins de place sur l’établi.', 'Trier permet de garder tous les déchets pour plus tard.', 'Un déchet trié ne peut plus blesser personne.'],
+    e: 'Certains déchets mélangés peuvent réagir entre eux et provoquer un incendie ou une explosion. Le tri protège aussi la planète, mais ici on parle de sécurité.' },
+  { q: "Qu'est-ce qu'une hypothèse ?",
+    o: ["Une proposition qui tente d'expliquer ce qu'on a observé.", 'Une règle de sécurité que tout le monde doit toujours respecter.', 'Le résultat final d’une expérience qui a bien réussi en classe.', 'La liste de tout le matériel nécessaire pour faire le travail.'],
+    e: "Une hypothèse est une proposition qui tente d'expliquer un phénomène. En sciences, on la vérifie ensuite par des expériences." },
+  { q: 'Avant de commencer à travailler, que fais-tu en premier ?',
+    o: ["J'écarte le matériel qui ne sert pas.", 'Je sors tous mes outils pour les avoir sous la main.', 'Je pose mes affaires de cours sur l’établi.', 'Je commence vite pour ne pas perdre de temps.'],
+    e: "On garde seulement ce qui sert à la tâche : on a de la place, et rien ne tombe ni ne gêne." },
+  { q: 'Un camarade mange un biscuit pendant le travail. Pourquoi est-ce une mauvaise idée ?',
+    o: ['Il a besoin de ses mains et doit rester concentré.', 'Les miettes peuvent faire des étincelles sur l’établi.', 'Le biscuit risque de prendre la place d’un outil.', 'Il est interdit de manger dans toute l’école.'],
+    e: "Au travail, on a besoin de ses mains et de toute son attention. On mange à la pause, pas à l'établi." },
+  { q: "Dans l'accident de la vidéo, qu'est-ce qui a fait des étincelles ?",
+    o: ['La pile qui touchait la laine de fer.', 'Le liquide inflammable renversé sur la table.', "L'objet démonté avec le tournevis électrique.", "La lampe de bureau qui éclairait l'établi."],
+    e: "La pile, posée sur la laine de fer (du métal), a fait des étincelles. Elles ont allumé le liquide inflammable qui n'avait pas été essuyé." },
+  { q: "Quelle hypothèse aurait permis d'éviter l'accident de la vidéo ?",
+    o: ['Essuyer le liquide et ranger la pile.', 'Travailler plus vite pour finir avant.', 'Poser la laine de fer sur la pile pour la protéger.', 'Garder tout le matériel sur l’établi, à portée de main.'],
+    e: "Le liquide renversé devait être essuyé, et la pile rangée loin du métal. Sans étincelle et sans liquide, pas de feu." },
+  { q: 'La lame du cutter coupe : c’est un danger. Alors, qu’est-ce qu’un risque ?',
+    o: ['La possibilité qu’un accident arrive.', 'Un objet ou une machine qui peut faire mal.', 'Un accident qui est déjà arrivé dans l’atelier.', 'Une règle pour éviter les accidents.'],
+    e: "Le danger, c'est ce qui peut faire mal (la lame). Le risque, c'est la possibilité que l'accident arrive : il augmente si la lame reste sortie." },
+  { q: 'Où ranges-tu une bouteille de liquide inflammable ?',
+    o: ['Loin de toute flamme, bien fermée.', 'Près de la bougie, pour la retrouver vite.', 'Sur l’établi, à côté de ton travail.', 'Couchée, pour qu’elle ne tombe pas.'],
+    e: "Un liquide inflammable prend feu facilement : on le range fermé, debout, et loin des flammes." }
+];
+const SITUATIONS = [
+  ['un cutter dont la lame est sortie', 'Je rentre la lame et je le range.', ['Je le pose au bord de l’établi.', 'Je le laisse ouvert pour gagner du temps.', 'Je le cache sous une feuille.']],
+  ['un flacon couché qui coule', "Je le redresse, je le bouche et j'essuie.", ['Je le laisse couché pour qu’il ne tombe plus.', 'Je pose une feuille dessus et je continue.', 'Je le pousse au bout de l’établi.']],
+  ['une bougie allumée qui ne sert à rien', "Je l'éteins.", ['Je la pousse au milieu de l’établi.', 'Je la laisse : elle éclaire mon travail.', 'Je pose une feuille à côté pour la protéger.']],
+  ['une pile posée sur de la laine de fer', 'Je range la pile dans sa boîte.', ['Je couvre la pile avec la laine de fer.', 'Je la laisse : une pile neuve ne craint rien.', 'Je verse un peu d’eau sur la pile.']],
+  ['des morceaux de verre cassé', "J'appelle le professeur pour les jeter.", ['Je les ramasse vite à mains nues pour gagner du temps.', 'Je les pousse sur le côté de l’établi, loin de moi.', 'Je les mets dans le bac de l’évier.']],
+  ['un paquet de chips ouvert', 'Je le range dans mon sac.', ['Je le garde ouvert à côté de moi.', 'Je le pose sur mon cahier.', 'Je le finis vite avant de travailler.']]
+];
+const GENERATEURS23 = [
+  () => {   // une situation de l'établi
+    const [quoi, bon, faux] = tirer(SITUATIONS);
+    return { q: `Sur ton établi, il y a ${quoi}. Que fais-tu ?`, o: opts4(bon, faux), e: `La bonne réaction : ${bon.charAt(0).toLowerCase() + bon.slice(1)}` };
+  },
+  () => {   // quelle poubelle ?
+    const d = tirer(DECHETS), p = POUBELLES.find(x => x.id === d.p);
+    const dans = { pmc: 'dans le sac bleu des PMC', pap: 'dans la boîte papier-carton', pil: 'dans la boîte à piles vides', res: 'dans les déchets résiduels', com: 'dans le bac du compost' };
+    return { q: `Où jettes-tu ${d.nom} ?`, o: opts4(dans[p.id], POUBELLES.filter(x => x !== p).map(x => dans[x.id])),
+      e: `${Maj(d.nom)} va dans la poubelle « ${p.nom} » (${p.aide.toLowerCase()}).` };
+  }
+];
+let quiz23, qi23;
+function startQuiz23(){
+  setPhase(2);
+  const items = shuffle(QUIZ23).slice(0, 2).concat(GENERATEURS23.map(g => g()));
+  quiz23 = shuffle(items).map(it => {
+    const ordre = shuffle(it.o.map((_, i) => i));
+    return { q: it.q, o: ordre.map(i => it.o[i]), a: ordre.indexOf(0), e: it.e };
+  });
+  qi23 = 0;
+  questionQuiz23();
+}
+function questionQuiz23(){
+  const it = quiz23[qi23];
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Quiz</div>
+      <div class="q-count">Question ${qi23 + 1} / ${quiz23.length}</div>
+      <div class="q-text">${esc(it.q)}</div>
+      <div class="options">${it.o.map((t, i) => `<button class="opt" onclick="repondreQuiz23(${i})">${esc(t)}</button>`).join('')}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row" id="next" style="display:none;"><button class="btn btn-accent" onclick="suiteQuiz23()">${qi23 + 1 < quiz23.length ? 'Question suivante →' : 'Voir mon score'}</button></div>
+    </div>`;
+}
+function repondreQuiz23(i){
+  const it = quiz23[qi23], opts = main.querySelectorAll('.opt'), ok = i === it.a;
+  opts.forEach(b => b.disabled = true);
+  opts[it.a].classList.add('good'); if (!ok) opts[i].classList.add('bad');
+  if (ok) j1.got[2]++;
+  const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e);
+  $('#next').style.display = 'flex';
+  setPhase(2);
+}
+function suiteQuiz23(){
+  qi23++;
+  if (qi23 < quiz23.length) return questionQuiz23();
+  const total = j1.got[0] + j1.got[1] + j1.got[2];
+  finish(JEUX[0], pts1(), [['Avant / après', j1.liens + ' / 4 bien reliés'], ['Le tri des déchets', j1.tri + ' / 4 bien triés'], ['Quiz', j1.got[2] + ' / 4']],
+    total >= 11 ? "Ton poste de travail est aussi sûr que celui d'un vrai technicien ! Je peux travailler à côté de toi sans crainte."
+    : total >= 7 ? 'Bien joué ! Pense à te demander, pour chaque objet : quel accident est-ce qu’il pourrait causer ?'
+    : "Avant de travailler : de la place, des lames rangées, pas de flamme inutile et pas de nourriture. Relis l'aide (?) et réessaie !");
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 2 : L'INSPECTEUR DE L'ÉTABLI (★★ — 300 pts) : plus complexe, toujours avec le contenu du TP.
+   3 établis vus du dessus, de plus en plus chargés (4, 5 puis 6 problèmes), tirés au hasard.
+   Chaque établi a sa tâche : un objet utile à une tâche devient « encombrant » à la suivante (les conditions changent).
+   Toucher un problème → choisir pourquoi c'est dangereux. Problème trouvé sans la bonne raison = 0.
+   Fausse alerte (objet sans danger) = −10. Points : 15 problèmes × 20 = 300 (chaque établi au moins 0).
+   ══════════════════════════════════════════════════════════════ */
+const RAISONS = {
+  coupe:    "La lame peut couper quelqu'un.",
+  debris:   'Les débris peuvent blesser : on les jette.',
+  feu:      'Une flamme inutile peut causer un incendie.',
+  inflam:   'Le liquide peut prendre feu près de la flamme.',
+  etincelle:'Le contact peut faire des étincelles.',
+  coule:    'Le produit coule et peut réagir.',
+  manger:   'On ne mange pas et on ne boit pas en travaillant.',
+  fumer:    'Il est interdit de fumer au travail.',
+  encombre: "Il ne sert pas à la tâche : il encombre.",
+  dechet:   "C'est un déchet : il doit être jeté."
+};
+/* Les problèmes : objets (2 objets = côte à côte), bonne raison, 2 pièges */
+const PROBLEMES = [
+  { id: 'cutter',   objs: ['cutterS'],  nom: ['cutter'],  r: 'coupe',     p: ['encombre', 'dechet'], pas: ['decoupe'] },
+  { id: 'ciseaux',  objs: ['ciseauxO'], nom: ['ciseaux'], r: 'coupe',     p: ['encombre', 'etincelle'], pas: ['decoupe'] },
+  { id: 'flacon',   objs: ['flaconC'],  nom: ['flacon'],  r: 'coule',     p: ['feu', 'dechet'] },
+  { id: 'bougie',   objs: ['bougieA'],  nom: ['bougie'],  r: 'feu',       p: ['coule', 'encombre'], flamme: 1 },
+  { id: 'alcool',   objs: ['alcool', 'bougieA'], nom: ['alcool', 'bougie'], r: 'inflam', p: ['coule', 'etincelle'], flamme: 1 },
+  { id: 'pile',     objs: ['pile', 'laine'], nom: ['pile', 'laine de fer'], r: 'etincelle', p: ['coule', 'coupe'] },
+  { id: 'verre',    objs: ['verre'],    nom: ['verre cassé'], r: 'debris', p: ['encombre', 'feu'] },
+  { id: 'chips',    objs: ['chips'],    nom: ['chips'],   r: 'manger',    p: ['encombre', 'dechet'] },
+  { id: 'sandwich', objs: ['sandwich'], nom: ['sandwich'], r: 'manger',   p: ['encombre', 'dechet'] },
+  { id: 'boisson',  objs: ['boisson'],  nom: ['boisson'], r: 'manger',    p: ['coule', 'encombre'] },
+  { id: 'cigarette',objs: ['cigarette'],nom: ['cigarette'], r: 'fumer',   p: ['encombre', 'coule'] },
+  { id: 'papier',   objs: ['papier'],   nom: ['papier froissé'], r: 'dechet', p: ['coupe', 'coule'] },
+  { id: 'allumette',objs: ['allumette'],nom: ['allumette brûlée'], r: 'dechet', p: ['coupe', 'coule'] }
+];
+/* Les tâches : leur matériel utile est sans danger ; le reste de ce matériel devient « encombrant » */
+const TACHES = [
+  { id: 'decoupe', txt: 'Tracer et découper un rectangle dans du carton', utiles: [['latte', 'latte'], ['crayon', 'crayon'], ['ciseauxF', 'ciseaux'], ['carton', 'carton']] },
+  { id: 'poncer',  txt: 'Poncer une plaque de métal avec de la laine de fer', utiles: [['metal', 'plaque de métal'], ['laine', 'laine de fer'], ['lunettes', 'lunettes']] },
+  { id: 'coller',  txt: 'Coller une étiquette sur une boîte', utiles: [['colle', 'colle'], ['etiquette', 'étiquette'], ['boiteCarton', 'boîte']] },
+  { id: 'rapport', txt: 'Écrire son rapport de manipulation', utiles: [['cahier', 'cahier'], ['crayon', 'crayon'], ['latte', 'latte']] }
+];
+const ENCOMBRANTS = [['latte', 'latte'], ['crayon', 'crayon'], ['colle', 'colle'], ['etiquette', 'étiquette'], ['metal', 'plaque de métal'], ['carton', 'carton'], ['cahier', 'cahier'], ['laine', 'laine de fer']];
+/* Objets sans danger (fausses alertes) */
+const SURS = [['cutterR', 'cutter'], ['ciseauxF', 'ciseaux'], ['flaconD', 'flacon'], ['bougieE', 'bougie'], ['pileBoite', 'piles'], ['lunettes', 'lunettes'], ['alcool', 'alcool']];
+
+const COLS = 6, ROWS = 3, CW = 1000 / COLS, CH = 180;
+const insp = { got: 0, fausses: 0, trouves: 0 };
+const pts2 = () => Math.min(BAREME.inspecteur, Math.round(insp.parEtabli.reduce((s, x) => s + x, 0)));
+
+function startInspecteur(){
+  ptsCourant = pts2;
+  insp.taches = shuffle(TACHES).slice(0, 3);
+  insp.parEtabli = [0, 0, 0];
+  insp.trouves = 0; insp.justes = 0; insp.fausses = 0;
+  setPhase(0, ['Établi 1', 'Établi 2', 'Établi 3']);
+  genererEtabli(0);
+}
+
+/* Fabrique un établi : n problèmes, des objets sans danger et le matériel de la tâche, placés au hasard */
+function genererEtabli(n){
+  const nb = [4, 5, 6][n], nbSurs = [3, 3, 4][n], tache = insp.taches[n];
+  let probs, essai = 0;
+  do {
+    probs = [];
+    const ids = new Set();
+    // un objet « encombrant » sur les établis 2 et 3 (il dépend de la tâche)
+    const nbEnc = n === 0 ? (Math.random() < .5 ? 1 : 0) : 1 + (n === 2 && Math.random() < .5 ? 1 : 0);
+    const utiles = tache.utiles.map(u => u[0]);
+    shuffle(ENCOMBRANTS.filter(e => !utiles.includes(e[0]))).slice(0, nbEnc).forEach(e =>
+      probs.push({ id: 'enc-' + e[0], objs: [e[0]], nom: [e[1]], r: 'encombre', p: ['dechet', 'coule'] }));
+    let flamme = false;
+    for (const P of shuffle(PROBLEMES)) {
+      if (probs.length >= nb) break;
+      if (P.pas && P.pas.includes(tache.id)) continue;
+      if (P.flamme && flamme) continue;
+      if (P.r === 'manger' && probs.some(q => q.r === 'manger')) continue;   // un seul « nourriture » par établi
+      if (ids.has(P.id)) continue;
+      ids.add(P.id); if (P.flamme) flamme = true;
+      probs.push(P);
+    }
+    essai++;
+  } while (probs.length < nb && essai < 50);
+  const flamme = probs.some(P => P.flamme);
+  // objets sans danger : jamais l'alcool s'il y a une flamme sur l'établi, jamais deux fois le même dessin qu'un problème
+  const dejaVus = new Set(probs.flatMap(P => P.objs));
+  const surs = shuffle(SURS.filter(s => !(s[0] === 'alcool' && flamme) && !dejaVus.has(s[0]) && !tache.utiles.some(u => u[0] === s[0]))).slice(0, nbSurs);
+  // placement : les paires d'abord (côte à côte sur une même ligne)
+  const libre = Array.from({ length: COLS * ROWS }, (_, i) => i), objets = [];
+  const prendre = i => libre.splice(libre.indexOf(i), 1);
+  probs.forEach((P, k) => {
+    if (P.objs.length === 2) {
+      const ok = shuffle(libre.filter(i => i % COLS < COLS - 1 && libre.includes(i + 1)));
+      const i = ok[0]; prendre(i); prendre(i + 1);
+      objets.push({ ico: P.objs[0], nom: P.nom[0], cell: i, prob: k }, { ico: P.objs[1], nom: P.nom[1], cell: i + 1, prob: k });
+    }
+  });
+  const reste = shuffle(libre);
+  probs.forEach((P, k) => { if (P.objs.length === 1) objets.push({ ico: P.objs[0], nom: P.nom[0], cell: reste.pop(), prob: k }); });
+  tache.utiles.forEach(u => objets.push({ ico: u[0], nom: u[1], cell: reste.pop(), prob: -1, utile: 1 }));
+  surs.forEach(s => objets.push({ ico: s[0], nom: s[1], cell: reste.pop(), prob: -1 }));
+  insp.n = n;
+  insp.E = { tache, probs: probs.map(P => ({ ...P, ok: null })), objets, faux: new Set(), q: null, fini: false, gain: 0 };
+  setPhase(n);
+  dessinerEtabli();
+}
+
+function dessinerEtabli(){
+  const E = insp.E;
+  const restant = E.probs.filter(P => P.ok === null).length;
+  let g = `<rect x="0" y="0" width="1000" height="${ROWS * CH}" rx="14" fill="#dcbc8e"/>`;
+  for (let i = 1; i < 7; i++) g += `<line x1="0" y1="${i * 78}" x2="1000" y2="${i * 78 - 6}" stroke="#d3b283" stroke-width="1.5"/>`;
+  E.objets.forEach((o, k) => {
+    const cx = (o.cell % COLS) * CW + CW / 2, cy = Math.floor(o.cell / COLS) * CH + 78;
+    const P = o.prob >= 0 ? E.probs[o.prob] : null;
+    let marque = '';
+    if (P && P.ok !== null) marque = `<circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="${P.ok ? '#1f9d55' : '#e08a00'}" stroke-width="6"/>`;
+    else if (P && E.fini) marque = `<circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="#d93025" stroke-width="5" stroke-dasharray="10 8"/>`;
+    if (E.faux.has(k)) marque = `<path d="M${cx - 40} ${cy - 40} L${cx + 40} ${cy + 40} M${cx + 40} ${cy - 40} L${cx - 40} ${cy + 40}" stroke="#d93025" stroke-width="8" stroke-linecap="round" opacity=".85"/>`;
+    const sel = E.q && E.q.prob === o.prob ? `<circle cx="${cx}" cy="${cy}" r="70" fill="rgba(255,255,255,.45)" stroke="#6b4f3b" stroke-width="5"/>` : '';
+    g += `<g class="obj" onclick="toucherObjet(${k})">${sel}<rect x="${cx - CW / 2 + 4}" y="${cy - 76}" width="${CW - 8}" height="${CH - 8}" fill="transparent"/>
+      ${dessin(o.ico, cx - 55, cy - 62, 110)}
+      <text x="${cx}" y="${cy + 80}" text-anchor="middle" font-family="Open Sans" font-size="17" font-weight="600" fill="#4e3a2b">${esc(o.nom)}</text>${marque}</g>`;
+  });
+  let panneau;
+  if (E.q) {
+    const P = E.probs[E.q.prob];
+    panneau = `<p><strong>Pourquoi est-ce dangereux ?</strong></p>
+      <div class="options">${E.q.opts.map((r, i) => `<button class="opt" onclick="raisonInsp(${i})">${esc(RAISONS[r])}</button>`).join('')}</div>`;
+  } else if (E.fini) {
+    const rates = E.probs.filter(P => P.ok === null);
+    panneau = `<div class="feedback show ${rates.length ? 'ko' : 'ok'}">${rates.length ? `<strong>Problèmes oubliés</strong> (cercles rouges) :<ul class="det">${rates.map(P => `<li>${esc(P.nom.join(' + '))} : ${esc(RAISONS[P.r])}</li>`).join('')}</ul>` : '<strong>Tous les problèmes trouvés !</strong>'}</div>
+      <p class="hint">Cet établi : <strong>+${Math.round(E.gain)} pts</strong></p>
+      <div class="btn-row"><button class="btn btn-accent" onclick="suiteInsp()">${insp.n < 2 ? 'Établi suivant →' : 'Voir mon score'}</button></div>`;
+  } else {
+    panneau = `<p><strong>Touche</strong> chaque objet dangereux ou mal placé. Attention : une fausse alerte coûte des points !</p>
+      <div class="feedback show ${E.msg ? E.msg[0] : ''}" id="fb" style="${E.msg ? '' : 'display:none'}">${E.msg ? E.msg[1] : ''}</div>
+      <div class="btn-row"><button class="btn btn-ghost" onclick="terminerEtabli()">J'ai fini cet établi</button></div>`;
+  }
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">L'inspecteur de l'établi</span><span class="pastilles">${[0, 1, 2].map(i => `<span class="${i < insp.n ? 'ok' : i === insp.n ? 'ici' : ''}">Établi ${i + 1}</span>`).join('')}</span></div>
+      <div class="jeu-insp">
+        <svg viewBox="0 0 1000 ${ROWS * CH}" class="etabli" role="img" aria-label="Établi vu du dessus">${g}</svg>
+        <div class="insp-panel">
+          <div class="tache"><span class="label-small">La tâche de Jude</span><strong>${esc(E.tache.txt)}</strong></div>
+          ${panneau}
+        </div>
+      </div>
+    </div>`;
+}
+function toucherObjet(k){
+  const E = insp.E;
+  if (E.q || E.fini) return;
+  const o = E.objets[k];
+  if (o.prob < 0) {
+    if (E.faux.has(k)) return;
+    E.faux.add(k); insp.fausses++;
+    E.gain -= 10;
+    E.msg = ['ko', o.utile ? `<strong>Fausse alerte (−10).</strong> ${Maj(esc(o.nom))} sert à la tâche : il a sa place sur l'établi.` : `<strong>Fausse alerte (−10).</strong> ${Maj(esc(o.nom))} : rien d'anormal ici, il est rangé correctement.`];
+    return dessinerEtabli();
+  }
+  const P = E.probs[o.prob];
+  if (P.ok !== null) return;
+  E.q = { prob: o.prob, opts: shuffle([P.r, ...shuffle(P.p).slice(0, 2)]) };
+  dessinerEtabli();
+}
+function raisonInsp(i){
+  const E = insp.E, P = E.probs[E.q.prob], ok = E.q.opts[i] === P.r;
+  P.ok = ok; insp.trouves++;
+  if (ok) { E.gain += 20; insp.justes++; }
+  E.msg = ok ? ['ok', `<strong>Bien vu ! (+20)</strong> ${esc(RAISONS[P.r])}`] : ['ko', `<strong>Problème trouvé, mais pas la bonne raison (0).</strong> ${esc(RAISONS[P.r])}`];
+  E.q = null;
+  if (E.probs.every(Q => Q.ok !== null)) return terminerEtabli();
+  dessinerEtabli();
+}
+function terminerEtabli(){
+  const E = insp.E;
+  E.fini = true; E.q = null;
+  E.gain = Math.max(0, E.gain);
+  insp.parEtabli[insp.n] = E.gain;
+  dessinerEtabli();
+  setPhase(insp.n);
+}
+function suiteInsp(){
+  if (insp.n < 2) return genererEtabli(insp.n + 1);
+  const total = 15;
+  finish(JEUX[1], pts2(), [['Problèmes trouvés', insp.trouves + ' / ' + total], ['Avec la bonne raison', insp.justes + ' / ' + total], ['Fausses alertes', String(insp.fausses)]],
+    insp.justes >= 13 && insp.fausses <= 1 ? "Rien ne t'échappe ! Avec toi comme inspecteur, mon atelier est le plus sûr de la galaxie."
+    : insp.justes >= 8 ? "Bon travail ! Regarde aussi la tâche : un objet qui ne sert pas encombre l'établi."
+    : "Pour chaque objet, demande-toi : peut-il couper, brûler, couler… ou est-il inutile pour la tâche ? Réessaie !");
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 3 : LE GRAND RANGEMENT DE JUDE (★★★ — 400 pts) : un vrai jeu, avec deux nouveautés de dépassement
+   tirées du référentiel : VALORISER LES DÉCHETS (le bac de réemploi) et LE TRIANGLE DU FEU.
+   Des objets arrivent sur le tapis, de plus en plus vite (3 manches). L'élève les glisse :
+   sur l'établi (seulement le matériel de la mission, qui change à chaque manche), dans l'armoire,
+   dans le bac de réemploi ou dans la bonne poubelle. Certains objets doivent d'abord être « sécurisés »
+   en les touchant (bougie à éteindre, lame à rentrer, flacon à redresser).
+   Pendant chaque manche, Jude pose des objets dangereux sur l'établi : le triangle du feu se forme
+   (combustible + comburant + énergie) → compte à rebours : il faut retirer un des trois.
+   Points : 32 objets (24 du tapis + 8 de Jude) pour 240 pts, une erreur enlève la moitié d'un objet ;
+   4 feux évités × 15 = 60 pts ; pour finir, la fuite de gaz : 4 questions × 25 = 100 pts.
+   3 vies : un feu en coûte une.
+   ══════════════════════════════════════════════════════════════ */
+const O3 = {
+  latte: { nom: 'latte', z: 'arm' }, crayon: { nom: 'crayon', z: 'arm' }, ciseauxF: { nom: 'ciseaux', z: 'arm' },
+  cutterR: { nom: 'cutter', z: 'arm' }, cutterS: { nom: 'cutter', z: 'arm', tap: 'cutterR', msgTap: 'Lame rentrée !' },
+  colle: { nom: 'colle', z: 'arm' }, etiquette: { nom: 'étiquette', z: 'arm', comb: 1 },
+  flaconD: { nom: 'flacon', z: 'arm' }, flaconC: { nom: 'flacon', z: 'arm', tap: 'flaconD', msgTap: 'Flacon redressé et bouché !' },
+  alcool: { nom: 'alcool', z: 'arm', comb: 1 },
+  bougieA: { nom: 'bougie', z: 'arm', tap: 'bougieE', msgTap: 'Bougie éteinte !', chal: 1 }, bougieE: { nom: 'bougie', z: 'arm' },
+  lunettes: { nom: 'lunettes', z: 'arm' }, cahier: { nom: 'cahier', z: 'arm', comb: 1 },
+  metal: { nom: 'plaque de métal', z: 'arm' }, carton: { nom: 'carton', z: 'arm', comb: 1 },
+  laine: { nom: 'laine de fer', z: 'arm', comb: 1 }, pile: { nom: 'pile neuve', z: 'arm' },
+  allumettes: { nom: "boîte d'allumettes", z: 'arm' },
+  cartonChute: { nom: 'chute de carton', z: 'reu', comb: 1 }, metalChute: { nom: "chute d'alu", z: 'reu' }, bocal: { nom: 'bocal propre', z: 'reu' },
+  bouteille: { nom: 'bouteille vide', z: 'pmc' }, brique: { nom: 'brique de lait', z: 'pmc' }, conserve: { nom: 'conserve vide', z: 'pmc' },
+  papier: { nom: 'papier froissé', z: 'pap', comb: 1 }, journal: { nom: 'vieux journal', z: 'pap', comb: 1 },
+  mouchoir: { nom: 'mouchoir utilisé', z: 'res' }, allumette: { nom: 'allumette brûlée', z: 'res' },
+  pileUsee: { nom: 'pile usagée', z: 'pil' },
+  trognon: { nom: 'trognon de pomme', z: 'com' }, copeaux: { nom: 'copeaux de bois', z: 'com', comb: 1 }
+};
+const ZONES3 = [
+  { id: 'arm', nom: 'Armoire', x: 10, y: 140, w: 200, h: 450, coul: '#8a6a4f' },
+  { id: 'eta', nom: 'Établi', x: 225, y: 140, w: 610, h: 300, coul: '#c9a675' },
+  { id: 'reu', nom: 'Réemploi', x: 225, y: 455, w: 147, h: 135, coul: '#4ea62e' },
+  { id: 'pmc', nom: 'PMC', x: 380, y: 455, w: 147, h: 135, coul: '#4a90c2' },
+  { id: 'pap', nom: 'Papier-carton', x: 535, y: 455, w: 147, h: 135, coul: '#d9a91a' },
+  { id: 'com', nom: 'Compost', x: 690, y: 455, w: 147, h: 135, coul: '#6b8e23' },
+  { id: 'res', nom: 'Résiduels', x: 845, y: 455, w: 147, h: 135, coul: '#7c7c7c' },
+  { id: 'pil', nom: 'Piles', x: 1000, y: 455, w: 150, h: 135, coul: '#2f6f3e' }
+];
+const NOM_ZONE = { arm: "l'armoire", eta: "l'établi", reu: 'le bac de réemploi', pmc: 'la poubelle PMC', pap: 'la poubelle papier-carton', res: 'les déchets résiduels', pil: 'la collecte des piles', com: 'le compost' };
+const MISSIONS3 = [
+  { id: 'decoupe', lignes: ['Découper un', 'rectangle de carton'], objs: ['latte', 'ciseauxF', 'carton'] },
+  { id: 'poncer', lignes: ['Poncer une plaque', 'de métal'], objs: ['metal', 'laine', 'lunettes'] },
+  { id: 'coller', lignes: ['Coller une étiquette', 'sur son cahier'], objs: ['colle', 'etiquette', 'cahier'] },
+  { id: 'rapport', lignes: ['Écrire son rapport', 'au crayon'], objs: ['cahier', 'crayon', 'latte'] }
+];
+/* Les bêtises de Jude : il pose deux objets sur l'établi, et le triangle du feu est complet */
+const BETISES = [
+  { objs: ['bougieA', 'papier'], msg: "Oups ! J'ai posé une bougie allumée à côté d'un papier…" },
+  { objs: ['pile', 'laine'], msg: "Oups ! J'ai posé une pile sur de la laine de fer…" },
+  { objs: ['alcool', 'bougieA'], msg: "Oups ! J'ai posé l'alcool juste à côté d'une bougie allumée…" },
+  { objs: ['bougieA', 'journal'], msg: "Oups ! J'ai lu le journal à côté d'une bougie allumée…" }
+];
+const VITESSE3 = [{ spawn: 3600, trajet: 12000, feu: 7000 }, { spawn: 3000, trajet: 10000, feu: 6000 }, { spawn: 2400, trajet: 8200, feu: 5000 }];
+/* 240 pts pour les 32 objets, 4 feux évités × 15 = 60 pts, la fuite de gaz : 4 questions × 25 = 100 pts */
+const N_OBJ3 = 32, V3 = BAREME.rangement * 0.6 / N_OBJ3, FEU3 = 15, GAZ3 = 25;
+let R3 = null;
+const pts3 = () => !R3 ? 0 : Math.max(0, Math.min(BAREME.rangement, Math.round(Math.max(0, R3.ok * V3 - R3.ko * V3 / 2) + R3.feux * FEU3 + R3.gaz)));
+
+function startRangement(){
+  ptsCourant = pts3;
+  R3 = { ok: 0, ko: 0, rates: 0, feux: 0, incendies: 0, vies: 3, gaz: 0, manche: -1, missions: shuffle(MISSIONS3).slice(0, 3), stop: true };
+  setPhase(-1, ['Manche 1', 'Manche 2', 'Manche 3', 'Fuite de gaz']);
+  main.innerHTML = `
+    <div class="card">
+      <div class="step-title">Le grand rangement de Jude</div>
+      <div class="intro-rang">
+        <svg viewBox="-75 0 410 240" class="tri-intro" role="img" aria-label="Le triangle du feu">${triangleSVG(130, 128, 96, { comb: 1, air: 1, chal: 1 }, true)}</svg>
+        <div>
+          <div class="jude"><span>Mon atelier à Funland est sens dessus dessous ! Les objets arrivent sur le tapis : <strong>glisse-les</strong> au bon endroit avant qu'ils ne tombent.</span></div>
+          <ul class="intro-liste">
+            <li><strong>Sur l'établi</strong> : seulement le matériel de la <strong>mission</strong> (elle change à chaque manche).</li>
+            <li><strong>Dans l'armoire</strong> : le matériel propre qui ne sert pas. <strong>Touche</strong> d'abord ce qui est dangereux (bougie allumée, lame sortie, flacon couché) pour le sécuriser.</li>
+            <li><strong>Réemploi</strong> (nouveau !) : ce qui est propre et peut resservir (chute de carton, bocal). C'est donner une 2e vie à un déchet.</li>
+            <li><strong>Les poubelles</strong> : PMC, papier-carton, <strong>compost</strong> (ce qui pourrit : trognon, copeaux de bois brut), résiduels et piles.</li>
+            <li><strong>Le triangle du feu</strong> (nouveau !) : un feu a besoin d'un <strong>combustible</strong> (ce qui brûle), d'un <strong>comburant</strong> (l'air) et d'<strong>énergie</strong> (une flamme, une étincelle). Retire vite l'un des trois… sinon, c'est l'incendie !</li>
+            <li><strong>Pour finir</strong> : une fuite de gaz dans l'atelier. Calcule quand on la sentira, et dis ce qu'il faut faire.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="mancheRang(0)">C'est parti !</button></div>
+    </div>`;
+}
+
+/* ── Le triangle du feu (dessin) ── */
+function triangleSVG(cx, cy, r, on, grand){
+  const p = [0, 1, 2].map(i => [cx + r * Math.cos(-Math.PI / 2 + i * 2 * Math.PI / 3), cy + r * Math.sin(-Math.PI / 2 + i * 2 * Math.PI / 3)]);
+  const cote = (a, b, actif, nom, sous, dx, dy, ancre) => {
+    const mx = (p[a][0] + p[b][0]) / 2 + dx, my = (p[a][1] + p[b][1]) / 2 + dy;
+    return `<line x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}" stroke="${actif ? '#e8590c' : '#cfc1b9'}" stroke-width="${grand ? 12 : 10}" stroke-linecap="round"/>
+      <text x="${mx}" y="${my}" text-anchor="${ancre}" font-family="Montserrat" font-weight="700" font-size="${grand ? 17 : 15}" fill="${actif ? '#c2410c' : '#9a8b82'}">${nom}</text>${grand ? `<text x="${mx}" y="${my + 18}" text-anchor="${ancre}" font-family="Open Sans" font-size="13" fill="#6b5e57">${sous}</text>` : ''}`;
+  };
+  return cote(0, 2, on.comb, 'Combustible', '(ce qui brûle)', -10, -14, 'end') + cote(0, 1, on.air, 'Comburant', "(l'air)", 12, -14, 'start') + cote(1, 2, on.chal, 'Énergie', '(la chaleur)', 0, 30, 'middle');
+}
+
+/* ── Une manche ── */
+function mancheRang(m){
+  R3.manche = m;
+  const M = R3.missions[m];
+  // 8 objets sur le tapis : les 3 de la mission + 5 autres (dont au moins un de réemploi et un à sécuriser)
+  const pris = new Set(M.objs), noms = new Set(M.objs.map(i => O3[i].nom));
+  const autres = [];
+  const ajouter = id => { if (pris.has(id) || noms.has(O3[id].nom)) return false; pris.add(id); noms.add(O3[id].nom); autres.push(id); return true; };
+  shuffle(['cartonChute', 'metalChute', 'bocal']).some(ajouter);
+  shuffle(['cutterS', 'flaconC', 'bougieA']).some(ajouter);
+  shuffle(['pileUsee', 'mouchoir', 'allumette', 'trognon', 'copeaux']).some(ajouter);
+  shuffle(Object.keys(O3).filter(id => id !== 'pile')).forEach(id => { if (autres.length < 5) ajouter(id); });
+  R3.file = shuffle(M.objs.concat(autres));
+  R3.objs = []; R3.uid = R3.uid || 0;
+  R3.clock = 0; R3.nextSpawn = 600; R3.spawned = 0;
+  const nbBet = m === 2 ? 2 : 1;
+  R3.betises = shuffle(BETISES).slice(0, nbBet).map((b, i) => ({ ...b, t: (i + 1) * R3.file.length * VITESSE3[m].spawn / (nbBet + 1) + 1200, fait: false }));
+  R3.cd = null; R3.feuEnCours = false; R3.msg = null; R3.drag = null; R3.fin = false;
+  setPhase(m);
+  dessinerScene();
+  R3.stop = false; R3.pause = false;
+  R3.last = performance.now();
+  requestAnimationFrame(boucleRang);
+}
+
+function dessinerScene(){
+  const M = R3.missions[R3.manche];
+  let fond = `<rect x="0" y="6" width="1160" height="120" rx="14" fill="#5b5b5b"/>
+    ${Array.from({ length: 30 }, (_, i) => `<line x1="${i * 40 + 10}" y1="10" x2="${i * 40 + 10}" y2="122" stroke="#6e6e6e" stroke-width="3"/>`).join('')}
+    <text x="1150" y="120" text-anchor="end" font-family="Montserrat" font-size="13" fill="#ddd">tapis →</text>`;
+  ZONES3.forEach(z => {
+    if (z.id === 'eta') fond += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14" fill="#dcbc8e" stroke="#a87c48" stroke-width="4"/>`;
+    else if (z.id === 'arm') fond += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="#efe4d6" stroke="${z.coul}" stroke-width="6"/>${[0, 1, 2].map(i => `<line x1="${z.x + 6}" y1="${z.y + 130 + i * 110}" x2="${z.x + z.w - 6}" y2="${z.y + 130 + i * 110}" stroke="${z.coul}" stroke-width="5"/>`).join('')}`;
+    else fond += `<path d="M${z.x + 8} ${z.y + 26} h${z.w - 16} l-12 ${z.h - 30} h-${z.w - 40} z" fill="${z.coul}" opacity=".2" stroke="${z.coul}" stroke-width="4"/><rect x="${z.x}" y="${z.y + 10}" width="${z.w}" height="18" rx="6" fill="${z.coul}"/>`;
+    const ty = z.id === 'eta' ? z.y + 30 : z.id === 'arm' ? z.y + 30 : z.y + z.h - 14;
+    fond += `<text x="${z.x + z.w / 2}" y="${ty}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="${z.id === 'eta' ? 24 : z.id === 'arm' ? 19 : 16}" fill="${z.id === 'eta' ? '#6b4f3b' : z.id === 'arm' ? '#6b4f3b' : '#2b2b2b'}">${z.nom}</text>`;
+  });
+  main.innerHTML = `
+    <div class="card carte-rang">
+      <div class="scene-rang">
+        <svg viewBox="0 0 1160 600" id="sc3" class="sc3" role="img" aria-label="L'atelier de Jude">
+          ${fond}
+          <g id="hud3"></g>
+          <g id="feu3"></g>
+          <g id="obj3"></g>
+          <g id="fx3"></g>
+        </svg>
+        <div class="bulle-rang" id="bulle3"></div>
+      </div>
+    </div>`;
+  const sv = $('#sc3');
+  sv.addEventListener('pointerdown', saisir);
+  sv.addEventListener('pointermove', bouger);
+  sv.addEventListener('pointerup', lacher);
+  sv.addEventListener('pointercancel', lacher);
+  R3.hudTxt = '';
+  dessinerObjets(); majHud();
+}
+
+function dessinerObjets(){
+  const g = $('#obj3'); if (!g) return;
+  g.innerHTML = R3.objs.map(o => `<g id="o3-${o.uid}" data-uid="${o.uid}" class="obj3 ${o.where === 'drag' ? 'tenu' : ''}" transform="translate(${o.x} ${o.y})">
+      <circle r="46" fill="${o.where === 'eta' ? 'rgba(255,255,255,.35)' : 'transparent'}"/>
+      ${dessin(o.id, -38, -46, 76)}
+      <text y="44" text-anchor="middle" font-family="Open Sans" font-weight="700" font-size="15" fill="${o.where === 'tapis' ? '#fff' : '#3b2b1f'}" paint-order="stroke" stroke="${o.where === 'tapis' ? '#5b5b5b' : '#f8f4f2'}" stroke-width="4">${esc(O3[o.id].nom)}</text></g>`).join('');
+}
+const surEtabli = () => R3.objs.filter(o => o.where === 'eta');
+function etatTriangle(){
+  const E = surEtabli(), ids = E.map(o => o.id);
+  const comb = E.some(o => O3[o.id].comb);
+  const chal = ids.includes('bougieA') || (ids.includes('laine') && (ids.includes('pile') || ids.includes('pileUsee')));
+  return { comb, air: true, chal };
+}
+function majHud(){
+  const M = R3.missions[R3.manche], tri = etatTriangle();
+  const reste = R3.cd ? Math.max(0, Math.ceil((R3.cd.fin - R3.clock) / 1000)) : null;
+  const vies = [0, 1, 2].map(i => `<path transform="translate(${1000 + i * 44} 166) scale(1.1)" d="M0 6 C0 -2 12 -2 12 6 C12 -2 24 -2 24 6 C24 14 12 20 12 24 C12 20 0 14 0 6 Z" fill="${i < R3.vies ? '#d93025' : '#e3dbd5'}"/>`).join('');
+  const txt = `<rect x="850" y="140" width="300" height="300" rx="14" fill="#fff" stroke="#cfc1b9" stroke-width="3"/>
+    <text x="866" y="174" font-family="Montserrat" font-weight="700" font-size="16" fill="#6b4f3b">Manche ${R3.manche + 1} / 3</text>${vies}
+    <rect x="862" y="190" width="276" height="74" rx="10" fill="#f0eae6"/>
+    <text x="874" y="210" font-family="Montserrat" font-weight="700" font-size="13" fill="#6b4f3b">MISSION (garde sur l'établi)</text>
+    ${M.lignes.map((l, i) => `<text x="874" y="${232 + i * 22}" font-family="Open Sans" font-weight="700" font-size="17" fill="#1d1d1f">${l}</text>`).join('')}
+    ${triangleSVG(1000, 352, 52, tri, false)}
+    ${reste !== null ? `<circle cx="1000" cy="362" r="25" fill="#e8590c" class="clignote"/><text x="1000" y="372" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="28" fill="#fff">${reste}</text>` : ''}
+    <text x="1138" y="432" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="16" fill="#4ea62e">${pts3()} pts</text>`;
+  if (txt !== R3.hudTxt) { R3.hudTxt = txt; const h = $('#hud3'); if (h) h.innerHTML = txt; const sb = $('#scorebar'); if (sb) sb.textContent = pts3() + ' pts'; }
+}
+function parler(t, ko){
+  const b = $('#bulle3'); if (!b) return;
+  b.innerHTML = t; b.className = 'bulle-rang on' + (ko ? ' aie' : '');
+  clearTimeout(R3.tBulle); R3.tBulle = setTimeout(() => { if (b) b.className = 'bulle-rang'; }, ko ? 3200 : 2200);
+}
+function effet(x, y, t, ok){
+  const g = $('#fx3'); if (!g) return;
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('text-anchor', 'middle');
+  el.setAttribute('class', 'fx3 ' + (ok ? 'ok' : 'ko')); el.textContent = t;
+  g.appendChild(el); setTimeout(() => el.remove(), 1400);
+}
+
+/* ── La boucle du jeu ── */
+function boucleRang(now){
+  if (!R3 || R3.stop || jeuCourant !== 'rangement') return;
+  const dt = Math.min(100, now - R3.last); R3.last = now;
+  if (!R3.horsBoucle) pasRang(dt);
+  requestAnimationFrame(boucleRang);
+}
+/* Un pas du jeu (séparé de la boucle : le test automatique l'appelle lui-même) */
+function pasRang(dt){
+  if (!R3.pause) {
+    R3.clock += dt;
+    const V = VITESSE3[R3.manche];
+    // nouvel objet sur le tapis
+    if (R3.spawned < R3.file.length && R3.clock >= R3.nextSpawn) {
+      R3.objs.push({ uid: ++R3.uid, id: R3.file[R3.spawned], where: 'tapis', p: 0, x: 40, y: 54 });
+      R3.spawned++; R3.nextSpawn = R3.clock + V.spawn;
+      dessinerObjets();
+    }
+    // le tapis avance
+    let tombe = false;
+    R3.objs.forEach(o => {
+      if (o.where !== 'tapis') return;
+      o.p += dt / V.trajet; o.x = 40 + o.p * 1160;
+      if (o.x > 1200) { o.where = 'tombe'; tombe = true; R3.rates++; }
+      else { const el = document.getElementById('o3-' + o.uid); if (el) el.setAttribute('transform', `translate(${o.x.toFixed(1)} ${o.y})`); }
+    });
+    if (tombe) { R3.objs = R3.objs.filter(o => o.where !== 'tombe'); dessinerObjets(); parler("Un objet est tombé du tapis… Il fallait le ranger !", true); }
+    // les bêtises de Jude
+    R3.betises.forEach(b => {
+      if (b.fait || R3.clock < b.t || R3.cd || R3.feuEnCours) return;
+      b.fait = true;
+      const bx = 330 + Math.random() * 300, by = 300 + Math.random() * 60;
+      b.objs.forEach((id, i) => R3.objs.push({ uid: ++R3.uid, id, where: 'eta', x: bx + i * 95, y: by, betise: 1 }));
+      dessinerObjets(); parler(b.msg + ' <strong>Vite, casse le triangle du feu !</strong>', true);
+      R3.betiseActive = true;
+    });
+    // le triangle du feu
+    const tri = etatTriangle(), complet = tri.comb && tri.air && tri.chal;
+    if (complet && !R3.cd && !R3.feuEnCours) R3.cd = { fin: R3.clock + V.feu, betise: !!R3.betiseActive };
+    if (!complet && R3.cd) {
+      if (R3.cd.betise) { R3.feux++; parler(`<strong>Feu évité ! (+${FEU3})</strong> Tu as retiré ${tri.comb ? "l'énergie" : 'le combustible'} : le triangle est cassé.`); }
+      R3.cd = null; R3.betiseActive = false;
+    }
+    if (R3.cd && R3.clock >= R3.cd.fin) incendie();
+    if (R3.feuEnCours && R3.clock >= R3.feuFin) finIncendie();
+    // fin de la manche
+    if (!R3.fin && R3.spawned >= R3.file.length && !R3.objs.some(o => o.where === 'tapis' || o.where === 'drag') && !R3.cd && !R3.feuEnCours && R3.betises.every(b => b.fait)) finManche();
+  }
+  majHud();
+}
+
+function incendie(){
+  R3.cd = null; R3.betiseActive = false; R3.feuEnCours = true; R3.incendies++;
+  R3.vies--;
+  const g = $('#feu3');
+  if (g) g.innerHTML = Array.from({ length: 9 }, (_, i) => {
+    const x = 270 + i * 66, h = 70 + (i % 3) * 30;
+    return `<path class="flamme" style="animation-delay:${(i % 4) * 0.12}s" d="M${x} 430 q-26 -${h * .5} 0 -${h} q8 ${h * .35} 26 ${h * .45} q4 -${h * .3} -6 -${h * .55} q34 ${h * .4} 18 ${h * 1.1} z" fill="${i % 2 ? '#f6a623' : '#e8590c'}"/>`;
+  }).join('');
+  parler(`<strong>Au feu !</strong> Combustible + comburant + énergie : le triangle était complet. ${R3.vies > 0 ? 'Tu perds une vie.' : ''}`, true);
+  R3.feuFin = R3.clock + 1800;
+}
+function finIncendie(){
+    // ce qui a brûlé disparaît (le matériel de la mission aussi : il faudra faire sans)
+    R3.objs = R3.objs.filter(o => !(o.where === 'eta' && (O3[o.id].comb || O3[o.id].chal || o.id === 'pile' || o.id === 'pileUsee')));
+    const g2 = $('#feu3'); if (g2) g2.innerHTML = '';
+    R3.feuEnCours = false;
+    dessinerObjets();
+    if (R3.vies <= 0) { R3.pause = true; parler("<strong>Plus de vies !</strong> Il reste la fuite de gaz.", true); R3.versGaz = true; setTimeout(() => { if (R3.versGaz) startGaz(); }, 2200); }
+}
+
+function finManche(){
+  R3.fin = true; R3.pause = true;
+  const M = R3.missions[R3.manche];
+  let ok = 0, ko = 0;
+  const vus = new Set();   // chaque objet de la mission compte une fois ; ce que Jude a posé n'en fait jamais partie
+  surEtabli().forEach(o => { if (M.objs.includes(o.id) && !o.betise && !vus.has(o.id)) { vus.add(o.id); ok++; } else ko++; });
+  R3.ok += ok; R3.ko += ko;
+  const manquants = M.objs.length - ok;
+  const b = $('#bulle3');
+  if (b) {
+    b.className = 'bulle-rang on fin';
+    b.innerHTML = `<strong>Fin de la manche ${R3.manche + 1} !</strong><br>Matériel de la mission sur l'établi : ${ok} / ${M.objs.length}${ko ? `<br><span class="ko">${ko} objet${ko > 1 ? 's' : ''} inutile${ko > 1 ? 's' : ''} encombrai${ko > 1 ? 'ent' : 't'} l'établi.</span>` : ''}${manquants && !ko ? '' : ''}
+      <br><button class="btn btn-accent" onclick="${R3.manche < 2 ? `mancheRang(${R3.manche + 1})` : 'startGaz()'}">${R3.manche < 2 ? 'Manche suivante →' : 'La fuite de gaz →'}</button>`;
+  }
+}
+
+function finRangement(){
+  R3.stop = true;
+  const total = R3.ok + R3.ko;
+  finish(JEUX[2], pts3(), [['Objets bien placés', R3.ok + ' / ' + N_OBJ3], ['Erreurs de rangement', String(R3.ko)], ['Objets tombés du tapis', String(R3.rates)], ['Feux évités', R3.feux + ' / 4'], ['Vies restantes', R3.vies + ' / 3'], ['Fuite de gaz', R3.gaz + ' / ' + 4 * GAZ3]],
+    R3.vies === 3 && R3.feux >= 3 && R3.ok >= 26 ? "Quel rangement ! Pas un seul incendie, et tu as même donné une 2e vie à mes déchets. Tu es engagé à Funland !"
+    : R3.vies > 0 ? 'Bien joué ! Souviens-toi : sans énergie, sans comburant ou sans combustible, un feu ne peut pas démarrer.'
+    : "Mon atelier a brûlé trois fois… Retire vite l'énergie (éteins la bougie, écarte la pile) dès que le triangle s'allume. Réessaie !");
+}
+
+/* ── Glisser-déposer et toucher ── */
+function pointSVG(e){
+  const sv = $('#sc3'), pt = sv.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(sv.getScreenCTM().inverse());
+}
+function saisir(e){
+  if (!R3 || R3.pause || R3.drag) return;
+  const g = e.target.closest && e.target.closest('.obj3'); if (!g) return;
+  const o = R3.objs.find(x => x.uid === +g.dataset.uid); if (!o || o.where === 'drag') return;
+  e.preventDefault();
+  const p = pointSVG(e);
+  R3.drag = { o, avant: o.where, x0: o.x, y0: o.y, px: p.x, py: p.y, dx: o.x - p.x, dy: o.y - p.y, bouge: 0, id: e.pointerId };
+  o.where = 'drag';
+  try { $('#sc3').setPointerCapture(e.pointerId); } catch (err) {}
+  dessinerObjets();
+}
+function bouger(e){
+  const d = R3 && R3.drag; if (!d || e.pointerId !== d.id) return;
+  const p = pointSVG(e);
+  d.bouge = Math.max(d.bouge, Math.hypot(p.x - d.px, p.y - d.py));
+  d.o.x = p.x + d.dx; d.o.y = p.y + d.dy;
+  const el = document.getElementById('o3-' + d.o.uid); if (el) el.setAttribute('transform', `translate(${d.o.x.toFixed(1)} ${d.o.y.toFixed(1)})`);
+}
+function remettre(d){
+  const o = d.o;
+  o.where = d.avant;
+  if (d.avant === 'tapis') { o.x = 40 + o.p * 1160; o.y = 54; } else { o.x = d.x0; o.y = d.y0; }
+}
+function lacher(e){
+  const d = R3 && R3.drag; if (!d || e.pointerId !== d.id) return;
+  R3.drag = null;
+  const o = d.o, info = O3[o.id];
+  if (d.bouge < 12) {                                   // un simple toucher : sécuriser l'objet
+    remettre(d);
+    if (info.tap) { effet(o.x, o.y - 52, info.msgTap, true); o.id = info.tap; }
+    dessinerObjets(); return;
+  }
+  const z = ZONES3.find(z => o.x >= z.x && o.x <= z.x + z.w && o.y >= z.y && o.y <= z.y + z.h);
+  if (!z) { remettre(d); dessinerObjets(); return; }
+  deposer(o, z);
+}
+/* L'objet o est lâché dans la zone z */
+function deposer(o, z){
+  const info = O3[o.id];
+  if (z.id === 'eta') {
+    o.where = 'eta';
+    o.x = Math.min(z.x + z.w - 46, Math.max(z.x + 46, o.x)); o.y = Math.min(z.y + z.h - 50, Math.max(z.y + 60, o.y));
+    dessinerObjets(); return;
+  }
+  // rangé dans une zone : c'est noté tout de suite
+  const M = R3.missions[R3.manche];
+  const mission = M.objs.includes(o.id) && !o.betise;
+  const ok = !mission && info.z === z.id && !info.tap;
+  R3.objs = R3.objs.filter(x => x !== o);
+  if (ok) { R3.ok++; effet(z.x + z.w / 2, z.y + 60, z.id === 'reu' ? '2e vie !' : 'Bien !', true); }
+  else {
+    R3.ko++;
+    effet(z.x + z.w / 2, z.y + 60, 'Non !', false);
+    if (mission) parler(`${Maj(info.nom)} sert à la mission : il fallait le garder <strong>sur l'établi</strong>.`, true);
+    else if (info.tap && info.z === z.id) parler(`${Maj(info.nom)} : il fallait d'abord le <strong>sécuriser</strong> (touche-le) avant de le ranger !`, true);
+    else parler(`${Maj(info.nom)} va dans <strong>${NOM_ZONE[info.z]}</strong>${info.tap ? ', après l’avoir sécurisé (touche-le)' : ''}.`, true);
+  }
+  dessinerObjets();
+}
+
+/* ══ Pour finir : LA FUITE DE GAZ (nouveau, dépassement) ══
+   Nos propres dimensions et débits, tirés au hasard (jamais les nombres du manuel).
+   On sent le gaz à 1 % du volume de la pièce ; risque d'explosion à 5 % ; risque d'asphyxie à 25 %.
+   4 questions × 25 pts : le volume (réponse à taper), 1 % du volume (réponse à taper),
+   le temps avant de sentir l'odeur (4 choix), les bons réflexes (plusieurs bonnes réponses). */
+const GAZ_BONS = ['Je préviens le professeur.', 'J’ouvre les fenêtres pour aérer.', 'Je ne touche ni aux interrupteurs ni aux prises.', 'Je quitte la pièce calmement.', 'J’éteins les flammes (bougie, brûleur).'];
+const GAZ_MAUVAIS = ['J’allume la lumière pour mieux voir.', 'Je cherche la fuite avec une allumette.', 'Je continue à travailler : ça va passer.', 'Je ferme les fenêtres pour garder la chaleur.'];
+const nbFr = (n, d = 2) => Number(n.toFixed(d)).toLocaleString('fr-BE');
+let G3 = null;
+function startGaz(){
+  if (!R3) return;
+  R3.versGaz = false; R3.stop = true; R3.pause = true;
+  let L, l, h;
+  do { L = tirer([6, 7, 9, 10, 12]); l = tirer([4, 5, 6, 8]); h = tirer([2.5, 3]); } while (L * l * h % 1);
+  const d = tirer([2, 4, 5, 10]), V = L * l * h;
+  const heures = V / 100 * 1e6 / d / 3600;
+  const opts = [heures, heures * 5, heures * 60, heures / 60 >= 1 ? heures / 60 : heures * 10];
+  const fmtH = x => `Environ ${nbFr(Math.round(x), 0)} heures (${nbFr(x / 24, 1)} jours)`;
+  const bons = shuffle(GAZ_BONS).slice(0, 4), mauvais = shuffle(GAZ_MAUVAIS).slice(0, 3);
+  G3 = { L, l, h, d, V, heures, q: 0, sel: new Set(), fait: false,
+    texteT: opts.map(fmtH), bonT: fmtH(heures), choixT: shuffle(opts.map(fmtH)),
+    reflexes: shuffle(bons.concat(mauvais)), bons };
+  setPhase(3);
+  dessinerGaz();
+}
+function pieceSVG(){
+  const { L, l, h } = G3;
+  return `<svg viewBox="-40 0 340 230" class="piece-gaz" role="img" aria-label="L'atelier vu en perspective">
+    <path d="M40 80 L200 80 L260 40 L100 40 Z" fill="#f0eae6" stroke="#6b4f3b" stroke-width="3"/>
+    <path d="M40 80 L200 80 L200 190 L40 190 Z" fill="#e6dccf" stroke="#6b4f3b" stroke-width="3"/>
+    <path d="M200 80 L260 40 L260 150 L200 190 Z" fill="#d6c6b2" stroke="#6b4f3b" stroke-width="3"/>
+    <path d="M70 190 v-50 h28 v50" fill="#c9a675" stroke="#6b4f3b" stroke-width="2"/>
+    <g font-family="Montserrat" font-weight="700" font-size="16" fill="#c2410c">
+      <text x="120" y="214" text-anchor="middle">${nbFr(L)} m</text>
+      <text x="246" y="188" text-anchor="middle">${nbFr(l)} m</text>
+      <text x="30" y="140" text-anchor="end">${nbFr(h)} m</text></g>
+    <path d="M150 150 q10 -18 0 -36 q-10 -18 0 -36" fill="none" stroke="#9bc53d" stroke-width="4" stroke-dasharray="6 6"/>
+    <text x="160" y="160" font-family="Open Sans" font-size="13" fill="#4a6b1f">gaz</text></svg>`;
+}
+function dessinerGaz(msg){
+  const g = G3, Q = [
+    { t: `Une vanne de gaz fuit dans l'atelier : <strong>${nbFr(g.d)} cm³ de gaz par seconde</strong>. Calcule d'abord le <strong>volume de l'atelier</strong>, en m³.`, type: 'nombre', unite: 'm³' },
+    { t: `On <strong>sent l'odeur</strong> du gaz quand il remplit <strong>1 %</strong> du volume de la pièce. Combien de m³ de gaz faut-il pour ça ?`, type: 'nombre', unite: 'm³' },
+    { t: `La fuite donne ${nbFr(g.d)} cm³ par seconde. <strong>Après combien de temps</strong> sentira-t-on le gaz ? <em>(1 m³ = 1 000 000 cm³ et 1 heure = 3 600 secondes)</em>`, type: 'choix' },
+    { t: `<strong>Ça sent le gaz</strong> dans l'atelier ! Touche <strong>toutes</strong> les bonnes réactions, puis valide.`, type: 'reflexes' }
+  ][g.q];
+  let zone = '';
+  if (g.fait) zone = `<div class="feedback show ${g.juste ? 'ok' : 'ko'}">${msg}</div><div class="btn-row"><button class="btn btn-accent" onclick="suiteGaz()">${g.q < 3 ? 'Suivant →' : 'Voir mon score'}</button></div>`;
+  else if (Q.type === 'nombre') zone = `<div class="rep-gaz"><input id="gazIn" type="text" inputmode="decimal" autocomplete="off" placeholder="ta réponse"> <span>${Q.unite}</span>
+      <button class="btn btn-accent" onclick="gazRepondre(document.getElementById('gazIn').value)">Valider</button></div>`;
+  else if (Q.type === 'choix') zone = `<div class="options">${g.choixT.map((c, i) => `<button class="opt" onclick="gazRepondre(${i})">${c}</button>`).join('')}</div>`;
+  else zone = `<div class="options reflexes">${g.reflexes.map((r, i) => `<button class="opt ${g.sel.has(i) ? 'choisi' : ''}" onclick="gazCocher(${i})">${r}</button>`).join('')}</div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="gazRepondre([...G3.sel])">Valider</button></div>`;
+  main.innerHTML = `<div class="card"><div class="step-title">Pour finir : la fuite de gaz <small>(question ${g.q + 1} / 4)</small></div>
+    <div class="gaz">${pieceSVG()}<div><div class="jude"><span>${Q.t}</span></div>${zone}</div></div></div>`;
+  const inp = document.getElementById('gazIn');
+  if (inp) { inp.focus(); inp.addEventListener('keydown', e => { if (e.key === 'Enter') gazRepondre(inp.value); }); }
+}
+function gazCocher(i){ G3.sel.has(i) ? G3.sel.delete(i) : G3.sel.add(i); dessinerGaz(); }
+function gazRepondre(x){
+  const g = G3; if (!g || g.fait) return;
+  const lire = s => parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
+  const proche = (a, b) => Math.abs(a - b) <= Math.max(0.01, b * 0.005);
+  let pts = 0, msg = '';
+  if (g.q === 0) {
+    const v = lire(x); if (isNaN(v)) return;
+    pts = proche(v, g.V) ? GAZ3 : 0;
+    msg = `${pts ? 'Bravo !' : 'Pas tout à fait.'} Volume = longueur × largeur × hauteur = ${nbFr(g.L)} × ${nbFr(g.l)} × ${nbFr(g.h)} = <strong>${nbFr(g.V)} m³</strong>.`;
+  } else if (g.q === 1) {
+    const v = lire(x); if (isNaN(v)) return;
+    pts = proche(v, g.V / 100) ? GAZ3 : 0;
+    msg = `${pts ? 'Bravo !' : 'Pas tout à fait.'} 1 % de ${nbFr(g.V)} m³, c'est ${nbFr(g.V)} ÷ 100 = <strong>${nbFr(g.V / 100, 3)} m³</strong> de gaz.`;
+  } else if (g.q === 2) {
+    pts = g.choixT[x] === g.bonT ? GAZ3 : 0;
+    const cm3 = g.V / 100 * 1e6, s = cm3 / g.d;
+    msg = `${pts ? 'Bravo !' : 'Pas tout à fait.'} ${nbFr(g.V / 100, 3)} m³ = ${nbFr(cm3, 0)} cm³. ${nbFr(cm3, 0)} ÷ ${g.d} = ${nbFr(s, 0)} secondes, soit <strong>${g.bonT.charAt(0).toLowerCase() + g.bonT.slice(1)}</strong>.
+      Le risque d'explosion (5 %) arrive 5 fois plus tard, et l'asphyxie (manque d'oxygène) vers 25 %. Une petite fuite ne se sent pas tout de suite : c'est pour ça qu'on ferme toujours le gaz après usage.`;
+  } else {
+    const sel = Array.isArray(x) ? x : [];
+    const bien = sel.filter(i => g.bons.includes(g.reflexes[i])).length, mal = sel.length - bien;
+    pts = Math.round(GAZ3 * Math.max(0, bien - mal) / 4);
+    msg = `${bien === 4 && !mal ? 'Parfait !' : `${bien} bonne${bien > 1 ? 's' : ''} réaction${bien > 1 ? 's' : ''} sur 4${mal ? `, ${mal} erreur${mal > 1 ? 's' : ''}` : ''}.`}
+      Les bons réflexes : ${g.bons.map(b => b.replace(/\.$/, '').toLowerCase()).join(', ')}. Surtout <strong>aucune flamme ni étincelle</strong> : avec le gaz, le triangle du feu serait complet !`;
+  }
+  R3.gaz += pts; g.juste = pts === GAZ3; g.fait = true;
+  dessinerGaz(msg);
+  const sb = $('#scorebar'); if (sb) sb.textContent = pts3() + ' pts';
+}
+function suiteGaz(){
+  if (G3.q < 3) { G3.q++; G3.fait = false; dessinerGaz(); }
+  else finRangement();
+}
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page,
+   ET ce que l'élève manipule doit être le plus grand possible.
+   La zone de jeu principale (le plus grand dessin SVG, le canvas ou le ciel de la pluie de mots)
+   prend toute la hauteur libre de l'écran : elle grandit s'il reste de la place, rétrécit si ça déborde.
+   Elle garde ses proportions : sa largeur ne dépasse jamais celle de sa colonne. */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de jeu (px)
+function zonesSouples(){
+  return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
+    if (!e.getClientRects().length) return false;                                   // caché
+    if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
+    if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
+    if (e.closest('.modal-bg')) return false;
+    return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
+  });
+}
+function proportion(e){                           // largeur / hauteur du dessin (0 = pas de limite)
+  const t = e.tagName.toLowerCase();
+  if (t === 'svg') { const vb = e.viewBox && e.viewBox.baseVal; if (vb && vb.width && vb.height) return vb.width / vb.height; }
+  if (t === 'canvas' && e.height) return e.width / e.height;
+  return 0;
+}
+function largeurDispo(e){                         // largeur intérieure du parent
+  const p = e.parentElement, cs = getComputedStyle(p);
+  return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function reglerZone(e, h){
+  e.style.height = Math.round(h) + 'px';
+  e.dataset.souple = '1';
+  if (e.classList.contains('ciel')) return;
+  e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
+  e.style.maxWidth = '100%';
+  if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
+  e.style.marginLeft = e.style.marginRight = 'auto';
+}
+/* Écrans de jeu SANS dessin (questions, cases à placer…) : on agrandit tout l'écran (texte, cases, boutons)
+   jusqu'à remplir la hauteur libre, au plus 1,5 fois. Pas sur la liste des jeux. */
+const ZOOM_MAX = 1.5;
+function zoomerEcran(){
+  main.style.zoom = '';
+  if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  const haut = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.getBoundingClientRect().height;
+  if (!h) return;
+  let z = Math.min(ZOOM_MAX, (window.innerHeight - haut - 2) / h);
+  if (z <= 1.03) return;
+  main.style.zoom = z.toFixed(3);
+  // sécurité : si ça déborde quand même (texte qui passe à la ligne), on réduit un peu
+  for (let i = 0; i < 6 && main.getBoundingClientRect().bottom + window.scrollY > window.innerHeight + 1 && z > 1; i++) {
+    z = Math.max(1, z - 0.05); main.style.zoom = z.toFixed(3);
+  }
+}
+let ajustEnCours = false;
+function ajusterHauteur(){
+  if (ajustEnCours) return;
+  ajustEnCours = true;
+  try {
+    if (!zonesSouples().length) { zoomerEcran(); return; }   // écran sans dessin (quiz, étapes…) : on agrandit tout l'écran
+    main.style.zoom = '';
+    for (let essai = 0; essai < 4; essai++) {
+      const zones = zonesSouples();
+      if (!zones.length) break;
+      // bas réel du contenu (la page fait toujours au moins la hauteur de l'écran : on ne peut pas se fier à scrollHeight)
+      const bas = main.getBoundingClientRect().bottom + window.scrollY;
+      const ecart = window.innerHeight - 4 - bas; // > 0 : place libre ; < 0 : ça déborde (4 px de marge de sécurité)
+      if (Math.abs(ecart) < 2) break;
+      const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+      const h = z.getBoundingClientRect().height;
+      const r = proportion(z);
+      const hMaxLargeur = r ? largeurDispo(z) / r : Infinity;                       // plus haut, il serait trop large
+      const hMaxEcran = window.innerHeight * 0.75;                                  // jamais tout l'écran pour une seule zone
+      const cible = Math.max(AJUST.min, Math.min(h + ecart, hMaxLargeur, hMaxEcran));
+      if (Math.abs(cible - h) < 2) break;
+      reglerZone(z, cible);
+    }
+  } finally { ajustEnCours = false; }
+}
+new MutationObserver(muts => {
+  if (muts.every(m => m.target.closest && (m.target.closest('.ciel') || m.target.closest('svg')))) return;   // ce qui bouge DANS un dessin ne compte pas
+  ajusterHauteur();
+}).observe(main, { childList: true, subtree: true });
+window.addEventListener('resize', ajusterHauteur);
+window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterHauteur);   // les polices changent la hauteur des textes
+window.addEventListener('load', ajusterHauteur);
+
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+</script>
+</body>
+</html>

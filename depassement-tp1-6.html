@@ -425,6 +425,11 @@
 
     /* Fenêtres */
     .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
     /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
     .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
       background:
@@ -543,8 +548,11 @@
          • <strong>Jauge de profondeur</strong> : la profondeur d'un trou.</p>
       <h3>4. Les conversions</h3>
       <p>1 cm = 10 mm. Donc 23,6 mm = 2,36 cm et 1,7 cm = 17 mm.</p>
-      <h3>Le classement</h3>
-      <p>Les points de chaque partie s'ajoutent au total de ta classe. Plus vous jouez (et plus vous êtes précis), plus votre classe monte !</p>
+      <div class="vers-fiche">
+        <b>Tu ne comprends toujours pas ?</b>
+        <p>La fiche du TP 1.6 t’explique tout, pas à pas.</p>
+        <a href="rattraper-tp1-6.html">Ouvrir la fiche ›</a>
+      </div>
     </div>
   </div>
 
@@ -578,7 +586,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=17"></script>
+<script src="classement.js?v=18"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '1.6';
@@ -592,6 +600,9 @@ function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { con
 function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function fmt(n){ return String(n).replace('.', ','); }
+/* Exemple grisé dans une case : jamais égal à la bonne réponse */
+function exemple(rep, cands){ const c = cands.find(x => Math.abs(x - rep) > 1e-6); return 'ex. ' + fmt(c === undefined ? cands[0] : c); }
+function exempleLecture(t, unit){ return unit === 'cm' ? exemple(t / 100, [2.36, 3.12]) : exemple(t / 10, [23.6, 31.2]); }
 function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
 function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
 function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
@@ -1214,7 +1225,7 @@ function renderReading(){
       <div class="svg-wrap">${vernierSVG(r.tenths, { highlight: help })}</div>
       <p style="margin-top:12px;">${question}</p>
       <div class="answer-row">
-        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 23,6" onkeydown="if(event.key==='Enter')checkReading()">
+        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${exempleLecture(r.tenths, r.unit)}" onkeydown="if(event.key==='Enter')checkReading()">
         <span class="unit">${r.unit}</span>
       </div>
       <div class="feedback" id="fb"></div>
@@ -1597,7 +1608,7 @@ function renderLecture(){
       <div class="jude"><span><strong>${esc(p.nom)}</strong> : voici ce qu'indique le pied à coulisse. <strong>Lis</strong> la mesure.${p.unit === 'cm' ? ' Réponds en <strong>centimètres</strong> !' : ''}</span></div>
       <div class="svg-wrap">${vernierSVG(p.t)}</div>
       <div class="answer-row">
-        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${p.unit === 'cm' ? 'ex. 2,36' : 'ex. 23,6'}" onkeydown="if(event.key==='Enter')checkLecture()">
+        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${exempleLecture(p.t, p.unit)}" onkeydown="if(event.key==='Enter')checkLecture()">
         <span class="unit">${p.unit}</span>
       </div>
       <div class="feedback" id="fb"></div>

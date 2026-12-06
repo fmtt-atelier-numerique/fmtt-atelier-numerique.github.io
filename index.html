@@ -110,6 +110,7 @@
       display: flex; align-items: center; gap: 12px; margin: .2rem 0 .4rem; }
     .rubrique::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
     .chapeau { color: var(--encre-douce); margin-bottom: 1.2rem; }
+    #trouver .rubrique { margin-bottom: 1.1rem; }  /* plus de petite phrase sous ce titre : un peu d’air avant la question */
 
     /* ── 3. La question (5 cases : Parcourir + 4 filtres) ── */
     .question { background: #fff; border-radius: var(--coin); padding: 18px 20px 20px; margin-bottom: 14px;
@@ -157,8 +158,7 @@
     /* iPad couché : le bandeau + « Trouve ton activité » et ses 5 cases doivent tenir dans le premier écran */
     @media (orientation: landscape) and (max-height: 900px) and (min-width: 700px) {
       #trouver { margin-top: 1rem; }
-      #trouver .rubrique { margin-bottom: 0; }
-      #trouver .chapeau { margin-bottom: .6rem; }
+      #trouver .rubrique { margin-bottom: .6rem; }  /* plus de petite phrase sous ce titre (retirée le 2026-12-06) */
       #trouver .question { padding: 12px 18px 14px; }
       #trouver .question > p { margin-bottom: 8px; }
     }
@@ -186,6 +186,7 @@
       display: flex; align-items: center; justify-content: center; }
     .badge-act svg { width: 26px; height: 26px; }
     .act[data-envie="autoeval"] .badge-act { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .act[data-envie="rattraper"] .badge-act { background: #a8805f; color: #fff; }   /* Rattraper : caramel (choix de Denis 2026-12-06) ; Jouer et Réviser restent brun plein */
     .act-txt { flex: 1; min-width: 0; }
     .act-txt b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
     .act-txt small { display: block; font-size: 13px; color: var(--encre-douce); line-height: 1.3; }
@@ -247,7 +248,7 @@
     .lien-carnets:active { background: var(--taupe-clair); }
 
     /* ── 7. Questions fréquentes ── */
-    .faq .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
+    .faq .rubrique, #scores .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
     .faq details { background: #fff; border-radius: var(--coin); margin-bottom: 8px; box-shadow: 0 1px 0 var(--taupe-clair); }
     .faq summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
       font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
@@ -339,7 +340,6 @@
        étiquette sur le bouton et pastille sur la case du filtre, pendant 7 jours (puis tout disparaît seul). -->
   <section class="partie etroit" id="trouver">
     <h2 class="rubrique">Trouve ton activité</h2>
-    <p class="chapeau">Tout est en dessous, TP par TP. <b>Choisis</b> une case pour ne voir qu’une sorte d’activité.</p>
 
     <div class="question" data-q="envie">
       <h3><span class="n icone" aria-hidden="true"></span>Qu’est-ce que tu veux faire ?</h3>
@@ -357,12 +357,12 @@
         <button type="button" data-val="autoeval" aria-pressed="false">
           <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>
           <b>M’auto-évaluer</b><small>Mon prof me l’a demandé</small></button>
-        <button type="button" data-val="jeu" aria-pressed="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg></span>
-          <b>Jouer</b><small>Des mini-jeux après mon TP</small></button>
         <button type="button" data-val="revision" aria-pressed="false">
           <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="15" height="19" rx="2" transform="rotate(-8 12 18)"/><rect x="12" y="5" width="15" height="19" rx="2"/><path d="M16 11h7M16 15h7M16 19h4"/></svg></span>
           <b>Réviser</b><small>Tous les mots du cours</small></button>
+        <button type="button" data-val="jeu" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg></span>
+          <b>Jouer</b><small>Des mini-jeux après mon TP</small></button>
         <button type="button" data-val="rattraper" aria-pressed="false">
           <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg></span>
           <b>Rattraper</b><small>J’étais absent ou j’ai oublié</small></button>
@@ -371,7 +371,7 @@
 
     <!-- La vue : toutes les activités, rangées comme dans le manuel (#atelier = ancienne adresse « Tout l'atelier ») -->
     <div class="vue" id="atelier" aria-live="polite">
-      <p class="etat" id="etat"></p>
+      <p class="etat" id="etat" aria-hidden="true"></p>
 
       <div class="bloc-chantier">
         <div class="chantier">Chantier I : L’atterrissage</div>
@@ -407,6 +407,19 @@
         </div>
       </div>
 
+      <div class="bloc-chantier">
+        <div class="chantier">Chantier II : Réparer la coque</div>
+        <div class="grille-tp">
+          <article class="tp">
+            <div class="tp-titre"><span class="num">TP 2.3</span><h4>La gestion de l’établi et du poste de travail</h4></div>
+            <a class="act" data-envie="jeu" data-annee="1sec 2sec" data-nouveau="2026-12-06" href="depassement-tp2-3.html">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>3 mini-jeux</small></span><span class="fl" aria-hidden="true">›</span></a>
+            <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.3" href="rattraper-tp2-3.html">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, danger ou pas, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
+          </article>
+        </div>
+      </div>
+
       <!-- Lexique : bande à part, en bas. Un jeu de lexique = un bouton a.act (data-envie="revision", lien revisions.html#id-du-jeu). -->
       <div class="bloc-chantier">
         <div class="chantier">Lexique : tous les mots du cours</div>
@@ -428,7 +441,6 @@
   <!-- 5. Scores -->
   <section class="partie etroit" id="scores">
     <h2 class="rubrique">Les scores</h2>
-    <p class="chapeau">Les points de toutes les classes, mis à jour à chaque partie.</p>
     <div class="ecran">
       <h2><span>Tableau des scores <span id="cl-aide"></span></span><a href="#scores" onclick="blocClassement.actualiser();return false;">Actualiser</a></h2>
       <div id="classements"></div>
@@ -461,14 +473,6 @@
     <details>
       <summary>Je ne trouve pas mon TP. C’est normal ?</summary>
       <div class="rep">Oui : seuls les TP qui ont déjà des activités sont ici. D’autres arrivent au fil de l’année.</div>
-    </details>
-    <details>
-      <summary>Un jeu ne marche pas. Je fais quoi ?</summary>
-      <div class="rep"><button type="button" onclick="Signalement.ouvrir()">Signale le bug ici</button> : choisis le problème et explique-le en quelques mots. N’écris pas ton nom.</div>
-    </details>
-    <details>
-      <summary>J’ai une idée de jeu. Je peux la proposer ?</summary>
-      <div class="rep">Bien sûr ! <a href="idees.html">Propose-la ici ›</a></div>
     </details>
     </div>
   </section>
@@ -522,7 +526,7 @@
   </div>
 </div>
 
-<script src="classement.js?v=17"></script>
+<script src="classement.js?v=18"></script>
 <script src="qrcode.js"></script>
 <script src="signalement.js?v=1"></script>
 <script>
@@ -580,7 +584,6 @@
   boiteAnnees.hidden = !anneeUtile;
 
   let envie = 'tout', annee = null;
-  const textesEnvie = { autoeval: 't’auto-évaluer', jeu: 'jouer', revision: 'réviser', rattraper: 'rattraper' };
   function afficher() {
     question.querySelectorAll('.choix button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === envie)));
     boiteAnnees.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.annee === annee)));
@@ -592,11 +595,7 @@
     // un TP sans bouton visible disparaît ; une bande de chantier sans TP visible aussi
     document.querySelectorAll('#atelier .tp').forEach(t => { t.hidden = !t.querySelector('a.act:not([hidden])'); });
     document.querySelectorAll('#atelier .bloc-chantier').forEach(c => { c.hidden = !c.querySelector('.tp:not([hidden])'); });
-    const enAnnee = annee ? ` en ${annee === '1sec' ? '1re' : '2e'}` : '';
-    const s = n > 1 ? 's' : '';
-    document.getElementById('etat').textContent = envie === 'tout'
-      ? `${n} activité${s}${enAnnee}, rangée${s} comme dans ton manuel.`
-      : (n ? `${n} activité${s} pour ${textesEnvie[envie]}${enAnnee}.` : 'Rien pour l’instant.');
+    // (plus de phrase « N activités… » sous les cases depuis le 2026-12-06 : #etat reste vide, il sert de repère pour l’encadré « Pas encore d’activité ici »)
     let vide = document.querySelector('#atelier .vide');
     if (!n && !vide) {
       document.getElementById('etat').insertAdjacentHTML('afterend', '<div class="vide"><div class="mini-jude" aria-hidden="true"></div><div><b>Pas encore d’activité ici</b><p>Elles arrivent au fil de l’année. <b>Touche</b> « Parcourir » pour tout voir.</p></div></div>');

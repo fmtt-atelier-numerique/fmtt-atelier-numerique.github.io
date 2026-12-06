@@ -425,6 +425,11 @@
 
     /* Fenêtres */
     .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
     /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
     .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
       background:
@@ -595,8 +600,11 @@
       <div class="tip">« 1 cm représente 10 m », une bosse de 40 m : 40 ÷ 10 = <strong>4 cm</strong> sur le plan.</div>
       <h3>4. La légende</h3>
       <p>Les symboles d'un plan sont des <strong>conventions</strong> : tout le monde les comprend de la même façon (interrupteur, éclairage, prise, extincteur…).</p>
-      <h3>Le classement</h3>
-      <p>Les points de chaque partie s'ajoutent au total de ta classe. Plus vous jouez (et plus vous êtes précis), plus votre classe monte !</p>
+      <div class="vers-fiche">
+        <b>Tu ne comprends toujours pas ?</b>
+        <p>La fiche du TP 1.2 t’explique tout, pas à pas.</p>
+        <a href="rattraper-tp1-2.html">Ouvrir la fiche ›</a>
+      </div>
 </div>
   </div>
 
@@ -630,7 +638,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=17"></script>
+<script src="classement.js?v=18"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '1.2';
@@ -850,6 +858,8 @@ async function sendPoints(){
 const fmtN = n => String(Math.round(n * 1000) / 1000).replace('.', ',');
 const lireNombre = s => { const v = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
 const pareil = (a, b) => a !== null && Math.abs(a - b) < 0.001;
+/* Exemple grisé dans une case : jamais égal (ni assez proche) de la bonne réponse */
+const exemple = (rep, cands, tol = 0) => 'ex. ' + fmtN(cands.find(x => Math.abs(x - rep) > tol + 1e-6) ?? cands[0]);
 const tirer = l => l[Math.floor(Math.random() * l.length)];
 
 /* Les échelles du TP 1.2 : « 1/N » (1 cm = N cm) ou « 1 cm représente X m » */
@@ -1172,7 +1182,7 @@ function questionCalcul(){
       <div class="q-count">Calcul ${calc.i + 1} / 3</div>
       <p class="q-text" style="font-weight:400">${enonce}</p>
       <div class="answer-row">
-        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${versReel ? 'ex. 7,5' : 'ex. 4,5'}" onkeydown="if(event.key==='Enter')verifierCalcul()">
+        <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${versReel ? exemple(it.m, [7.5, 12.5]) : exemple(it.cmPlan, [4.5, 8.5])}" onkeydown="if(event.key==='Enter')verifierCalcul()">
         <span class="unit">${versReel ? 'm' : 'cm'}</span>
       </div>
       <div class="feedback" id="fb"></div>
@@ -1495,7 +1505,7 @@ function dessinerInspecteur(){
       <div id="zone-tampon">
         <div class="answer-row">
           <span style="font-weight:600">Ta réponse :</span>
-          <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${a.type === 'compte' ? 'ex. 3' : 'ex. 4,5'}">
+          <input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="${a.type === 'compte' ? exemple(a.vrai, [3, 7, 12]) : exemple(a.vrai, [4.5, 9.5, 1.5], a.tol)}">
           <span class="unit">${a.unite || 'symboles'}</span>
         </div>
         <div class="btn-row">

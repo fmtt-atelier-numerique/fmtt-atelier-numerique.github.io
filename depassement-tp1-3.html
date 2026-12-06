@@ -425,6 +425,11 @@
 
     /* Fenêtres */
     .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
     /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
     .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
       background:
@@ -606,6 +611,10 @@
     .det { margin: 6px 0 0 1.1em; font-size: 14px; }
     .confetti { animation: confetti 2.4s ease-in forwards; }
     @keyframes confetti { to { transform: translateY(480px) rotate(540deg); } }
+    /* Glisser-déposer (06/12/2026) */
+    [data-glisse] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
+    .glisse-origine { opacity: .35; }
+    .glisse-survol { outline: 3px solid var(--green); outline-offset: 2px; background: #fff; }
   </style>
 </head>
 <body>
@@ -668,13 +677,16 @@
       <p>Le but : ce qu'on veut obtenir, et pourquoi. Il vient toujours en premier.</p>
       <h3>2. Le matériel</h3>
       <p><strong>Outils</strong> : ils servent à travailler, on les récupère à la fin. <strong>Consommables</strong> : ils sont utilisés et ne reviennent pas.</p>
-      <div class="tip">Une agrafeuse est un outil, les agrafes sont des consommables. Un tournevis est un outil, les vis sont des consommables.</div>
+      <div class="tip">Une agrafeuse est un outil, les agrafes sont des consommables. Un pinceau est un outil, la peinture est un consommable. Dans une recette, le saladier est un outil, la farine un consommable.</div>
       <h3>3. Les étapes de réalisation</h3>
       <p>Numérotées, dans l'ordre où on les fait. Chacune commence par un <strong>verbe d'action</strong> et donne les mesures. Chaque outil cité doit être dans la liste des outils.</p>
       <h3>4. Le schéma</h3>
-      <p>Le dessin du résultat, avec ses cotes. Il n'est pas toujours obligatoire, mais les mesures des étapes doivent lui correspondre. <strong>Ø</strong> = diamètre ; le rayon en est la moitié.</p>
-      <h3>Le classement</h3>
-      <p>Les points de chaque partie s'ajoutent au total de ta classe. Plus vous jouez (et plus vous êtes précis), plus votre classe monte !</p>
+      <p>Le dessin du résultat, avec ses cotes. Il n'est pas toujours obligatoire, mais les mesures des étapes doivent lui correspondre.</p>
+      <div class="vers-fiche">
+        <b>Tu ne comprends toujours pas ?</b>
+        <p>La fiche du TP 1.3 t’explique tout, pas à pas.</p>
+        <a href="rattraper-tp1-3.html">Ouvrir la fiche ›</a>
+      </div>
 </div>
   </div>
 
@@ -703,7 +715,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=17"></script>
+<script src="classement.js?v=18"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '1.3';
@@ -804,8 +816,8 @@ const BAREME = { morceaux: 200, jude: 300, robot: 400 };
 const MODE_TEST = false;  // ► true pendant les tests (variable $modeTest de assembler-tp13.ps1) : aucun point envoyé
 const JEUX = [
   { id: 'morceaux', nom: 'Le rapport en morceaux', tag: 'classique', diff: '★',   desc: "Range chaque morceau dans la bonne partie du rapport, remets les étapes dans l'ordre, puis réponds au quiz.", start: () => startMorceaux() },
-  { id: 'jude',     nom: 'Les rapports de Jude',      tag: 'jeu',       diff: '★★',  desc: "Jude a fait une erreur dans chacun de ses 5 rapports : trouve-la, puis corrige-la.", start: () => startRog() },
-  { id: 'robot',    nom: 'Le robot de Funland',    tag: 'jeu',       diff: '★★★', desc: "Le robot fabrique le wagon des montagnes russes en suivant ton rapport à la lettre… Gare aux catastrophes !", start: () => startRobot() }
+  { id: 'jude',     nom: 'Les rapports de Jude',      tag: 'jeu',       diff: '★★',  desc: "Jude a fait une erreur dans chacun de ses 4 rapports : trouve-la, puis corrige-la.", start: () => startRog() },
+  { id: 'robot',    nom: 'Le robot de Funland',    tag: 'jeu',       diff: '★★★', desc: "Le robot fabrique une commande pour Funland en suivant ton rapport à la lettre… Gare aux catastrophes !", start: () => startRobot() }
 ];
 function showHub(){
   stopTimers();
@@ -951,168 +963,252 @@ function setPhase(p, noms){
   if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ════════════════ LE MATÉRIEL DE L'ATELIER ════════════════
-   o: 1 = outil (on le récupère à la fin), 0 = consommable (il devient l'objet ou s'use). */
+/* ════════════════ LE MATÉRIEL ════════════════
+   (06/12/2026) Simplifié : au TP 1.3, les élèves n'ont vu que le matériel de la trousse (TP 1.1-1.2).
+   Plus d'outils d'atelier (scie, perceuse, lime, pinces…) : seulement la trousse, la classe et la cuisine.
+   o: 1 = outil (on le récupère à la fin), 0 = consommable (il devient l'objet ou il est utilisé).
+   x: 1 = seulement un « intrus » sur l'étagère du robot (jamais demandé dans un quiz). */
 const MAT = {
-  latte:         { nom: 'une latte', le: 'la latte', o: 1 },
-  crayon:        { nom: 'un crayon', le: 'le crayon', o: 1 },
-  equerre:       { nom: 'une équerre', le: "l'équerre", o: 1 },
-  compas:        { nom: 'un compas', le: 'le compas', o: 1 },
-  ciseaux:       { nom: 'des ciseaux', le: 'les ciseaux', o: 1 },
-  cutter:        { nom: 'un cutter', le: 'le cutter', o: 1 },
-  perforatrice:  { nom: 'une perforatrice', le: 'la perforatrice', o: 1 },
-  poincon:       { nom: 'un poinçon', le: 'le poinçon', o: 1 },
-  scie:          { nom: 'une scie à chantourner', le: 'la scie à chantourner', o: 1 },
-  lime:          { nom: 'une lime', le: 'la lime', o: 1 },
-  perceuse:      { nom: 'une perceuse', le: 'la perceuse', o: 1 },
-  pinceau:       { nom: 'un pinceau', le: 'le pinceau', o: 1 },
-  pinceCoupante: { nom: 'une pince coupante', le: 'la pince coupante', o: 1 },
-  pincePlate:    { nom: 'une pince plate', le: 'la pince plate', o: 1 },
-  tournevis:     { nom: 'un tournevis', le: 'le tournevis', o: 1 },
-  marteau:       { nom: 'un marteau', le: 'le marteau', o: 1 },
-  agrafeuse:     { nom: 'une agrafeuse', le: "l'agrafeuse", o: 1 },
-  pistolet:      { nom: 'un pistolet à colle', le: 'le pistolet à colle', o: 1 },
-  carton:        { nom: 'une feuille de carton', le: 'le carton', o: 0 },
-  cartonEpais:   { nom: 'une plaque de carton épais', le: 'le carton épais', o: 0 },
-  liege:         { nom: 'une plaque de liège', le: 'le liège', o: 0 },
-  feutrine:      { nom: 'une feuille de feutrine', le: 'la feutrine', o: 0 },
-  contreplaque:  { nom: 'une plaque de contreplaqué', le: 'le contreplaqué', o: 0 },
-  filFer:        { nom: 'du fil de fer', le: 'le fil de fer', o: 0 },
-  ruban:         { nom: 'un ruban', le: 'le ruban', o: 0 },
-  colle:         { nom: 'de la colle', le: 'la colle', o: 0 },
-  colleChaude:   { nom: 'des bâtons de colle chaude', le: 'les bâtons de colle chaude', o: 0 },
-  peinture:      { nom: 'de la peinture', le: 'la peinture', o: 0 },
-  vis:           { nom: 'des vis', le: 'les vis', o: 0 },
-  clous:         { nom: 'des clous', le: 'les clous', o: 0 },
-  agrafes:       { nom: 'des agrafes', le: 'les agrafes', o: 0 },
-  abrasif:       { nom: 'du papier abrasif', le: 'le papier abrasif', o: 0 },
-  anneau:        { nom: 'un anneau de porte-clés', le: "l'anneau", o: 0 },
-  cureDent:      { nom: 'un cure-dent', le: 'le cure-dent', o: 0 },
-  adhesif:       { nom: 'du ruban adhésif', le: 'le ruban adhésif', o: 0 }
+  latte:        { nom: 'une latte', le: 'la latte', o: 1 },
+  crayon:       { nom: 'un crayon', le: 'le crayon', o: 1 },
+  compas:       { nom: 'un compas', le: 'le compas', o: 1 },
+  ciseaux:      { nom: 'des ciseaux', le: 'les ciseaux', o: 1 },
+  perforatrice: { nom: 'une perforatrice', le: 'la perforatrice', o: 1 },
+  agrafeuse:    { nom: 'une agrafeuse', le: "l'agrafeuse", o: 1 },
+  pinceau:      { nom: 'un pinceau', le: 'le pinceau', o: 1 },
+  saladier:     { nom: 'un saladier', le: 'le saladier', o: 1 },
+  fouet:        { nom: 'un fouet', le: 'le fouet', o: 1 },
+  poele:        { nom: 'une poêle', le: 'la poêle', o: 1 },
+  louche:       { nom: 'une louche', le: 'la louche', o: 1 },
+  couteau:      { nom: 'un couteau', le: 'le couteau', o: 1 },
+  planche:      { nom: 'une planche à découper', le: 'la planche à découper', o: 1 },
+  cuillere:     { nom: 'une cuillère', le: 'la cuillère', o: 1 },
+  mixeur:       { nom: 'un mixeur', le: 'le mixeur', o: 1 },
+  presse:       { nom: 'un presse-agrumes', le: 'le presse-agrumes', o: 1 },
+  carafe:       { nom: 'une carafe', le: 'la carafe', o: 1 },
+  calculatrice: { nom: 'une calculatrice', le: 'la calculatrice', o: 1, x: 1 },
+  tailleCrayon: { nom: 'un taille-crayon', le: 'le taille-crayon', o: 1, x: 1 },
+  gomme:        { nom: 'une gomme', le: 'la gomme', o: 1, x: 1 },
+  carton:       { nom: 'une feuille de carton', le: 'le carton', o: 0 },
+  papier:       { nom: 'une feuille de papier', le: 'le papier', o: 0 },
+  ruban:        { nom: 'un ruban', le: 'le ruban', o: 0 },
+  ficelle:      { nom: 'de la ficelle', le: 'la ficelle', o: 0 },
+  peinture:     { nom: 'de la peinture', le: 'la peinture', o: 0 },
+  colle:        { nom: 'de la colle', le: 'la colle', o: 0 },
+  adhesif:      { nom: 'du ruban adhésif', le: 'le ruban adhésif', o: 0 },
+  agrafes:      { nom: 'des agrafes', le: 'les agrafes', o: 0 },
+  gommettes:    { nom: 'des gommettes', le: 'les gommettes', o: 0 },
+  cureDent:     { nom: 'un cure-dent', le: 'le cure-dent', o: 0 },
+  farine:       { nom: 'de la farine', le: 'la farine', o: 0 },
+  oeufs:        { nom: 'des œufs', le: 'les œufs', o: 0 },
+  lait:         { nom: 'du lait', le: 'le lait', o: 0 },
+  bananes:      { nom: 'des bananes', le: 'les bananes', o: 0 },
+  fraises:      { nom: 'des fraises', le: 'les fraises', o: 0 },
+  pommes:       { nom: 'des pommes', le: 'les pommes', o: 0 },
+  jus:          { nom: "du jus d'orange", le: "le jus d'orange", o: 0 },
+  citrons:      { nom: 'des citrons', le: 'les citrons', o: 0 },
+  eau:          { nom: "de l'eau", le: "l'eau", o: 0 },
+  sucre:        { nom: 'du sucre', le: 'le sucre', o: 0 }
 };
-const OUTILS_TOUS = Object.keys(MAT).filter(k => MAT[k].o);
+const OUTILS_TOUS = Object.keys(MAT).filter(k => MAT[k].o && !MAT[k].x);
 const CONSOS_TOUS = Object.keys(MAT).filter(k => !MAT[k].o);
-/* Un outil et « son » consommable : les vrais pièges (agrafeuse ↔ agrafes…) */
-const PAIRES = { agrafeuse: 'agrafes', pistolet: 'colleChaude', pinceau: 'peinture', marteau: 'clous', tournevis: 'vis' };
+/* Un outil et « son » consommable : les vrais pièges */
+const PAIRES = { agrafeuse: 'agrafes', pinceau: 'peinture' };
 
-/* ════════════════ LES OBJETS À FABRIQUER (jeux 1 et 2) ════════════════
-   Objets à nous (pas ceux du manuel). Mesures tirées au hasard à chaque fois.
-   apres : les étapes qui doivent être faites AVANT (un ordre est juste s'il respecte toutes ces règles). */
+/* ════════════════ LES OBJETS ET RECETTES (jeux 1 et 2) ════════════════
+   Objets à nous (pas ceux du manuel), faits avec la trousse ou dans une cuisine. Mesures tirées au hasard.
+   apres : les étapes qui doivent être faites AVANT (un ordre est juste s'il respecte toutes ces règles).
+   mesure (objets avec schéma) : l'étape qui recopie une mesure du schéma ; texte(v, u) réécrit cette étape. */
+const etp = (t, c, outils, apres) => ({ t, c, outils, apres });
 const PROJETS = [
   function marquePage(){
-    const L = rnd(14, 18), l = rnd(4, 6), r = tirer([20, 25, 30]), n = rnd(2, 5);
-    const tr = v => `Tracer ${n} rectangles de ${v} cm sur ${l} cm sur le carton, avec la latte et le crayon.`;
+    const L = rnd(14, 18), l = rnd(4, 6);
+    const tr = (v, u = 'cm') => `Tracer un rectangle de ${l} cm sur ${v} ${u} sur le carton, avec la latte et le crayon.`;
     return {
-      id: 'marque', objet: 'des marque-pages', n,
-      objectif: `Réaliser ${n} marque-pages en carton pour retrouver facilement sa page dans un livre.`,
+      id: 'marque', objet: 'un marque-page',
+      objectif: 'Réaliser un marque-page en carton pour retrouver facilement sa page dans un livre.',
       outils: ['latte', 'crayon', 'ciseaux', 'perforatrice'],
-      consos: [{ id: 'carton', txt: 'une feuille de carton fin' }, { id: 'ruban', txt: `un ruban de ${n * r} cm` }],
-      etapes: [
-        { t: tr(L), c: 'Tracer les rectangles', outils: ['latte', 'crayon'], apres: [] },
-        { t: 'Découper les rectangles aux ciseaux, en suivant le trait.', c: 'Découper les rectangles', outils: ['ciseaux'], apres: [0] },
-        { t: 'Percer un trou en haut de chaque marque-page, avec la perforatrice.', c: 'Percer un trou', outils: ['perforatrice'], apres: [1] },
-        { t: `Couper ${r} cm de ruban pour chaque marque-page, avec les ciseaux.`, c: 'Couper le ruban', outils: ['ciseaux'], apres: [] },
-        { t: 'Passer un ruban dans chaque trou et faire un nœud.', c: 'Passer le ruban', outils: [], apres: [2, 3] }
-      ],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'ruban', txt: 'un ruban' }],
+      etapes: [etp(tr(L), 'Tracer le rectangle', ['latte', 'crayon'], []),
+        etp('Découper le rectangle avec les ciseaux.', 'Découper le rectangle', ['ciseaux'], [0]),
+        etp('Faire un trou en haut du marque-page, avec la perforatrice.', 'Faire un trou', ['perforatrice'], [1]),
+        etp('Passer le ruban dans le trou et faire un nœud.', 'Passer le ruban', [], [2])],
       schema: { type: 'rectV', L, l, trou: 'haut' },
-      mesure: { etape: 0, vrai: L, texte: tr, faux: [l, L * 10, L + rnd(3, 5), 2 * (L + l)], quoi: 'la longueur du marque-page', calcul: `le schéma indique ${L} cm` },
-      quantite: { conso: 1, vrai: n * r, texte: v => `un ruban de ${v} cm`, faux: [r, n + r, (n + 1) * r, (n - 1) * r], calcul: `${n} marque-pages × ${r} cm = ${n * r} cm` }
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
     };
   },
-  function crochet(){
-    const a = rnd(3, 5), b = rnd(10, 16), c = rnd(4, 6), T = a + b + c, n = rnd(3, 6);
-    const mes = v => `Mesurer ${v} cm de fil de fer pour chaque crochet, avec la latte.`;
+  function carte(){
+    const L = rnd(16, 22), l = rnd(10, 14);
+    const tr = (v, u = 'cm') => `Tracer un rectangle de ${v} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`;
     return {
-      id: 'crochet', objet: 'des crochets', n,
-      objectif: `Réaliser ${n} crochets en fil de fer pour suspendre les tabliers de l'atelier.`,
-      outils: ['latte', 'pinceCoupante', 'lime', 'pincePlate'],
-      consos: [{ id: 'filFer', txt: `${n * T} cm de fil de fer` }],
-      etapes: [
-        { t: mes(T), c: 'Mesurer le fil', outils: ['latte'], apres: [] },
-        { t: 'Couper le fil avec la pince coupante.', c: 'Couper le fil', outils: ['pinceCoupante'], apres: [0] },
-        { t: 'Limer les deux bouts du fil avec la lime.', c: 'Limer les bouts', outils: ['lime'], apres: [1] },
-        { t: 'Plier le fil avec la pince plate, comme sur le schéma.', c: 'Plier le fil', outils: ['pincePlate'], apres: [1] }
-      ],
-      schema: { type: 'crochet', a, b, c },
-      mesure: { etape: 0, vrai: T, texte: mes, faux: [a + b, b + c, b, T + a], quoi: 'la longueur de fil pour un crochet', calcul: `${a} + ${b} + ${c} = ${T} cm` },
-      quantite: { conso: 0, vrai: n * T, texte: v => `${v} cm de fil de fer`, faux: [T, n + T, (n - 1) * T, n * b], calcul: `${n} crochets × ${T} cm = ${n * T} cm` }
+      id: 'carte', objet: "une carte d'anniversaire",
+      objectif: "Réaliser une carte d'anniversaire pour un ami de la classe.",
+      outils: ['latte', 'crayon', 'ciseaux', 'pinceau'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'peinture', txt: 'de la peinture' }],
+      etapes: [etp(tr(L), 'Tracer le rectangle', ['latte', 'crayon'], []),
+        etp('Découper le rectangle avec les ciseaux.', 'Découper le rectangle', ['ciseaux'], [0]),
+        etp('Plier le rectangle en deux pour faire la carte.', 'Plier en deux', [], [1]),
+        etp('Peindre un dessin sur le devant de la carte, avec le pinceau.', 'Peindre le dessin', ['pinceau'], [2])],
+      schema: { type: 'rect', L, l, pli: true },
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
     };
   },
-  function sousVerre(){
-    const c = rnd(8, 11);
-    const tr = v => `Tracer un carré de ${v} cm de côté sur le liège, avec l'équerre et le crayon.`;
+  function guirlande(){
+    const n = rnd(5, 8), L = rnd(10, 14), l = rnd(6, 8);
+    const tr = (v, u = 'cm') => `Tracer ${n} rectangles de ${v} ${u} sur ${l} cm sur le papier, avec la latte et le crayon.`;
     return {
-      id: 'sousverre', objet: 'un sous-verre', n: 1,
-      objectif: 'Réaliser un sous-verre en liège pour protéger la table des verres mouillés.',
-      outils: ['equerre', 'crayon', 'cutter'],
-      consos: [{ id: 'liege', txt: 'une plaque de liège' }, { id: 'abrasif', txt: 'du papier abrasif' }, { id: 'feutrine', txt: 'une feuille de feutrine' }, { id: 'colle', txt: 'de la colle' }],
-      etapes: [
-        { t: tr(c), c: 'Tracer le carré', outils: ['equerre', 'crayon'], apres: [] },
-        { t: 'Découper le carré au cutter, en suivant le trait.', c: 'Découper le carré', outils: ['cutter'], apres: [0] },
-        { t: 'Poncer les bords avec le papier abrasif.', c: 'Poncer les bords', outils: [], apres: [1] },
-        { t: 'Coller la feutrine sous le carré de liège.', c: 'Coller la feutrine', outils: [], apres: [1] }
-      ],
-      schema: { type: 'carre', c },
-      mesure: { etape: 0, vrai: c, texte: tr, faux: [2 * c, c * 10, 4 * c, c + rnd(3, 5)], quoi: 'le côté du carré', calcul: `le schéma indique ${c} cm` }
+      id: 'guirlande', objet: 'une guirlande',
+      objectif: `Réaliser une guirlande de ${n} fanions pour décorer la classe.`,
+      outils: ['latte', 'crayon', 'ciseaux', 'agrafeuse'],
+      consos: [{ id: 'papier', txt: 'des feuilles de papier de couleur' }, { id: 'ficelle', txt: 'de la ficelle' }, { id: 'agrafes', txt: 'des agrafes' }],
+      etapes: [etp(tr(L), 'Tracer les rectangles', ['latte', 'crayon'], []),
+        etp('Découper les rectangles avec les ciseaux.', 'Découper les rectangles', ['ciseaux'], [0]),
+        etp('Plier chaque rectangle en deux, par-dessus la ficelle.', 'Plier sur la ficelle', [], [1]),
+        etp("Fermer chaque fanion avec l'agrafeuse.", 'Agrafer les fanions', ['agrafeuse'], [2])],
+      schema: { type: 'rect', L, l },
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
     };
   },
-  function porteCles(){
-    const L = rnd(6, 9), l = rnd(3, 4);
-    const tr = v => `Tracer un rectangle de ${v} cm sur ${l} cm sur le contreplaqué, avec la latte et le crayon.`;
+  function etiquette(){
+    const L = rnd(8, 12), l = rnd(3, 5);
+    const tr = (v, u = 'cm') => `Tracer un rectangle de ${v} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`;
     return {
-      id: 'porte', objet: 'un porte-clés', n: 1,
-      objectif: 'Réaliser un porte-clés en bois pour ne plus perdre la clé de son casier.',
-      outils: ['latte', 'crayon', 'scie', 'perceuse'],
-      consos: [{ id: 'contreplaque', txt: 'une plaque de contreplaqué' }, { id: 'abrasif', txt: 'du papier abrasif' }, { id: 'anneau', txt: 'un anneau de porte-clés' }],
-      etapes: [
-        { t: tr(L), c: 'Tracer le rectangle', outils: ['latte', 'crayon'], apres: [] },
-        { t: 'Scier le rectangle avec la scie à chantourner.', c: 'Scier le rectangle', outils: ['scie'], apres: [0] },
-        { t: 'Percer un trou à 1 cm du bord, avec la perceuse.', c: 'Percer un trou', outils: ['perceuse'], apres: [0] },
-        { t: 'Poncer les bords et le trou avec le papier abrasif.', c: 'Poncer', outils: [], apres: [1, 2] },
-        { t: "Passer l'anneau dans le trou.", c: "Passer l'anneau", outils: [], apres: [2] }
-      ],
-      schema: { type: 'rect', L, l, trou: 'gauche' },
-      mesure: { etape: 0, vrai: L, texte: tr, faux: [l, L * 10, L + rnd(3, 4), 2 * (L + l)], quoi: 'la longueur du porte-clés', calcul: `le schéma indique ${L} cm` }
+      id: 'etiquette', objet: 'une étiquette de casier',
+      objectif: 'Réaliser une étiquette avec son prénom pour reconnaître son casier.',
+      outils: ['latte', 'crayon', 'ciseaux'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'adhesif', txt: 'du ruban adhésif' }],
+      etapes: [etp(tr(L), 'Tracer le rectangle', ['latte', 'crayon'], []),
+        etp('Découper le rectangle avec les ciseaux.', 'Découper le rectangle', ['ciseaux'], [0]),
+        etp('Écrire son prénom au milieu, avec le crayon.', 'Écrire son prénom', ['crayon'], [0]),
+        etp("Coller l'étiquette sur le casier avec le ruban adhésif.", "Coller l'étiquette", [], [1, 2])],
+      schema: { type: 'rect', L, l },
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
+    };
+  },
+  function avion(){
+    const L = rnd(20, 28), l = rnd(14, 18);
+    const tr = (v, u = 'cm') => `Tracer un rectangle de ${v} ${u} sur ${l} cm sur la feuille, avec la latte et le crayon.`;
+    return {
+      id: 'avion', objet: 'un avion en papier',
+      objectif: 'Réaliser un avion en papier qui vole le plus loin possible.',
+      outils: ['latte', 'crayon', 'ciseaux'],
+      consos: [{ id: 'papier', txt: 'une feuille de papier' }],
+      etapes: [etp(tr(L), 'Tracer le rectangle', ['latte', 'crayon'], []),
+        etp('Découper le rectangle avec les ciseaux.', 'Découper le rectangle', ['ciseaux'], [0]),
+        etp('Plier la feuille en deux dans la longueur.', 'Plier en deux', [], [1]),
+        etp('Plier les deux ailes vers le bas.', 'Plier les ailes', [], [2])],
+      schema: { type: 'rect', L, l },
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
+    };
+  },
+  function couronne(){
+    const L = rnd(50, 60), l = rnd(6, 9);
+    const tr = (v, u = 'cm') => `Tracer une bande de ${v} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`;
+    return {
+      id: 'couronne', objet: 'une couronne',
+      objectif: 'Réaliser une couronne en carton pour la fête de la classe.',
+      outils: ['latte', 'crayon', 'ciseaux', 'agrafeuse'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'gommettes', txt: 'des gommettes' }, { id: 'agrafes', txt: 'des agrafes' }],
+      etapes: [etp(tr(L), 'Tracer la bande', ['latte', 'crayon'], []),
+        etp('Découper la bande avec les ciseaux.', 'Découper la bande', ['ciseaux'], [0]),
+        etp('Coller des gommettes sur la bande.', 'Coller les gommettes', [], [1]),
+        etp("Fermer la bande en rond avec l'agrafeuse.", 'Fermer en rond', ['agrafeuse'], [2])],
+      schema: { type: 'rect', L, l },
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
     };
   },
   function toupie(){
-    const r = tirer([3, 4, 5, 6]), D = 2 * r;
-    const tr = v => `Tracer un cercle de ${v} cm de rayon sur le carton, avec le compas.`;
+    const r = rnd(3, 6), autre = r + tirer([2, 3]);
+    const tr = (v, u = 'cm') => `Tracer un cercle de ${v} ${u} de rayon sur le carton, avec le compas.`;
     return {
-      id: 'toupie', objet: 'une toupie', n: 1,
+      id: 'toupie', objet: 'une toupie',
       objectif: 'Réaliser une toupie en carton qui tourne le plus longtemps possible.',
-      outils: ['compas', 'ciseaux', 'poincon'],
-      consos: [{ id: 'cartonEpais', txt: 'une plaque de carton épais' }, { id: 'cureDent', txt: 'un cure-dent' }, { id: 'colle', txt: 'de la colle' }],
-      etapes: [
-        { t: tr(r), c: 'Tracer le cercle', outils: ['compas'], apres: [] },
-        { t: 'Découper le cercle aux ciseaux.', c: 'Découper le cercle', outils: ['ciseaux'], apres: [0] },
-        { t: 'Percer le centre du cercle avec le poinçon.', c: 'Percer le centre', outils: ['poincon'], apres: [0] },
-        { t: 'Enfoncer le cure-dent dans le trou.', c: 'Enfoncer le cure-dent', outils: [], apres: [1, 2] },
-        { t: 'Fixer le cure-dent avec une goutte de colle.', c: 'Fixer le cure-dent', outils: [], apres: [3] }
-      ],
-      schema: { type: 'disque', D },
-      mesure: { etape: 0, vrai: r, texte: tr, faux: [D, D, 2 * D, r + 2], quoi: 'le rayon du cercle', calcul: `le schéma donne le diamètre : rayon = ${D} ÷ 2 = ${r} cm` }
+      outils: ['compas', 'ciseaux'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'cureDent', txt: 'un cure-dent' }, { id: 'colle', txt: 'de la colle' }],
+      etapes: [etp(tr(r), 'Tracer le cercle', ['compas'], []),
+        etp('Découper le cercle avec les ciseaux.', 'Découper le cercle', ['ciseaux'], [0]),
+        etp('Enfoncer le cure-dent au centre du cercle.', 'Enfoncer le cure-dent', [], [1]),
+        etp('Fixer le cure-dent avec un peu de colle.', 'Fixer le cure-dent', [], [2])],
+      schema: { type: 'cercle', r, n: 1 },
+      mesure: { etape: 0, vrai: r, autre, texte: tr }
     };
   },
-  function accrochePorte(){
-    const l = rnd(8, 10), L = rnd(20, 24), r = tirer([3, 4]);
-    const tr = v => `Tracer un rectangle de ${l} cm sur ${v} cm sur le carton, avec la latte et le crayon.`;
+  function chevalet(){
+    const L = rnd(18, 24), l = rnd(8, 12);
+    const tr = (v, u = 'cm') => `Tracer un rectangle de ${v} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`;
     return {
-      id: 'accroche', objet: 'un accroche-porte', n: 1,
-      objectif: 'Réaliser un accroche-porte « Silence » pour la porte de la classe pendant les contrôles.',
-      outils: ['latte', 'crayon', 'compas', 'ciseaux', 'pinceau'],
-      consos: [{ id: 'carton', txt: 'une feuille de carton' }, { id: 'peinture', txt: 'de la peinture' }],
-      etapes: [
-        { t: tr(L), c: 'Tracer le rectangle', outils: ['latte', 'crayon'], apres: [] },
-        { t: `Tracer un cercle de ${r} cm de rayon en haut du rectangle, avec le compas.`, c: 'Tracer le cercle', outils: ['compas'], apres: [0] },
-        { t: 'Découper le contour et le cercle aux ciseaux.', c: 'Découper', outils: ['ciseaux'], apres: [0, 1] },
-        { t: 'Peindre le mot « Silence » avec le pinceau.', c: 'Peindre « Silence »', outils: ['pinceau'], apres: [0] }
-      ],
-      schema: { type: 'porte', l, L, D: 2 * r },
-      mesure: { etape: 0, vrai: L, texte: tr, faux: [l, L * 10, L - rnd(4, 6), L + rnd(4, 6)], quoi: "la hauteur de l'accroche-porte", calcul: `le schéma indique ${L} cm` }
+      id: 'chevalet', objet: 'un chevalet avec son prénom',
+      objectif: 'Réaliser un chevalet avec son prénom pour le poser sur son banc.',
+      outils: ['latte', 'crayon', 'ciseaux'],
+      consos: [{ id: 'carton', txt: 'une feuille de carton' }],
+      etapes: [etp(tr(L), 'Tracer le rectangle', ['latte', 'crayon'], []),
+        etp('Découper le rectangle avec les ciseaux.', 'Découper le rectangle', ['ciseaux'], [0]),
+        etp('Écrire son prénom en grand, avec le crayon.', 'Écrire son prénom', ['crayon'], [0]),
+        etp('Plier le rectangle en deux dans la longueur.', 'Plier en deux', [], [1])],
+      schema: { type: 'rect', L, l, pli: true },
+      mesure: { etape: 0, vrai: L, autre: l, texte: tr }
+    };
+  },
+  /* ── Les recettes : pas de schéma (il n'est pas toujours obligatoire) ── */
+  function crepes(){
+    const f = tirer([200, 250, 300]), o = rnd(2, 4), l = tirer([40, 50, 60]);
+    return {
+      id: 'crepes', objet: 'des crêpes',
+      objectif: 'Préparer des crêpes pour le goûter de la classe.',
+      outils: ['saladier', 'fouet', 'poele', 'louche'],
+      consos: [{ id: 'farine', txt: `${f} g de farine` }, { id: 'oeufs', txt: `${o} œufs` }, { id: 'lait', txt: `${l} cl de lait` }],
+      etapes: [etp('Verser la farine dans le saladier.', 'Verser la farine', ['saladier'], []),
+        etp('Ajouter les œufs et mélanger avec le fouet.', 'Ajouter les œufs', ['fouet'], [0]),
+        etp('Ajouter le lait petit à petit, en mélangeant avec le fouet.', 'Ajouter le lait', ['fouet'], [0]),
+        etp('Cuire les crêpes dans la poêle, une louche de pâte à la fois.', 'Cuire les crêpes', ['poele', 'louche'], [1, 2])],
+      schema: null
+    };
+  },
+  function salade(){
+    const p = rnd(2, 4), b = rnd(2, 3);
+    return {
+      id: 'salade', objet: 'une salade de fruits',
+      objectif: 'Préparer une salade de fruits pour le dessert.',
+      outils: ['couteau', 'planche', 'saladier', 'cuillere'],
+      consos: [{ id: 'pommes', txt: `${p} pommes` }, { id: 'bananes', txt: `${b} bananes` }, { id: 'jus', txt: "un verre de jus d'orange" }],
+      etapes: [etp('Éplucher les bananes.', 'Éplucher les bananes', [], []),
+        etp('Couper les fruits en morceaux sur la planche à découper, avec le couteau.', 'Couper les fruits', ['planche', 'couteau'], [0]),
+        etp('Mettre les morceaux dans le saladier.', 'Mettre dans le saladier', ['saladier'], [1]),
+        etp("Verser le jus d'orange et mélanger avec la cuillère.", 'Verser le jus', ['cuillere'], [2])],
+      schema: null
+    };
+  },
+  function smoothie(){
+    const b = rnd(1, 3), f = tirer([100, 150, 200]), l = tirer([20, 25, 30]);
+    return {
+      id: 'smoothie', objet: 'un smoothie',
+      objectif: 'Préparer un smoothie aux fruits pour la fête de la classe.',
+      outils: ['couteau', 'planche', 'mixeur'],
+      consos: [{ id: 'bananes', txt: `${b} bananes` }, { id: 'fraises', txt: `${f} g de fraises` }, { id: 'lait', txt: `${l} cl de lait` }],
+      etapes: [etp('Laver les fraises.', 'Laver les fraises', [], []),
+        etp('Couper les fruits en morceaux sur la planche à découper, avec le couteau.', 'Couper les fruits', ['planche', 'couteau'], [0]),
+        etp('Mettre les fruits et le lait dans le mixeur.', 'Remplir le mixeur', ['mixeur'], [1]),
+        etp('Mixer pendant une minute.', 'Mixer', ['mixeur'], [2])],
+      schema: null
+    };
+  },
+  function citronnade(){
+    const c = rnd(3, 5), s = tirer([30, 40, 50]);
+    return {
+      id: 'citronnade', objet: 'une citronnade',
+      objectif: 'Préparer une citronnade bien fraîche pour la classe.',
+      outils: ['couteau', 'presse', 'carafe', 'cuillere'],
+      consos: [{ id: 'citrons', txt: `${c} citrons` }, { id: 'eau', txt: "un litre d'eau" }, { id: 'sucre', txt: `${s} g de sucre` }],
+      etapes: [etp('Couper les citrons en deux avec le couteau.', 'Couper les citrons', ['couteau'], []),
+        etp('Presser les citrons avec le presse-agrumes.', 'Presser les citrons', ['presse'], [0]),
+        etp("Verser le jus et l'eau dans la carafe.", 'Verser dans la carafe', ['carafe'], [1]),
+        etp('Ajouter le sucre et mélanger avec la cuillère.', 'Ajouter le sucre', ['cuillere'], [2])],
+      schema: null
     };
   }
 ];
+const PROJETS_SCHEMA = PROJETS.filter(f => f().schema);
+
 
 /* Ordre des étapes : juste si chaque étape vient après toutes celles de sa liste « apres » */
 function ordreValide(ordre, etapes){
@@ -1150,60 +1246,39 @@ function coteV(x, y1, y2, txt){
 }
 const rappel = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a7c73" stroke-width="1" stroke-dasharray="3 3"/>`;
 const TRAIT = 'fill="#f6efe6" stroke="#000" stroke-width="3"';
+/* (06/12/2026) Schémas simplifiés : rectangles, cercles avec le RAYON écrit (plus de diamètre à diviser), ficelle. */
 function schemaSVG(s, attrs = ''){
   let g = '', W = 340, H = 250;
-  if (s.type === 'rect' || s.type === 'carre' || s.type === 'rectV') {
-    const L = s.type === 'carre' ? s.c : s.L, l = s.type === 'carre' ? s.c : s.l;
-    const larg = s.type === 'rectV' ? l : L, haut = s.type === 'rectV' ? L : l;
+  if (s.type === 'rect' || s.type === 'rectV') {
+    const larg = s.type === 'rectV' ? s.l : s.L, haut = s.type === 'rectV' ? s.L : s.l;
     const k = Math.min(200 / larg, 160 / haut), w = larg * k, h = haut * k;
     const x = 100 + (200 - w) / 2, y = 20 + (170 - h) / 2;
     g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${TRAIT}/>`;
+    if (s.pli) g += s.type === 'rectV' || larg >= haut
+      ? `<line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>`
+      : `<line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#000" stroke-width="1.5" stroke-dasharray="6 5"/>`;
     if (s.trou === 'haut') g += `<circle cx="${x + w / 2}" cy="${y + 14}" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
-    if (s.trou === 'gauche') g += `<circle cx="${x + 16}" cy="${y + h / 2}" r="7" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
-    if (s.trou === 'coins') [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => {
-      g += `<circle cx="${a > 0 ? x + 14 : x + w - 14}" cy="${b > 0 ? y + 14 : y + h - 14}" r="6" fill="#fff" stroke="#000" stroke-width="2.5"/>`; });
-    g += rappel(x, y + h, x, y + h + 30) + rappel(x + w, y + h, x + w, y + h + 30) + coteH(x, x + w, y + h + 26, (s.type === 'rectV' ? l : L) + ' cm');
-    if (s.type !== 'carre') g += rappel(x, y, x - 30, y) + rappel(x, y + h, x - 30, y + h) + coteV(x - 26, y, y + h, (s.type === 'rectV' ? L : l) + ' cm');
-  } else if (s.type === 'disque') {
+    if (s.trou === 'haut2') [0.15, 0.85].forEach(f => g += `<circle cx="${x + w * f}" cy="${y + 12}" r="5" fill="#fff" stroke="#000" stroke-width="2.5"/>`);
+    if (s.texte) g += `<text x="${x + w / 2}" y="${y + h / 2 + 8}" text-anchor="middle" font-family="Montserrat" font-size="${Math.min(24, w / 6)}" font-weight="700" fill="#4ea62e">${s.texte}</text>`;
+    if (s.n > 1) g += `<text x="${x + w - 6}" y="${y + 22}" text-anchor="end" font-family="Montserrat" font-size="17" font-weight="700" fill="#6b4f3b">× ${s.n}</text>`;
+    g += rappel(x, y + h, x, y + h + 30) + rappel(x + w, y + h, x + w, y + h + 30) + coteH(x, x + w, y + h + 26, larg + ' cm');
+    g += rappel(x, y, x - 30, y) + rappel(x, y + h, x - 30, y + h) + coteV(x - 26, y, y + h, haut + ' cm');
+  } else if (s.type === 'cercle') {
     const cx = 170, cy = 115, r = 82;
     g += `<circle cx="${cx}" cy="${cy}" r="${r}" ${TRAIT}/><circle cx="${cx}" cy="${cy}" r="4" fill="#000"/>`;
-    g += `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#000" stroke-width="1.5"/>
-      <path d="M${cx - r} ${cy} l9 -4.5 v9 z M${cx + r} ${cy} l-9 -4.5 v9 z" fill="#000"/>
-      <text x="${cx}" y="${cy - 12}" text-anchor="middle" ${SC_TXT}>Ø ${s.D} cm</text>`;
-    g += `<text x="${cx}" y="${cy + r + 26}" text-anchor="middle" font-family="Open Sans" font-size="14" fill="#4e433c">Ø = diamètre</text>`;
-  } else if (s.type === 'crochet') {
-    const k = 9, x = 170, y = 46, A = s.a * k, B = s.b * k, C = s.c * k;
-    g += `<polyline points="${x - A},${y} ${x},${y} ${x},${y + B} ${x + C},${y + B}" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    g += rappel(x - A, y, x - A, y - 18) + rappel(x, y, x, y - 18) + `<line x1="${x - A}" y1="${y - 14}" x2="${x}" y2="${y - 14}" stroke="#000" stroke-width="1.5"/>
-      <path d="M${x - A} ${y - 14} l9 -4.5 v9 z M${x} ${y - 14} l-9 -4.5 v9 z" fill="#000"/>
-      <text x="${x - A / 2}" y="${y - 22}" text-anchor="middle" ${SC_TXT}>${s.a} cm</text>`;
-    g += rappel(x, y, x + 34, y) + rappel(x, y + B, x + 34, y + B) + `<line x1="${x + 30}" y1="${y}" x2="${x + 30}" y2="${y + B}" stroke="#000" stroke-width="1.5"/>
-      <path d="M${x + 30} ${y} l-4.5 9 h9 z M${x + 30} ${y + B} l-4.5 -9 h9 z" fill="#000"/>
-      <text x="${x + 38}" y="${y + B / 2 + 6}" ${SC_TXT}>${s.b} cm</text>`;
-    g += coteH(x, x + C, y + B + 22, s.c + ' cm');
-    H = Math.max(H, y + B + 60);
-  } else if (s.type === 'u') {
-    const k = Math.min(10, 220 / s.b), x = 170 - s.b * k / 2, y = 40, B = s.b * k, A = s.a * k * 1.4;
-    g += `<polyline points="${x},${y + A} ${x},${y} ${x + B},${y} ${x + B},${y + A}" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    g += `<line x1="${x}" y1="${y - 14}" x2="${x + B}" y2="${y - 14}" stroke="#000" stroke-width="1.5"/>
-      <path d="M${x} ${y - 14} l9 -4.5 v9 z M${x + B} ${y - 14} l-9 -4.5 v9 z" fill="#000"/>
-      <text x="${x + B / 2}" y="${y - 22}" text-anchor="middle" ${SC_TXT}>${s.b} cm</text>`;
-    g += rappel(x, y + A, x - 30, y + A) + coteV(x - 26, y, y + A, s.a + ' cm');
-    g += rappel(x + B, y + A, x + B + 30, y + A) + `<line x1="${x + B + 26}" y1="${y}" x2="${x + B + 26}" y2="${y + A}" stroke="#000" stroke-width="1.5"/>
-      <path d="M${x + B + 26} ${y} l-4.5 9 h9 z M${x + B + 26} ${y + A} l-4.5 -9 h9 z" fill="#000"/>
-      <text x="${x + B + 34}" y="${y + A / 2 + 6}" ${SC_TXT}>${s.a} cm</text>`;
-    H = y + A + 40;
-  } else if (s.type === 'porte') {
-    const k = Math.min(110 / s.l, 190 / s.L), w = s.l * k, h = s.L * k, x = 170 - w / 2, y = 22, r = s.D / 2 * k;
-    g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" ${TRAIT}/><circle cx="${x + w / 2}" cy="${y + r + 12}" r="${r}" fill="#fff" stroke="#000" stroke-width="2.5"/>`;
-    g += `<text x="${x + w / 2}" y="${y + h * 0.62}" text-anchor="middle" font-family="Montserrat" font-size="13" font-weight="700" fill="#6b4f3b" transform="rotate(-90 ${x + w / 2} ${y + h * 0.62})">SILENCE</text>`;
-    g += rappel(x, y + h, x, y + h + 30) + rappel(x + w, y + h, x + w, y + h + 30) + coteH(x, x + w, y + h + 26, s.l + ' cm');
-    g += rappel(x, y, x - 30, y) + rappel(x, y + h, x - 30, y + h) + coteV(x - 26, y, y + h, s.L + ' cm');
-    g += `<text x="${x + w + 10}" y="${y + r + 18}" font-family="Montserrat" font-size="15" font-weight="600">Ø ${s.D} cm</text>`;
-    H = y + h + 60;
+    g += `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#000" stroke-width="1.5"/>
+      <path d="M${cx + r} ${cy} l-9 -4.5 v9 z" fill="#000"/>
+      <text x="${cx + r / 2}" y="${cy - 10}" text-anchor="middle" ${SC_TXT}>${s.r} cm</text>`;
+    g += `<text x="${cx}" y="${cy + r + 26}" text-anchor="middle" font-family="Open Sans" font-size="14" fill="#4e433c">rayon = ${s.r} cm${s.n > 1 ? ` · il en faut ${s.n}` : ''}</text>`;
+    if (s.n > 1) g += `<text x="${cx + r - 4}" y="${cy - r + 16}" font-family="Montserrat" font-size="20" font-weight="700" fill="#6b4f3b">× ${s.n}</text>`;
+  } else if (s.type === 'fil') {
+    g += `<path d="M50 120 h240" stroke="#8a6a3f" stroke-width="4" stroke-linecap="round"/>`;
+    g += rappel(50, 120, 50, 160) + rappel(290, 120, 290, 160) + coteH(50, 290, 156, s.T + ' cm');
+    H = 200;
   }
   return `<svg viewBox="0 0 ${W} ${H}" ${attrs} role="img" aria-label="Schéma coté">${g}</svg>`;
 }
+
 
 /* Options d'un quiz : la bonne + des pièges différents */
 function opts4(bonne, fausses){
@@ -1212,14 +1287,64 @@ function opts4(bonne, fausses){
   return o;
 }
 
+/* ════════════════ GLISSER-DÉPOSER (doigt ou souris) — 06/12/2026, demande de Denis ════════════════
+   Un élément [data-glisse="x"] se fait glisser sur une zone [data-cible="y"] : glisserVers(x, y) est appelée
+   (chaque écran choisit sa fonction). Un simple toucher (moins de 8 px) garde l'ancien fonctionnement (onclick). */
+let glisserVers = null;
+(function(){
+  let d = null;
+  const cibleSous = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.closest('[data-cible]'); };
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest('[data-glisse]');
+    if (!el || el.disabled || !glisserVers || d) return;
+    d = { el, id: el.dataset.glisse, x0: e.clientX, y0: e.clientY, fantome: null, pid: e.pointerId };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.pid) return;
+    const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (!d.fantome) {
+      if (Math.hypot(dx, dy) < 8) return;
+      const r = d.el.getBoundingClientRect();
+      d.r = r;
+      d.fantome = d.el.cloneNode(true);
+      d.fantome.removeAttribute('onclick'); d.fantome.removeAttribute('data-glisse');
+      Object.assign(d.fantome.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: '0',
+        zIndex: 9999, pointerEvents: 'none', opacity: '.92', boxShadow: '0 10px 24px rgba(0,0,0,.28)', transform: 'rotate(-2deg) scale(1.04)' });
+      document.body.appendChild(d.fantome);
+      d.el.classList.add('glisse-origine');
+    }
+    d.fantome.style.left = (d.r.left + dx) + 'px';
+    d.fantome.style.top = (d.r.top + dy) + 'px';
+    const c = cibleSous(e);
+    document.querySelectorAll('.glisse-survol').forEach(z => { if (z !== c) z.classList.remove('glisse-survol'); });
+    if (c) c.classList.add('glisse-survol');
+    e.preventDefault();
+  }, { passive: false });
+  function fin(e, annule){
+    if (!d || e.pointerId !== d.pid) return;
+    const x = d; d = null;
+    if (!x.fantome) return;                       // simple toucher : le onclick fait son travail
+    x.fantome.remove(); x.el.classList.remove('glisse-origine');
+    document.querySelectorAll('.glisse-survol').forEach(z => z.classList.remove('glisse-survol'));
+    const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };   // pas de « clic » après un glisser
+    document.addEventListener('click', stop, { capture: true, once: true });
+    setTimeout(() => document.removeEventListener('click', stop, true), 350);
+    const c = annule ? null : cibleSous(e);
+    if (c && glisserVers) glisserVers(x.id, c.dataset.cible);
+  }
+  document.addEventListener('pointerup', e => fin(e, false));
+  document.addEventListener('pointercancel', e => fin(e, true));
+})();
+
 
 /* ══════════════════════════════════════════════════════════════
    JEU 1 : LE RAPPORT EN MORCEAUX (classique ★ — 200 pts)
-   1. Les cases : ranger 8 morceaux d'un rapport dans la bonne partie.
-   2. L'ordre : remettre les étapes de 2 objets dans l'ordre.
+   (06/12/2026) Simplifié : matériel de la trousse et de la cuisine, 6 morceaux, quiz sans calcul.
+   1. Les cases : ranger 6 morceaux d'un rapport dans la bonne partie.
+   2. L'ordre : remettre les étapes de 2 objets ou recettes dans l'ordre (4 étapes de bon sens).
    3. Quiz : 2 questions de compréhension + 2 questions fabriquées au hasard.
-   Points : cases 8 × 1 + ordre 2 × 3 + quiz 4 × 1 = 18 → 200 pts.
-   Ce qu'on peut apprendre par cœur (2 questions de compréhension) ≈ 22 pts.
+   Points : cases 6 × 1 + ordre 2 × 3 + quiz 4 × 1 = 16 → 200 pts.
+   Ce qu'on peut apprendre par cœur (2 questions de compréhension) = 25 pts.
    ══════════════════════════════════════════════════════════════ */
 const PARTIES = [
   { id: 'obj', nom: 'Objectif' },
@@ -1229,14 +1354,15 @@ const PARTIES = [
   { id: 'sch', nom: 'Schéma' }
 ];
 const j1 = { got: [0, 0, 0] };
-const pts1 = () => Math.round((j1.got[0] + j1.got[1] + j1.got[2]) / 18 * BAREME.morceaux);
+const pts1 = () => Math.round((j1.got[0] + j1.got[1] + j1.got[2]) / 16 * BAREME.morceaux);
 
 function startMorceaux(){
   ptsCourant = pts1;
   j1.got = [0, 0, 0];
-  const projets = shuffle(PROJETS).map(f => f());
-  j1.cases = projets[0];
-  j1.ordres = [projets[1], projets[2]];
+  const casesF = tirer(PROJETS_SCHEMA);                       // les cases : un objet avec schéma
+  const projets = shuffle(PROJETS.filter(f => f !== casesF)).map(f => f());
+  j1.cases = casesF();
+  j1.ordres = [projets[0], projets[1]];
   setPhase(0, ['Les cases', "L'ordre", 'Quiz']);
   startCases();
 }
@@ -1247,15 +1373,11 @@ function startCases(){
   const P = j1.cases;
   const m = [];
   m.push({ txt: P.objectif, p: 'obj' });
+  // 6 morceaux : objectif, 2 outils, 1 consommable, 1 étape (de préférence sans outil cité), le schéma
   shuffle(P.outils).slice(0, 2).forEach(o => m.push({ txt: Maj(MAT[o].nom), p: 'out' }));
-  const consos = shuffle(P.consos).slice(0, 2);
-  consos.forEach(c => m.push({ txt: Maj(c.txt), p: 'con' }));
-  // s'il n'y a qu'un consommable, on ajoute le « piège » d'un outil de la liste (agrafeuse ↔ agrafes…)
-  if (consos.length < 2) m.push({ txt: Maj(MAT[tirer(['colle', 'adhesif', 'vis'])].nom), p: 'con' });
-  // une des étapes choisies cite un outil : elle reste une étape !
-  shuffle(P.etapes.filter(e => e.outils.length)).slice(0, 1).concat(shuffle(P.etapes.filter(e => !e.outils.length)).slice(0, 1))
-    .concat(shuffle(P.etapes).slice(0, 2)).filter((e, i, a) => a.indexOf(e) === i).slice(0, 2)
-    .forEach(e => m.push({ txt: e.t, p: 'eta' }));
+  m.push({ txt: Maj(tirer(P.consos).txt), p: 'con' });
+  const sansOutil = P.etapes.filter(e => !e.outils.length);
+  m.push({ txt: tirer(sansOutil.length ? sansOutil : P.etapes).t, p: 'eta' });
   m.push({ svg: schemaSVG(P.schema, 'width="110" height="80"'), txt: 'Le dessin coté', p: 'sch' });
   cs = { morceaux: shuffle(m), place: {}, sel: null, verifie: false };
   dessinerCases();
@@ -1263,15 +1385,21 @@ function startCases(){
 function dessinerCases(){
   const libres = cs.morceaux.map((x, i) => i).filter(i => cs.place[i] === undefined);
   const contenu = x => x.svg ? `<span class="m-svg">${x.svg}</span>` : esc(x.txt);
+  const gl = i => cs.verifie ? '' : `data-glisse="${i}"`;
+  glisserVers = (id, cible) => {        // glisser un morceau dans une case (ou le ramener en haut)
+    if (cs.verifie) return;
+    if (cible === 'pool') delete cs.place[+id]; else cs.place[+id] = cible;
+    cs.sel = null; dessinerCases();
+  };
   main.innerHTML = `
     <div class="card">
       <div class="step-title">Les cases du rapport</div>
-      <div class="jude"><span>Oups, j'ai renversé mon rapport pour fabriquer ${esc(j1.cases.objet)} : tout est en morceaux ! <strong>Touche un morceau</strong>, puis <strong>touche la partie</strong> du rapport où il doit aller.</span></div>
-      <div class="morceaux">${libres.map(i => `<button class="morceau ${cs.sel === i ? 'sel' : ''}" onclick="choisirMorceau(${i})">${contenu(cs.morceaux[i])}</button>`).join('') || (cs.verifie ? '' : '<span class="hint">Tous les morceaux sont placés. Tu peux encore en retirer un en le touchant.</span>')}</div>
+      <div class="jude"><span>Oups, j'ai renversé mon rapport pour fabriquer ${esc(j1.cases.objet)} : tout est en morceaux ! <strong>Fais glisser chaque morceau</strong> dans la partie du rapport où il doit aller.</span></div>
+      <div class="morceaux" data-cible="pool">${libres.map(i => `<button class="morceau ${cs.sel === i ? 'sel' : ''}" ${gl(i)} onclick="choisirMorceau(${i})">${contenu(cs.morceaux[i])}</button>`).join('') || (cs.verifie ? '' : '<span class="hint">Tous les morceaux sont placés. Tu peux encore en déplacer un.</span>')}</div>
       <div class="cases">${PARTIES.map(p => `
-        <div class="case ${cs.sel !== null ? 'cible' : ''}" onclick="poserMorceau('${p.id}')">
+        <div class="case ${cs.sel !== null ? 'cible' : ''}" data-cible="${p.id}" onclick="poserMorceau('${p.id}')">
           <h4>${p.nom}</h4>
-          ${cs.morceaux.map((x, i) => cs.place[i] === p.id ? `<button class="morceau petit ${cs.verifie ? (x.p === p.id ? 'good' : 'bad') : ''}" onclick="event.stopPropagation();retirerMorceau(${i})">${contenu(x)}${cs.verifie && x.p !== p.id ? `<span class="corr">→ ${PARTIES.find(q => q.id === x.p).nom}</span>` : ''}</button>` : '').join('')}
+          ${cs.morceaux.map((x, i) => cs.place[i] === p.id ? `<button class="morceau petit ${cs.verifie ? (x.p === p.id ? 'good' : 'bad') : ''}" ${gl(i)} onclick="event.stopPropagation();retirerMorceau(${i})">${contenu(x)}${cs.verifie && x.p !== p.id ? `<span class="corr">→ ${PARTIES.find(q => q.id === x.p).nom}</span>` : ''}</button>` : '').join('')}
         </div>`).join('')}</div>
       <div class="feedback" id="fb"></div>
       <div class="btn-row">${cs.verifie
@@ -1284,14 +1412,14 @@ function poserMorceau(p){ if (cs.verifie || cs.sel === null) return; cs.place[cs
 function retirerMorceau(i){ if (cs.verifie) return; delete cs.place[i]; dessinerCases(); }
 function verifierCases(){
   cs.verifie = true;
-  const justes = cs.morceaux.filter((x, i) => cs.place[i] === x.p).length;
-  j1.justes = justes;
-  j1.got[0] = Math.max(0, justes - (8 - justes) / 2);   // une erreur enlève un demi-point : ranger au hasard ne rapporte rien
+  const N = cs.morceaux.length, justes = cs.morceaux.filter((x, i) => cs.place[i] === x.p).length;
+  j1.justes = justes; j1.nCases = N;
+  j1.got[0] = Math.max(0, justes - (N - justes) / 2);   // une erreur enlève un demi-point : ranger au hasard ne rapporte rien
   dessinerCases();
   const ok = justes, fb = $('#fb');
-  fb.className = 'feedback show ' + (ok === 8 ? 'ok' : 'ko');
-  fb.innerHTML = ok === 8 ? "<strong>Parfait !</strong> Chaque morceau est à sa place." :
-    `<strong>${ok} / 8</strong> bien placés (chaque erreur enlève un demi-point). Rappel : un <strong>outil</strong> sert à travailler et on le récupère ; un <strong>consommable</strong> est utilisé et ne revient pas. Une phrase qui commence par un verbe d'action est une <strong>étape</strong>, même si elle cite un outil.`;
+  fb.className = 'feedback show ' + (ok === N ? 'ok' : 'ko');
+  fb.innerHTML = ok === N ? "<strong>Parfait !</strong> Chaque morceau est à sa place." :
+    `<strong>${ok} / ${N}</strong> bien placés (chaque erreur enlève un demi-point). Rappel : un <strong>outil</strong> sert à travailler et on le récupère ; un <strong>consommable</strong> est utilisé et ne revient pas. Une phrase qui commence par un verbe d'action est une <strong>étape</strong>.`;
   setPhase(0);
 }
 
@@ -1307,22 +1435,31 @@ function startOrdre(k){
 }
 function dessinerOrdre(){
   const P = od.P, n = P.etapes.length;
+  glisserVers = (id, cible) => {        // glisser une étape sur un numéro (ou la ramener à gauche)
+    if (od.verifie) return;
+    let k;
+    if (id[0] === 'p') { k = +id.slice(1); od.pool = od.pool.filter(x => x !== k); }
+    else [k] = od.liste.splice(+id.slice(1), 1);
+    if (cible === 'pool') od.pool.push(k);
+    else od.liste.splice(Math.min(+cible.slice(4), od.liste.length), 0, k);
+    dessinerOrdre();
+  };
   main.innerHTML = `
     <div class="card">
       <div class="ligne-haut"><span class="step-title">L'ordre des étapes</span><span class="pastilles"><span class="${od.k ? 'ok' : 'ici'}">Objet 1</span><span class="${od.k ? 'ici' : ''}">Objet 2</span></span></div>
-      <p class="consigne"><strong>Objectif :</strong> ${esc(P.objectif)}<br><strong>Touche les étapes</strong> dans l'ordre où on doit les faire. Touche une étape numérotée pour la retirer.</p>
+      <p class="consigne"><strong>Objectif :</strong> ${esc(P.objectif)}<br><strong>Fais glisser les étapes</strong> sur les numéros, dans l'ordre où on doit les faire. Tu peux encore les déplacer, ou les ramener à gauche.</p>
       <div class="ordre">
-        <div class="etapes-col">
+        <div class="etapes-col" data-cible="pool">
           <div class="label-small">Étapes en désordre</div>
-          ${od.pool.map(k => `<button class="etape-btn" onclick="prendreEtape(${k})" ${od.verifie ? 'disabled' : ''}>${esc(P.etapes[k].t)}</button>`).join('') || '<p class="hint">Toutes les étapes sont numérotées.</p>'}
+          ${od.pool.map(k => `<button class="etape-btn" ${od.verifie ? '' : `data-glisse="p${k}"`} onclick="prendreEtape(${k})" ${od.verifie ? 'disabled' : ''}>${esc(P.etapes[k].t)}</button>`).join('') || '<p class="hint">Toutes les étapes sont numérotées.</p>'}
         </div>
         <div class="etapes-col">
           <div class="label-small">Étapes de réalisation</div>
           ${Array.from({ length: n }, (_, i) => {
             const k = od.liste[i];
-            if (k === undefined) return `<div class="etape-btn vide"><span class="n">${i + 1}.</span></div>`;
+            if (k === undefined) return `<div class="etape-btn vide" data-cible="slot${i}"><span class="n">${i + 1}.</span></div>`;
             const cls = od.verifie ? (od.bonnes.includes(i) ? 'good' : 'bad') : '';
-            return `<button class="etape-btn ${cls}" onclick="rendreEtape(${i})" ${od.verifie ? 'disabled' : ''}><span class="n">${i + 1}.</span><span>${esc(P.etapes[k].t)}</span></button>`;
+            return `<button class="etape-btn ${cls}" ${od.verifie ? '' : `data-glisse="s${i}" data-cible="slot${i}"`} onclick="rendreEtape(${i})" ${od.verifie ? 'disabled' : ''}><span class="n">${i + 1}.</span><span>${esc(P.etapes[k].t)}</span></button>`;
           }).join('')}
         </div>
       </div>
@@ -1384,9 +1521,33 @@ const QUIZ13 = [
   { q: "Une agrafeuse et des agrafes : où les ranges-tu ?",
     o: ["L'agrafeuse dans les outils, les agrafes dans les consommables", "Les deux dans les outils", "Les deux dans les consommables", "L'agrafeuse dans les consommables, les agrafes dans les outils"],
     e: "L'agrafeuse sert à travailler et se range à la fin. Les agrafes restent dans le travail : ce sont des consommables." },
-  { q: "Le papier abrasif s'use quand on ponce. C'est donc…",
+  { q: "La farine qu'on verse dans la pâte à crêpes, c'est…",
     o: ["un consommable", "un outil qu'on range", "une étape du rapport", "un schéma"],
-    e: "Il s'use et finit à la poubelle : c'est un consommable, comme la colle." },
+    e: "Elle devient la pâte : on ne la récupère pas. C'est un consommable, comme la colle." },
+  { q: "Dans une recette de crêpes, le saladier, c'est…",
+    o: ["un outil qu'on récupère et qu'on lave", "un consommable qui finit dans les crêpes", "une étape de la recette", "l'objectif de la recette"],
+    e: "Le saladier sert à préparer la pâte, puis on le lave et on le range : c'est un outil." },
+  { q: "Pourquoi une recette de cuisine ressemble-t-elle à un rapport de manipulation ?",
+    o: ["Elle donne le matériel et les étapes dans l'ordre", "Elle est toujours écrite par un grand chef cuisinier", "Elle a toujours un schéma avec des mesures", "Elle tient toujours sur une seule ligne"],
+    e: "Une recette dit ce qu'on prépare, avec quoi, et dans quel ordre : exactement comme un rapport." },
+  { q: "Quelle phrase est un objectif ?",
+    o: ["Réaliser un marque-page pour retrouver sa page", "Découper le rectangle avec les ciseaux", "Une latte, un crayon et des ciseaux", "Tracer un rectangle de 5 cm sur 15 cm avec la latte"],
+    e: "L'objectif dit ce qu'on veut obtenir, et pourquoi. « Découper… » est une étape, et la liste, c'est le matériel." },
+  { q: "Quelle phrase est une étape de réalisation ?",
+    o: ["Découper le carré avec les ciseaux.", "Une feuille de carton de couleur.", "Réaliser un sous-verre pour la table.", "Des ciseaux et une latte."],
+    e: "Une étape commence par un verbe d'action et dit ce qu'il faut faire maintenant." },
+  { q: "À la fin du travail, que fais-tu des outils ?",
+    o: ["Je les nettoie et je les range", "Je les jette à la poubelle", "Je les colle sur l'objet fabriqué", "Je les laisse sur la table pour le cours suivant"],
+    e: "Un outil sert encore : on le nettoie et on le range. Ce sont les consommables qui ne reviennent pas." },
+  { q: "Les étapes de réalisation sont numérotées pour…",
+    o: ["savoir dans quel ordre les faire", "compter combien de mots on a écrit", "savoir combien d'outils on doit prendre", "donner une note à chaque étape"],
+    e: "Le numéro dit l'ordre : 1, puis 2, puis 3… Personne ne peut se tromper." },
+  { q: "Qui doit pouvoir suivre ton rapport ?",
+    o: ["N'importe qui, même sans aide", "Seulement toi", "Seulement le professeur", "Seulement les élèves qui étaient là pendant le cours"],
+    e: "Un bon rapport est si clair que n'importe qui peut refaire le travail sans poser de question." },
+  { q: "Dans le rapport d'une recette, où écris-tu « 3 œufs » ?",
+    o: ["Dans les consommables", "Dans les outils", "Dans l'objectif", "Dans les étapes, à la fin de la recette"],
+    e: "Les œufs sont utilisés et ne reviennent pas : ce sont des consommables." },
   { q: "« Mode opératoire », c'est un autre nom pour…",
     o: ["les étapes de réalisation", "la liste des outils à préparer", "l'objectif du travail", "le schéma avec ses cotes"],
     e: "Le mode opératoire, ce sont les étapes numérotées : comment on opère, dans l'ordre." },
@@ -1406,29 +1567,30 @@ const GENERATEURS13 = [
         `Ensuite, il faudra peut-être tracer un rectangle.`]),
       e: "Une bonne étape commence par un verbe d'action et donne les mesures exactes : personne ne peut se tromper." };
   },
-  () => {   // quantité de consommable
-    const [obj, mat] = tirer([['marque-pages', 'ruban'], ['crochets', 'fil de fer'], ['bracelets', 'fil élastique'], ['étiquettes', 'ficelle']]);
-    const n = rnd(3, 6), r = tirer([12, 15, 18, 20, 25, 30]);
-    return { q: `Pour ${n} ${obj}, il faut ${r} cm de ${mat} par objet. Qu'écris-tu dans les consommables ?`,
-      o: opts4(`${n * r} cm de ${mat}`, [`${r} cm de ${mat}`, `${n * (r + 5)} cm de ${mat}`, `${(n + 1) * r} cm de ${mat}`, `${(n - 1) * r} cm de ${mat}`]),
-      e: `Il en faut pour chaque objet : ${n} × ${r} cm = ${n * r} cm.` };
+  () => {   // outil ou consommable ? (objet tiré au hasard)
+    const x = tirer(OUTILS_TOUS.concat(CONSOS_TOUS)), outil = MAT[x].o;
+    const o = ['Dans les outils', 'Dans les consommables', "Dans l'objectif", 'Dans les étapes de réalisation'];
+    return { q: `Dans un rapport, où écris-tu « ${MAT[x].nom} » ?`, o: outil ? o : [o[1], o[0], o[2], o[3]],
+      e: outil ? `« ${Maj(MAT[x].nom)} » : ça sert à travailler, et ça se range à la fin. C'est un outil.`
+               : `« ${Maj(MAT[x].nom)} » : c'est utilisé et ça ne revient pas. C'est un consommable.` };
   },
   () => {   // l'outil qui va avec une étape (pièges : son consommable)
     const [etape, bon, faux] = tirer([
-      ['Fixer le support au mur avec 4 vis.', 'un tournevis', ['des vis', 'un marteau', 'une pince plate']],
-      ['Clouer la planche sur le cadre.', 'un marteau', ['des clous', 'un tournevis', 'une perceuse']],
       ['Agrafer les deux feuilles ensemble.', 'une agrafeuse', ['des agrafes', 'une perforatrice', 'du ruban adhésif']],
       ['Peindre le panneau en jaune.', 'un pinceau', ['de la peinture', 'un crayon', 'une latte']],
-      ['Coller les deux pièces avec de la colle chaude.', 'un pistolet à colle', ['des bâtons de colle chaude', 'un cutter', 'une pince plate']]
+      ['Battre les œufs pour faire une omelette.', 'un fouet', ['des œufs', 'une louche', 'une carafe']],
+      ['Découper une étoile dans le carton.', 'des ciseaux', ['une feuille de carton', 'une latte', 'une gomme']],
+      ['Tracer un cercle de 4 cm de rayon.', 'un compas', ['du papier', 'une latte', 'des ciseaux']],
+      ['Couper la pomme en quatre.', 'un couteau', ['une pomme', 'une cuillère', 'un fouet']]
     ]);
     return { q: `Pour l'étape « ${etape} », quel objet doit être dans la liste des outils ?`, o: opts4(bon, faux),
-      e: `${Maj(bon)} sert à travailler : c'est l'outil. ${Maj(faux[0])}, c'est le consommable : il reste dans l'objet.` };
+      e: `« ${Maj(bon)} » : ça sert à travailler, c'est l'outil. « ${Maj(faux[0])} » : c'est utilisé, c'est le consommable.` };
   },
-  () => {   // rayon et diamètre
-    const D = tirer([6, 8, 10, 12, 14, 16]);
-    return { q: `Sur le schéma, la roue a un diamètre de ${D} cm (Ø ${D} cm). De combien ouvres-tu le compas ?`,
-      o: opts4(`${D / 2} cm`, [`${D} cm`, `${2 * D} cm`, `${D / 2 + 1} cm`, `${D - 2} cm`]),
-      e: `On ouvre le compas du rayon, la moitié du diamètre : ${D} ÷ 2 = ${D / 2} cm.` };
+  () => {   // recopier la mesure du schéma (nombres au hasard, aucun calcul)
+    const L = rnd(11, 25), l = rnd(4, 9);
+    return { q: `Sur le schéma, le rectangle mesure ${L} cm sur ${l} cm. Quelle étape est juste ?`,
+      o: opts4(`Tracer un rectangle de ${L} cm sur ${l} cm.`, [`Tracer un rectangle de ${L} m sur ${l} m.`, `Tracer un rectangle de ${L} cm sur ${L} cm.`, `Tracer un rectangle de ${l} cm sur ${l} cm.`, `Tracer un rectangle de ${L + 10} cm sur ${l} cm.`]),
+      e: `On recopie les mesures du schéma, sans rien changer : ${L} cm sur ${l} cm (des centimètres, pas des mètres !).` };
   }
 ];
 let quiz13, qi13;
@@ -1468,9 +1630,9 @@ function suiteQuiz13(){
   qi13++;
   if (qi13 < quiz13.length) return questionQuiz13();
   const total = j1.got[0] + j1.got[1] + j1.got[2];
-  finish(JEUX[0], pts1(), [['Les cases du rapport', j1.justes + ' / 8 bien placés'], ["L'ordre des étapes", j1.got[1] + ' / 6'], ['Quiz', j1.got[2] + ' / 4']],
-    total >= 16 ? "Tes rapports sont rangés comme ceux d'un vrai technicien ! Je pourrais les suivre les yeux fermés."
-    : total >= 10 ? "Bien joué ! Revois l'ordre des étapes : on trace avant de découper, on découpe avant de percer…"
+  finish(JEUX[0], pts1(), [['Les cases du rapport', j1.justes + ' / ' + j1.nCases + ' bien placés'], ["L'ordre des étapes", j1.got[1] + ' / 6'], ['Quiz', j1.got[2] + ' / 4']],
+    total >= 14 ? "Tes rapports sont rangés comme ceux d'un vrai technicien ! Je pourrais les suivre les yeux fermés."
+    : total >= 9 ? "Bien joué ! Revois l'ordre des étapes : on trace avant de découper, on découpe avant de plier…"
     : "Un rapport, c'est comme une recette : objectif, matériel, puis les étapes dans l'ordre. Relis l'aide (?) et réessaie !");
 }
 
@@ -1483,31 +1645,28 @@ function suiteQuiz13(){
    Points par rapport : trouver 1 + corriger 2 (intrus : trouver = 3). 5 × 3 = 15 → 300 pts.
    La correction n'est demandée que si la ligne a été trouvée : cliquer au hasard ne rapporte presque rien.
    ══════════════════════════════════════════════════════════════ */
-const TYPES_ROG = ['ordre', 'outil', 'intrus', 'objectif'];
+/* (06/12/2026) Simplifié : 4 rapports (4 × 3 = 12 → 300 pts), plus de quantité à calculer ;
+   la mesure fausse se corrige en recopiant le schéma (choix parmi 4), seulement pour les objets qui ont un schéma. */
+const TYPES_ROG = ['ordre', 'outil', 'intrus', 'objectif', 'mesure'];
+const N_ROG = 4;
 let rog;
-const ptsRog = () => Math.round(rog.got / 15 * BAREME.jude);   // (06/12/2026) jeu renommé « Les rapports de Jude » ; le code garde les noms « rog »
+const ptsRog = () => Math.round(rog.got / (3 * N_ROG) * BAREME.jude);   // (06/12/2026) jeu renommé « Les rapports de Jude » ; le code garde les noms « rog »
 
 function startRog(){
-  const types = shuffle(['quantite', 'mesure'].concat(shuffle(TYPES_ROG).slice(0, 3)));
-  // un objet différent par rapport si possible (la quantité n'existe que pour certains objets)
-  let fabs = shuffle(PROJETS.slice());
-  const rapports = [];
-  const ordreTypes = types.slice().sort((a, b) => (b === 'quantite') - (a === 'quantite'));
-  const prevus = {};
-  ordreTypes.forEach(t => {
-    let k = fabs.findIndex(f => t !== 'quantite' || f().quantite);
-    if (k < 0) k = 0;
-    prevus[t] = fabs[k];
-    fabs.splice(k, 1);
-    if (!fabs.length) fabs = shuffle(PROJETS.slice());
+  const types = shuffle(TYPES_ROG).slice(0, N_ROG);
+  // un objet différent par rapport (la mesure n'existe que pour les objets avec schéma)
+  const fabs = shuffle(PROJETS.slice()), prevus = {};
+  types.slice().sort((a, b) => (b === 'mesure') - (a === 'mesure')).forEach(t => {
+    const k = fabs.findIndex(f => t !== 'mesure' || PROJETS_SCHEMA.includes(f));
+    prevus[t] = fabs.splice(k, 1)[0];
   });
-  types.forEach(t => rapports.push(fabriquerRapport(t, prevus[t]())));
+  const rapports = types.map(t => fabriquerRapport(t, prevus[t]()));
   rog = { rapports, i: 0, got: 0, detail: [] };
   main.innerHTML = `
     <div class="card">
       <div class="titre-jeu">Les rapports de Jude</div>
-      <div class="jude">J'ai rédigé <strong>5 rapports</strong> à toute vitesse pour l'atelier… et je me suis trompé <strong>une fois dans chacun</strong> ! Aide-moi : <strong>Touche la ligne</strong> où se cache l'erreur, puis <strong>corrige-la</strong>. Compare bien les étapes, la liste du matériel et le schéma.</div>
-      <p>Les erreurs possibles : une étape au mauvais endroit, un outil oublié, un objet rangé dans la mauvaise liste, un objectif qui ne va pas, une mesure ou une quantité fausse.</p>
+      <div class="jude">J'ai rédigé <strong>4 rapports</strong> à toute vitesse… et je me suis trompé <strong>une fois dans chacun</strong> ! Aide-moi : <strong>Touche la ligne</strong> où se cache l'erreur, puis <strong>corrige-la</strong>. Compare bien les étapes, la liste du matériel et le schéma.</div>
+      <p>Les erreurs possibles : une étape au mauvais endroit, un outil oublié, un objet rangé dans la mauvaise liste, un objectif qui ne va pas, une mesure qui n'est pas celle du schéma.</p>
       <div class="actions"><button class="btn btn-accent" onclick="rapportRog()">Ouvrir le premier rapport</button></div>
     </div>`;
 }
@@ -1561,19 +1720,15 @@ function fabriquerRapport(type, P){
     R.fix = { q: "Quel est le bon objectif pour ce rapport ?", o: [P.objectif].concat(pieges), a: 0 };
     R.expl = R.objectif === etape ? "Ce n'est pas un objectif : c'est une étape (elle commence par un verbe et dit quoi faire)." : "Cet objectif ne correspond pas aux étapes : ce n'est pas le bon objet !";
   } else if (type === 'mesure') {
-    const M = P.mesure, faux = tirer(M.faux.filter(v => v !== M.vrai && v > 0));
-    R.textes[M.etape] = M.texte(faux);
+    // une mesure recopiée de travers : un autre nombre, ou des mètres au lieu de centimètres
+    const M = P.mesure, v = M.vrai;
+    const fauxL = [[M.autre, 'cm'], [v + tirer([3, 4, 5]), 'cm'], [v, 'm']].filter(([n, u]) => n !== v || u !== 'cm');
+    const [fv, fu] = tirer(fauxL);
+    R.textes[M.etape] = M.texte(fv, fu);
     R.bonnes = ['e' + R.ordre.indexOf(M.etape)];
-    R.fix = { nombre: M.vrai, q: `Quelle valeur faut-il écrire à la place de ${faux} cm ? (Regarde le schéma.)`, unite: 'cm' };
-    R.expl = `Cette mesure ne correspond pas au schéma (${M.quoi}).`;
-    R.calcul = Maj(M.calcul) + '.';
-  } else if (type === 'quantite') {
-    const Q = P.quantite, faux = tirer(Q.faux.filter(v => v !== Q.vrai && v > 0));
-    R.consos[Q.conso] = Maj(Q.texte(faux));
-    R.bonnes = ['c' + Q.conso];
-    R.fix = { nombre: Q.vrai, q: `Combien de cm faut-il prévoir en tout ? (Il faut en fabriquer ${P.n}.)`, unite: 'cm' };
-    R.expl = 'Cette quantité ne suffit pas (ou est trop grande) pour tous les objets à fabriquer.';
-    R.calcul = Q.calcul + '.';
+    const opts = [`${v} cm`, `${v} m`, `${M.autre} cm`, `${v + 10} cm`].filter((o, i, a) => a.indexOf(o) === i);
+    R.fix = { q: `Quelle mesure faut-il écrire à la place de « ${fv} ${fu} » ? (Regarde le schéma.)`, o: opts, a: 0 };
+    R.expl = fu === 'm' ? 'Des mètres ?! Sur le schéma, les mesures sont en centimètres.' : "Cette mesure n'est pas celle du schéma.";
   }
   // on garde les vraies lignes en mémoire pour la correction
   if (R.fix && R.fix.o) {
@@ -1614,7 +1769,7 @@ function dessinerRog(){
           </div>
           <div class="r-bas">
             <div class="r-bloc"><h4>3. Étapes de réalisation</h4>${R.ordre.map((k, p) => ligneRog('e' + p, `<span class="n">${p + 1}.</span> ${esc(R.textes[k])}`)).join('')}</div>
-            <div class="r-bloc r-schema"><h4>4. Schéma</h4>${schemaSVG(P.schema)}</div>
+            <div class="r-bloc r-schema"><h4>4. Schéma</h4>${P.schema ? schemaSVG(P.schema) : '<p class="hint">Pas de schéma pour une recette : il n\'est pas toujours obligatoire.</p>'}</div>
           </div>
         </div>
         <div class="commande rog-panel" id="panneau"></div>
@@ -1646,7 +1801,7 @@ function panneauRog(){
   if (!fini && R.fix && R.fix.nombre !== undefined) setTimeout(() => { const a = $('#ans'); if (a) a.focus(); }, 50);
 }
 function solutionRog(R){
-  if (R.type === 'mesure' || R.type === 'quantite') return ` La bonne valeur : <strong>${R.fix.nombre} ${R.fix.unite}</strong> (${esc(R.calcul)})`;
+  if (R.type === 'mesure') return ` La bonne mesure : <strong>${esc(R.fix.o[R.fix.a])}</strong>, comme sur le schéma.`;
   if (R.type === 'outil') return ` Il fallait ajouter <strong>${esc(MAT[R.manque].nom)}</strong> aux outils.`;
   if (R.type === 'objectif') return ` Le bon objectif : « ${esc(R.P.objectif)} »`;
   return '';
@@ -1695,7 +1850,7 @@ function corrigerRog(i){
 function suiteRog(){
   rog.i++;
   if (rog.i < rog.rapports.length) return rapportRog();
-  const noms = { ordre: 'Étape mal placée', outil: 'Outil oublié', intrus: 'Objet mal rangé', objectif: 'Mauvais objectif', mesure: 'Mesure fausse', quantite: 'Quantité fausse' };
+  const noms = { ordre: 'Étape mal placée', outil: 'Outil oublié', intrus: 'Objet mal rangé', objectif: 'Mauvais objectif', mesure: 'Mesure fausse' };
   const pts = ptsRog();
   finish(JEUX[1], pts, rog.rapports.map((R, k) => [`Rapport ${k + 1} · ${noms[R.type]}`, rog.detail[k] + ' / 3']),
     pts >= 270 ? "Rien ne t'échappe ! Jude va te demander de relire tous ses rapports."
@@ -1706,188 +1861,247 @@ function suiteRog(){
 
 /* ══════════════════════════════════════════════════════════════
    JEU 3 : LE ROBOT DE FUNLAND (★★★ — 400 pts)
-   M. Smith commande un wagon pour les montagnes russes. Le robot Bricobot le fabrique
-   en suivant À LA LETTRE le rapport de l'élève : 3 pièces (plancher, roues, garde-corps).
+   (06/12/2026) Simplifié pour le début d'année : seulement le matériel de la trousse (carton, ciseaux,
+   compas, colle…), mais le jeu reste le plus exigeant des trois (règle de Denis : le ★★★ peut être complexe).
+   Une commande tirée au hasard parmi 3 (le wagon, la fusée de Jude, le panneau de Funland), 3 pièces chacune.
+   Le robot Bricobot fabrique en suivant À LA LETTRE le rapport de l'élève.
    Pour chaque pièce : 1) ranger le matériel (outils / consommables) dans les bacs du robot,
-   2) mettre les cartes d'étapes dans l'ordre (2 cartes pièges en plus), 3) le robot fabrique.
+   2) mettre les cartes d'étapes dans l'ordre (2 cartes pièges en plus : mètres au lieu de cm,
+   mauvaise mesure, mauvais nombre, mauvaise forme), 3) le robot fabrique.
    Points d'une pièce = max × (0,25 outils + 0,15 consommables + 0,6 étapes réussies).
    Outils et consommables : (bons − en trop) ÷ attendus, jamais sous 0 : tout prendre ne rapporte rien.
-   Pour finir, le grand test : Jude fait un tour de montagnes russes dans le wagon (sans points).
+   Pour finir, le grand test de la commande (sans points).
    ══════════════════════════════════════════════════════════════ */
 const MAX_PIECE = [120, 130, 150];
-const ROUES_PX = 30;   // rayon d'une roue « juste » dans le dessin
+const INTRUS_ROBOT = ['gomme', 'tailleCrayon', 'calculatrice', 'fouet', 'saladier', 'louche', 'farine', 'oeufs', 'sucre',
+  'ficelle', 'gommettes', 'agrafeuse', 'agrafes', 'perforatrice', 'compas', 'latte', 'pinceau', 'peinture', 'colle', 'adhesif', 'ruban'];
 
-const PIECES_WAGON = [
-  /* ── 1. LE PLANCHER ── */
-  function plancher(){
-    const L = tirer([20, 22, 24, 26, 28]), l = tirer([10, 12, 14]);
-    const dims = (a, b) => { const w = 230 * a / 28, h = 230 * b / 28; return { w, h, x: 400 - w / 2, y: 150 - h / 2 }; };
-    return {
-      id: 'plancher', nom: 'Le plancher', court: 'le plancher',
-      commande: `Un plancher en contreplaqué de ${L} cm sur ${l} cm, bien poncé, avec un trou dans chaque coin pour les roues.`,
-      schema: { type: 'rect', L, l, trou: 'coins' },
-      outils: ['latte', 'crayon', 'scie', 'perceuse'], consos: ['contreplaque', 'abrasif'],
-      etagere: ['ciseaux', 'marteau', 'compas', 'pinceau', 'colle', 'clous', 'peinture'],
-      cartes: [
-        { id: 'A', t: `Tracer un rectangle de ${L} cm sur ${l} cm sur le contreplaqué, avec la latte et le crayon.`, outils: ['latte', 'crayon'], consos: ['contreplaque'],
-          run: st => { st.trace = 'ok'; return { ok: true, msg: 'Je trace le rectangle, bien droit.' }; } },
-        { id: 'B', t: 'Scier le rectangle avec la scie à chantourner, en suivant le trait.', outils: ['scie'], consos: [],
-          run: st => { if (!st.trace) { st.coupe = 'tordu'; return { ok: false, msg: "Je scie… mais où ? Il n'y a aucun trait ! Le plancher est tout tordu.", choc: 'Zut !' }; }
-            st.coupe = st.trace; return { ok: true, msg: 'Je scie le long du trait.' }; } },
-        { id: 'C', t: 'Poncer les bords avec le papier abrasif.', outils: [], consos: ['abrasif'],
-          run: st => { if (!st.coupe) return { ok: false, msg: "Je ponce toute la plaque… mais le plancher n'est pas encore découpé ! J'ai poncé pour rien." };
-            st.ponce = true; return { ok: true, msg: 'Je ponce : plus aucune écharde !' }; } },
-        { id: 'D', t: 'Percer un trou dans chaque coin, avec la perceuse.', outils: ['perceuse'], consos: [],
-          run: st => { if (!st.coupe) { st.trous = 'faux'; return { ok: false, msg: "Je perce les coins de la grande plaque… Mais après le sciage, les trous ne seront plus dans les coins !", choc: 'Oups !' }; }
-            st.trous = 'ok'; return { ok: true, msg: 'Quatre trous, un dans chaque coin.' }; } }
-      ],
-      leurres: [
-        { id: 'X1', t: `Tracer un rectangle de ${L} m sur ${l} m sur le contreplaqué, avec la latte et le crayon.`, outils: ['latte', 'crayon'], consos: ['contreplaque'], leurre: true,
-          pourquoi: 'des mètres au lieu de centimètres',
-          run: () => ({ ok: false, msg: `${L} mètres ?! Ma plaque est bien trop petite. Je ne trace rien.`, choc: '?!' }) },
-        { id: 'X2', t: `Tracer un rectangle de ${l} cm sur ${l} cm sur le contreplaqué, avec la latte et le crayon.`, outils: ['latte', 'crayon'], consos: ['contreplaque'], leurre: true,
-          pourquoi: 'ce ne sont pas les mesures du schéma',
-          run: st => { st.trace = 'faux'; return { ok: false, msg: `Je trace ${l} cm sur ${l} cm, comme c'est écrit… Mais ce n'est pas la taille du schéma !` }; } },
-        { id: 'X3', t: 'Découper le rectangle aux ciseaux, en suivant le trait.', outils: ['ciseaux'], consos: [], leurre: true,
-          pourquoi: 'les ciseaux ne coupent pas le bois',
-          run: () => ({ ok: false, msg: 'CRAC ! Les ciseaux ne coupent pas le bois : ils sont cassés.', choc: 'CRAC !' }) }
-      ],
-      dessin(st){
-        const ok = dims(L, l), sq = dims(l, l), d = st.trace === 'faux' ? sq : ok;
-        let g = '';
-        if (!st.coupe) {
-          g += `<rect x="255" y="70" width="290" height="160" fill="#e7c999" stroke="#8a6a3f" stroke-width="2"/>`;
-          for (let k = 0; k < 6; k++) g += `<path d="M262 ${88 + k * 24} q70 -8 140 0 t136 0" fill="none" stroke="#c9a56d" stroke-width="1.5"/>`;
-          if (st.trace) g += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="7 5"/>`;
-          if (st.trous) [[262, 77], [538, 77], [262, 223], [538, 223]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="6" fill="#3a2a1d"/>`);
-          return g;
-        }
-        if (st.coupe === 'tordu') g += `<polygon points="300,95 350,80 410,105 470,85 515,120 490,170 520,215 440,200 380,222 320,205 290,160" fill="#e7c999" stroke="#8a6a3f" stroke-width="2"/>`;
-        else g += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="${st.ponce ? 5 : 0}" fill="#e7c999" stroke="${st.ponce ? '#b08850' : '#8a6a3f'}" stroke-width="2"/>`;
-        if (!st.ponce && st.coupe !== 'tordu') for (let k = 0; k < 7; k++) g += `<path d="M${d.x + 10 + k * (d.w - 20) / 6} ${d.y} l3 -6 l3 6" fill="none" stroke="#8a6a3f" stroke-width="1.5"/>`;
-        if (st.ponce) g += `<path d="M${d.x + 8} ${d.y + 6} h${d.w - 16}" stroke="#fff" stroke-width="2" opacity=".7"/>`;
-        if (st.trous === 'ok' && st.coupe !== 'tordu') [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => g += `<circle cx="${a > 0 ? d.x + 13 : d.x + d.w - 13}" cy="${b > 0 ? d.y + 13 : d.y + d.h - 13}" r="6" fill="#3a2a1d"/>`);
-        if (st.trous === 'faux') [[d.x + d.w * 0.3, d.y + d.h * 0.4], [d.x + d.w * 0.75, d.y + d.h * 0.7]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="6" fill="#3a2a1d"/>`);
-        return g;
-      }
-    };
-  },
-  /* ── 2. LES QUATRE ROUES ── */
-  function roues(){
-    const D = tirer([6, 8, 10]), r = D / 2;
-    return {
-      id: 'roues', nom: 'Les quatre roues', court: 'les roues',
-      commande: `Quatre roues rondes en carton épais, de ${D} cm de diamètre, peintes en noir, avec un trou au centre pour l'axe.`,
-      schema: { type: 'disque', D },
-      outils: ['compas', 'cutter', 'poincon', 'pinceau'], consos: ['cartonEpais', 'peinture'],
-      etagere: ['latte', 'ciseaux', 'perceuse', 'marteau', 'colle', 'ruban', 'vis'],
-      cartes: [
-        { id: 'A', t: `Tracer 4 cercles de ${r} cm de rayon sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'],
-          run: st => { st.cercles = 4; st.forme = 'rond'; st.taille = 1; return { ok: true, msg: 'Je trace 4 cercles au compas.' }; } },
-        { id: 'B', t: 'Découper les 4 disques au cutter.', outils: ['cutter'], consos: [],
-          run: st => { if (!st.cercles) { st.decoupe = 'lambeaux'; return { ok: false, msg: "Découper quoi ? Rien n'est tracé ! Le carton part en lambeaux.", choc: 'Zut !' }; }
-            st.decoupe = 'ok'; return { ok: true, msg: 'Je découpe les disques.' }; } },
-        { id: 'C', t: 'Percer le centre de chaque disque avec le poinçon.', outils: ['poincon'], consos: [],
-          run: st => { if (!st.cercles) { st.trous = 'faux'; return { ok: false, msg: 'Où est le centre ? Rien n\'est tracé… Je perce au hasard !', choc: '?' }; }
-            st.trous = 'ok'; return { ok: true, msg: 'Le compas a marqué le centre : je perce pile dessus.' }; } },
-        { id: 'D', t: 'Peindre les 4 roues en noir, avec le pinceau.', outils: ['pinceau'], consos: ['peinture'],
-          run: st => { if (!st.decoupe || st.decoupe === 'lambeaux') { st.peint = 'gachis'; return { ok: false, msg: 'Je peins tout le carton… les roues ne sont pas encore découpées ! Quel gâchis.', choc: 'Splatch !' }; }
-            st.peint = 'ok'; return { ok: true, msg: 'Un beau noir brillant.' }; } }
-      ],
-      leurres: [
-        { id: 'X1', t: `Tracer 4 cercles de ${D} cm de rayon sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'], leurre: true,
-          pourquoi: `le schéma donne le diamètre : le rayon est ${D} ÷ 2 = ${r} cm`,
-          run: st => { st.cercles = 4; st.forme = 'rond'; st.taille = 2; return { ok: false, msg: `Des roues de ${D * 2} cm de diamètre ? Elles sont deux fois trop grandes !`, choc: 'Oups !' }; } },
-        { id: 'X2', t: `Tracer 1 cercle de ${r} cm de rayon sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'], leurre: true,
-          pourquoi: 'il faut 4 roues, pas une seule',
-          run: st => { st.cercles = 1; st.forme = 'rond'; st.taille = 1; return { ok: false, msg: 'Une seule roue ? Le wagon en a besoin de quatre !', choc: '?' }; } },
-        { id: 'X3', t: `Tracer 4 carrés de ${D} cm de côté sur le carton épais, avec le compas.`, outils: ['compas'], consos: ['cartonEpais'], leurre: true,
-          pourquoi: 'des roues carrées ne roulent pas (et un compas trace des cercles)',
-          run: st => { st.cercles = 4; st.forme = 'carre'; st.taille = 1; return { ok: false, msg: 'Des roues carrées ? Avec un compas ?! Ça va secouer…', choc: '?!' }; } }
-      ],
-      dessin(st){
-        const n = st.cercles || 0, R = ROUES_PX * (st.taille || 1);
-        const centres = n === 1 ? [[400, 150]] : [[310, 150], [370, 150], [430, 150], [490, 150]].map(([x, y], k) => st.taille === 2 ? [280 + k * 80, 150] : [x, y]);
-        const forme = (x, y, attrs) => st.forme === 'carre' ? `<rect x="${x - R}" y="${y - R}" width="${2 * R}" height="${2 * R}" ${attrs}/>` : `<circle cx="${x}" cy="${y}" r="${R}" ${attrs}/>`;
-        let g = '';
-        if (st.decoupe !== 'ok') {
-          if (st.decoupe === 'lambeaux') g += `<polygon points="260,90 330,70 360,110 420,75 470,105 540,85 520,150 545,215 470,190 420,230 360,200 290,225 270,160" fill="#cdb38b" stroke="#8a6a3f" stroke-width="2"/>`;
-          else g += `<rect x="245" y="70" width="310" height="160" fill="#cdb38b" stroke="#8a6a3f" stroke-width="2"/>`;
-          if (st.peint === 'gachis') g += `<path d="M280 110 q40 -40 90 -5 q60 -30 100 10 q50 20 30 60 q-20 50 -90 35 q-70 20 -110 -20 q-40 -30 -20 -80z" fill="#222" opacity=".9"/>`;
-          if (n && st.decoupe !== 'lambeaux') centres.forEach(([x, y]) => g += forme(x, y, 'fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6 4"'));
-        } else centres.forEach(([x, y]) => g += forme(x, y, `fill="${st.peint === 'ok' ? '#2b2b2b' : '#cdb38b'}" stroke="#000" stroke-width="2.5"`));
-        if (st.trous === 'ok' && n) centres.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="4" fill="${st.peint === 'ok' ? '#cfc1b9' : '#3a2a1d'}"/>`);
-        if (st.trous === 'faux') [[300, 100], [455, 205], [380, 180]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="4" fill="#3a2a1d"/>`);
-        if (n && st.cercles && st.decoupe !== 'lambeaux' && !st.trous && st.forme === 'rond') centres.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="1.8" fill="#333"/>`);
-        return g;
-      }
-    };
-  },
-  /* ── 3. LE GARDE-CORPS ── */
-  function gardeCorps(){
-    const a = tirer([6, 7, 8, 9]), b = tirer([14, 16, 18, 20]), T = 2 * a + b;
-    return {
-      id: 'garde', nom: 'Le garde-corps', court: 'le garde-corps',
-      commande: `Un garde-corps en fil de fer, plié en U (${a} cm, ${b} cm, ${a} cm), aux bouts limés, collé sur le plancher pour que Jude ne tombe pas !`,
-      schema: { type: 'u', a, b },
-      outils: ['latte', 'pinceCoupante', 'lime', 'pincePlate', 'pistolet'], consos: ['filFer', 'colleChaude'],
-      etagere: ['ciseaux', 'tournevis', 'marteau', 'cutter', 'vis', 'clous', 'adhesif'],
-      cartes: [
-        { id: 'A', t: `Mesurer ${T} cm de fil de fer avec la latte.`, outils: ['latte'], consos: ['filFer'],
-          run: st => { st.mesure = 'ok'; return { ok: true, msg: `Je mesure ${T} cm et je fais une marque.` }; } },
-        { id: 'B', t: 'Couper le fil avec la pince coupante, sur la marque.', outils: ['pinceCoupante'], consos: [],
-          run: st => { if (!st.mesure) { st.coupe = 'hasard'; return { ok: false, msg: "Couper… mais à quelle longueur ? Il n'y a pas de marque. Je coupe au hasard !", choc: '?' }; }
-            st.coupe = st.mesure; return { ok: true, msg: 'Clac ! Le fil est coupé sur la marque.' }; } },
-        { id: 'C', t: 'Limer les deux bouts du fil avec la lime.', outils: ['lime'], consos: [],
-          run: st => { if (!st.coupe) return { ok: false, msg: 'Je lime… le bout du rouleau entier ? Le fil n\'est pas encore coupé.' };
-            st.lime = true; return { ok: true, msg: 'Les bouts ne piquent plus.' }; } },
-        { id: 'D', t: `Plier le fil en U avec la pince plate : ${a} cm, ${b} cm, ${a} cm.`, outils: ['pincePlate'], consos: [],
-          run: st => { if (!st.coupe) { st.plie = 'rouleau'; return { ok: false, msg: "Je plie le fil… mais il n'est pas coupé : tout le rouleau est tordu !", choc: 'Zut !' }; }
-            st.plie = 'ok'; return { ok: true, msg: 'Je plie en U.' }; } },
-        { id: 'E', t: 'Coller le garde-corps sur le plancher, avec le pistolet à colle.', outils: ['pistolet'], consos: ['colleChaude'],
-          run: st => { if (st.plie !== 'ok') { st.colle = 'droit'; return { ok: false, msg: "Je colle… un fil tout droit ? Ce n'est pas un garde-corps !", choc: '?!' }; }
-            st.colle = 'ok'; return { ok: true, msg: 'Collé ! Il est bien solide.' }; } }
-      ],
-      leurres: [
-        { id: 'X1', t: `Mesurer ${a + b} cm de fil de fer avec la latte.`, outils: ['latte'], consos: ['filFer'], leurre: true,
-          pourquoi: `il faut ${a} + ${b} + ${a} = ${T} cm (deux pieds !)`,
-          run: st => { st.mesure = 'court1'; return { ok: false, msg: `${a + b} cm ? Il manque un pied : le garde-corps sera bancal !`, choc: 'Oups !' }; } },
-        { id: 'X2', t: `Mesurer ${b} cm de fil de fer avec la latte.`, outils: ['latte'], consos: ['filFer'], leurre: true,
-          pourquoi: `il faut ${a} + ${b} + ${a} = ${T} cm, pas seulement le haut du U`,
-          run: st => { st.mesure = 'court2'; return { ok: false, msg: `Seulement ${b} cm ? Il n'y aura pas de pieds du tout !`, choc: 'Oups !' }; } },
-        { id: 'X3', t: 'Couper le fil avec les ciseaux, sur la marque.', outils: ['ciseaux'], consos: [], leurre: true,
-          pourquoi: 'les ciseaux ne coupent pas le fil de fer',
-          run: () => ({ ok: false, msg: 'CRAC ! Les ciseaux ne coupent pas le fil de fer : ils sont cassés.', choc: 'CRAC !' }) }
-      ],
-      dessin(st){
-        const k = 5, A = a * k, B = b * k;
-        let g = '';
-        const longueurs = { ok: [A, B, A], court1: [A, B, 0], court2: [0, B, 0], hasard: [A * 0.4, B * 0.7, 0] };
-        const [g1, h, g2] = longueurs[st.coupe || 'ok'];
-        if (!st.coupe || st.plie === 'rouleau') {
-          // le rouleau de fil
-          if (st.plie === 'rouleau') g += `<path d="M300 150 l30 -40 l20 60 l25 -70 l20 80 l30 -60 l15 50 l40 -40 l-20 70 l60 -30" fill="none" stroke="#7d8a90" stroke-width="5" stroke-linejoin="round"/>`;
-          else {
-            g += [0, 1, 2, 3].map(i => `<ellipse cx="510" cy="150" rx="${46 - i * 9}" ry="${46 - i * 9}" fill="none" stroke="#7d8a90" stroke-width="5"/>`).join('');
-            g += `<line x1="250" y1="196" x2="510" y2="196" stroke="#7d8a90" stroke-width="5"/>`;
-            if (st.mesure) { const L = { ok: 2 * A + B, court1: A + B, court2: B }[st.mesure]; g += `<line x1="${250 + L * 0.95}" y1="184" x2="${250 + L * 0.95}" y2="208" stroke="#b5452b" stroke-width="3"/>`; }
-          }
-          return g;
-        }
-        if (st.plie === 'ok' || st.colle) {
-          const xl = 400 - h / 2, xr = 400 + h / 2, haut = 210 - A * 1.3;
-          if (st.colle === 'ok') g += `<rect x="${xl - 40}" y="210" width="${h + 80}" height="16" fill="#e7c999" stroke="#8a6a3f" stroke-width="2"/>`;
-          if (st.plie === 'ok') {
-            const pts = [g1 ? `${xl},${haut + g1 * 1.3}` : null, `${xl},${haut}`, `${xr},${haut}`, g2 ? `${xr},${haut + g2 * 1.3}` : null].filter(Boolean).join(' ');
-            g += `<polyline points="${pts}" fill="none" stroke="#7d8a90" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
-          } else g += `<line x1="${400 - (g1 + h + g2) / 2}" y1="200" x2="${400 + (g1 + h + g2) / 2}" y2="200" stroke="#7d8a90" stroke-width="5" stroke-linecap="round"/>`;
-          if (st.colle === 'ok') g += `<circle cx="${xl}" cy="210" r="5" fill="#f3e9c6" stroke="#b08850"/><circle cx="${xr}" cy="210" r="5" fill="#f3e9c6" stroke="#b08850"/>`;
-        } else g += `<line x1="${400 - (g1 + h + g2) / 2}" y1="170" x2="${400 + (g1 + h + g2) / 2}" y2="170" stroke="#7d8a90" stroke-width="5" stroke-linecap="${st.lime ? 'round' : 'butt'}"/>`;
-        return g;
-      }
-    };
-  }
+/* ── Fabrique de cartes ──
+   set : ce que la carte fait ('trace', 'coupe', 'deco', 'trou', 'plie', 'colle')
+   req : ce qui doit déjà être fait (sinon : catastrophe, avec le message rate) */
+const carteR = (id, set, t, outils, consos, req, bon, rate, choc) => ({ id, set, t, outils, consos, req, bon, rate, choc });
+const RATES = {
+  coupe: ["Découper… mais où ? Rien n'est tracé ! Je coupe au hasard.", 'Zut !'],
+  deco: ["Je décore toute la feuille… mais la pièce n'est pas encore découpée ! Quel gâchis.", 'Splatch !'],
+  trou: ["Je fais les trous dans la grande feuille… Après le découpage, ils ne seront plus au bon endroit !", 'Oups !'],
+  plie: ["Je plie toute la feuille… mais la pièce n'est pas encore découpée !", 'Zut !'],
+  colle: ["Je fixe la pièce… mais elle n'est pas finie ! Impossible de la terminer maintenant.", '?!']
+};
+/* Les cartes pièges, fabriquées à partir de la vraie carte « tracer » */
+function leurresTrace(F, txt, n){
+  const L = [];
+  L.push({ faux: 'unite', t: txt('m'), pourquoi: 'des mètres au lieu de centimètres' });
+  if (F.autre) L.push({ faux: 'mesure', t: txt('cm', F.autre), pourquoi: "ce n'est pas la mesure du schéma" });
+  if (n > 1) L.push({ faux: 'nombre', t: txt('cm', null, 1), pourquoi: `il en faut ${n}, pas une seule` });
+  if (F.type === 'disque') L.push({ faux: 'forme', t: txt('cm', null, null, true), pourquoi: 'il faut des ronds, pas des carrés' });
+  return L;
+}
+
+/* ════════════════ LES TROIS COMMANDES ════════════════ */
+const COMMANDES = [
+  { id: 'wagon', titre: 'le wagon des montagnes russes', court: 'Le wagon',
+    intro: "M. Smith commande un nouveau <strong>wagon</strong> pour les montagnes russes de Funland !",
+    fin: 'je monte dans le wagon pour un tour de montagnes russes',
+    pieces: [
+      () => { const L = tirer([20, 22, 24, 26]), l = tirer([10, 12, 14]);
+        return { nom: 'Le plancher', court: 'le plancher', commande: `Un plancher en carton de ${L} cm sur ${l} cm, peint en rouge.`,
+          schema: { type: 'rect', L, l }, F: { type: 'rect', L, l, n: 1, autre: l, mat: '#cdb38b', deco: '#b5452b' },
+          outils: ['latte', 'crayon', 'ciseaux', 'pinceau'], consos: ['carton', 'peinture'],
+          trace: (u, v, n) => `Tracer un rectangle de ${v || L} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper le rectangle avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe en suivant le trait.'),
+            carteR('C', 'deco', 'Peindre le plancher en rouge, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Un beau rouge brillant !')] }; },
+      () => { const r = tirer([2, 3, 4]);
+        return { nom: 'Les quatre roues', court: 'les roues', commande: `Quatre roues rondes en carton, de ${r} cm de rayon, peintes en noir, avec un trou au centre.`,
+          schema: { type: 'cercle', r, n: 4 }, F: { type: 'disque', r, n: 4, autre: r + 3, mat: '#cdb38b', deco: '#2b2b2b', trous: 'centre' },
+          outils: ['compas', 'ciseaux', 'pinceau'], consos: ['carton', 'peinture'],
+          trace: (u, v, n, carre) => carre ? `Tracer ${n || 4} carrés de ${v || r} ${u} de côté sur le carton, avec le compas.` : `Tracer ${n || 4} ${(n || 4) > 1 ? 'cercles' : 'cercle'} de ${v || r} ${u} de rayon sur le carton, avec le compas.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper les cercles avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe les roues.'),
+            carteR('C', 'trou', 'Percer le centre de chaque roue avec la pointe du compas.', ['compas'], [], ['trace'], 'Le compas a marqué le centre : je perce pile dessus.',
+              "Où est le centre ? Rien n'est tracé… Je perce au hasard !", '?'),
+            carteR('D', 'deco', 'Peindre les roues en noir, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Un beau noir brillant.')] }; },
+      () => { const L = tirer([20, 22, 24, 26]), l = tirer([4, 5, 6]);
+        return { nom: 'Le garde-corps', court: 'le garde-corps', commande: `Un garde-corps : une bande de carton de ${L} cm sur ${l} cm, pliée en deux dans la longueur pour être solide, puis collée sur le plancher pour que Jude ne tombe pas !`,
+          schema: { type: 'rect', L, l, pli: true }, F: { type: 'rect', L, l, n: 1, autre: l + 6, mat: '#cdb38b', deco: '#cdb38b', plie: 'pli', base: true },
+          outils: ['latte', 'crayon', 'ciseaux'], consos: ['carton', 'colle'],
+          trace: (u, v) => `Tracer une bande de ${L} cm sur ${v || l} ${u} sur le carton, avec la latte et le crayon.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper la bande avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe la bande.'),
+            carteR('C', 'plie', 'Plier la bande en deux dans la longueur.', [], [], ['coupe'], 'Je plie : la bande est deux fois plus solide.'),
+            carteR('D', 'colle', 'Coller le garde-corps sur le plancher, avec la colle.', [], ['colle'], ['coupe', 'plie'], 'Collé ! Il tient bien.')] }; }
+    ] },
+  { id: 'fusee', titre: 'la fusée de Jude', court: 'La fusée',
+    intro: "Pour l'entrée de Funland, M. Smith commande une <strong>maquette de la fusée de Jude</strong> !",
+    fin: 'on lance la fusée devant tout Funland',
+    pieces: [
+      () => { const L = tirer([18, 20, 22, 24]), l = tirer([12, 14, 16]);
+        return { nom: 'Le corps', court: 'le corps de la fusée', commande: `Le corps de la fusée : un rectangle de carton de ${l} cm sur ${L} cm, peint en jaune, roulé en tube et fermé avec l'agrafeuse.`,
+          schema: { type: 'rectV', L, l }, F: { type: 'rect', L: l, l: L, n: 1, autre: L + 6, mat: '#e4d6c3', deco: '#f2c230', plie: 'tube' },
+          outils: ['latte', 'crayon', 'ciseaux', 'pinceau', 'agrafeuse'], consos: ['carton', 'peinture', 'agrafes'],
+          trace: (u, v) => `Tracer un rectangle de ${l} cm sur ${v || L} ${u} sur le carton, avec la latte et le crayon.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper le rectangle avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe le rectangle.'),
+            carteR('C', 'deco', 'Peindre le rectangle en jaune, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Jaune soleil !'),
+            carteR('D', 'plie', "Rouler le rectangle en tube et le fermer avec l'agrafeuse.", ['agrafeuse'], ['agrafes'], ['coupe'], 'Clac, clac : un beau tube.',
+              "Je roule toute la feuille… mais le rectangle n'est pas encore découpé !", 'Zut !')] }; },
+      () => { const r = tirer([2, 3]);
+        return { nom: 'Le hublot', court: 'le hublot', commande: `Un hublot rond en papier, de ${r} cm de rayon, peint en bleu, collé en haut de la fusée.`,
+          schema: { type: 'cercle', r, n: 1 }, F: { type: 'disque', r, n: 1, autre: r + 4, mat: '#f6efe6', deco: '#93cfcf', base: true },
+          outils: ['compas', 'ciseaux', 'pinceau'], consos: ['papier', 'peinture', 'colle'],
+          trace: (u, v, n, carre) => carre ? `Tracer un carré de ${v || r} ${u} de côté sur le papier, avec le compas.` : `Tracer un cercle de ${v || r} ${u} de rayon sur le papier, avec le compas.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper le cercle avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe le hublot.'),
+            carteR('C', 'deco', 'Peindre le hublot en bleu, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Bleu comme le ciel.'),
+            carteR('D', 'colle', 'Coller le hublot en haut de la fusée, avec la colle.', [], ['colle'], ['coupe', 'deco'], 'Collé ! Jude pourra regarder dehors.')] }; },
+      () => { const L = tirer([6, 7, 8]), l = tirer([4, 5]);
+        return { nom: 'Les ailerons', court: 'les ailerons', commande: `Trois ailerons en carton de ${L} cm sur ${l} cm, peints en rouge, collés au bas de la fusée.`,
+          schema: { type: 'rect', L, l, n: 3 }, F: { type: 'rect', L, l, n: 3, autre: L + 5, mat: '#cdb38b', deco: '#b5452b', base: true },
+          outils: ['latte', 'crayon', 'ciseaux', 'pinceau'], consos: ['carton', 'peinture', 'colle'],
+          trace: (u, v, n) => `Tracer ${n || 3} ${(n || 3) > 1 ? 'rectangles' : 'rectangle'} de ${v || L} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper les rectangles avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe les ailerons.'),
+            carteR('C', 'deco', 'Peindre les ailerons en rouge, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Rouge fusée !'),
+            carteR('D', 'colle', 'Coller les ailerons au bas de la fusée, avec la colle.', [], ['colle'], ['coupe', 'deco'], 'Collés ! La fusée volera droit.')] }; }
+    ] },
+  { id: 'panneau', titre: "le panneau d'entrée de Funland", court: 'Le panneau',
+    intro: "M. Smith commande un nouveau <strong>panneau</strong> pour l'entrée de Funland !",
+    fin: "on accroche le panneau à l'entrée de Funland",
+    pieces: [
+      () => { const L = tirer([30, 35, 40]), l = tirer([10, 12, 15]);
+        return { nom: 'Le panneau', court: 'le panneau', commande: `Un panneau en carton de ${L} cm sur ${l} cm, avec « FUNLAND » peint en vert, et deux trous en haut pour l'accrocher.`,
+          schema: { type: 'rect', L, l, trou: 'haut2', texte: 'FUNLAND' }, F: { type: 'rect', L, l, n: 1, autre: l, mat: '#e4d6c3', deco: '#e4d6c3', label: 'FUNLAND', trous: 'haut2' },
+          outils: ['latte', 'crayon', 'ciseaux', 'pinceau', 'perforatrice'], consos: ['carton', 'peinture'],
+          trace: (u, v) => `Tracer un rectangle de ${v || L} ${u} sur ${l} cm sur le carton, avec la latte et le crayon.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper le rectangle avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe le panneau.'),
+            carteR('C', 'deco', 'Peindre « FUNLAND » en vert, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'FUNLAND, en grandes lettres vertes !'),
+            carteR('D', 'trou', 'Faire deux trous en haut du panneau, avec la perforatrice.', ['perforatrice'], [], ['coupe'], 'Clic, clic : deux trous bien placés.')] }; },
+      () => { const r = tirer([3, 4]);
+        return { nom: 'Les deux soleils', court: 'les soleils', commande: `Deux soleils ronds en carton, de ${r} cm de rayon, couverts de gommettes, collés de chaque côté du panneau.`,
+          schema: { type: 'cercle', r, n: 2 }, F: { type: 'disque', r, n: 2, autre: r + 3, mat: '#cdb38b', deco: '#f2c230', base: true },
+          outils: ['compas', 'ciseaux'], consos: ['carton', 'gommettes', 'colle'],
+          trace: (u, v, n, carre) => carre ? `Tracer ${n || 2} carrés de ${v || r} ${u} de côté sur le carton, avec le compas.` : `Tracer ${n || 2} ${(n || 2) > 1 ? 'cercles' : 'cercle'} de ${v || r} ${u} de rayon sur le carton, avec le compas.`,
+          suite: [
+            carteR('B', 'coupe', 'Découper les cercles avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe les soleils.'),
+            carteR('C', 'deco', 'Coller des gommettes sur les soleils.', [], ['gommettes'], ['coupe'], 'Ils brillent !',
+              "Je colle les gommettes sur toute la feuille… mais les soleils ne sont pas encore découpés ! Quel gâchis.", 'Splatch !'),
+            carteR('D', 'colle', 'Coller les soleils de chaque côté du panneau, avec la colle.', [], ['colle'], ['coupe', 'deco'], 'Collés de chaque côté !')] }; },
+      () => { const T = tirer([40, 50, 60]);
+        return { nom: 'La ficelle', court: 'la ficelle', commande: `Une ficelle de ${T} cm pour accrocher le panneau : passée dans les deux trous, avec un nœud à chaque bout.`,
+          schema: { type: 'fil', T }, F: { type: 'fil', T, autre: T - 25 },
+          outils: ['latte', 'ciseaux'], consos: ['ficelle'],
+          trace: (u, v) => `Mesurer ${v || T} ${u} de ficelle avec la latte, et faire une marque.`,
+          suite: [
+            carteR('B', 'coupe', 'Couper la ficelle avec les ciseaux, sur la marque.', ['ciseaux'], [], ['trace'], 'Clac ! Coupée sur la marque.',
+              "Couper… mais où ? Il n'y a pas de marque ! Je coupe au hasard.", '?'),
+            carteR('C', 'plie', 'Passer la ficelle dans les deux trous du panneau.', [], [], ['coupe'], 'Je passe la ficelle dans les trous.',
+              "Je passe… tout le rouleau de ficelle dans les trous ? Elle n'est pas encore coupée !", '?!'),
+            carteR('D', 'colle', 'Faire un nœud à chaque bout de la ficelle.', [], [], ['coupe', 'plie'], 'Deux nœuds bien serrés.',
+              "Je fais les nœuds… mais la ficelle n'est pas encore passée dans les trous ! Je dois tout défaire.", 'Zut !')] }; }
+    ] }
 ];
+
+/* Assemble une pièce : la carte « tracer » (A), les autres cartes, les pièges */
+function fabriquerPiece(f){
+  const P = f(), F = P.F, n = F.n || 1;
+  const verbeTrace = F.type === 'fil' ? 'Je mesure et je fais une marque.' : n > 1 ? `Je trace ${n} formes, bien comme sur le schéma.` : 'Je trace, bien comme sur le schéma.';
+  P.cartes = [carteR('A', 'trace', P.trace('cm'), F.type === 'fil' ? ['latte'] : F.type === 'disque' ? ['compas'] : ['latte', 'crayon'], [P.consos[0]], [], verbeTrace)].concat(P.suite);
+  P.leurres = leurresTrace(F, (u, v, nn, carre) => P.trace(u, v, nn, carre), n).map((x, k) => Object.assign({}, P.cartes[0], x, { id: 'X' + k, leurre: true }));
+  P.etagere = shuffle(INTRUS_ROBOT.filter(x => !P.outils.includes(x) && !P.consos.includes(x))).slice(0, 7);
+  return P;
+}
+
+/* Le robot fait une carte */
+function faireCarte(c, st, F){
+  if (c.leurre) {
+    if (c.faux === 'unite') return { ok: false, msg: 'Des mètres ?! Ma feuille est bien trop petite. Je ne fais rien.', choc: '?!' };
+    st.trace = 'ok'; st.defaut = c.faux;
+    if (c.faux === 'nombre') return { ok: false, msg: `Une seule ? Il en faut ${F.n} !`, choc: '?' };
+    if (c.faux === 'forme') return { ok: false, msg: 'Des carrés ?! Avec un compas ?! Ça ne va pas du tout…', choc: '?!' };
+    return { ok: false, msg: "C'est écrit comme ça… mais ce n'est pas la mesure du schéma !", choc: 'Oups !' };
+  }
+  const manque = c.req.find(k => st[k] !== 'ok');
+  if (manque) {
+    st[c.set] = 'rate';
+    const [m, choc] = c.rate ? [c.rate, c.choc] : RATES[c.set];
+    return { ok: false, msg: m, choc };
+  }
+  st[c.set] = 'ok';
+  return { ok: true, msg: c.bon };
+}
+
+/* ── Dessin de la pièce sur l'établi (viewBox 640 × 300, zone 250-550) ── */
+function dessinPiece(F, st){
+  let g = '';
+  if (F.type === 'fil') {
+    const court = st.defaut === 'mesure';
+    if (st.coupe !== 'ok') {
+      g += [0, 1, 2, 3].map(i => `<circle cx="520" cy="150" r="${44 - i * 9}" fill="none" stroke="#a07a4c" stroke-width="4"/>`).join('');
+      g += `<path d="M260 196 H520" stroke="#a07a4c" stroke-width="4"/>`;
+      if (st.trace === 'ok') g += `<line x1="${court ? 330 : 400}" y1="184" x2="${court ? 330 : 400}" y2="208" stroke="#b5452b" stroke-width="3"/>`;
+      if (st.coupe === 'rate') g += `<path d="M300 150 l20 -30 l20 40 l25 -50 l20 60" fill="none" stroke="#a07a4c" stroke-width="4"/>`;
+      return g;
+    }
+    const w = court ? 120 : 260;
+    if (st.plie === 'ok') {
+      g += `<rect x="290" y="150" width="220" height="70" fill="#e4d6c3" stroke="#000" stroke-width="2.5"/><circle cx="320" cy="164" r="5" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="480" cy="164" r="5" fill="#fff" stroke="#000" stroke-width="2"/>`;
+      g += `<path d="M320 164 Q${400} ${court ? 140 : 70} 480 164" fill="none" stroke="#a07a4c" stroke-width="4"/>`;
+      if (st.colle === 'ok') g += `<circle cx="320" cy="168" r="6" fill="#a07a4c"/><circle cx="480" cy="168" r="6" fill="#a07a4c"/>`;
+    } else g += `<path d="M${400 - w / 2} 170 H${400 + w / 2}" stroke="#a07a4c" stroke-width="4" stroke-linecap="round"/>`;
+    return g;
+  }
+  const n = st.defaut === 'nombre' ? 1 : F.n, carre = st.defaut === 'forme', k = st.defaut === 'mesure' ? 0.6 : 1;
+  const gap = 14, zoneW = 280, zoneH = 140;
+  let items = [];
+  if (F.type === 'disque') {
+    const R = Math.min(zoneH / 2, (zoneW - (n - 1) * gap) / (2 * F.n)) * k;
+    const tot = n * 2 * R + (n - 1) * gap;
+    for (let i = 0; i < n; i++) items.push({ cx: 400 - tot / 2 + R + i * (2 * R + gap), cy: 150, R });
+  } else {
+    const s = Math.min((zoneW - (F.n - 1) * gap) / (F.n * F.L), zoneH / F.l);
+    const w = F.L * s * k, h = F.l * s * k;
+    const tot = n * w + (n - 1) * gap;
+    for (let i = 0; i < n; i++) items.push({ x: 400 - tot / 2 + i * (w + gap), y: 150 - h / 2, w, h });
+  }
+  const forme = (it, attrs) => it.R !== undefined
+    ? (carre ? `<rect x="${it.cx - it.R}" y="${it.cy - it.R}" width="${2 * it.R}" height="${2 * it.R}" ${attrs}/>` : `<circle cx="${it.cx}" cy="${it.cy}" r="${it.R}" ${attrs}/>`)
+    : `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" ${attrs}/>`;
+  const centre = it => it.R !== undefined ? [it.cx, it.cy] : [it.x + it.w / 2, it.y + it.h / 2];
+  if (st.coupe !== 'ok') {
+    if (st.coupe === 'rate') g += `<polygon points="260,90 330,70 360,110 420,75 470,105 540,85 520,150 545,215 470,190 420,230 360,200 290,225 270,160" fill="${F.mat}" stroke="#8a6a3f" stroke-width="2"/>`;
+    else g += `<rect x="245" y="70" width="310" height="160" fill="${F.mat}" stroke="#8a6a3f" stroke-width="2"/>`;
+    if (st.deco === 'rate') g += `<path d="M280 110 q40 -40 90 -5 q60 -30 100 10 q50 20 30 60 q-20 50 -90 35 q-70 20 -110 -20 q-40 -30 -20 -80z" fill="${F.deco === F.mat ? '#4ea62e' : F.deco}" opacity=".9"/>`;
+    if (st.plie === 'rate') g += `<path d="M260 100 l40 30 l-30 40 l50 20 l-20 30" fill="none" stroke="#8a6a3f" stroke-width="3"/>`;
+    if (st.trace === 'ok' && st.coupe !== 'rate') items.forEach(it => g += forme(it, 'fill="none" stroke="#333" stroke-width="2" stroke-dasharray="6 4"'));
+    if (st.trou === 'ok' && st.coupe !== 'rate') items.forEach(it => { const [x, y] = centre(it); g += `<circle cx="${x}" cy="${y}" r="4" fill="#3a2a1d"/>`; });
+    if (st.trou === 'rate') [[300, 100], [455, 205], [380, 180]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="5" fill="#3a2a1d"/>`);
+    return g;
+  }
+  const fond = st.deco === 'ok' && !F.label ? F.deco : F.mat;
+  if (F.base && st.colle === 'ok') g += `<rect x="250" y="226" width="300" height="12" rx="3" fill="#8a6a3f"/>`;
+  items.forEach(it => {
+    if (F.plie === 'tube' && st.plie === 'ok') {
+      const w = it.w * 0.45;
+      g += `<rect x="${400 - w / 2}" y="${it.y}" width="${w}" height="${it.h}" fill="${fond}" stroke="#000" stroke-width="2.5"/>
+        <ellipse cx="400" cy="${it.y}" rx="${w / 2}" ry="8" fill="${fond}" stroke="#000" stroke-width="2.5"/>
+        <path d="M${400 - w / 2 + 6} ${it.y + 14} v${it.h - 24}" stroke="#7d8a90" stroke-width="3" stroke-dasharray="4 10"/>`;
+      return;
+    }
+    if (F.plie === 'pli' && st.plie === 'ok') {
+      g += `<rect x="${it.x}" y="${it.y + it.h / 4}" width="${it.w}" height="${it.h / 2}" fill="${fond}" stroke="#000" stroke-width="2.5"/><line x1="${it.x}" y1="${it.y + it.h * 0.75}" x2="${it.x + it.w}" y2="${it.y + it.h * 0.75}" stroke="#000" stroke-width="3"/>`;
+      return;
+    }
+    g += forme(it, `fill="${fond}" stroke="#000" stroke-width="2.5"`);
+    if (F.label && st.deco === 'ok') g += `<text x="${it.x + it.w / 2}" y="${it.y + it.h / 2 + 9}" text-anchor="middle" font-family="Montserrat" font-size="${Math.min(30, it.w / 6)}" font-weight="700" fill="#4ea62e">${F.label}</text>`;
+    if (F.deco === '#f2c230' && st.deco === 'ok' && it.R !== undefined) for (let a = 0; a < 6; a++) g += `<circle cx="${it.cx + it.R * 0.55 * Math.cos(a)}" cy="${it.cy + it.R * 0.55 * Math.sin(a)}" r="${Math.max(3, it.R / 7)}" fill="#b5452b"/>`;
+    if (st.trou === 'ok') {
+      if (F.trous === 'haut2') [0.12, 0.88].forEach(f => g += `<circle cx="${it.x + it.w * f}" cy="${it.y + 12}" r="5" fill="#fff" stroke="#000" stroke-width="2"/>`);
+      else { const [x, y] = centre(it); g += `<circle cx="${x}" cy="${y}" r="4" fill="#cfc1b9" stroke="#000"/>`; }
+    }
+  });
+  return g;
+}
 
 /* ════════════════ ÉTAT DE LA PARTIE ════════════════ */
 let robot;
@@ -1895,29 +2109,32 @@ const ptsRobot = () => robot.res.reduce((s, r) => s + (r ? r.gagne : 0), 0);
 const attendre = ms => new Promise(ok => later(ok, ms));
 
 function startRobot(){
-  robot = { res: [] };
+  const C = tirer(COMMANDES);
+  const noms = C.pieces.map(f => f().nom);
+  robot = { res: [], C, noms, courts: noms.map(x => Maj(x.replace(/^(Le |La |Les )(quatre |deux )?/, ''))) };
+  const liste = noms.map(x => `<strong>${x.charAt(0).toLowerCase() + x.slice(1)}</strong>`);
   main.innerHTML = `
     <div class="card">
       <div class="titre-jeu">Le robot de Funland</div>
-      <div class="jude">M. Smith commande un nouveau wagon pour les montagnes russes de Funland ! C'est <strong>Bricobot</strong>, le robot de l'atelier, qui le fabrique… mais il suit ton rapport <strong>à la lettre</strong>. Un outil oublié, une étape au mauvais endroit, et c'est la catastrophe !</div>
+      <div class="jude">${C.intro} C'est <strong>Bricobot</strong>, le robot de l'atelier, qui fabrique la commande… mais il suit ton rapport <strong>à la lettre</strong>. Un outil oublié, une étape au mauvais endroit, et c'est la catastrophe !</div>
       <div class="intro-robot">${robotSVG(true)}
-        <ol class="intro-liste"><li><strong>Le plancher</strong>, <strong>les roues</strong>, puis <strong>le garde-corps</strong> : pour chaque pièce, prépare le matériel du robot, puis mets les étapes dans l'ordre.</li>
-        <li>Attention : deux cartes d'étapes sont des pièges. Lis bien le schéma !</li>
-        <li>À la fin, le grand test : je monte dans le wagon pour un tour de montagnes russes.</li></ol></div>
+        <ol class="intro-liste"><li>${Maj(liste[0])}, ${liste[1]}, puis ${liste[2]} : pour chaque pièce, prépare le matériel du robot, puis mets les étapes dans l'ordre.</li>
+        <li>Attention : deux cartes d'étapes sont des pièges. Compare chaque mesure avec le schéma !</li>
+        <li>À la fin, le grand test : ${C.fin}.</li></ol></div>
       <div class="actions"><button class="btn btn-accent" onclick="pieceRobot(0)">C'est parti !</button></div>
     </div>`;
 }
 function enTeteRobot(titre){
   return `<div class="ligne-haut">
       <span class="titre-jeu">${titre}</span>
-      <span class="pastilles">${['Plancher', 'Roues', 'Garde-corps'].map((m, k) => `<span class="${robot.res[k] ? 'ok' : k === robot.n ? 'ici' : ''}">${m}</span>`).join('')}</span>
+      <span class="pastilles">${robot.courts.map((m, k) => `<span class="${robot.res[k] ? 'ok' : k === robot.n ? 'ici' : ''}">${m}</span>`).join('')}</span>
       <span class="pts">${ptsRobot()} pts</span>
     </div>`;
 }
 function pieceRobot(n){
   robot.res.length = n;                 // « Recommencer » annule les points de cette pièce
   robot.n = n;
-  const P = PIECES_WAGON[n]();
+  const P = fabriquerPiece(robot.C.pieces[n]);
   robot.P = P;
   robot.etagere = shuffle(P.outils.concat(P.consos, P.etagere));
   robot.bacs = {};                       // objet → 'outils' | 'consos'
@@ -1930,9 +2147,13 @@ function pieceRobot(n){
 /* ── 1. Le matériel ── */
 function ecranMateriel(){
   const P = robot.P, libres = robot.etagere.filter(x => !robot.bacs[x]);
-  const puce = x => `<button class="morceau ${robot.sel === x ? 'sel' : ''}" onclick="choisirMat('${x}')">${esc(Maj(MAT[x].nom))}</button>`;
-  const bac = (id, nom) => `<div class="case bac ${robot.sel ? 'cible' : ''}" onclick="poserMat('${id}')"><h4>${nom}</h4>
-      ${robot.etagere.filter(x => robot.bacs[x] === id).map(x => `<button class="morceau petit" onclick="event.stopPropagation();retirerMat('${x}')">${esc(Maj(MAT[x].nom))}</button>`).join('')}</div>`;
+  glisserVers = (x, cible) => {          // glisser un objet dans un bac (ou le remettre sur l'étagère)
+    if (cible === 'etagere') delete robot.bacs[x]; else robot.bacs[x] = cible;
+    robot.sel = null; ecranMateriel();
+  };
+  const puce = x => `<button class="morceau ${robot.sel === x ? 'sel' : ''}" data-glisse="${x}" onclick="choisirMat('${x}')">${esc(Maj(MAT[x].nom))}</button>`;
+  const bac = (id, nom) => `<div class="case bac ${robot.sel ? 'cible' : ''}" data-cible="${id}" onclick="poserMat('${id}')"><h4>${nom}</h4>
+      ${robot.etagere.filter(x => robot.bacs[x] === id).map(x => `<button class="morceau petit" data-glisse="${x}" onclick="event.stopPropagation();retirerMat('${x}')">${esc(Maj(MAT[x].nom))}</button>`).join('')}</div>`;
   main.innerHTML = `
     <div class="card">
       ${enTeteRobot(P.nom + ' · le matériel')}
@@ -1943,9 +2164,9 @@ function ecranMateriel(){
           ${schemaSVG(P.schema)}
         </div>
         <div>
-          <p class="consigne"><strong>Prépare</strong> le matériel du robot : <strong>touche un objet</strong> de l'étagère, puis le bon bac. Ne prends que ce qui sert : un robot trop chargé travaille mal !</p>
+          <p class="consigne"><strong>Prépare</strong> le matériel du robot : <strong>fais glisser chaque objet</strong> de l'étagère dans le bon bac. Ne prends que ce qui sert : un robot trop chargé travaille mal !</p>
           <div class="label-small">L'étagère de l'atelier</div>
-          <div class="morceaux">${libres.map(puce).join('') || '<span class="hint">Étagère vide.</span>'}</div>
+          <div class="morceaux" data-cible="etagere">${libres.map(puce).join('') || '<span class="hint">Étagère vide.</span>'}</div>
           <div class="bacs">${bac('outils', 'Outils du robot')}${bac('consos', 'Consommables du robot')}</div>
           <div class="btn-row"><button class="btn btn-accent" onclick="ecranEtapes()">Étape suivante : les étapes →</button></div>
         </div>
@@ -1960,6 +2181,17 @@ const dansBac = b => robot.etagere.filter(x => robot.bacs[x] === b);
 /* ── 2. Les étapes ── */
 function ecranEtapes(){
   const P = robot.P, N = P.cartes.length, pool = robot.cartes.filter(c => !robot.slots.includes(c));
+  glisserVers = (id, cible) => {         // glisser une carte sur un numéro (ou la ramener à gauche)
+    let c;
+    if (id[0] === 'p') c = robot.cartes.find(x => x.id === id.slice(1));
+    else [c] = robot.slots.splice(+id.slice(1), 1);
+    if (cible !== 'pool') {
+      const j = Math.min(+cible.slice(4), robot.slots.length);
+      if (robot.slots.length >= N) robot.slots.splice(j, 1, c);   // numéro déjà pris : la carte d'avant retourne à gauche
+      else robot.slots.splice(j, 0, c);
+    }
+    ecranEtapes();
+  };
   main.innerHTML = `
     <div class="card">
       ${enTeteRobot(P.nom + ' · les étapes')}
@@ -1970,12 +2202,12 @@ function ecranEtapes(){
           ${schemaSVG(P.schema)}
         </div>
         <div>
-          <p class="consigne"><strong>Touche les cartes</strong> dans l'ordre où le robot doit les faire. ${N} étapes à remplir : deux cartes sont des pièges ! Touche une étape numérotée pour la retirer.</p>
+          <p class="consigne"><strong>Fais glisser les cartes</strong> sur les numéros, dans l'ordre où le robot doit les faire. ${N} étapes à remplir : deux cartes sont des pièges ! Tu peux ramener une carte à gauche.</p>
           <div class="ordre">
-            <div class="etapes-col">${pool.map(c => `<button class="etape-btn" onclick="poserCarte('${c.id}')">${esc(c.t)}</button>`).join('')}</div>
+            <div class="etapes-col" data-cible="pool">${pool.map(c => `<button class="etape-btn" data-glisse="p${c.id}" onclick="poserCarte('${c.id}')">${esc(c.t)}</button>`).join('')}</div>
             <div class="etapes-col">${Array.from({ length: N }, (_, i) => robot.slots[i]
-              ? `<button class="etape-btn" onclick="retirerCarte(${i})"><span class="n">${i + 1}.</span><span>${esc(robot.slots[i].t)}</span></button>`
-              : `<div class="etape-btn vide"><span class="n">${i + 1}.</span></div>`).join('')}</div>
+              ? `<button class="etape-btn" data-glisse="s${i}" data-cible="slot${i}" onclick="retirerCarte(${i})"><span class="n">${i + 1}.</span><span>${esc(robot.slots[i].t)}</span></button>`
+              : `<div class="etape-btn vide" data-cible="slot${i}"><span class="n">${i + 1}.</span></div>`).join('')}</div>
           </div>
           <div class="btn-row"><button class="btn btn-ghost" onclick="ecranMateriel()">← Le matériel</button><button class="btn btn-accent" onclick="lancerRobot()" ${robot.slots.length < N ? 'disabled' : ''}>Lancer le robot</button></div>
         </div>
@@ -2032,7 +2264,7 @@ function lancerRobot(){
 }
 async function executerRobot(){
   const P = robot.P, st = {}, faits = new Set(), outils = dansBac('outils'), consos = dansBac('consos');
-  $('#piece').innerHTML = P.dessin(st);
+  $('#piece').innerHTML = dessinPiece(P.F, st);
   bulleRobot("C'est parti ! Je lis ton rapport…", true);
   await attendre(1200);
   for (let i = 0; i < robot.slots.length; i++) {
@@ -2051,9 +2283,9 @@ async function executerRobot(){
     const manqueC = (c.consos || []).find(x => !consos.includes(x));
     if (manqueO) r = { ok: false, cherche: true, msg: `Je ne trouve pas ${MAT[manqueO].le} parmi mes outils !` + (consos.includes(manqueO) ? " Tu l'as rangé avec les consommables." : '') };
     else if (manqueC) r = { ok: false, cherche: true, msg: `Il me manque ${MAT[manqueC].le} dans mes consommables !` + (outils.includes(manqueC) ? " Tu l'as rangé avec les outils." : '') };
-    else r = c.run(st);
+    else r = faireCarte(c, st, P.F);
     if (r.ok && !c.leurre) faits.add(c.id);
-    $('#piece').innerHTML = P.dessin(st);
+    $('#piece').innerHTML = dessinPiece(P.F, st);
     li.className = r.ok ? 'fait' : 'rate';
     bulleRobot(r.msg, r.ok);
     if (!r.ok) catastrophe(r);
@@ -2084,8 +2316,8 @@ function bilanRobot(faits, outils, consos, st){
   const manquantsO = P.outils.filter(x => !outils.includes(x)), tropO = outils.filter(x => !P.outils.includes(x));
   const manquantsC = P.consos.filter(x => !consos.includes(x)), tropC = consos.filter(x => !P.consos.includes(x));
   const liste = l => l.map(x => MAT[x].nom).join(', ');
-  let h = robot.res[n].parfait ? `<strong>Pièce parfaite !</strong> M. Smith est ravi : ${P.court} est exactement comme sur le schéma. <strong>+${gagne} pts</strong>`
-    : `<strong>${Maj(P.court)} n'est pas comme sur le schéma.</strong> <strong>+${gagne} pts</strong> (sur ${max}).`;
+  let h = robot.res[n].parfait ? `<strong>Pièce parfaite !</strong> M. Smith est ravi : ${P.court}, c'est exactement comme sur le schéma. <strong>+${gagne} pts</strong>`
+    : `<strong>${Maj(P.court)} : ce n'est pas comme sur le schéma.</strong> <strong>+${gagne} pts</strong> (sur ${max}).`;
   const det = [];
   if (manquantsO.length) det.push(`Outils oubliés : ${liste(manquantsO)}.`);
   if (tropO.length) det.push(`En trop dans les outils : ${liste(tropO)}.`);
@@ -2115,7 +2347,7 @@ function wagonSVG(){
       <g id="roues">${roue(-18)}${roue(18)}</g>
     </g>`;
 }
-function grandTest(){
+function testWagon(){
   robot.n = 3;
   main.innerHTML = `
     <div class="card">
@@ -2213,12 +2445,123 @@ function finTour(panne, q){
   robot.panne = panne;
   $('#actions').innerHTML = `<button class="btn btn-accent" onclick="finRobot()">Voir mon bilan</button>`;
 }
+/* ════════════════ LES GRANDS TESTS DE LA FUSÉE ET DU PANNEAU (sans points) ════════════════ */
+function grandTest(){
+  if (robot.C.id === 'wagon') return testWagon();
+  robot.n = 3;
+  const fusee = robot.C.id === 'fusee';
+  main.innerHTML = `
+    <div class="card">
+      ${enTeteRobot('Le grand test')}
+      <div class="jude" id="jude-test">${fusee ? 'La fusée est assemblée ! Tout Funland est venu voir le décollage. Si une pièce n\'est pas comme sur le schéma, ça risque de mal finir…' : 'Le panneau est prêt ! On l\'accroche à l\'entrée de Funland. Si une pièce n\'est pas comme sur le schéma, les visiteurs vont rire…'}</div>
+      <div class="atelier"><svg id="circuit" viewBox="0 0 900 380" role="img" aria-label="Le grand test">
+        <rect x="0" y="340" width="900" height="40" fill="#e7f3e0"/>
+        ${fusee ? fuseeSVG() : panneauSVG()}<g id="effets2"></g>
+      </svg></div>
+      <div class="actions" id="actions"><button class="btn btn-accent" id="go" onclick="${fusee ? 'lancerFusee()' : 'accrocherPanneau()'}">${fusee ? 'Lancer la fusée !' : 'Accrocher le panneau !'}</button></div>
+    </div>`;
+}
+const parfaits = () => [0, 1, 2].map(k => !!(robot.res[k] && robot.res[k].parfait));
+function confettis(x0, w){
+  $('#effets2').innerHTML = Array.from({ length: 40 }, (_, i) => `<rect class="confetti" x="${x0 + Math.random() * w}" y="${-20 - Math.random() * 120}" width="8" height="14" fill="${['#4ea62e', '#f2c230', '#6b4f3b', '#93cfcf', '#b5452b'][i % 5]}" style="animation-delay:${(Math.random() * 0.8).toFixed(2)}s"/>`).join('');
+}
+function fuseeSVG(){
+  const [c, h, a] = parfaits();
+  return `<rect x="380" y="330" width="140" height="12" fill="#6b4f3b"/>
+    <g id="fusee" transform="translate(450 330)">
+      <g id="flamme" opacity="0"><path d="M-22 0 q22 70 44 0z" fill="#f2c230"/><path d="M-12 0 q12 40 24 0z" fill="#b5452b"/></g>
+      <path d="M-30 -40 l-24 40 h24z M30 -40 l24 40 h-24z" fill="${a ? '#b5452b' : '#cdb38b'}" stroke="#000" stroke-width="2.5" ${a ? '' : 'transform="rotate(14)"'}/>
+      <rect x="-30" y="-170" width="60" height="170" fill="${c ? '#f2c230' : '#e4d6c3'}" stroke="#000" stroke-width="3"/>
+      ${c ? '' : '<path d="M-30 -90 l20 8 l-8 14 l18 6" fill="none" stroke="#000" stroke-width="2"/>'}
+      <path d="M-30 -170 L0 -215 L30 -170z" fill="#b5452b" stroke="#000" stroke-width="3"/>
+      ${h ? '<circle cx="0" cy="-125" r="16" fill="#93cfcf" stroke="#000" stroke-width="3"/><image href="jude-rond.png" x="-12" y="-137" width="24" height="24"/>' : '<rect x="-14" y="-139" width="28" height="28" fill="#f6efe6" stroke="#000" stroke-width="2.5" transform="rotate(10 0 -125)"/>'}
+    </g>`;
+}
+function lancerFusee(){
+  $('#go').disabled = true;
+  const [c, h, a] = parfaits(), panne = !c ? 'corps' : !a ? 'ailerons' : !h ? 'hublot' : null;
+  const f = $('#fusee'), jude = t => { const j = $('#jude-test'); if (j) j.innerHTML = t; };
+  $('#flamme').setAttribute('opacity', 1);
+  jude('3… 2… 1… Décollage !');
+  let y = 330, v = 0, x = 450, ang = 0, t = 0;
+  (function monte(){
+    if (!$('#fusee')) return;
+    t++; v += 0.12; y -= v;
+    if (panne === 'ailerons' && t > 40) { ang += 4; x += 3; }
+    if (panne === 'hublot' && t > 50) { ang += 1.5; x += 2; }
+    f.setAttribute('transform', `translate(${x} ${y}) rotate(${ang})`);
+    if (panne === 'corps' && t === 45) return casse();
+    if ((panne === 'ailerons' || panne === 'hublot') && (t > 95 || x > 820)) return tombe();
+    if (y > -300) requestAnimationFrame(monte); else fin();
+  })();
+  function casse(){
+    $('#flamme').setAttribute('opacity', 0);
+    $('#effets2').innerHTML = `<text x="${x}" y="${y - 120}" text-anchor="middle" font-family="Montserrat" font-size="34" font-weight="700" fill="#b5452b" stroke="#fff" stroke-width="5" paint-order="stroke">CRAC !</text>`;
+    tombe();
+  }
+  function tombe(){
+    $('#flamme').setAttribute('opacity', 0);
+    let vy = 0;
+    (function chute(){ if (!$('#fusee')) return; vy += 0.6; y = Math.min(330, y + vy); ang += 3; f.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.min(ang, 90)})`); if (y < 330) requestAnimationFrame(chute); else fin(); })();
+  }
+  function fin(){
+    if (!panne) { confettis(250, 400); jude('Youhouuu ! La fusée monte jusqu\'aux nuages ! M. Smith l\'installe à l\'entrée de Funland dès demain.'); }
+    else jude({ corps: "Crac ! Le corps de la fusée n'était pas comme sur le schéma : il s'est plié en plein vol !",
+      ailerons: "Les ailerons n'étaient pas comme sur le schéma : la fusée a tourné comme une toupie…",
+      hublot: "Sans un vrai hublot, je ne voyais rien… et je suis tombé dans le lac de Funland !" }[panne]);
+    robot.panne = panne;
+    $('#actions').innerHTML = `<button class="btn btn-accent" onclick="finRobot()">Voir mon bilan</button>`;
+  }
+}
+function panneauSVG(){
+  const [p, s] = parfaits();
+  const soleil = x => s ? `<g class="soleil"><circle cx="${x}" cy="0" r="26" fill="#f2c230" stroke="#000" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5].map(a => `<circle cx="${x + 14 * Math.cos(a)}" cy="${14 * Math.sin(a)}" r="4" fill="#b5452b"/>`).join('')}</g>`
+    : `<g class="soleil"><rect x="${x - 22}" y="-22" width="44" height="44" fill="#cdb38b" stroke="#000" stroke-width="2.5"/></g>`;
+  return `<rect x="190" y="60" width="18" height="280" fill="#6b4f3b"/><rect x="692" y="60" width="18" height="280" fill="#6b4f3b"/><rect x="190" y="52" width="520" height="16" fill="#6b4f3b"/>
+    <g id="panneau" transform="translate(450 -160)">
+      <path id="ficelle" d="M-150 -10 L-100 -70 L100 -70 L150 -10" fill="none" stroke="#a07a4c" stroke-width="4"/>
+      <rect x="-180" y="-10" width="360" height="110" fill="#e4d6c3" stroke="#000" stroke-width="3"/>
+      <circle cx="-150" cy="2" r="6" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="150" cy="2" r="6" fill="#fff" stroke="#000" stroke-width="2"/>
+      ${p ? '<text x="0" y="62" text-anchor="middle" font-family="Montserrat" font-size="44" font-weight="700" fill="#4ea62e">FUNLAND</text>' : '<text x="-40" y="62" text-anchor="middle" font-family="Montserrat" font-size="44" font-weight="700" fill="#4ea62e">FUNL</text>'}
+      ${soleil(-215)}${soleil(215).replace('class="soleil"', 'class="soleil" id="soleil2"')}
+    </g>`;
+}
+function accrocherPanneau(){
+  $('#go').disabled = true;
+  const [p, s, fi] = parfaits(), panne = !fi ? 'ficelle' : !p ? 'panneau' : !s ? 'soleils' : null;
+  const g = $('#panneau'), jude = t => { const j = $('#jude-test'); if (j) j.innerHTML = t; };
+  jude('On descend le panneau… doucement…');
+  let y = -160, ang = 0;
+  (function descend(){
+    if (!$('#panneau')) return;
+    y += 4;
+    g.setAttribute('transform', `translate(450 ${Math.min(y, 140)}) rotate(${ang})`);
+    if (y < 140) return requestAnimationFrame(descend);
+    if (panne === 'ficelle') return chute();
+    if (panne === 'panneau') { let k = 0; (function penche(){ if (!$('#panneau')) return; k++; ang = 16 * Math.min(1, k / 30); g.setAttribute('transform', `translate(450 140) rotate(${ang})`); if (k < 30) requestAnimationFrame(penche); else fin(); })(); return; }
+    if (panne === 'soleils') { const s2 = $('#soleil2'); let v = 0, dy = 0; (function tombe(){ if (!$('#soleil2')) return; v += 0.6; dy = Math.min(160, dy + v); s2.setAttribute('transform', `translate(0 ${dy})`); if (dy < 160) requestAnimationFrame(tombe); else fin(); })(); return; }
+    fin();
+  })();
+  function chute(){
+    $('#ficelle').setAttribute('opacity', 0);
+    let v = 0;
+    (function tombe(){ if (!$('#panneau')) return; v += 0.7; y = Math.min(250, y + v); g.setAttribute('transform', `translate(450 ${y}) rotate(${(y - 140) / 8})`); if (y < 250) requestAnimationFrame(tombe); else fin(); })();
+  }
+  function fin(){
+    if (!panne) { confettis(200, 500); jude('Bravo ! Le panneau est magnifique : les visiteurs savent tout de suite qu\'ils arrivent à Funland !'); }
+    else jude({ ficelle: "Patatras ! La ficelle n'était pas comme sur le schéma : le panneau est tombé par terre !",
+      panneau: "Le panneau n'est pas comme sur le schéma : il pend tout de travers, et il manque des lettres…",
+      soleils: "Oups ! Un soleil n'était pas comme sur le schéma : il s'est décollé et il est tombé !" }[panne]);
+    robot.panne = panne;
+    $('#actions').innerHTML = `<button class="btn btn-accent" onclick="finRobot()">Voir mon bilan</button>`;
+  }
+}
 function finRobot(){
   const total = ptsRobot();
   const lignes = robot.res.map(r => [r.nom + (r.parfait ? ' (parfait)' : ''), r.gagne + ' / ' + r.max]);
   lignes.push(['Le grand test', robot.panne ? 'raté' : 'réussi']);
   finish(JEUX[2], total, lignes,
-    total >= 360 ? "Bricobot a suivi ton rapport sans une seule erreur. Quel tour de manège !"
+    total >= 360 ? "Bricobot a suivi ton rapport sans une seule erreur. Quelle réussite !"
     : total >= 200 ? "Pas mal ! Relis bien chaque carte : une seule mesure fausse et la pièce ne colle plus au schéma."
     : "Un robot fait exactement ce qu'on écrit : prépare tout le matériel, et mets les étapes dans l'ordre. Réessaie !");
 }
