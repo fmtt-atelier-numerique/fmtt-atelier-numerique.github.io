@@ -33,6 +33,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #faf9f7;
@@ -628,7 +630,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=15"></script>
+<script src="classement.js?v=16"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '1.2';
@@ -753,14 +755,14 @@ function showHub(){
 let blocHub = null;
 function ouvrirClassement(){
   openModal('classement-fenetre');
-  blocHub = Classement.bloc($('#board'), maClasse, {});   // recréé à chaque ouverture : la classe a pu changer
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
 }
 async function loadBoard(target = 'board', limite){
   const el = document.getElementById(target);
   if (!el) return;
   try {
-    const data = await Classement.lire(TP);
-    el.innerHTML = Classement.html(data, maClasse, limite);
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
   } catch (e) {
     el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
   }
@@ -797,9 +799,9 @@ function finish(jeu, points, lignes, message){
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
-    <!-- Classement caché sous le bilan (demande de Denis : le tableau des scores n’est plus sur les pages de jeux ; il reste dans la fenêtre du bouton coupe). Gardé dans la page car les scripts d’assemblage et l’envoi des points s’en servent. -->
-    <div class="card tablette" hidden>
-      <div class="section-label" style="margin-bottom:12px;">Tableau des scores · TP 1.2</div>
+    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
       <div id="board2"><p class="hint">Chargement…</p></div>
     </div>`;
   sendPoints();
@@ -826,13 +828,15 @@ async function sendPoints(){
   try {
     const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
     envoi.fait = true;
-    // classement des classes seulement : le compte prof n'y figure jamais
-    const lignes = Object.entries(data).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
+    let general = null;
+    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
+    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
     const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
     el.className = 'send ok';
     el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
-      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length}.`);
-    $('#board2').innerHTML = Classement.html(data, maClasse, 8);
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
+    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
   } catch (e) {
     el.className = 'send ko';
     el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
@@ -1505,7 +1509,17 @@ function dessinerInspecteur(){
   brancherLatte();
 }
 function tournerLatte(){ ins.latte.rot = ins.latte.rot ? 0 : 90; majLatte(); }
-function majLatte(){ const l = ins.latte; $('#latte').setAttribute('transform', `translate(${l.x - 8} ${l.y}) rotate(${l.rot} 8 0)`); }
+// la latte reste toujours dans le cadre du plan (sinon elle disparaît et l'élève ne peut plus la récupérer)
+function bornerLatte(){
+  const svg = $('#svgmaison'); if (!svg) return;
+  const l = ins.latte, vb = svg.viewBox.baseVal, LL = 15 * PX + 16;
+  // bords de la latte par rapport à son point (l.x, l.y), couchée ou tournée
+  const [x0, x1, y0, y1] = l.rot ? [-38, 0, -8, LL - 8] : [-8, LL - 8, 0, 38];
+  const borne = (v, a0, a1, max) => (max - a1 >= -a0) ? Math.min(Math.max(v, -a0), max - a1)
+    : Math.min(Math.max(v, max - a1), -a0);   // plus longue que le cadre : elle le couvre toujours d'un bord à l'autre
+  l.x = borne(l.x, x0, x1, vb.width); l.y = borne(l.y, y0, y1, vb.height);
+}
+function majLatte(){ bornerLatte(); const l = ins.latte; $('#latte').setAttribute('transform', `translate(${l.x - 8} ${l.y}) rotate(${l.rot} 8 0)`); }
 function brancherLatte(){
   const svg = $('#svgmaison'), latte = $('#latte');
   let prise = null;

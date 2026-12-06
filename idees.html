@@ -29,6 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --papier: #f8f4f2;
@@ -117,11 +119,6 @@
       <button type="button" data-type="Autre">Autre</button>
     </div>
 
-    <label class="titre-champ" for="idees-classe">Ta classe</label>
-    <select id="idees-classe">
-      <option value="">Choisis…</option>
-    </select>
-
     <label class="titre-champ" for="idees-texte">Ton idée</label>
     <textarea id="idees-texte" maxlength="300" placeholder="Explique ton idée en une ou deux phrases."></textarea>
     <div class="idees-compte"><span id="idees-conseil"></span><span><span id="idees-nb">0</span> / 300</span></div>
@@ -136,15 +133,14 @@
   <footer>Cours de FMTT - Mr. Van Damme</footer>
 </div>
 
-<script src="classement.js?v=15"></script>
+<script src="classement.js?v=16"></script>
 <script src="signalement.js?v=1"></script>
 <script>
   /* ── Boîte à idées : l'idée part vers le script Google (même adresse que le classement),
-        qui la trie puis la range dans Notion. Seuls le type, la classe et le texte sont envoyés. ── */
+        qui la trie puis la range dans Notion. Seuls le type et le texte sont envoyés (la classe n'est plus demandée depuis le 2026-12-06). ── */
   (() => {
     const form = document.getElementById('idees-form');
     const texte = document.getElementById('idees-texte');
-    const classe = document.getElementById('idees-classe');
     const bouton = document.getElementById('idees-envoyer');
     const message = document.getElementById('idees-message');
     const conseil = document.getElementById('idees-conseil');
@@ -152,11 +148,6 @@
     const ATTENTE_MS = 60000;   // une idée par minute sur un même appareil
     const MIN_CAR = 15, MIN_MOTS = 3;
     let type = '';
-
-    let maClasse = null;
-    try { maClasse = localStorage.getItem('fmtt-classe'); } catch (e) {}
-    [...CLASSES[1], ...CLASSES[2]].forEach(c => classe.add(new Option(c, c)));
-    if (maClasse && classe.querySelector(`option[value="${maClasse}"]`)) classe.value = maClasse;
 
     document.querySelectorAll('#idees-types button').forEach(b => b.addEventListener('click', () => {
       type = b.dataset.type;
@@ -170,10 +161,9 @@
       document.getElementById('idees-nb').textContent = texte.value.length;
       const assez = t.length >= MIN_CAR && nbMots(t) >= MIN_MOTS;
       conseil.textContent = t && !assez ? 'Explique un peu plus (au moins une petite phrase).' : '';
-      bouton.disabled = !(type && classe.value && assez);
+      bouton.disabled = !(type && assez);
     }
     texte.addEventListener('input', verifier);
-    classe.addEventListener('change', verifier);
 
     function afficher(t, ok) { message.textContent = t; message.className = 'idees-message ' + (ok ? 'ok' : 'erreur'); }
 
@@ -191,7 +181,7 @@
       try {
         const rep = await fetch(CLASSEMENT_URL.trim(), {
           method: 'POST', signal: ctrl.signal,
-          body: JSON.stringify({ action: 'idee', type, classe: classe.value, texte: texte.value.trim(), site: document.getElementById('idees-site').value })
+          body: JSON.stringify({ action: 'idee', type, texte: texte.value.trim(), site: document.getElementById('idees-site').value })
         });
         const json = await rep.json();
         if (!json.ok) throw new Error(json.erreur || 'refusé');
@@ -199,7 +189,7 @@
         texte.value = '';
         afficher('Merci ! Ton idée est bien arrivée chez Mr. Van Damme.', true);
       } catch (err) {
-        afficher(/trop/.test(err.message) ? 'Ta classe a déjà envoyé beaucoup d’idées. Réessaie plus tard.'
+        afficher(/trop/.test(err.message) ? 'Beaucoup d’idées sont arrivées en même temps. Réessaie dans quelques minutes.'
                                           : 'Oups, l’idée n’est pas partie. Vérifie ta connexion et réessaie.', false);
       } finally {
         clearTimeout(minuterie);

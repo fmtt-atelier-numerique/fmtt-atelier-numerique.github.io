@@ -84,10 +84,11 @@ function ajouter(p) {
    ► La clé Notion n'est JAMAIS écrite ici : elle est rangée dans
      ⚙️ Paramètres du projet › Propriétés du script › NOTION_TOKEN.
    ═══════════════════════════════════════════════════════════════ */
-const NOTION_BASE = '42906c6a91f581fdbb4afbf43bd3a1c8';   // base « Idées des élèves »
+const NOTION_BASE = '42706c6a91f5817ea076cb801fff8323';   // base « Boîte à idées » (Auteur = Élève)
 const TYPES_IDEE = ['Jeu', 'Amélioration du site', 'Autre'];
 const IDEE_MAX_CAR = 300;
-const IDEES_PAR_CLASSE = 5;     // par tranche de 10 minutes
+const IDEES_PAR_10_MIN = 15;    // pour tout le site, par tranche de 10 minutes
+                                // (la classe n'est plus demandée depuis le 2026-12-06)
 const IDEES_PAR_JOUR = 80;      // pour tout le site
 
 function doPost(e) {
@@ -111,16 +112,17 @@ function ajouterIdee(p) {
   const classe = String(p.classe || '').toUpperCase();
   const texte = String(p.texte || '').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ').trim().slice(0, IDEE_MAX_CAR);
   if (p.site) return { ok: true };                       // case piège remplie par un robot : on ignore
-  if (TYPES_IDEE.indexOf(type) < 0 || CLASSES.indexOf(classe) < 0 || texte.length < 5) {
+  // Classe facultative : acceptée si une ancienne page l'envoie encore, sinon vide.
+  if (TYPES_IDEE.indexOf(type) < 0 || (classe && CLASSES.indexOf(classe) < 0) || texte.length < 5) {
     return { ok: false, erreur: 'refusé' };
   }
   const cache = CacheService.getScriptCache();
-  const cleClasse = 'idees-' + classe;
+  const cle10 = 'idees-10min';
   const cleJour = 'idees-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
-  const nClasse = Number(cache.get(cleClasse) || 0);
+  const n10 = Number(cache.get(cle10) || 0);
   const nJour = Number(cache.get(cleJour) || 0);
-  if (nClasse >= IDEES_PAR_CLASSE || nJour >= IDEES_PAR_JOUR) return { ok: false, erreur: 'trop d\'idées' };
-  cache.put(cleClasse, String(nClasse + 1), 600);
+  if (n10 >= IDEES_PAR_10_MIN || nJour >= IDEES_PAR_JOUR) return { ok: false, erreur: 'trop d\'idées' };
+  cache.put(cle10, String(n10 + 1), 600);
   cache.put(cleJour, String(nJour + 1), 21600);
 
   // Tri automatique. L'élève reçoit toujours « merci » : il ne sait pas si son idée a été écartée.
@@ -141,7 +143,7 @@ function ajouterIdee(p) {
     sh.setFrozenRows(1);
   }
   // L'apostrophe devant le texte empêche une « formule » tapée par un élève de s'exécuter.
-  sh.appendRow([new Date(), classe, type, "'" + propre, raison ? 'écartée : ' + raison : 'gardée', raison ? '—' : (envoyee ? 'oui' : 'NON')]);
+  sh.appendRow([new Date(), classe || '—', type, "'" + propre, raison ? 'écartée : ' + raison : 'gardée', raison ? '—' : (envoyee ? 'oui' : 'NON')]);
   return { ok: true };
 }
 
@@ -208,6 +210,18 @@ function testerTri() {
   ].forEach(function (t) { console.log((trierIdee(t) || 'GARDÉE') + '  ←  ' + t); });
 }
 
+// Colonnes de la « Boîte à idées » : Idée, Statut (Idée), Auteur (Élève), Type (Jeu → Mini-jeu)
+function proprietesNotion(type, texte) {
+  const p = {
+    'Idée': { title: [{ text: { content: texte } }] },
+    'Statut': { status: { name: 'Idée' } },
+    'Auteur': { select: { name: 'Élève' } }
+  };
+  const types = { 'Jeu': 'Mini-jeu', 'Amélioration du site': 'Amélioration du site' };
+  if (types[type]) p['Type'] = { select: { name: types[type] } };
+  return p;
+}
+
 function envoyerANotion(type, classe, texte, statut, note) {
   const cle = PropertiesService.getScriptProperties().getProperty('NOTION_TOKEN');
   if (!cle) return false;
@@ -219,13 +233,8 @@ function envoyerANotion(type, classe, texte, statut, note) {
       muteHttpExceptions: true,
       payload: JSON.stringify({
         parent: { database_id: NOTION_BASE },
-        properties: {
-          'Idée': { title: [{ text: { content: texte } }] },
-          'Statut': { select: { name: statut || 'Nouvelle' } },
-          'Type': { select: { name: type } },
-          'Classe': { select: { name: classe } },
-          'Mes notes': { rich_text: note ? [{ text: { content: note } }] : [] }
-        }
+        properties: proprietesNotion(type, texte)
+        // (la classe n'est plus envoyée : la Boîte à idées n'a pas de colonne Classe)
       })
     });
     if (rep.getResponseCode() !== 200) console.log('Notion a refusé : ' + rep.getContentText());

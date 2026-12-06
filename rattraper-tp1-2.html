@@ -29,6 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
     /* ═══ Fiche « Rattraper » — même modèle pour toutes les fiches (copier ce bloc <style> tel quel) ═══ */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
@@ -371,7 +373,7 @@
   reel.dispatchEvent(new Event('input'));
   nouvellePartie();
 </script>
-<script src="classement.js?v=15"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="classement.js?v=16"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
 <script src="signalement.js?v=1"></script>
 </body>
 </html>

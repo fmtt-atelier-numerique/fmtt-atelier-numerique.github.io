@@ -29,6 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
       --vert: #4ea62e; --coin: 0 22px 22px 22px; }
@@ -112,6 +114,15 @@
     .piste span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--brun); }
     @media (max-width: 480px) { .ligne-b .haut { flex-direction: column; gap: 0; } .ligne-b .chiffre { text-align: left; } }
 
+    /* ── Classement de chaque TP : pastilles + liste ── */
+    .pastilles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pastilles button { font: 700 15px 'Montserrat', sans-serif; min-height: 46px; padding: 8px 18px; cursor: pointer; border-radius: 99px;
+      border: 2px solid var(--taupe); background: #fff; color: var(--encre); -webkit-tap-highlight-color: transparent; }
+    .pastilles button[aria-pressed="true"] { background: var(--brun); border-color: var(--brun); color: #fff; }
+    .ligne-b.moi { background: #eef7ea; border-radius: 10px; padding: 8px 10px; margin: -8px -10px; }
+    .ligne-b.moi .nom, .ligne-b.moi .chiffre { color: #2f7a17; }
+    .ligne-b .nom .pos { display: inline-block; min-width: 2.4em; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 700; }
+
     /* ── Tableau des classes (vue « Tout l'atelier ») ── */
     .tableau { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     .tableau th { font: 600 12px 'Montserrat', sans-serif; color: var(--encre-douce); text-align: right; padding: 0 8px 8px; }
@@ -164,7 +175,7 @@
   <footer>Cours de FMTT - Mr. Van Damme</footer>
 </main>
 
-<script src="classement.js?v=15"></script>
+<script src="classement.js?v=16"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -381,6 +392,41 @@ function blocChampions() {
   return `<h2>Le champion de chaque TP</h2><div class="cartes">${cartes.join('')}</div>`;
 }
 
+/* Classement de chaque TP (décision de Denis du 06/12/2026 : ailleurs, seul le classement général est affiché).
+   Une pastille par TP de TP_JEUX ; la classe choisie (c) est surlignée en vert. */
+let tpChoisi = null;
+function blocClassementsTP(c) {
+  const rangTP = tp => Object.entries(stats).filter(([x]) => TOUTES.includes(x))
+    .map(([x, s]) => [x, (s.tp[tp] || {}).points || 0, (s.tp[tp] || {}).parties || 0]).filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
+  // par défaut : le TP où la classe est la mieux classée (sinon le premier)
+  if (!TP_JEUX.some(t => t.tp === tpChoisi)) {
+    const meilleur = c && TP_JEUX.map(t => [t.tp, rangTP('TP ' + t.tp).findIndex(([x]) => x === c)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0];
+    tpChoisi = meilleur ? meilleur[0] : TP_JEUX[0].tp;
+  }
+  function liste() {
+    const tp = 'TP ' + tpChoisi;
+    const r = rangTP(tp);
+    const ici = r.findIndex(([x]) => x === c) + 1;
+    const max = r.length ? r[0][1] : 1;
+    const phrase = !c ? '' : ici ? `<p class="note" style="margin:0 0 12px">La ${c} est <b>${ordinal(ici)}</b> sur ${r.length} classe${r.length > 1 ? 's' : ''} pour ${echapper(nomTPlong(tp))}.</p>`
+      : `<p class="note" style="margin:0 0 12px">La ${c} n’a pas encore de points pour ${echapper(nomTPlong(tp))}.</p>`;
+    return phrase + (r.length ? `<div class="liste">${r.map(([x, p, n], i) => `<div class="ligne-b${x === c ? ' moi' : ''}">
+        <div class="haut"><span class="nom"><span class="pos">${ordinal(i + 1)}</span>${x}</span>
+          <span class="chiffre">${nb(p)} <small>pts · ${pluriel(n, 'partie')}</small></span></div>
+        <div class="piste"><span style="width:${Math.max(3, p / max * 100)}%"></span></div></div>`).join('')}</div>`
+      : `<p class="vide-msg">Personne n’a encore joué à ce TP.</p>`);
+  }
+  const html = `<h2>Le classement de chaque TP</h2>
+    <div class="pastilles" id="pastilles-tp">${TP_JEUX.map(t => `<button data-tp="${t.tp}" aria-pressed="${t.tp === tpChoisi}">${echapper(nomOnglet(t))}</button>`).join('')}</div>
+    <div class="carte" id="classement-tp">${liste()}</div>`;
+  const brancher = () => document.querySelectorAll('#pastilles-tp button').forEach(b => b.onclick = () => {
+    tpChoisi = b.dataset.tp;
+    document.querySelectorAll('#pastilles-tp button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.getElementById('classement-tp').innerHTML = liste();
+  });
+  return { html, brancher };
+}
+
 /* Jeu le plus difficile / le plus facile : réussite moyenne = points moyens ÷ points maximum du jeu */
 const MIN_PARTIES_DIFFICULTE = 5;
 function blocDifficulte(t) {
@@ -425,6 +471,7 @@ function vueTout() {
     return ra - rb || a[0].localeCompare(b[0]);
   });
   const semaines = blocSemaines(t, 'tout l’atelier');
+  const parTP = blocClassementsTP(null);
 
   const html = `
     <h2>Tout l’atelier en chiffres</h2>
@@ -439,6 +486,8 @@ function vueTout() {
     <div class="bulle">${phraseToutJude(t, general)}<span class="signe">— Jude</span></div>
 
     ${blocChampions()}
+
+    ${parTP.html}
 
     ${semaines.html}
 
@@ -469,6 +518,7 @@ function vueTout() {
     ${blocTP(t)}`;
   return { html, brancher: () => {
     semaines.brancher();
+    parTP.brancher();
     document.querySelectorAll('.tableau tr.cl').forEach(tr => tr.onclick = () => choisir(tr.dataset.c, true));
   } };
 }
@@ -507,6 +557,7 @@ function vueClasse(c) {
   const meilleurRecord = Math.max(...Object.entries(stats).filter(([x]) => TOUTES.includes(x)).map(([, x]) => x.record || 0));
   const comp = v => v === null ? 'Pas encore d’autre classe pour comparer.' : `Moyenne des autres classes : <b>${nb(v)}</b>`;
   const semaines = blocSemaines(s, 'la ' + c);
+  const parTP = blocClassementsTP(c);
   const html = `
     <h2>La ${c} en chiffres</h2>
     <div class="tuiles">
@@ -519,12 +570,13 @@ function vueClasse(c) {
     ${rang ? `<div class="rang"><span class="num">${ordinal(rang)}</span>
       <span>au <b>classement général</b>, sur ${general.length} classe${general.length > 1 ? 's' : ''} qui ont des points.</span></div>` : ''}
     <div class="bulle">${phraseClasseJude(c, s, rang)}<span class="signe">— Jude</span></div>
+    ${parTP.html}
     ${semaines.html}
     ${blocJeux(s, 'Les jeux préférés de la ' + c)}
     ${blocAEssayer(c, s)}
     ${blocTP(s)}
     <p class="note">Les chiffres se mettent à jour environ une minute après chaque partie.</p>`;
-  return { html, brancher: semaines.brancher };
+  return { html, brancher: () => { semaines.brancher(); parTP.brancher(); } };
 }
 
 function afficher() {

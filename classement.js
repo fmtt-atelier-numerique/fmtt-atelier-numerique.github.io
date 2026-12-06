@@ -58,9 +58,10 @@ const Classement = (() => {
     return r.classes || {};
   }
 
-  /* Classement général : somme de tous les TP de TP_JEUX */
-  async function lireGeneral() {
-    const tous = await Promise.all(TP_JEUX.map(t => lire(t.tp)));
+  /* Classement général : somme de tous les TP de TP_JEUX.
+     deja = { '1.6': données } : scores d'un TP déjà reçus (ex. juste après l'envoi des points), pas relus */
+  async function lireGeneral(deja = {}) {
+    const tous = await Promise.all(TP_JEUX.map(t => deja[t.tp] || lire(t.tp)));
     const total = {};
     tous.forEach(data => Object.entries(data || {}).forEach(([c, v]) => {
       total[c] = total[c] || { points: 0, parties: 0 };
@@ -192,39 +193,25 @@ const Classement = (() => {
     return out;
   }
 
-  /* Bloc complet : onglets « Général » puis un onglet par TP, et le tableau.
-     Affiche le classement général d'abord. o.limite = nb de classes montrées, o.lienJouer = afficher « Jouer › » */
+  /* Bloc du classement GÉNÉRAL seulement (top 10 + ta classe si elle est plus loin).
+     Décision de Denis (06/12/2026) : le classement de chaque TP est seulement dans les carnets (ma-classe.html).
+     o.limite = nb de classes montrées (10 par défaut) */
   function bloc(el, maClasse, o = {}) {
     styles();
-    let vue = 'general';
-    const nomVue = () => vue === 'general' ? null : TP_JEUX.find(t => t.tp === vue);
+    const limite = o.limite || 10;
+    const carnet = 'ma-classe.html' + (maClasse && maClasse !== PROF.id ? '#' + maClasse : '');
     async function afficher() {
-      const tp = nomVue();
       el.innerHTML = `
-        <div class="cl-tabs" role="tablist">
-          <button class="cl-tab general ${vue === 'general' ? 'active' : ''}" data-vue="general">Général</button>
-          ${TP_JEUX.map(t => `<button class="cl-tab ${vue === t.tp ? 'active' : ''}" data-vue="${t.tp}">${nomOnglet(t)}</button>`).join('')}
-        </div>
         <div class="cl-titre">
-          <span>${tp ? (tp.onglet ? tp.nom : `TP ${tp.tp} : ${tp.nom}`) : 'Total des points de tous les jeux'}</span>
-          ${tp && o.lienJouer ? `<a href="${tp.lien}">Jouer ›</a>` : ''}
+          <span>Top ${limite} · total des points de tous les jeux</span>
+          <a href="${carnet}">Classement par TP ›</a>
         </div>
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
-      el.querySelectorAll('.cl-tab').forEach(b => b.onclick = () => { vue = b.dataset.vue; afficher(); });
-      const actif = el.querySelector('.cl-tab.active');
-      // Fait défiler seulement la rangée d'onglets (jamais la page : sinon l'accueil s'ouvrait déjà descendu sur iPad)
-      const barre = el.querySelector('.cl-tabs');
-      if (actif && barre) {
-        const a = actif.getBoundingClientRect(), b = barre.getBoundingClientRect();
-        barre.scrollLeft += (a.left - b.left) - (b.width - a.width) / 2;
-      }
       const zone = el.querySelector('.cl-tableau');
-      const demande = vue;
       try {
-        const data = vue === 'general' ? await lireGeneral() : await lire(vue);
-        if (demande === vue) zone.innerHTML = html(data, maClasse, o.limite);
+        zone.innerHTML = html(await lireGeneral(), maClasse, limite);
       } catch (e) {
-        if (demande === vue) zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
+        zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
       }
     }
     afficher();
@@ -249,7 +236,7 @@ const Classement = (() => {
         <div class="cl-aide-ligne"><span class="stars">★★</span><span>Moyen : rapporte plus de points.</span></div>
         <div class="cl-aide-ligne"><span class="stars">★★★</span><span>Difficile : rapporte le plus de points.</span></div>
         <p>Plus tu réussis la partie, plus tu gagnes de points. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
-        <p>Le classement <strong>Général</strong> additionne les points de tous les TP.</p>
+        <p>Le classement additionne les points de <strong>tous les TP</strong>. Le classement de chaque TP est dans les <strong>carnets de l'atelier</strong>.</p>
       </div>`;
     const fermer = () => bg.remove();
     bg.addEventListener('click', e => { if (e.target === bg) fermer(); });
