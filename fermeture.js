@@ -1,17 +1,33 @@
 /* ═══════════════════════════════════════════════════════════════
-   Fermeture du soir — « L'atelier est fermé » (toutes les pages)
-   Fermé de 20 h à 7 h (heure de l'appareil), tous les jours.
+   Fermeture — « L'atelier est fermé » (toutes les pages)
+   Ouvert du lundi au vendredi de 8 h 15 à 18 h (heure de Bruxelles),
+   fermé le week-end et pendant les congés scolaires FWB (liste CONGES ci-dessous,
+   à compléter chaque année).
    À charger dans le <head> de chaque page, le plus haut possible :
-     <script src="fermeture.js?v=1"></script>
+     <script src="fermeture.js?v=2"></script>
    Accès prof : lien « Accès prof » sur l'écran fermé → code professeur
    (vérifié par son empreinte SHA-256, jamais écrit en clair) → l'appareil
    reste ouvert ensuite.
-   Aperçu : ajouter ?ferme à l'adresse (ex. index.html?ferme&heure=2 = comme à 2 h du matin).
+   Aperçu : ajouter ?ferme à l'adresse, avec en option &jour=AAAA-MM-JJ et &heure=
+   (ex. index.html?ferme&jour=2026-12-12&heure=10 = un samedi à 10 h).
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  const OUVERTURE = 7;    // heure d'ouverture
-  const FERMETURE = 20;   // heure de fermeture
+  const OUVERTURE = 8 + 15 / 60;   // 8 h 15
+  const FERMETURE = 18;            // 18 h
+  // Congés scolaires FWB 2026-2027 (premier jour, dernier jour inclus). Source : calendrier officiel FWB.
+  const CONGES = [
+    ['2026-09-27', '2026-09-27', 'automne'],   // Fête de la Communauté française (dimanche)
+    ['2026-10-19', '2026-10-30', 'automne'],   // Congé d'automne
+    ['2026-11-02', '2026-11-02', 'jour'],      // Commémoration des défunts
+    ['2026-11-11', '2026-11-11', 'jour'],      // Armistice
+    ['2026-12-21', '2027-01-01', 'hiver'],     // Vacances d'hiver
+    ['2027-02-22', '2027-03-05', 'detente'],   // Congé de détente
+    ['2027-03-29', '2027-03-29', 'jour'],      // Lundi de Pâques
+    ['2027-04-26', '2027-05-07', 'printemps'], // Vacances de printemps (avec l'Ascension)
+    ['2027-05-17', '2027-05-17', 'jour'],      // Lundi de Pentecôte
+    ['2027-07-03', '2027-08-29', 'ete'],       // Vacances d'été (rentrée le lundi 30 août 2027)
+  ];
   // Empreinte du code prof : la même que dans classement.js et prof/classement-google.gs (changer les trois ensemble)
   const EMPREINTE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044';
   const CLE = 'fmtt-acces-prof';
@@ -19,27 +35,44 @@
   const params = new URLSearchParams(location.search);
   const demo = params.has('ferme');
 
-  // En aperçu, on fait comme s'il était 21 h 30 (ou l'heure donnée par &heure=) au chargement.
+  // En aperçu, on fait comme s'il était 21 h 30 (ou le jour / l'heure donnés) au chargement.
   const decalage = demo ? (function () {
     const d = new Date(), faux = new Date(d);
+    const j = /^(\d{4})-(\d{2})-(\d{2})$/.exec(params.get('jour') || '');
+    if (j) faux.setFullYear(+j[1], +j[2] - 1, +j[3]);
     const hp = parseFloat(params.get('heure'));                 // ex. &heure=3.5 = 3 h 30
     if (hp >= 0 && hp < 24) faux.setHours(Math.floor(hp), Math.round((hp % 1) * 60), 0, 0); else faux.setHours(21, 30, 0, 0);
     return faux - d;
   })() : 0;
   const maintenant = () => new Date(Date.now() + decalage);
 
-  function estFerme(d) {
-    const h = d.getHours() + d.getMinutes() / 60;
-    return h >= FERMETURE || h < OUVERTURE;
+  // Date et heure à Bruxelles, quel que soit le réglage de l'appareil
+  let fmt = null;
+  try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) {}
+  function bxl(d) {
+    if (!fmt) return { jour: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, sem: d.getDay(), h: d.getHours() + d.getMinutes() / 60 };
+    const p = {}; fmt.formatToParts(d).forEach(x => { p[x.type] = x.value; });
+    return { jour: `${p.year}-${p.month}-${p.day}`, sem: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), h: (+p.hour % 24) + (+p.minute) / 60 };
   }
+  function conge(jour) { return CONGES.find(c => jour >= c[0] && jour <= c[1]) || null; }
+  // Raison de la fermeture : null (ouvert), 'soir', 'weekend' ou le type de congé
+  function raison(d) {
+    const b = bxl(d), c = conge(b.jour);
+    if (c) return c[2];
+    if (b.sem === 0 || b.sem === 6) return 'weekend';
+    if (b.h < OUVERTURE || b.h >= FERMETURE) return 'soir';
+    return null;
+  }
+  function estFerme(d) { return raison(d) !== null; }
   function accesProf() {
     try { return localStorage.getItem(CLE) === EMPREINTE_PROF; } catch (e) { return false; }
   }
-  // Prochaine ouverture
+  // Prochaine ouverture : on avance par quarts d'heure (8 h 15 tombe pile sur un quart d'heure)
   function ouverture(d) {
-    const ouv = new Date(d); ouv.setHours(OUVERTURE, 0, 0, 0);
-    if (d.getHours() >= OUVERTURE) ouv.setDate(ouv.getDate() + 1);
-    return ouv;
+    const Q = 15 * 60000;
+    let t = Math.ceil(d.getTime() / Q) * Q;
+    for (let i = 0; i < 96 * 120; i++, t += Q) if (!estFerme(new Date(t))) return new Date(t);
+    return null;
   }
 
   if ((!estFerme(maintenant()) || accesProf()) && !demo) {
@@ -56,23 +89,23 @@
   html.atelier-ferme body > *:not(#fermeture) { display: none !important; }
   html.atelier-ferme body { margin: 0; background: #f8f4f2; }
   #fermeture { --brun:#6b4f3b; --taupe:#cfc1b9; --taupe-clair:#f0eae6;
-    min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 32px 18px 40px; color: #000;
+    min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 22px 18px 16px; color: #000;
     font-family: 'Open Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; text-align: center; }
   #fermeture * { box-sizing: border-box; }
-  #fermeture .f-centre { flex: 1; width: 100%; padding-bottom: 12vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  #fermeture h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.1; margin: 0 0 18px; }
+  #fermeture .f-centre { flex: 1; width: 100%; padding-bottom: 2vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #fermeture h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.1; margin: 0 0 14px; }
   #fermeture .f-bulle { position: relative; max-width: 560px; background: var(--taupe); border-radius: 0 26px 26px 26px;
-    padding: 14px 22px 12px; font-family: 'Andika', sans-serif; font-size: 18px; line-height: 1.45; text-align: left; margin: 0 0 26px; display: flow-root; }
+    padding: 14px 22px 12px; font-family: 'Andika', sans-serif; font-size: 18px; line-height: 1.45; text-align: left; margin: 0 0 14px; display: flow-root; }
   #fermeture .f-bulle .sig { float: right; font-weight: 700; margin-left: 10px; }
   #fermeture .f-minuteur { width: 100%; max-width: 640px; padding: 4px 14px 0; }
-  #fermeture .f-minuteur svg { width: 100%; height: auto; max-height: 260px; display: block; }
+  #fermeture .f-minuteur svg { width: 100%; height: auto; max-height: 210px; display: block; }
   #fermeture .f-reste { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: #555; margin: 10px 0 2px; }
   #fermeture .f-chiffres { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 8vw, 44px);
     font-variant-numeric: tabular-nums; color: var(--brun); letter-spacing: .01em; }
-  #fermeture .f-horaires { margin: 26px 0 0; border: 2px solid var(--taupe); border-radius: 0 18px 18px 18px; padding: 12px 22px;
+  #fermeture .f-horaires { margin: 16px 0 0; border: 2px solid var(--taupe); border-radius: 0 18px 18px 18px; padding: 12px 22px;
     font-family: 'Montserrat', sans-serif; font-size: 16px; background: var(--taupe-clair); }
   #fermeture .f-horaires b { color: var(--brun); }
-  #fermeture .f-prof { padding-top: 24px; font-size: 14px; }
+  #fermeture .f-prof { padding-top: 4px; font-size: 14px; }
   #fermeture .f-prof button.lien { background: none; border: 0; color: #777; font: inherit; text-decoration: underline;
     cursor: pointer; padding: 10px; }
   #fermeture .f-prof form[hidden] { display: none; }
@@ -81,7 +114,7 @@
   #fermeture .f-prof form button { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; background: var(--brun);
     color: #fff; border: 0; border-radius: 12px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
   #fermeture .f-erreur { color: #b3261e; font-weight: 600; min-height: 1.4em; margin: 6px 0 0; }
-  #fermeture .f-signature { font-family: 'Montserrat', sans-serif; font-size: 13px; color: #777; margin: 18px 0 0; }
+  #fermeture .f-signature { font-family: 'Montserrat', sans-serif; font-size: 13px; color: #777; margin: 4px 0 0; }
   `;
   (document.head || racine).appendChild(css);
 
@@ -145,6 +178,24 @@
     requestAnimationFrame(image);
   }
 
+  function message(r) {
+    const quand = (function () {
+      const o = ouverture(maintenant());
+      if (!o) return 'à la rentrée';
+      const b = bxl(o), auj = bxl(maintenant()).jour;
+      const demain = bxl(new Date(maintenant().getTime() + 86400000)).jour;
+      if (b.jour === auj) return 'tout à l’heure, à 8 h 15';
+      if (b.jour === demain) return 'demain matin';
+      return ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][b.sem] + ' ' + (+b.jour.slice(8)) + ' '
+        + ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][+b.jour.slice(5, 7) - 1];
+    })();
+    if (r === 'soir') return `Les machines se reposent… et toi aussi&nbsp;! Range ta tablette et reviens ${quand}.`;
+    if (r === 'weekend') return `C’est le week-end&nbsp;: l’atelier fait une pause. Profite bien, on se retrouve ${quand}&nbsp;!`;
+    if (r === 'ete') return `C’est l’été&nbsp;! Les machines sont au repos jusqu’à la rentrée. Bonnes vacances&nbsp;!`;
+    if (r === 'jour') return `Aujourd’hui, c’est congé&nbsp;! L’atelier rouvre ${quand}.`;
+    return `Ce sont les vacances&nbsp;! Repose-toi bien. L’atelier rouvre ${quand}.`;
+  }
+
   function construire() {
     const b = document.body;
     if (!b || document.getElementById('fermeture')) return;
@@ -154,13 +205,13 @@
     div.innerHTML = `
       <div class="f-centre">
         <h1>L’atelier est fermé</h1>
-        <p class="f-bulle">Les machines se reposent… et toi aussi&nbsp;! Range ta tablette et reviens demain matin. <span class="sig">— Jude</span></p>
+        <p class="f-bulle"><span id="f-message">${message(raison(maintenant()))}</span> <span class="sig">— Jude</span></p>
         <div class="f-minuteur">
           ${svgRoues()}
           <p class="f-reste">L’atelier rouvre dans</p>
           <div class="f-chiffres" id="f-chiffres">–</div>
         </div>
-        <p class="f-horaires">Ouvert <b>tous les jours de ${OUVERTURE} h à ${FERMETURE} h</b></p>
+        <p class="f-horaires">Ouvert <b>du lundi au vendredi, de 8 h 15 à 18 h</b><br>Fermé le week-end et pendant les congés scolaires</p>
       </div>
       <div class="f-prof">
         <button type="button" class="lien" id="f-prof-btn">Accès prof</button>
@@ -191,12 +242,18 @@
       } catch (e3) { err.textContent = 'Impossible de vérifier le code sur cet appareil.'; }
     };
 
+    let cible = ouverture(maintenant());
     function tic() {
       const d = maintenant();
       if (!estFerme(d) && !demo) { location.reload(); return; }
-      const reste = Math.max(0, ouverture(d) - d);
-      const h = Math.floor(reste / 3600000), m = Math.floor(reste / 60000) % 60, s = Math.floor(reste / 1000) % 60;
-      document.getElementById('f-chiffres').textContent = `${h} h ${String(m).padStart(2, '0')} min ${String(s).padStart(2, '0')} s`;
+      if (!cible || cible <= d) cible = ouverture(d);
+      const el = document.getElementById('f-chiffres');
+      if (!cible) { el.textContent = 'bientôt'; return; }
+      const reste = Math.max(0, cible - d);
+      const j = Math.floor(reste / 86400000), h = Math.floor(reste / 3600000) % 24, m = Math.floor(reste / 60000) % 60, s = Math.floor(reste / 1000) % 60;
+      el.textContent = j > 0
+        ? `${j} j ${h} h ${String(m).padStart(2, '0')} min`
+        : `${h} h ${String(m).padStart(2, '0')} min ${String(s).padStart(2, '0')} s`;
     }
     tic();
     setInterval(tic, 1000);
