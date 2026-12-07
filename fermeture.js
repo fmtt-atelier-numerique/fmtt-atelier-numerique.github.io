@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    Fermeture — « L'atelier est fermé » (toutes les pages)
-   Ouvert du lundi au vendredi de 8 h 15 à 18 h (heure de Bruxelles),
+   Ouvert du lundi au vendredi de 8 h à 18 h (heure de Bruxelles),
    fermé le week-end et pendant les congés scolaires FWB (liste CONGES ci-dessous,
    à compléter chaque année).
    À charger dans le <head> de chaque page, le plus haut possible :
@@ -13,7 +13,7 @@
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  const OUVERTURE = 8 + 15 / 60;   // 8 h 15
+  const OUVERTURE = 8;            // 8 h
   const FERMETURE = 18;            // 18 h
   // Congés scolaires FWB 2026-2027 (premier jour, dernier jour inclus). Source : calendrier officiel FWB.
   const CONGES = [
@@ -67,7 +67,7 @@
   function accesProf() {
     try { return localStorage.getItem(CLE) === EMPREINTE_PROF; } catch (e) { return false; }
   }
-  // Prochaine ouverture : on avance par quarts d'heure (8 h 15 tombe pile sur un quart d'heure)
+  // Prochaine ouverture : on avance par quarts d'heure 
   function ouverture(d) {
     const Q = 15 * 60000;
     let t = Math.ceil(d.getTime() / Q) * Q;
@@ -184,7 +184,7 @@
       if (!o) return 'à la rentrée';
       const b = bxl(o), auj = bxl(maintenant()).jour;
       const demain = bxl(new Date(maintenant().getTime() + 86400000)).jour;
-      if (b.jour === auj) return 'tout à l’heure, à 8 h 15';
+      if (b.jour === auj) return 'tout à l’heure, à 8 h';
       if (b.jour === demain) return 'demain matin';
       return ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][b.sem] + ' ' + (+b.jour.slice(8)) + ' '
         + ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][+b.jour.slice(5, 7) - 1];
@@ -211,7 +211,7 @@
           <p class="f-reste">L’atelier rouvre dans</p>
           <div class="f-chiffres" id="f-chiffres">–</div>
         </div>
-        <p class="f-horaires">Ouvert <b>du lundi au vendredi, de 8 h 15 à 18 h</b><br>Fermé le week-end et pendant les congés scolaires</p>
+        <p class="f-horaires">Ouvert <b>du lundi au vendredi, de 8 h à 18 h</b><br>Fermé le week-end et pendant les congés scolaires</p>
       </div>
       <div class="f-prof">
         <button type="button" class="lien" id="f-prof-btn">Accès prof</button>
