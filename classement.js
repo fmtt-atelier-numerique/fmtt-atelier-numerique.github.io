@@ -90,7 +90,9 @@ const Classement = (() => {
       localStorage.setItem(CLE_ESSAI, JSON.stringify(d));
       return d[tp];
     }
-    const params = { action: 'ajouter', tp: 'TP ' + tp, classe, jeu, points };
+    // id = numéro unique de cette partie : si un essai est renvoyé (réponse trop lente), le serveur ne la compte qu'une fois
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const params = { action: 'ajouter', tp: 'TP ' + tp, classe, jeu, points, id };
     if (classe === PROF.id && code) params.code = code;
     // Coupure du Wi-Fi ou serveur lent : on réessaie tout seul (3 essais en tout).
     // Un refus du serveur (score impossible, mauvais code…) n'est jamais réessayé.

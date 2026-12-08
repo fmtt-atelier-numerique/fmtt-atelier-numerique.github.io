@@ -4,7 +4,7 @@
    fermé le week-end et pendant les congés scolaires FWB (liste CONGES ci-dessous,
    à compléter chaque année).
    À charger dans le <head> de chaque page, le plus haut possible :
-     <script src="fermeture.js?v=2"></script>
+     <script src="fermeture.js?v=3"></script>
    Accès prof : lien « Accès prof » sur l'écran fermé → code professeur
    (vérifié par son empreinte SHA-256, jamais écrit en clair) → l'appareil
    reste ouvert ensuite.
@@ -76,8 +76,13 @@
   }
 
   if ((!estFerme(maintenant()) || accesProf()) && !demo) {
-    // Ouvert : on revérifie de temps en temps (page laissée ouverte le soir)
-    setInterval(function () { if (estFerme(maintenant()) && !accesProf()) location.reload(); }, 60000);
+    // Ouvert : on revérifie souvent (page laissée ouverte le soir), et dès que la tablette
+    // se rallume ou que l'élève revient sur l'onglet (Safari met les minuteries en pause).
+    const verifier = function () { if (estFerme(maintenant()) && !accesProf()) location.reload(); };
+    setInterval(verifier, 20000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) verifier(); });
+    window.addEventListener('pageshow', verifier);
+    window.addEventListener('focus', verifier);
     return;
   }
 
