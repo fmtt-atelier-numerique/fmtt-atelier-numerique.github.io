@@ -18,6 +18,30 @@ const EMPREINTE_CODE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e9200
 const MAX_POINTS = 3000;        // une partie ne peut pas rapporter plus (anti-triche)
 const MAX_PAR_MINUTE = 40;      // parties maximum par minute et par classe
 
+/* Horaires de l'atelier (les mêmes que dans fermeture.js : changer les deux ensemble).
+   En dehors de ces heures, les points des classes sont refusés (le compte prof, lui, est toujours accepté).
+   L'heure vient du serveur Google : changer l'heure de la tablette ne sert à rien. */
+const OUVERTURE = 8;            // 8 h
+const FERMETURE = 18;           // 18 h
+const TOLERANCE_MIN = 3;        // une partie finie à 18 h 02 est encore acceptée
+const CONGES = [                // premier jour, dernier jour inclus (congés FWB 2026-2027)
+  ['2026-09-27', '2026-09-27'], ['2026-10-19', '2026-10-30'], ['2026-11-02', '2026-11-02'],
+  ['2026-11-11', '2026-11-11'], ['2026-12-21', '2027-01-01'], ['2027-02-22', '2027-03-05'],
+  ['2027-03-29', '2027-03-29'], ['2027-04-26', '2027-05-07'], ['2027-05-17', '2027-05-17'],
+  ['2027-07-03', '2027-08-29']
+];
+function ouvertA(d) {
+  const jour = Utilities.formatDate(d, 'Europe/Brussels', 'yyyy-MM-dd');
+  if (CONGES.some(function (c) { return jour >= c[0] && jour <= c[1]; })) return false;
+  if (Number(Utilities.formatDate(d, 'Europe/Brussels', 'u')) >= 6) return false;   // 6 = samedi, 7 = dimanche
+  const h = Number(Utilities.formatDate(d, 'Europe/Brussels', 'H')) + Number(Utilities.formatDate(d, 'Europe/Brussels', 'm')) / 60;
+  return h >= OUVERTURE && h < FERMETURE;
+}
+function atelierOuvert() {
+  const d = new Date();
+  return ouvertA(d) || ouvertA(new Date(d.getTime() - TOLERANCE_MIN * 60000));
+}
+
 function doGet(e) {
   const p = (e && e.parameter) || {};
   let res;
@@ -59,7 +83,11 @@ function ajouter(p) {
   if (!tpValide(tp) || (CLASSES.indexOf(classe) < 0 && !estProf) || !jeu || !(points >= 0 && points <= MAX_POINTS)) {
     return { ok: false, erreur: 'refusé' };
   }
+  if (!estProf && !atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
   const cache = CacheService.getScriptCache();
+  // Numéro de la partie (envoyé par le site) : si la tablette renvoie la même partie
+  // parce que la réponse a tardé, on ne l'écrit pas deux fois.
+  const id = String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
   const cle = 'rythme-' + classe;
   const n = Number(cache.get(cle) || 0);
   if (n >= MAX_PAR_MINUTE) return { ok: false, erreur: 'trop de parties en une minute' };
@@ -68,6 +96,8 @@ function ajouter(p) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    if (id && cache.get('partie-' + id)) return lire(tp);   // déjà notée
+    if (id) cache.put('partie-' + id, '1', 900);
     feuille().appendRow([new Date(), tp, classe, jeu, points]);
   } finally {
     lock.releaseLock();
@@ -116,7 +146,11 @@ function ajouterIdee(p) {
   if (TYPES_IDEE.indexOf(type) < 0 || (classe && CLASSES.indexOf(classe) < 0) || texte.length < 5) {
     return { ok: false, erreur: 'refusé' };
   }
+  if (!estProf && !atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
   const cache = CacheService.getScriptCache();
+  // Numéro de la partie (envoyé par le site) : si la tablette renvoie la même partie
+  // parce que la réponse a tardé, on ne l'écrit pas deux fois.
+  const id = String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
   const cle10 = 'idees-10min';
   const cleJour = 'idees-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
   const n10 = Number(cache.get(cle10) || 0);
@@ -360,7 +394,11 @@ function ajouterBug(p) {
   if (GENRES_BUG.indexOf(genre) < 0 || (classe && classe !== PROF && CLASSES.indexOf(classe) < 0) || message.length < 5) {
     return { ok: false, erreur: 'refusé' };
   }
+  if (!estProf && !atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
   const cache = CacheService.getScriptCache();
+  // Numéro de la partie (envoyé par le site) : si la tablette renvoie la même partie
+  // parce que la réponse a tardé, on ne l'écrit pas deux fois.
+  const id = String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
   const cleClasse = 'bugs-' + (classe || 'sans-classe');
   const cleJour = 'bugs-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
   const nClasse = Number(cache.get(cleClasse) || 0);
