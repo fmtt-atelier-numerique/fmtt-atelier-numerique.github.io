@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes auto-évaluations — FMTT</title>
+  <!-- Pas de fermeture.js ici (demande de Denis, 2026-12-09) : les auto-évaluations restent ouvertes
+       le soir, le week-end et pendant les congés. On y arrive par le bouton de l'écran « L'atelier est fermé ».
+       Les jeux, le classement et les fiches restent fermés (et le script Google refuse toujours les points hors horaires).
+       Les cartes sont lues dans l'accueil (index.html, boutons a.act data-envie="autoeval") :
+       une auto-évaluation ajoutée à l'accueil apparaît ici toute seule, rien à recopier. -->
+  <script src="retour.js?v=1"></script>
+  <meta name="description" content="Toutes les auto-évaluations du cours de FMTT, accessibles même quand l'atelier est fermé." />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --coin: 0 22px 22px 22px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 16px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+    .page { width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px 1.4rem 1.4rem; flex: 1; }
+    .retour { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 15px; color: var(--brun); text-decoration: none; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 6px 0 14px; }
+    .bulle { max-width: 760px; background: var(--taupe); border-radius: var(--coin); padding: 12px 20px;
+      font-family: 'Andika', sans-serif; font-size: 18px; line-height: 1.45; margin-bottom: 22px; display: flow-root; }
+    .bulle .sig { float: right; font-weight: 700; margin-left: 10px; }
+
+    .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .carte { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 2px solid var(--taupe-clair); border-radius: var(--coin);
+      padding: 18px 18px 16px; text-decoration: none; color: var(--encre); box-shadow: 0 6px 18px rgba(107,79,59,.06);
+      -webkit-tap-highlight-color: transparent; }
+    .carte:hover, .carte:focus-visible { border-color: var(--brun); }
+    .carte:active { background: var(--taupe-clair); }
+    .haut { display: flex; align-items: center; gap: 12px; }
+    .icone { width: 52px; height: 52px; flex-shrink: 0; border-radius: 0 14px 14px 14px; background: #fff; color: var(--brun);
+      border: 2px solid var(--brun); display: flex; align-items: center; justify-content: center; }
+    .icone svg { width: 32px; height: 32px; }
+    .num { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #fff; background: var(--brun);
+      border-radius: 0 10px 10px 10px; padding: 4px 10px; white-space: nowrap; }
+    .chantier { display: block; font-size: 13px; color: var(--encre-douce); margin-top: 4px; }
+    .titre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25; }
+    .sous { font-size: 15px; color: var(--encre-douce); margin-top: -6px; }
+    .go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 18px;
+      background: var(--brun); color: #fff; border-radius: 0 14px 14px 14px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; }
+    .go span { font-size: 26px; line-height: 1; color: #fff; }
+    .message { background: #fff; border-radius: var(--coin); padding: 16px 20px; font-family: 'Montserrat', sans-serif; color: var(--encre-douce); }
+    .pied { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: #777; padding: 10px 0 16px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+    <h1>Mes auto-évaluations</h1>
+    <p class="bulle">Ici, les auto-évaluations restent ouvertes tout le temps, même quand l’atelier est fermé. Touche celle que ton prof t’a demandée. <span class="sig">— Jude</span></p>
+    <div class="cartes" id="cartes" aria-live="polite"><p class="message">Chargement…</p></div>
+  </div>
+  <p class="pied">Cours de FMTT - Mr. Van Damme</p>
+
+<script>
+(function () {
+  'use strict';
+  const ICONE = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg>';
+  const zone = document.getElementById('cartes');
+  const txt = el => (el ? el.textContent.trim() : '');
+  const echap = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // On lit la liste dans l'accueil : chaque bouton « M'auto-évaluer » devient une carte.
+  fetch('index.html', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(html => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const liens = Array.from(doc.querySelectorAll('a.act[data-envie="autoeval"]'));
+      if (!liens.length) { zone.innerHTML = '<p class="message">Il n’y a pas encore d’auto-évaluation.</p>'; return; }
+      zone.innerHTML = liens.map(a => {
+        const tp = a.closest('.tp'), bloc = a.closest('.bloc-chantier');
+        const num = txt(tp && tp.querySelector('.num'));
+        const titre = txt(tp && tp.querySelector('h4')) || txt(a.querySelector('small'));
+        const sous = txt(a.querySelector('small'));
+        const chantier = txt(bloc && bloc.querySelector('.chantier'));
+        return `<a class="carte" href="${echap(a.getAttribute('href'))}" target="_blank" rel="noopener">
+          <div class="haut"><span class="icone" aria-hidden="true">${ICONE}</span>
+            <div>${num ? `<span class="num">${echap(num)}</span>` : ''}${chantier ? `<span class="chantier">${echap(chantier)}</span>` : ''}</div></div>
+          <div class="titre">${echap(titre)}</div>
+          ${sous && sous !== titre ? `<div class="sous">${echap(sous)}</div>` : ''}
+          <div class="go">Commencer <span aria-hidden="true">›</span></div>
+        </a>`;
+      }).join('');
+    })
+    .catch(() => { zone.innerHTML = '<p class="message">La liste ne s’affiche pas. Vérifie ta connexion internet, puis recharge la page.</p>'; });
+})();
+</script>
+</body>
+</html>
