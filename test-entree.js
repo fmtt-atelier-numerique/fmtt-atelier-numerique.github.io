@@ -23,6 +23,15 @@ const TestEntree = (function () {
   const reussis = {};          // TP réussis depuis l'ouverture de la page
   const vues = {};             // questions déjà posées (par TP), pour donner de nouvelles questions
   let T = null;
+  const css = document.createElement('style');
+  css.textContent = `
+    .te-arrivee { text-align: center; }
+    .te-banniere { display: block; width: 100%; max-height: 380px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; background: #e9e0da; }
+    .te-titre { margin-bottom: 4px; }
+    .te-desc { margin: 0 auto 14px; max-width: 640px; }
+    .te-jouer { width: 100%; max-width: 520px; min-height: 64px; font-size: 22px; }
+    .te-note { margin-top: 10px; font-size: 14px; opacity: .8; }`;
+  document.head.appendChild(css);
 
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -50,17 +59,18 @@ const TestEntree = (function () {
   }
 
   function accueil() {
-    const prof = T.opt.prof && T.opt.prof();
+    const o = T.opt, prof = o.prof && o.prof();
     window.scrollTo({ top: 0 });
-    T.opt.main.innerHTML = `
-      <div class="card">
-        <div class="step-title">Test d'entrée</div>
-        <div class="jude"><span>Avant de jouer, montre-moi que tu as compris le TP : <strong>${NB} questions</strong>.
-          Tu peux te tromper <strong>${MAX_ERREURS} fois</strong> au maximum. Ce test ne donne pas de points : les points, c'est dans le jeu !</span></div>
-        <div class="btn-row">
-          <button class="btn btn-accent" onclick="TestEntree._commencer()">Commencer le test ›</button>
-          ${prof ? '<button class="btn btn-ghost" onclick="TestEntree._passer()">Passer (prof)</button>' : ''}
-        </div>
+    /* Écran d'arrivée du jeu (demande de Denis, 9/12) : bannière Canva (style A) + gros bouton « Jouer ».
+       « Jouer » lance d'abord le test d'entrée. Sans image (o.banniere vide), le titre seul s'affiche. */
+    o.main.innerHTML = `
+      <div class="card te-arrivee">
+        ${o.banniere ? `<img class="te-banniere" src="${esc(o.banniere)}" alt="" width="1200" height="675">` : ''}
+        ${o.titre ? `<div class="step-title te-titre">${esc(o.titre)}</div>` : ''}
+        ${o.desc ? `<p class="te-desc">${esc(o.desc)}</p>` : ''}
+        <button class="btn btn-accent te-jouer" onclick="TestEntree._commencer()">Jouer ›</button>
+        <p class="te-note">Avant de jouer : <strong>${NB} petites questions</strong> sur le TP (${MAX_ERREURS} erreurs permises). Les points, c'est dans le jeu !</p>
+        ${prof ? '<div class="btn-row"><button class="btn btn-ghost" onclick="TestEntree._passer()">Passer le test (prof)</button></div>' : ''}
       </div>`;
   }
 
@@ -114,9 +124,9 @@ const TestEntree = (function () {
       T.opt.main.innerHTML = `
         <div class="card">
           <div class="step-title">Pas encore : ${bonnes} / ${NB}</div>
-          <div class="jude"><span>Tu as fait ${T.erreurs} erreurs : c'est plus de ${MAX_ERREURS}. Relis la fiche du TP, puis réessaie avec de <strong>nouvelles questions</strong>.</span></div>
+          <div class="jude"><span>Tu as fait ${T.erreurs} erreurs : c'est plus de ${MAX_ERREURS}. ${T.opt.fiche ? 'Relis la fiche du TP, puis réessaie' : 'Relis l\'aide (?) en haut, puis réessaie'} avec de <strong>nouvelles questions</strong>.</span></div>
           <div class="btn-row">
-            <a class="btn btn-ghost vers-fiche" href="${esc(T.opt.fiche)}">Ouvrir la fiche ›</a>
+            ${T.opt.fiche ? `<a class="btn btn-ghost" href="${esc(T.opt.fiche)}">Ouvrir la fiche ›</a>` : ''}
             <button class="btn btn-accent" onclick="TestEntree._commencer()">Nouvelles questions ›</button>
           </div>
         </div>`;
