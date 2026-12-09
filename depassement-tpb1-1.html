@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dépassement TPB 1.1 : Dessin avec une équerre</title>
+  <script src="fermeture.js?v=7"></script>
+  <script src="retour.js?v=1"></script>
+  <meta name="description" content="Dépassement TP 1.1 : construis des montagnes russes à l’échelle. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 1.1 : Situation problématique" />
+  <meta property="og:description" content="Tu as terminé le TP 1.1 ? Construis des montagnes russes à l’échelle, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp1-2.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(1320px - 2.8rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+/* ═════════ JEUX DU TP 1.1 (repris du TP 1.2) ═════════ */
+    .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+    @media (max-width: 800px) { .bandeau-test { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    .slot svg { flex-shrink: 0; }
+    .plan { position: relative; max-width: 760px; margin-left: auto; margin-right: auto; background: #fff; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+    .plan svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .echelle { position: absolute; top: 10px; right: 10px; background: #22406a; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 14px 0 14px 14px; line-height: 1.3; text-align: center; }
+    .echelle small { display: block; font-weight: 400; font-size: 12px; opacity: .85; }
+    .tampon-ok, .tampon-ko { flex: 1; min-width: 140px; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: .08em; border-radius: 10px; background: #fff; }
+    .tampon-ok { color: #2f6b1c; border: 3px solid #4ea62e; }
+    .tampon-ko { color: #b5452b; border: 3px solid #b5452b; }
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .titre-jeu { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; }
+    .pastilles { display: flex; gap: 6px; }
+    .pastilles span { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .pastilles span.ok { background: var(--green-soft); color: #2f6b1c; }
+    .pastilles span.ici { background: var(--brun); color: #fff; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .jeu { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    /* iPad couché : le circuit à gauche, le bon de commande à droite (tout tient sans faire défiler) */
+    @media (min-width: 860px) and (orientation: landscape) { .jeu { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .jeu .commande { padding: 10px 12px; } .jeu .commande h3 { margin-bottom: 6px; } .jeu .commande ol { grid-template-columns: 1fr; gap: 4px; } .jeu .commande li { padding: 4px 9px; line-height: 1.2; font-size: 13px; } }
+    .commande { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 14px; }
+    .commande h3 { font-family: 'Montserrat', sans-serif; font-size: 15px; margin-bottom: 8px; }
+    .commande ol { list-style: none; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .commande li { background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 8px 10px; font-size: 14px; cursor: pointer; line-height: 1.35; }
+    .commande li b { font-family: 'Montserrat', sans-serif; display: block; font-size: 13px; color: var(--brun); }
+    .commande li.sel { border-color: var(--brun); }
+    .commande li.bon { border-color: var(--green); background: var(--green-soft); }
+    .commande li.faux { border-color: var(--red); background: var(--red-soft); }
+    .commande li .corr { display: block; font-size: 13px; margin-top: 4px; }
+    .reglage { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .reglage .val { flex: 1; min-width: 180px; font-family: 'Montserrat', sans-serif; font-size: 15px; }
+    .reglage .val strong { font-size: 22px; }
+    .reglage .ctrl { min-width: 76px; padding: 0 10px; }
+    .retour-jeu { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 15px; display: none; }
+    .retour-jeu.on { display: block; }
+    .retour-jeu.bien { background: var(--green-soft); color: #2f6b1c; }
+    .retour-jeu.mal { background: var(--red-soft); color: #7d2e1b; }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .actions .btn { flex: 1; min-width: 180px; }
+    /* Petite calculatrice (fenêtre flottante en bas à droite) */
+    #calc { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 270px; background: var(--taupe-clair); border: 2px solid var(--ink); border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-family: 'Montserrat', sans-serif; }
+    .calc-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .calc-grip { color: var(--brun); margin-right: 4px; }
+    .calc-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; font-size: 15px; }
+    .calc-ecran { background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px 10px; text-align: right; margin-bottom: 8px; min-height: 64px; }
+    #calc-expr { font-size: 20px; font-weight: 600; word-break: break-all; }
+    #calc-res { font-size: 18px; color: var(--brun); font-weight: 700; min-height: 22px; }
+    .calc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-touches button { min-height: 46px; border-radius: 10px; border: 1.5px solid var(--taupe); background: #fff; font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .calc-touches button:active { background: var(--taupe); }
+    .calc-touches .op { background: var(--taupe); }
+    .calc-touches .large { grid-column: span 2; }
+    .calc-touches .egal { background: var(--brun); color: #fff; border-color: var(--brun); }
+    .calc-rep { width: 100%; margin-top: 8px; }
+/* ═════════ LE JUMEAU DU MOTEUR (TPB 1.1) ═════════ */
+    .jm-plan { position: relative; max-width: 900px; }
+    .jm-plan svg { touch-action: none; }
+    .jm-grille { stroke: #d9d2cc; stroke-width: 1.5; }
+    .jm-zone { fill: #fbf7e9; }
+    .jm-axe { stroke: #22406a; stroke-width: 3; stroke-dasharray: 22 6 4 6; }
+    .jm-modele { stroke: #3d6fd6; stroke-width: 3.5; stroke-linecap: round; }
+    .jm-eleve { stroke: #4a3a2f; stroke-width: 3.5; stroke-linecap: round; }
+    .jm-eleve.fini { stroke: #6f6f6f; }
+    .jm-sommet { fill: #3d6fd6; }
+    .jm-sommet.axe { fill: #22406a; }
+    .jm-pose { fill: #4a3a2f; stroke: #fff; stroke-width: 2; }
+    .jm-pose.bon { fill: #4ea62e; }
+    .jm-pose.faux { fill: #c62828; }
+    .jm-cible { fill: none; stroke: #4ea62e; stroke-width: 4; stroke-dasharray: 5 4; }
+    .jm-lettre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; fill: #3d6fd6; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+    .jm-lettre.eleve { fill: #4a3a2f; }
+    .jm-lettre.bon, .jm-lettre.ok { fill: #2f6b1c; }
+    .jm-lettre.faux { fill: #c62828; }
+    .jm-perp { stroke: #c9a227; stroke-width: 2.5; stroke-dasharray: 8 6; pointer-events: none; }
+    .jm-equerre { cursor: grab; }
+    .jm-equerre .eq-corps { fill: #9cc8e6; fill-opacity: .55; stroke: #2c5e85; stroke-width: 2.5; stroke-linejoin: round; }
+    .jm-equerre .eq-trou { fill: #fff; fill-opacity: .55; stroke: #2c5e85; stroke-width: 1.5; }
+    .jm-equerre .eq-grad { stroke: #1c3f5c; stroke-width: 2; }
+    .jm-equerre .eq-centre { stroke: #1c3f5c; stroke-width: 2; }
+    .jm-equerre .eq-txt { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; fill: #1c3f5c; opacity: .7; pointer-events: none; }
+    .jm-consigne { font-size: 14px; line-height: 1.35; margin-bottom: 8px; }
+    .jm-points { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .jm-points span { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; min-width: 42px; text-align: center; padding: 6px 8px; border-radius: 99px; background: #fff; color: var(--ink-soft); border: 2px solid transparent; }
+    .jm-points span.ici { border-color: var(--brun); color: var(--brun); }
+    .jm-points span.pose { background: var(--brun); color: #fff; }
+    .jm-points span.bon { background: var(--green-soft); color: #2f6b1c; border-color: var(--green); }
+    .jm-points span.faux { background: var(--red-soft); color: #b5452b; border-color: var(--red); }
+    .jm-outils { display: grid; gap: 8px; margin-bottom: 8px; }
+    .jm-outils .btn, .jm-imprimer { width: 100%; min-height: 48px; }
+    /* L'imprimante 3D (après « Imprimer ») */
+    .jm-atelier { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: none; pointer-events: none; }
+    .jm-atelier.on { display: block; }
+    .jm-machine { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; padding: 10px 18px; border-radius: 14px; background: #22406a; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.2); white-space: nowrap; }
+    .jm-atelier.reussi .jm-machine { animation: jm-pulse 1.3s ease-out forwards; }
+    @keyframes jm-pulse { 80% { background: #22406a; } 100% { background: #4ea62e; } }
+    .fumee { position: absolute; top: 30px; width: 34px; height: 34px; border-radius: 50%; background: rgba(90, 90, 90, .55); animation: jm-fumee 2.2s ease-out infinite; }
+    .fumee.f1 { left: 10%; } .fumee.f2 { left: 45%; animation-delay: .5s; } .fumee.f3 { left: 75%; animation-delay: 1s; }
+    @keyframes jm-fumee { 0% { transform: translateY(0) scale(.4); opacity: .9; } 100% { transform: translateY(-70px) scale(1.8); opacity: 0; } }
+    .jm-plan.secoue { animation: jm-secoue .5s ease-in-out 2; }
+    @keyframes jm-secoue { 20% { transform: translateX(-8px) rotate(-.6deg); } 40% { transform: translateX(7px) rotate(.5deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+    .jm-plan.emboite { box-shadow: 0 0 0 4px var(--green); transition: box-shadow .4s; }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      
+      <h2 style="text-align:center;">Dépassement TPB 1.1</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Dessin avec une équerre</p>
+      <div class="jude" style="margin-bottom:0;">
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> : dessiner à l’équerre la moitié manquante des pièces de mon moteur. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <!-- même habillage que l'accueil : écran turquoise de la tablette de Jude, tenue par ses mains -->
+    <div class="modal modal-classement card tablette">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="row-between" style="margin:0 48px 12px 0;">
+        <span class="section-label">Tableau des scores</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>La symétrie orthogonale</h2>
+      <h3>1. L'axe, c'est un miroir</h3>
+      <p>L'<strong>axe de symétrie</strong> partage la pièce en deux moitiés identiques, retournées comme dans un miroir. Sur un dessin technique, l'axe se trace en <strong>trait mixte</strong> (long trait, point, long trait).</p>
+      <h3>2. Placer le symétrique d'un point</h3>
+      <div class="tip"><strong>1.</strong> Pose l'équerre sur l'axe et fais-la glisser jusqu'au point : tu as la <strong>perpendiculaire</strong> à l'axe.<br><strong>2.</strong> Compte la distance entre le point et l'axe.<br><strong>3.</strong> Reporte <strong>la même distance</strong> de l'autre côté, sur la même perpendiculaire.</div>
+      <h3>3. Les points de l'axe</h3>
+      <p>Un point posé <strong>sur</strong> l'axe est son propre symétrique : il ne bouge pas.</p>
+      <h3>4. L'axe penché</h3>
+      <p>Quand l'axe est penché, la perpendiculaire traverse les carreaux en diagonale. Fais confiance au trait central de l'équerre et compte les nœuds sur la perpendiculaire.</p>
+</div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Dépassement TPB 1.1</div>
+      <h1>Dessin avec une équerre</h1>
+    </div>
+    <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+    <span data-mode-prof style="margin-left:auto;"></span>
+  </div>
+
+  <div class="bandeau-test">Version de test : les points ne sont pas envoyés au classement.</div>
+  <div class="phases" id="phases" style="display:none;">
+    <div class="phase" id="ph0">1. Quiz</div>
+    <div class="phase" id="ph1">2. Légende</div>
+    <div class="phase" id="ph2">3. Plan → réel</div>
+    <div class="phase" id="ph3">4. Réel → plan</div>
+  </div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=23"></script>
+<script src="mode-prof.js?v=1"></script>
+<script src="signalement.js?v=1"></script>
+<script src="test-entree.js?v=4"></script>
+<script>
+const TP = 'B1.1';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ LANCER UN JEU ════════════════ */
+let jeuCourant = null;
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
+   Avant de jouer : le test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: null, main, banque: banqueTest(), prof: () => maClasse === PROF.id });
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { jumeau: 400 };
+const MODE_TEST = true;   // ► true pendant les tests (et $modeTest = $true plus haut) : les points seront alors envoyés au classement
+const JEUX = [
+  { id: 'jumeau', nom: 'Le jumeau du moteur', tag: 'jeu', diff: '★★★', desc: 'Dessine à l’équerre la moitié manquante des pièces du moteur.', start: () => jmAccueil() }
+];
+function showHub(){
+  // Un seul jeu par TP : pas de menu, on va droit au test d'entrée puis au jeu
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Le jeu du TP</div>
+      <div class="games">
+        ${JEUX.map((j, i) => j.retire ? '' : `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Le jeu</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>`;
+}
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
+let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
+}
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
+  main.innerHTML = `
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
+    let general = null;
+    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
+    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
+    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX (repris du TP 1.2)
+   ══════════════════════════════════════════════════════════════ */
+const fmtN = n => String(Math.round(n * 1000) / 1000).replace('.', ',');
+const lireNombre = s => { const v = parseFloat(String(s).trim().replace(/\s/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+const pareil = (a, b) => a !== null && Math.abs(a - b) < 0.001;
+/* Exemple grisé dans une case : jamais égal (ni assez proche) de la bonne réponse */
+const exemple = (rep, cands, tol = 0) => 'ex. ' + fmtN(cands.find(x => Math.abs(x - rep) > tol + 1e-6) ?? cands[0]);
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+
+/* Les échelles du TP 1.2 : « 1/N » (1 cm = N cm) ou « 1 cm représente X m » */
+const ECHELLES = [
+  { txt: '1/50',  cmParCm: 50 },
+  { txt: '1/100', cmParCm: 100 },
+  { txt: '1/200', cmParCm: 200 },
+  { txt: '1/500', cmParCm: 500 },
+  { txt: '« 1 cm représente 10 m »', cmParCm: 1000 },
+  { txt: '« 1 cm représente 5 m »',  cmParCm: 500 }
+];
+const enMetres = (cmPlan, e) => cmPlan * e.cmParCm / 100;
+
+/* ══════════════ PETITE CALCULATRICE (pour les jeux qui en ont besoin) ══════════════
+   Bouton : <button class="btn btn-ghost" onclick="Calc.ouvrir()">Calculatrice</button>
+   « Mettre dans ma réponse » recopie le résultat dans le champ #ans du jeu.
+   Calcul sans eval : × et ÷ d'abord, puis + et −. */
+const Calc = (() => {
+  let expr = '', res = null;
+  const OPS = ['+', '−', '×', '÷'];
+  function calculer(s){
+    const t = s.match(/\d+(?:,\d+)?|[+−×÷]/g) || [];
+    if (!t.length || OPS.includes(t[t.length - 1])) return null;
+    const nb = [], ops = [];
+    let signe = 1;
+    t.forEach((x, k) => {
+      if (OPS.includes(x)) { if (k === 0 && x === '−') signe = -1; else ops.push(x); }
+      else { nb.push(signe * parseFloat(x.replace(',', '.'))); signe = 1; }
+    });
+    if (nb.length !== ops.length + 1) return null;
+    const n2 = [nb[0]], o2 = [];
+    ops.forEach((o, k) => {
+      if (o === '×') n2[n2.length - 1] *= nb[k + 1];
+      else if (o === '÷') { if (nb[k + 1] === 0) n2[n2.length - 1] = NaN; else n2[n2.length - 1] /= nb[k + 1]; }
+      else { o2.push(o); n2.push(nb[k + 1]); }
+    });
+    let r = n2[0];
+    o2.forEach((o, k) => { r = o === '+' ? r + n2[k + 1] : r - n2[k + 1]; });
+    return isFinite(r) ? Math.round(r * 10000) / 10000 : NaN;
+  }
+  const aff = n => n === null ? '' : isNaN(n) ? 'Erreur' : String(n).replace('.', ',');
+  function maj(){
+    const e = document.getElementById('calc-expr'), r = document.getElementById('calc-res');
+    if (!e) return;
+    e.textContent = expr || '0';
+    r.textContent = res === null ? '' : '= ' + aff(res);
+  }
+  function touche(k){
+    if (k === 'C') { expr = ''; res = null; }
+    else if (k === '⌫') { expr = expr.slice(0, -1); res = null; }
+    else if (k === '=') { res = calculer(expr); }
+    else if (OPS.includes(k)) {
+      if (res !== null && !isNaN(res)) { expr = aff(res); res = null; }   // on continue à partir du résultat
+      if (expr && OPS.includes(expr.slice(-1))) expr = expr.slice(0, -1);
+      if (expr || k === '−') expr += k;
+    } else if (k === ',') {
+      const dernier = expr.split(/[+−×÷]/).pop();
+      if (!dernier.includes(',')) expr += dernier ? ',' : '0,';
+    } else {   // chiffre
+      if (res !== null) { expr = ''; res = null; }
+      expr += k;
+    }
+    maj();
+  }
+  function versReponse(){
+    const v = res !== null ? res : calculer(expr), ans = document.getElementById('ans');
+    if (v === null || isNaN(v) || !ans || ans.disabled) return;
+    ans.value = aff(v); fermer(); ans.focus();
+  }
+  function ouvrir(){
+    if (document.getElementById('calc')) return fermer();
+    const t = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '⌫', '+'];
+    const div = document.createElement('div');
+    div.id = 'calc'; div.setAttribute('role', 'dialog'); div.setAttribute('aria-label', 'Calculatrice');
+    div.innerHTML = `
+      <div class="calc-haut"><strong><span class="calc-grip">⠿</span> Calculatrice</strong><button class="calc-x" onclick="Calc.fermer()" aria-label="Fermer">✕</button></div>
+      <div class="calc-ecran"><div id="calc-expr">0</div><div id="calc-res"></div></div>
+      <div class="calc-touches">${t.map(k => `<button class="${OPS.includes(k) ? 'op' : ''}" onclick="Calc.touche('${k}')">${k}</button>`).join('')}
+        <button class="large" onclick="Calc.touche('C')">C</button><button class="large egal" onclick="Calc.touche('=')">=</button></div>
+      <button class="btn btn-accent calc-rep" onclick="Calc.versReponse()">Mettre dans ma réponse</button>`;
+    document.body.appendChild(div);
+    deplacable(div, div.querySelector('.calc-haut'));
+    maj();
+  }
+  /* On peut déplacer la calculatrice en glissant sa barre de titre (au doigt ou à la souris) */
+  function deplacable(div, poignee){
+    let dx = 0, dy = 0, actif = false;
+    poignee.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const r = div.getBoundingClientRect();
+      dx = e.clientX - r.left; dy = e.clientY - r.top; actif = true;
+      poignee.setPointerCapture(e.pointerId);
+    });
+    poignee.addEventListener('pointermove', e => {
+      if (!actif) return;
+      const x = Math.max(0, Math.min(innerWidth - div.offsetWidth, e.clientX - dx));
+      const y = Math.max(0, Math.min(innerHeight - div.offsetHeight, e.clientY - dy));
+      div.style.left = x + 'px'; div.style.top = y + 'px';
+      div.style.right = 'auto'; div.style.bottom = 'auto';
+    });
+    const stop = () => { actif = false; };
+    poignee.addEventListener('pointerup', stop);
+    poignee.addEventListener('pointercancel', stop);
+  }
+  function fermer(){ const d = document.getElementById('calc'); if (d) d.remove(); }
+  return { ouvrir, fermer, touche, versReponse, calculer };
+})();
+
+/* Phases du jeu 1 (barre « 1. Quiz · 2. Légende · 3 · 4 ») */
+let phase = -1;
+const score = { got: [0, 0, 0, 0], max: [0, 0, 0, 0] };
+function setPhase(p){
+  phase = p;
+  $('#phases').style.display = p < 0 || p > 3 ? 'none' : 'grid';
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('ph' + i);
+    el.classList.toggle('active', i === p);
+    el.classList.toggle('done', i < p);
+  }
+  const sb = $('#scorebar');
+  if (p < 0 || p > 3) sb.style.display = 'none';
+  else { sb.style.display = 'block'; sb.textContent = ptsPlan() + ' pts'; }
+  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════════════════ BANQUE DU TEST D'ENTRÉE DU TPB 1.1 (niveau 1-2) ════════════════
+   Ce que le TPB 1.1 demande (manuel corrigé p. 36-39, découpage et référentiel vérifiés le 9/12/2026) :
+   dessiner à l'équerre Aristo la moitié manquante de pièces par SYMÉTRIE ORTHOGONALE sur quadrillage,
+   puis reproduire à l'équerre des pièces dessinées en perspective (arêtes parallèles, proportions,
+   traits qui se rejoignent aux coins, soin). Savoir : outils de traçage (équerre). Savoir-faire : tracer.
+   Bonne réponse = toujours la première (le test mélange). Nos phrases, rien n'est copié du manuel. */
+function opts4(bonne, fausses){
+  const o = [bonne];
+  shuffle(fausses).forEach(f => { if (o.length < 4 && !o.includes(f)) o.push(f); });
+  return o;
+}
+const TESTB11 = [
+  { q: "Dans une symétrie orthogonale, un point et son symétrique sont…",
+    o: ["à la même distance de l'axe, chacun d'un côté", "à la même distance de l'axe, du même côté", "tous les deux posés sur l'axe", "l'un deux fois plus loin de l'axe que l'autre"],
+    e: "L'axe est comme un miroir : le symétrique est de l'autre côté, exactement à la même distance." },
+  { q: "Le trait qui relie un point à son symétrique est…",
+    o: ["perpendiculaire à l'axe", "parallèle à l'axe de symétrie", "toujours horizontal", "aussi long que l'axe"],
+    e: "On va d'un point à son symétrique en suivant la perpendiculaire à l'axe : c'est pour ça qu'on utilise l'équerre." },
+  { q: "Un point est posé SUR l'axe de symétrie. Son symétrique est…",
+    o: ["le point lui-même", "à un carreau de l'autre côté", "à l'autre bout de l'axe", "impossible à trouver"],
+    e: "Un point de l'axe est à 0 carreau de l'axe : il est son propre symétrique." },
+  { q: "Deux droites perpendiculaires se croisent en formant…",
+    o: ["un angle droit", "un angle plat", "un angle de 45°", "deux angles différents"],
+    e: "Perpendiculaire = qui forme un angle droit (90°)." },
+  { q: "Deux droites parallèles…",
+    o: ["ne se croisent jamais", "se croisent à angle droit", "se croisent une seule fois", "sont toujours verticales"],
+    e: "Des parallèles gardent toujours le même écart : elles ne se rencontrent jamais." },
+  { q: "Quel outil permet de tracer une perpendiculaire à un trait ?",
+    o: ["L'équerre", "Le compas", "Le pied à coulisse", "Le mètre ruban"],
+    e: "L'équerre a un angle droit : elle trace les perpendiculaires." },
+  { q: "Le plus grand côté de l'équerre, en face de l'angle droit, s'appelle…",
+    o: ["l'hypoténuse", "la base", "la diagonale", "le rayon"],
+    e: "Le grand côté de l'équerre, face à l'angle droit, est l'hypoténuse." },
+  { q: "Combien mesure l'angle droit de l'équerre ?",
+    o: ["90°", "45°", "180°", "60°"],
+    e: "Un angle droit mesure 90°. Les deux autres angles de l'équerre Aristo mesurent 45°." },
+  { q: "Pour vérifier qu'un angle de mon dessin est droit, je…",
+    o: ["pose l'angle droit de l'équerre dessus", "mesure ses deux côtés avec la latte", "le compare à l'œil avec le quadrillage", "trace sa diagonale"],
+    e: "L'angle droit de l'équerre sert de modèle : si les deux côtés collent, l'angle est droit." },
+  { q: "Une figure et son image par symétrie ont…",
+    o: ["la même forme et la même taille", "la même forme, mais l'image est plus petite", "la même taille, mais une autre forme", "la même forme, mais l'image est deux fois plus grande"],
+    e: "La symétrie ne déforme rien : l'image est la même pièce, retournée comme dans un miroir." },
+  { q: "Axe vertical : une pièce tournée vers la gauche devient, par symétrie…",
+    o: ["tournée vers la droite", "tournée vers la gauche", "tournée vers le bas", "couchée sur l'axe"],
+    e: "Comme dans un miroir : ce qui regarde à gauche regarde à droite de l'autre côté." },
+  { q: "L'axe de symétrie partage la pièce en deux moitiés…",
+    o: ["identiques, retournées comme dans un miroir", "identiques, simplement décalées sans être retournées", "dont l'une est deux fois plus grande", "de formes différentes"],
+    e: "Les deux moitiés sont identiques, mais l'une est le reflet de l'autre." },
+  { q: "Pour placer un symétrique, quelle distance dois-je reporter ?",
+    o: ["La distance du point à l'axe, sur la perpendiculaire", "La distance du point au bord de la feuille", "La longueur de l'axe", "La distance entre deux points du modèle"],
+    e: "Je mesure le point → l'axe sur la perpendiculaire, puis je reporte la même distance de l'autre côté." },
+  { q: "Quand je reproduis une pièce en perspective, les arêtes parallèles du modèle sont, sur mon dessin…",
+    o: ["parallèles aussi", "perpendiculaires", "plus longues", "tracées à main levée"],
+    e: "Une reproduction garde les parallèles : c'est l'équerre qui m'aide à les tracer." },
+  { q: "Sur un dessin en perspective, les arêtes verticales de la pièce sont tracées…",
+    o: ["verticales et parallèles entre elles", "penchées, chacune dans un sens différent", "horizontales", "en pointillés"],
+    e: "Les arêtes verticales restent verticales et parallèles : c'est ce qui donne l'impression de volume." },
+  { q: "Comment tracer à l'équerre une parallèle à un trait ?",
+    o: ["Faire glisser l'équerre le long d'une latte posée sans bouger", "Tourner l'équerre d'un quart de tour", "Poser l'hypoténuse en travers du trait", "Tracer à main levée à côté du trait"],
+    e: "La latte reste immobile, l'équerre glisse contre elle : chaque trait tracé est parallèle au premier." },
+  { q: "Aux coins d'une pièce, mes traits doivent se rejoindre…",
+    o: ["exactement, sans dépasser ni laisser de trou", "en dépassant un peu, pour être sûr", "en laissant un petit espace", "n'importe comment, c'est un brouillon"],
+    e: "Un coin ouvert ou un trait qui dépasse rend le dessin imprécis : on vise juste." },
+  { q: "Pour un dessin technique à l'équerre, j'utilise…",
+    o: ["un crayon bien taillé", "un stylo à bille à pointe fine", "un marqueur fin", "un crayon de couleur"],
+    e: "Le crayon taillé donne un trait fin et il se gomme." },
+  { q: "Je me suis trompé dans mon tracé. Je…",
+    o: ["gomme mon trait de crayon", "mets du tipp-ex", "repasse par-dessus au stylo", "barre le trait faux"],
+    e: "Au crayon, on corrige à la gomme : le dessin reste propre." },
+  { q: "Les traits de construction (ceux qui servent à trouver un point) sont tracés…",
+    o: ["légèrement, pour pouvoir les gommer", "très appuyés, pour bien les voir ensuite", "au feutre", "à main levée"],
+    e: "Un trait de construction aide seulement : on le trace léger, puis on le gomme." },
+  { q: "Pourquoi dessine-t-on une pièce avant de la fabriquer ?",
+    o: ["Pour savoir exactement quoi fabriquer, et à quelles mesures", "Pour ne plus devoir mesurer ensuite", "Pour décorer le cahier", "Pour aller plus vite sans réfléchir"],
+    e: "Le dessin technique sert à fabriquer : une erreur sur le dessin devient une erreur sur la pièce." },
+  { q: "Une moitié de pièce mesure 5 carreaux de large. La pièce entière, avec son symétrique, mesure…",
+    o: ["10 carreaux", "5 carreaux", "15 carreaux", "25 carreaux"],
+    e: "Les deux moitiés ont la même largeur : 5 + 5 = 10 carreaux." },
+  () => {   // axe vertical : où est le symétrique ?
+    const n = 2 + Math.floor(Math.random() * 6), L = tirer(['A', 'B', 'C', 'D', 'E']);
+    return { q: `Axe vertical. Le point ${L} est à ${n} carreaux à gauche de l'axe. Son symétrique ${L}' est…`,
+      o: opts4(`à ${n} carreaux à droite de l'axe`, [`à ${2 * n} carreaux à droite de l'axe`, `à ${n} carreaux à gauche de l'axe`, `à ${n - 1} carreaux à droite de l'axe`, `à ${n + 1} carreaux à droite de l'axe`]),
+      e: `Même distance, de l'autre côté : ${n} carreaux à droite.` };
+  },
+  () => {   // axe horizontal
+    const n = 2 + Math.floor(Math.random() * 6), L = tirer(['A', 'B', 'C', 'D', 'E']);
+    return { q: `Axe horizontal. Le point ${L} est à ${n} carreaux au-dessus de l'axe. Son symétrique ${L}' est…`,
+      o: opts4(`à ${n} carreaux en dessous de l'axe`, [`à ${n} carreaux au-dessus de l'axe`, `à ${2 * n} carreaux en dessous de l'axe`, `à ${n} carreaux à droite du point ${L}`, `à ${n - 1} carreaux en dessous de l'axe`]),
+      e: `Même distance, de l'autre côté de l'axe : ${n} carreaux en dessous.` };
+  },
+  () => {   // distance entre un point et son symétrique
+    const n = 2 + Math.floor(Math.random() * 6);
+    return { q: `Un point est à ${n} carreaux de l'axe. Combien de carreaux le séparent de son symétrique ?`,
+      o: opts4(`${2 * n} carreaux`, [`${n} carreaux`, `${n + 2} carreaux`, `${4 * n} carreaux`, `${n * n} carreaux`]),
+      e: `${n} carreaux jusqu'à l'axe, puis encore ${n} de l'autre côté : ${n} + ${n} = ${2 * n}.` };
+  }
+];
+const banqueTest = () => TESTB11;
+
+/* ══════════════════════════════════════════════════════════════
+   LE JUMEAU DU MOTEUR (★★★ — 400 pts)
+   Le moteur du vaisseau de Jude est cassé : il ne reste qu'une moitié de chaque pièce.
+   L'élève dessine la moitié manquante par symétrie orthogonale (point par point, à l'équerre),
+   puis la pièce est imprimée et emboîtée. Si un point est faux, elle ne s'emboîte pas.
+   ANTI-FARM : chaque pièce est tirée au hasard (nombre de points, positions, traits intérieurs)
+   à chaque partie et à chaque « Recommencer » ; un point ne compte que s'il est EXACTEMENT
+   au bon nœud du quadrillage (plus de 150 nœuds possibles : toucher au hasard ne rapporte ~rien).
+   ══════════════════════════════════════════════════════════════ */
+const JM = {
+  noms: ['Le piston', 'La turbine', 'La tuyère'],
+  axes: ['vertical', 'horizontal', 'oblique'],
+  nb:   [5, 7, 7],                // points à placer
+  cordes: [2, 3, 3],              // traits intérieurs de la pièce
+  max:  [100, 140, 160],          // total 400 = jeu ★★★
+  temps: [60, 100, 140]           // secondes : en dessous, bonus de rapidité complet
+};
+const C = 40;                     // taille d'un carreau dans le dessin (unités du SVG)
+const MARGE = 30;
+const LETTRES = 'ABCDEFGHIJ';
+let P = null;                     // pièce courante
+let jmRes = [];                   // résultat de chaque manche
+const jmTotal = () => jmRes.reduce((a, r) => a + (r ? r.gagne : 0), 0);
+
+/* Pièce = moitié modèle (sommets sur des nœuds du quadrillage) + axe.
+   On la fabrique dans un repère « axe » (s = le long de l'axe, d = écart à l'axe), puis on la place. */
+function genererPiece(n){
+  const type = JM.axes[n], N = JM.nb[n];
+  let g;   // géométrie : taille du quadrillage, passage repère → nœud, symétrie
+  if (type === 'vertical') {
+    const W = 7, L = 11;
+    g = { cols: 2 * W, rows: L, L, dMax: 6, pas: 1,
+      noeud: (s, d) => [W - d, s], miroir: ([x, y]) => [2 * W - x, y],
+      axe: [[W, 0], [W, L]], cote: ([x]) => x > W };
+  } else if (type === 'horizontal') {
+    const H = 6, L = 14;
+    g = { cols: L, rows: 2 * H, L, dMax: 5, pas: 1,
+      noeud: (s, d) => [s, H - d], miroir: ([x, y]) => [x, 2 * H - y],
+      axe: [[0, H], [L, H]], cote: ([, y]) => y > H };
+  } else {   // oblique : l'axe est la diagonale x = y ; modèle au-dessus (x > y), élève en dessous
+    const G = 11;
+    g = { cols: G, rows: G, L: 2 * G, dMax: 7, pas: 1, oblique: true,
+      noeud: (s, d) => [(s + d) / 2, (s - d) / 2], miroir: ([x, y]) => [y, x],
+      axe: [[0, 0], [G, G]], cote: ([x, y]) => y > x };
+  }
+  for (let essai = 0; essai < 500; essai++) {
+    // extrémités sur l'axe
+    const s0 = g.oblique ? 2 * (1 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 2);
+    const s1 = g.oblique ? g.L - 2 * (1 + Math.floor(Math.random() * 2)) : g.L - Math.floor(Math.random() * 2);
+    // positions le long de l'axe : toutes différentes, assez espacées pour lire les lettres
+    const ecart = g.oblique ? 2 : 1;
+    const dispo = [];
+    for (let s = s0 + ecart; s <= s1 - ecart; s++) dispo.push(s);
+    const choisis = shuffle(dispo).slice(0, N).sort((a, b) => a - b);
+    if (choisis.length < N || choisis.some((s, i) => i && s - choisis[i - 1] < ecart)) continue;
+    const pts = [];
+    let ok = true;
+    for (const s of choisis) {
+      const cands = [];
+      for (let d = 1; d <= g.dMax; d++) {
+        if (g.oblique && (s + d) % 2) continue;                 // nœud du quadrillage seulement
+        const [x, y] = g.noeud(s, d);
+        if (x < 0 || y < 0 || x > g.cols || y > g.rows) continue;
+        if (pts.length && Math.abs(d - pts[pts.length - 1].d) > 4) continue;   // pas de pics trop pointus
+        cands.push(d);
+      }
+      if (!cands.length) { ok = false; break; }
+      const d = tirer(cands);
+      pts.push({ s, d, p: g.noeud(s, d) });
+    }
+    if (!ok) continue;
+    // la pièce doit être assez « large » et pas plate
+    const ds = pts.map(q => q.d);
+    if (Math.max(...ds) < (g.oblique ? 4 : 3) || new Set(ds).size < 3) continue;
+    if (ds.reduce((a, b) => a + b, 0) / N < 0.45 * g.dMax) continue;                       // pas une pièce toute mince
+    if (choisis[0] - s0 > 2 * ecart || s1 - choisis[N - 1] > 2 * ecart) continue;        // pas de long bord collé à l'axe
+    // pas trois sommets alignés à la suite (sinon un point « disparaît » dans un trait droit)
+    const tous = [g.noeud(s0, 0), ...pts.map(q => q.p), g.noeud(s1, 0)];
+    let aligne = false;
+    for (let i = 1; i < tous.length - 1; i++) {
+      const [a, b, c] = [tous[i - 1], tous[i], tous[i + 1]];
+      if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-9) aligne = true;
+    }
+    if (aligne) continue;
+    // traits intérieurs : entre sommets non voisins (indices dans « tous »)
+    const cordes = [], vus = new Set();
+    for (let k = 0; k < 40 && cordes.length < JM.cordes[n]; k++) {
+      const i = Math.floor(Math.random() * tous.length), j = Math.floor(Math.random() * tous.length);
+      const a = Math.min(i, j), b = Math.max(i, j);
+      if (b - a < 2 || (a === 0 && b === tous.length - 1) || vus.has(a + '-' + b)) continue;
+      vus.add(a + '-' + b); cordes.push([a, b]);
+    }
+    return { n, type, g, tous, nb: N, cordes,
+      cibles: tous.slice(1, -1).map(g.miroir) };   // ce que l'élève doit placer, dans l'ordre A', B', …
+  }
+  return genererPiece(n);   // (très improbable)
+}
+
+/* ════════════════ ÉCRANS ════════════════ */
+function jmAccueil(){
+  setPhase(-1);
+  jmRes = [];
+  main.innerHTML = `
+    <div class="card">
+      <div class="titre-jeu">Le jumeau du moteur</div>
+      <div class="jude">Catastrophe ! Dans le crash, les pièces de mon moteur se sont cassées en deux. Heureusement, chaque pièce est <strong>symétrique</strong> : avec la moitié qui reste, tu peux dessiner l'autre. <strong>Place</strong> les symétriques à l'équerre, puis on <strong>imprime</strong> la pièce. Un seul point faux… et elle ne s'emboîtera pas dans le moteur !</div>
+      <p><strong>3 pièces</strong> : le piston (axe vertical), la turbine (axe horizontal), puis la tuyère (axe penché). Plus tes points sont justes, plus tu gagnes de points.</p>
+      <div class="actions"><button class="btn btn-accent" onclick="jmManche(0)">C'est parti !</button></div>
+    </div>`;
+}
+
+let E = null;   // état de la manche
+function jmManche(n){
+  P = genererPiece(n);
+  E = { n, places: [], equerre: false, t: Math.round(P.g.L / 2), fini: false, t0: performance.now() };
+  const consigne = P.type === 'oblique'
+    ? "L'axe est <strong>penché</strong> : le quadrillage ne suffit plus, fais glisser l'<strong>équerre</strong> le long de l'axe pour trouver chaque perpendiculaire."
+    : `Axe ${P.type} : <strong>place</strong> le symétrique de chaque point, dans l'ordre. Touche un nœud du quadrillage pour poser un point.`;
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut">
+        <span class="titre-jeu">${JM.noms[n]}</span>
+        <span class="pastilles">${JM.noms.map((m, k) => `<span class="${jmRes[k] ? 'ok' : ''} ${k === n ? 'ici' : ''}">Pièce ${k + 1}</span>`).join('')}</span>
+        <span class="pts" id="jmpts">${jmTotal()} pts</span>
+      </div>
+      <div class="jeu">
+        <div>
+          <div class="plan jm-plan" id="jmplan"><svg id="svg" role="img" aria-label="Moitié de la pièce et son axe de symétrie"></svg>
+            <div class="jm-atelier" id="atelier"></div></div>
+        </div>
+        <div class="commande">
+          <h3>Bon de commande de Jude</h3>
+          <p class="jm-consigne">${consigne}</p>
+          <div class="jm-points" id="jmpoints"></div>
+          <div class="jm-outils">
+            <button class="btn btn-ghost" id="btnEq" onclick="jmEquerre()">Prendre l'équerre</button>
+            <button class="btn btn-ghost" id="btnAnnul" onclick="jmAnnuler()">Effacer le dernier point</button>
+          </div>
+          <button class="btn btn-accent jm-imprimer" id="btnImp" onclick="jmImprimer()" disabled>Imprimer la pièce</button>
+        </div>
+      </div>
+      <div class="retour-jeu" id="retour"></div>
+      <div class="actions" id="actions" style="display:none;"></div>
+    </div>`;
+  jmBrancher();
+  jmMaj();
+}
+
+/* ════════════════ DESSIN ════════════════ */
+const px = ([x, y]) => [MARGE + x * C, MARGE + y * C];
+function trait(a, b, cls){ const [x1, y1] = px(a), [x2, y2] = px(b); return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+function jmDessiner(){
+  const g = P.g, W = 2 * MARGE + g.cols * C, H = 2 * MARGE + g.rows * C;
+  const svg = $('#svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let s = '';
+  // côté de l'élève, légèrement teinté
+  const coin = g.oblique ? [[0, 0], [0, g.rows], [g.cols, g.rows]]
+    : P.type === 'vertical' ? [[g.cols / 2, 0], [g.cols, 0], [g.cols, g.rows], [g.cols / 2, g.rows]]
+    : [[0, g.rows / 2], [g.cols, g.rows / 2], [g.cols, g.rows], [0, g.rows]];
+  s += `<polygon class="jm-zone" points="${coin.map(c => px(c).join(',')).join(' ')}"/>`;
+  // quadrillage
+  for (let x = 0; x <= g.cols; x++) s += trait([x, 0], [x, g.rows], 'jm-grille');
+  for (let y = 0; y <= g.rows; y++) s += trait([0, y], [g.cols, y], 'jm-grille');
+  // axe de symétrie : trait mixte (convention du dessin technique)
+  s += trait(g.axe[0], g.axe[1], 'jm-axe');
+  // équerre (sous les points)
+  if (E.equerre) s += jmDessinEquerre();
+  // moitié modèle
+  const T = P.tous;
+  for (let i = 0; i + 1 < T.length; i++) s += trait(T[i], T[i + 1], 'jm-modele');
+  P.cordes.forEach(([a, b]) => s += trait(T[a], T[b], 'jm-modele'));
+  // moitié de l'élève : chaque point posé prend la place du symétrique de T[i+1]
+  const moi = i => i === 0 || i === T.length - 1 ? T[i] : E.places[i - 1];
+  for (let i = 0; i + 1 < T.length; i++) if (moi(i) && moi(i + 1)) s += trait(moi(i), moi(i + 1), 'jm-eleve' + (E.fini ? ' fini' : ''));
+  P.cordes.forEach(([a, b]) => { if (moi(a) && moi(b)) s += trait(moi(a), moi(b), 'jm-eleve' + (E.fini ? ' fini' : '')); });
+  // corrections (après l'impression)
+  if (E.fini) P.cibles.forEach((c, k) => {
+    if (E.bons[k]) return;
+    const [x, y] = px(c);
+    s += `<circle class="jm-cible" cx="${x}" cy="${y}" r="9"/>`;
+    s += `<text class="jm-lettre ok" x="${x}" y="${y - 14}" text-anchor="middle">${LETTRES[k]}'</text>`;
+  });
+  // sommets du modèle et lettres
+  const versModele = (p, k) => {
+    // la lettre est écartée du côté du modèle, loin de l'axe
+    const q = P.tous[k + 1], [x, y] = px(q);
+    const dx = P.type === 'vertical' ? -18 : P.type === 'oblique' ? 14 : 0, dy = P.type === 'horizontal' ? -14 : P.type === 'oblique' ? -10 : 5;
+    return `<circle class="jm-sommet" cx="${x}" cy="${y}" r="5"/><text class="jm-lettre" x="${x + dx}" y="${y + dy}" text-anchor="middle">${LETTRES[k]}</text>`;
+  };
+  P.cibles.forEach((_, k) => s += versModele(null, k));
+  [T[0], T[T.length - 1]].forEach(p => { const [x, y] = px(p); s += `<circle class="jm-sommet axe" cx="${x}" cy="${y}" r="5"/>`; });
+  // points posés par l'élève
+  E.places.forEach((p, k) => {
+    const [x, y] = px(p), etat = E.fini ? (E.bons[k] ? ' bon' : ' faux') : '';
+    const dx = P.type === 'vertical' ? 18 : P.type === 'oblique' ? -14 : 0, dy = P.type === 'horizontal' ? 22 : P.type === 'oblique' ? 20 : 5;
+    s += `<circle class="jm-pose${etat}" cx="${x}" cy="${y}" r="7"/><text class="jm-lettre eleve${etat}" x="${x + dx}" y="${y + dy}" text-anchor="middle">${LETTRES[k]}'</text>`;
+  });
+  svg.innerHTML = s;
+}
+
+/* L'équerre Aristo : l'hypoténuse posée sur l'axe, l'angle droit du côté de l'élève.
+   Son trait central (perpendiculaire à l'hypoténuse) montre la perpendiculaire à l'axe ;
+   on la fait glisser le long de l'axe. Dessinée dans le repère de l'axe puis tournée. */
+function repereAxe(){
+  const g = P.g;
+  if (P.type === 'vertical') return { o: px([g.cols / 2, 0]), u: [0, 1], v: [1, 0], unite: C };
+  if (P.type === 'horizontal') return { o: px([0, g.rows / 2]), u: [1, 0], v: [0, 1], unite: C };
+  const r = Math.SQRT1_2; return { o: px([0, 0]), u: [r, r], v: [-r, r], unite: C * Math.SQRT1_2 };   // 1 pas de s = ½ diagonale
+}
+function jmDessinEquerre(){
+  const R = repereAxe(), ta = E.t * R.unite;   // position du centre de l'hypoténuse, le long de l'axe
+  const demi = 5 * C;                           // demi-hypoténuse = hauteur de l'équerre
+  const m = `matrix(${R.u[0]} ${R.u[1]} ${R.v[0]} ${R.v[1]} ${R.o[0] + R.u[0] * ta} ${R.o[1] + R.u[1] * ta})`;
+  let s = `<g class="jm-equerre" id="equerre" transform="${m}">`;
+  s += `<path class="eq-corps" d="M${-demi} 0 L${demi} 0 L0 ${demi} Z"/>`;
+  s += `<path class="eq-trou" d="M${-demi * 0.42} ${demi * 0.18} L${demi * 0.42} ${demi * 0.18} L0 ${demi * 0.6} Z"/>`;
+  // graduations de l'hypoténuse (un trait par carreau, 0 au milieu)
+  const nb = Math.floor(demi / R.unite) - 1;
+  for (let k = -nb; k <= nb; k++) s += `<line class="eq-grad" x1="${k * R.unite}" y1="0" x2="${k * R.unite}" y2="${k % 2 ? 7 : 12}"/>`;
+  s += `<line class="eq-centre" x1="0" y1="0" x2="0" y2="${demi}"/>`;
+ s += `</g>`;
+  // la perpendiculaire à l'axe, prolongée des deux côtés (trait de construction, léger)
+  const L = 30 * C;
+  const a = [R.o[0] + R.u[0] * ta - R.v[0] * L, R.o[1] + R.u[1] * ta - R.v[1] * L];
+  const b = [R.o[0] + R.u[0] * ta + R.v[0] * L, R.o[1] + R.u[1] * ta + R.v[1] * L];
+  return `<line class="jm-perp" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>` + s;
+}
+
+function jmMaj(){
+  jmDessiner();
+  const k = E.places.length;
+  $('#jmpoints').innerHTML = P.cibles.map((_, i) => {
+    const cls = E.fini ? (E.bons[i] ? 'bon' : 'faux') : i < k ? 'pose' : i === k ? 'ici' : '';
+    return `<span class="${cls}">${LETTRES[i]}'</span>`;
+  }).join('');
+  if (!E.fini) {
+    $('#btnImp').disabled = k < P.nb;
+    $('#btnAnnul').disabled = k === 0;
+    $('#btnEq').textContent = E.equerre ? "Ranger l'équerre" : "Prendre l'équerre";
+  }
+}
+
+/* ════════════════ TOUCHER ════════════════ */
+function versGrille(ev){
+  const svg = $('#svg'), pt = svg.createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+  return [(q.x - MARGE) / C, (q.y - MARGE) / C, q.x, q.y];
+}
+function jmBrancher(){
+  const svg = $('#svg');
+  let glisse = null, depart = null;
+  svg.addEventListener('pointerdown', ev => {
+    if (E.fini) return;
+    depart = [ev.clientX, ev.clientY];
+    glisse = ev.target.closest('#equerre') ? 'equerre' : 'poser';
+    if (glisse === 'equerre') { svg.setPointerCapture(ev.pointerId); ev.preventDefault(); }
+  });
+  svg.addEventListener('pointermove', ev => {
+    if (glisse !== 'equerre') return;
+    const [, , sx, sy] = versGrille(ev), R = repereAxe();
+    let t = ((sx - R.o[0]) * R.u[0] + (sy - R.o[1]) * R.u[1]) / R.unite;   // projection sur l'axe
+    t = Math.round(t);
+    t = Math.max(0, Math.min(P.g.L, t));
+    if (t !== E.t) { E.t = t; jmDessiner(); }
+  });
+  const fin = ev => {
+    if (depart && Math.hypot(ev.clientX - depart[0], ev.clientY - depart[1]) < 12) jmPoser(ev);
+    glisse = null; depart = null;
+  };
+  svg.addEventListener('pointerup', fin);
+  svg.addEventListener('pointercancel', () => { glisse = null; depart = null; });
+}
+function jmPoser(ev){
+  if (E.places.length >= P.nb) return;
+  const [gx, gy] = versGrille(ev);
+  const x = Math.round(gx), y = Math.round(gy);
+  if (x < 0 || y < 0 || x > P.g.cols || y > P.g.rows) return;
+  if (Math.hypot(gx - x, gy - y) > 0.45) return;            // trop loin d'un nœud : on ne pose rien
+  E.places.push([x, y]);
+  jmMaj();
+}
+function jmAnnuler(){ if (E.fini) return; E.places.pop(); jmMaj(); }
+function jmEquerre(){ if (E.fini) return; E.equerre = !E.equerre; jmMaj(); }
+
+/* ════════════════ IMPRESSION + POINTS ════════════════ */
+function jmImprimer(){
+  if (E.fini || E.places.length < P.nb) return;
+  E.duree = (performance.now() - E.t0) / 1000;
+  E.bons = P.cibles.map((c, k) => E.places[k][0] === c[0] && E.places[k][1] === c[1]);
+  const bons = E.bons.filter(Boolean).length, prec = bons / P.nb;
+  const n = E.n, max = JM.max[n];
+  const T = JM.temps[n], vite = Math.max(0, Math.min(1, (3 * T - E.duree) / (2 * T)));
+  const emboite = prec === 1;
+  // 75 % justesse des points, 15 % si la pièce s'emboîte (tout juste), 10 % rapidité (multipliée par la justesse)
+  const bonusVite = Math.round(max * 0.10 * prec * vite);
+  const gagne = Math.round(max * 0.75 * prec) + (emboite ? Math.round(max * 0.15) : 0) + bonusVite;
+  E.fini = true;
+  E.equerre = false;
+  jmRes[n] = { nom: JM.noms[n], gagne, max, bons, nb: P.nb, emboite };
+  $('.jm-outils').style.display = 'none';
+  $('#btnImp').style.display = 'none';
+  jmMaj();
+  $('#jmpts').textContent = jmTotal() + ' pts';
+  // l'imprimante 3D
+  const at = $('#atelier');
+  at.className = 'jm-atelier on ' + (emboite ? 'reussi' : 'rate');
+  at.innerHTML = emboite
+    ? `<div class="jm-machine">Impression…</div>`
+    : `<div class="jm-machine">Impression…</div><span class="fumee f1"></span><span class="fumee f2"></span><span class="fumee f3"></span>`;
+  later(() => {
+    at.querySelector('.jm-machine').textContent = emboite ? 'La pièce s’emboîte !' : 'La pièce ne s’emboîte pas…';
+    $('#jmplan').classList.add(emboite ? 'emboite' : 'secoue');
+    const r = $('#retour');
+    r.className = 'retour-jeu on ' + (emboite ? 'bien' : 'mal');
+    r.innerHTML = (emboite
+      ? `<strong>Parfait !</strong> Tous les points sont exactement symétriques : la pièce glisse dans le moteur, qui se remet à ronronner.`
+      : `<strong>Aïe !</strong> ${P.nb - bons} point${P.nb - bons > 1 ? 's' : ''} sur ${P.nb} ${P.nb - bons > 1 ? 'ne sont' : 'n’est'} pas au bon endroit : la pièce est tordue et le moteur fume. Les bonnes places sont entourées en vert. Rappel : même distance de l’axe, sur la <strong>perpendiculaire</strong>.`)
+      + ` <strong>+${gagne} pts</strong>` + (bonusVite ? ` (dont ${bonusVite} pts de rapidité)` : '');
+    const a = $('#actions');
+    a.style.display = '';
+    a.innerHTML = `<button class="btn btn-ghost" onclick="jmManche(${n})">Recommencer avec une nouvelle pièce</button>` +
+      (n + 1 < JM.noms.length ? `<button class="btn btn-accent" onclick="jmManche(${n + 1})">Pièce suivante</button>` : `<button class="btn btn-accent" onclick="jmFin()">Voir mon score</button>`);
+  }, 1300);
+}
+/* « Recommencer » remplace les points de cette pièce (jmRes[n] est réécrit à la nouvelle impression) ;
+   sans réimprimer, l'ancien résultat est retiré pour ne pas garder un score meilleur par erreur. */
+const _jmManche = jmManche;
+jmManche = function(n){ if (jmRes[n] && E && E.n === n) jmRes[n] = null; _jmManche(n); };
+
+function jmFin(){
+  const total = jmTotal();
+  finish(JEUX[0], total, JM.noms.map((nom, k) => jmRes[k]
+      ? [nom + ` (${jmRes[k].bons}/${jmRes[k].nb} points justes)`, jmRes[k].gagne + ' / ' + jmRes[k].max]
+      : [nom, '0 / ' + JM.max[k]]),
+    total >= 360 ? "Mon moteur tourne comme au premier jour ! Tu es le meilleur dessinateur de l'atelier."
+    : total >= 200 ? "Beau travail ! Vérifie bien chaque distance sur la perpendiculaire : un carreau de trop et la pièce ne rentre pas."
+    : "Rappelle-toi : le symétrique est de l'autre côté de l'axe, à la même distance, sur la perpendiculaire. Relis l'aide (?) et réessaie !");
+}
+
+/* ════════════════ SIMULATIONS (console, pour les vérifications) ════════════════ */
+window.jmSimuler = function(mode){   // 'parfait' | 'hasard' | 'presque'
+  let total = 0;
+  for (let n = 0; n < 3; n++) {
+    const p = genererPiece(n), max = JM.max[n];
+    let bons;
+    if (mode === 'parfait') bons = p.nb;
+    else if (mode === 'presque') bons = p.nb - 1;
+    else {   // toucher des nœuds au hasard du côté de l'élève
+      bons = 0;
+      p.cibles.forEach(c => { let x, y; do { x = Math.floor(Math.random() * (p.g.cols + 1)); y = Math.floor(Math.random() * (p.g.rows + 1)); } while (!p.g.cote([x, y])); if (x === c[0] && y === c[1]) bons++; });
+    }
+    const prec = bons / p.nb;
+    total += Math.round(max * 0.75 * prec) + (prec === 1 ? Math.round(max * 0.15) : 0) + Math.round(max * 0.10 * prec * (mode === 'hasard' ? 1 : 1));
+  }
+  return total;
+};
+window.jmPieces = (n, k = 300) => { const vus = new Set(); for (let i = 0; i < k; i++) vus.add(JSON.stringify(genererPiece(n).tous)); return vus.size; };
+
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page,
+   ET ce que l'élève manipule doit être le plus grand possible.
+   La zone de jeu principale (le plus grand dessin SVG, le canvas ou le ciel de la pluie de mots)
+   prend toute la hauteur libre de l'écran : elle grandit s'il reste de la place, rétrécit si ça déborde.
+   Elle garde ses proportions : sa largeur ne dépasse jamais celle de sa colonne. */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de jeu (px)
+function zonesSouples(){
+  return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
+    if (!e.getClientRects().length) return false;                                   // caché
+    if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
+    if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
+    if (e.closest('.modal-bg')) return false;
+    return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
+  });
+}
+function proportion(e){                           // largeur / hauteur du dessin (0 = pas de limite)
+  const t = e.tagName.toLowerCase();
+  if (t === 'svg') { const vb = e.viewBox && e.viewBox.baseVal; if (vb && vb.width && vb.height) return vb.width / vb.height; }
+  if (t === 'canvas' && e.height) return e.width / e.height;
+  return 0;
+}
+function largeurDispo(e){                         // largeur intérieure du parent
+  const p = e.parentElement, cs = getComputedStyle(p);
+  return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function reglerZone(e, h){
+  e.style.height = Math.round(h) + 'px';
+  e.dataset.souple = '1';
+  if (e.classList.contains('ciel')) return;
+  e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
+  e.style.maxWidth = '100%';
+  if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
+  e.style.marginLeft = e.style.marginRight = 'auto';
+}
+/* Écrans de jeu SANS dessin (questions, cases à placer…) : on agrandit tout l'écran (texte, cases, boutons)
+   jusqu'à remplir la hauteur libre, au plus 1,5 fois. Pas sur la liste des jeux. */
+const ZOOM_MAX = 1.5;
+function zoomerEcran(){
+  main.style.zoom = '';
+  if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  const haut = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.getBoundingClientRect().height;
+  if (!h) return;
+  let z = Math.min(ZOOM_MAX, (window.innerHeight - haut - 2) / h);
+  if (z <= 1.03) return;
+  main.style.zoom = z.toFixed(3);
+  // sécurité : si ça déborde quand même (texte qui passe à la ligne), on réduit un peu
+  for (let i = 0; i < 6 && main.getBoundingClientRect().bottom + window.scrollY > window.innerHeight + 1 && z > 1; i++) {
+    z = Math.max(1, z - 0.05); main.style.zoom = z.toFixed(3);
+  }
+}
+let ajustEnCours = false;
+function ajusterHauteur(){
+  if (ajustEnCours) return;
+  ajustEnCours = true;
+  try {
+    if (!zonesSouples().length) { zoomerEcran(); return; }   // écran sans dessin (quiz, étapes…) : on agrandit tout l'écran
+    main.style.zoom = '';
+    for (let essai = 0; essai < 4; essai++) {
+      const zones = zonesSouples();
+      if (!zones.length) break;
+      // bas réel du contenu (la page fait toujours au moins la hauteur de l'écran : on ne peut pas se fier à scrollHeight)
+      const bas = main.getBoundingClientRect().bottom + window.scrollY;
+      const ecart = window.innerHeight - 4 - bas; // > 0 : place libre ; < 0 : ça déborde (4 px de marge de sécurité)
+      if (Math.abs(ecart) < 2) break;
+      const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+      const h = z.getBoundingClientRect().height;
+      const r = proportion(z);
+      const hMaxLargeur = r ? largeurDispo(z) / r : Infinity;                       // plus haut, il serait trop large
+      const hMaxEcran = window.innerHeight * 0.75;                                  // jamais tout l'écran pour une seule zone
+      const cible = Math.max(AJUST.min, Math.min(h + ecart, hMaxLargeur, hMaxEcran));
+      if (Math.abs(cible - h) < 2) break;
+      reglerZone(z, cible);
+    }
+  } finally { ajustEnCours = false; }
+}
+new MutationObserver(muts => {
+  if (muts.every(m => m.target.closest && (m.target.closest('.ciel') || m.target.closest('svg')))) return;   // ce qui bouge DANS un dessin ne compte pas
+  ajusterHauteur();
+}).observe(main, { childList: true, subtree: true });
+window.addEventListener('resize', ajusterHauteur);
+window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterHauteur);   // les polices changent la hauteur des textes
+window.addEventListener('load', ajusterHauteur);
+
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+// Mode prof : code déjà tapé sur cet appareil (ici, sur l'écran fermé ou dans l'espace prof) → on ne le redemande pas
+if (codeProf) {
+  $('#welcome').classList.remove('open');
+  Classement.codeProfValide(codeProf).then(ok => {
+    if (ok) { choixClasse = PROF.id; buildClassGrid(); confirmClass(); }
+    else { try { localStorage.removeItem('fmtt-code-prof'); } catch (e) {} codeProf = ''; openModal('welcome'); }
+  });
+}
+</script>
+</body>
+</html>
