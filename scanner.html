@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanner un QR code - FMTT</title>
+  <script src="fermeture.js?v=3"></script>
+  <!-- Scanner de QR code : ouvre la caméra de l'iPad, lit le QR code (jsqr.min.js) et ouvre la page.
+       N'accepte que les QR codes qui mènent vers ce site (fmtt-atelier-numerique.github.io). -->
+  <meta name="description" content="Scanne un QR code de ton manuel de FMTT pour ouvrir la page sur l’atelier numérique." />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    html, body { height: 100%; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+    .barre { border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; min-height: 60px; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { flex: 1; min-height: 0; width: 100%; max-width: 1000px; margin: 0 auto; padding: 1rem 1.4rem 0; display: flex; flex-direction: column; align-items: center; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 26px; text-align: center; }
+    .aide { font-family: 'Andika', sans-serif; font-size: 18px; color: var(--encre-douce); text-align: center; margin-top: .2rem; }
+
+    .camera { position: relative; flex: 1; min-height: 0; width: 100%; margin-top: 14px; display: flex; align-items: center; justify-content: center; }
+    .cadre-video { position: relative; height: 100%; max-width: 100%; aspect-ratio: 4 / 3; background: #2b211a; border-radius: var(--coin); overflow: hidden; }
+    video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Le viseur : un carré aux coins arrondis */
+    .viseur { position: absolute; left: 50%; top: 50%; width: 56%; aspect-ratio: 1; transform: translate(-50%, -50%);
+      border: 4px solid rgba(255,255,255,.9); border-radius: 28px; box-shadow: 0 0 0 999px rgba(0,0,0,.28); transition: border-color .2s; }
+    .viseur.ok { border-color: var(--vert); }
+    .etat { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; }
+    .etat span { display: inline-block; background: rgba(255,255,255,.95); border-radius: 99px; padding: 6px 16px; font-family: 'Montserrat', sans-serif;
+      font-weight: 600; font-size: 14px; }
+    .etat span.erreur { background: #fbe9e7; color: var(--rouge); }
+
+    .message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 24px; color: #fff; }
+    .message[hidden] { display: none; }
+    .message h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: .4rem; }
+    .message p { max-width: 440px; color: #eadfd8; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.1rem; padding: 10px 24px; border-radius: var(--coin); border: 0;
+      background: #fff; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; }
+    footer { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); padding: 10px 0 12px; }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+  </div>
+</header>
+
+<main class="page">
+  <h1>Scanne le QR code</h1>
+  <p class="aide">Place le QR code de ton manuel dans le carré. La page s’ouvre toute seule.</p>
+  <div class="camera">
+    <div class="cadre-video">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="viseur" id="viseur"></div>
+      <div class="etat"><span id="etat">Ouverture de la caméra…</span></div>
+      <div class="message" id="message" hidden>
+        <h2 id="message-titre"></h2>
+        <p id="message-texte"></p>
+        <button class="btn" type="button" id="relancer">Réessayer</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script src="jsqr.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  // Adresses acceptées : le site en ligne, et l'aperçu local de Denis (même adresse que cette page)
+  const SITES = ['fmtt-atelier-numerique.github.io', location.host];
+  const video = document.getElementById('video');
+  const etat = document.getElementById('etat');
+  const viseur = document.getElementById('viseur');
+  const boite = document.getElementById('message');
+  const toile = document.createElement('canvas');
+  const ctx = toile.getContext('2d', { willReadFrequently: true });
+  let flux = null, fini = false, dernierRefus = '';
+
+  function dire(texte, erreur) { etat.textContent = texte; etat.className = erreur ? 'erreur' : ''; }
+  function probleme(titre, texte) {
+    document.getElementById('message-titre').textContent = titre;
+    document.getElementById('message-texte').textContent = texte;
+    boite.hidden = false; etat.parentNode.hidden = true;
+  }
+
+  async function demarrer() {
+    boite.hidden = true; etat.parentNode.hidden = false; fini = false;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      probleme('Caméra indisponible', 'Ouvre le site dans Safari (adresse en https) pour utiliser la caméra. Sinon, scanne le QR code avec l’appareil photo de l’iPad.');
+      return;
+    }
+    try {
+      flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+      video.srcObject = flux;
+      await video.play();
+      dire('Je cherche un QR code…');
+      requestAnimationFrame(lire);
+    } catch (e) {
+      probleme('La caméra est bloquée',
+        'Touche « Autoriser » quand Safari demande la caméra. Si tu as refusé : touche « aA » à gauche de l’adresse, puis « Réglages du site web » › Caméra › Autoriser.');
+    }
+  }
+
+  function arreter() { if (flux) flux.getTracks().forEach(t => t.stop()); flux = null; }
+
+  let derniere = 0;
+  function lire(t) {
+    if (fini || !flux) return;
+    if (t - derniere > 120 && video.readyState >= 2 && video.videoWidth) {   // ~8 lectures par seconde, assez pour un iPad
+      derniere = t;
+      const max = 720, r = Math.min(1, max / Math.max(video.videoWidth, video.videoHeight));
+      toile.width = Math.round(video.videoWidth * r); toile.height = Math.round(video.videoHeight * r);
+      ctx.drawImage(video, 0, 0, toile.width, toile.height);
+      const code = jsQR(ctx.getImageData(0, 0, toile.width, toile.height).data, toile.width, toile.height, { inversionAttempts: 'dontInvert' });
+      if (code && code.data) traiter(code.data.trim());
+    }
+    requestAnimationFrame(lire);
+  }
+
+  function traiter(texte) {
+    let url = null;
+    try { url = new URL(texte); } catch (e) {}
+    if (url && url.protocol === 'https:' || url && url.protocol === 'http:' && url.host === location.host) {
+      if (SITES.indexOf(url.host) !== -1) {
+        fini = true; viseur.classList.add('ok'); dire('QR code trouvé ! Ouverture…');
+        arreter();
+        setTimeout(() => { location.href = url.href; }, 250);
+        return;
+      }
+    }
+    if (texte !== dernierRefus) {
+      dernierRefus = texte;
+      dire('Ce QR code ne mène pas vers l’atelier : je ne l’ouvre pas.', true);
+      setTimeout(() => { if (!fini) { dernierRefus = ''; dire('Je cherche un QR code…'); } }, 2500);
+    }
+  }
+
+  document.getElementById('relancer').addEventListener('click', demarrer);
+  window.addEventListener('pagehide', arreter);
+  // Revenir sur la page avec le bouton Retour de Safari : on relance la caméra
+  window.addEventListener('pageshow', e => { if (e.persisted) { viseur.classList.remove('ok'); demarrer(); } });
+  demarrer();
+})();
+</script>
+</body>
+</html>
