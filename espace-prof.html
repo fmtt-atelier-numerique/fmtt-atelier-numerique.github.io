@@ -78,6 +78,8 @@
     .ligne-pdf .miniatures { display: flex; gap: 6px; }
     .ligne-pdf .miniatures img { height: 84px; width: auto; border: 1px solid var(--taupe); border-radius: 3px; }
     .ligne-pdf .infos { flex: 1; min-width: 220px; }
+    .ligne-pdf .mini-qr { width: 84px; height: 84px; padding: 4px; background: #fff; border: 2px solid var(--taupe); border-radius: 10px; cursor: zoom-in; }
+    .ligne-pdf .mini-qr svg { display: block; width: 100%; height: 100%; }
     .ligne-pdf h3 { font: 700 17px/1.25 'Montserrat', sans-serif; }
     .ligne-pdf .quoi { color: var(--encre-douce); font-size: 14px; }
 
@@ -259,6 +261,12 @@
         const h = document.createElement('h3'); h.textContent = p.titre; inf.appendChild(h);
         const q = document.createElement('p'); q.className = 'quoi'; q.textContent = p.bande; inf.appendChild(q);   // seulement le TP et les pages (choix de Denis, 9/12)
         l.appendChild(inf);
+        const url = SITE + 'm/#' + p.id + '.' + p.cle;
+        // QR code de ce PDF : à projeter, les élèves le scannent avec « Scanner » et arrivent directement sur ces pages
+        const qr = document.createElement('button'); qr.type = 'button'; qr.className = 'mini-qr'; qr.setAttribute('aria-label', 'Afficher le QR code en grand');
+        qr.innerHTML = svgQR(url); qr.onclick = () => enGrand(url, p.bande + ' · ' + p.titre); l.appendChild(qr);
+        const bg = document.createElement('button'); bg.type = 'button'; bg.className = 'btn clair'; bg.textContent = 'QR code en grand';
+        bg.onclick = () => enGrand(url, p.bande + ' · ' + p.titre); l.appendChild(bg);
         const o = document.createElement('a'); o.className = 'btn'; o.href = 'm/#' + p.id + '.' + p.cle; o.target = '_blank'; o.textContent = 'Ouvrir'; l.appendChild(o);
         g.appendChild(l);
       });
@@ -297,7 +305,7 @@
     $('verrou').hidden = true; $('contenu').hidden = false; $('sortir').hidden = false;
     $('qr-site').innerHTML = svgQR(SITE);
     try { afficherListe(await lireListe(code)); }
-    catch (e) { $('pdfs').innerHTML = '<p class="vide">Impossible de lire la liste.</p>'; }
+    catch (e) { console.error(e); $('pdfs').innerHTML = '<p class="vide">Impossible de lire la liste.</p>'; }
   }
 
   $('sortir').onclick = () => { try { sessionStorage.removeItem(MEMO); } catch (e) {} location.href = 'index.html'; };
