@@ -629,7 +629,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
-<script src="test-entree.js?v=2"></script>
+<script src="test-entree.js?v=3"></script>
 <script>
 const TP = '1.2';
 
@@ -694,8 +694,7 @@ let jeuCourant = null;
    Avant de jouer : le test d'entrée (test-entree.js), une fois par ouverture de la page. */
 function lancer(i){
   TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
-    tp: TP, fiche: 'rattraper-tp1-2.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id,
-    titre: JEUX[i].nom, desc: JEUX[i].desc, banniere: JEUX[i].banniere });
+    tp: TP, fiche: 'rattraper-tp1-2.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id });
 }
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */

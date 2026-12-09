@@ -706,7 +706,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
-<script src="test-entree.js?v=2"></script>
+<script src="test-entree.js?v=3"></script>
 <script>
 const TP = '1.3';
 
@@ -773,11 +773,10 @@ const banqueTest = () => QUIZ13.concat(GENERATEURS13);
 let jeuCourant = null;
 /* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
    (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
-   Avant de jouer : écran d'arrivée + test d'entrée (test-entree.js), une fois par ouverture de la page. */
+   Avant de jouer : test d'entrée (test-entree.js), une fois par ouverture de la page. */
 function lancer(i){
   TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
-    tp: TP, fiche: 'rattraper-tp1-3.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id,
-    titre: JEUX[i].nom, desc: JEUX[i].desc, banniere: JEUX[i].banniere });
+    tp: TP, fiche: 'rattraper-tp1-3.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id });
 }
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
