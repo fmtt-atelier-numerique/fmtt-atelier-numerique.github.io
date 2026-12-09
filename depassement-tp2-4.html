@@ -1223,7 +1223,7 @@ function majBarres(){
 function dessinerRush(){
   const vies = [0, 1, 2].map(i => COEUR(i < j4.vies)).join('');
   const postes = j4.postes.map((p, i) => {
-    if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i + 1}.</p></div>`;
+    if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i}.</p></div>`;
     if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
     const T = p.el.T, sel = [...p.el.sel];
     return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''}" onclick="choisirPoste(${i})">
