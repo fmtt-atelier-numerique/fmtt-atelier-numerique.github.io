@@ -536,17 +536,16 @@
     .calc-touches .egal { background: var(--brun); color: #fff; border-color: var(--brun); }
     .calc-rep { width: 100%; margin-top: 8px; }
 /* ═════════ LE JUMEAU DU MOTEUR (TPB 1.1) ═════════ */
-    .jm-plan { position: relative; max-width: 900px; }
+    .jm-plan { position: relative; max-width: 1000px; background: #fffdf8; }
     .jm-plan svg { touch-action: none; }
     .jm-grille { stroke: #d9d2cc; stroke-width: 1.5; }
-    .jm-zone { fill: #fbf7e9; }
-    .jm-axe { stroke: #22406a; stroke-width: 3; stroke-dasharray: 22 6 4 6; }
+    .jm-zone { fill: #f6efdc; fill-opacity: .55; }
     .jm-modele { stroke: #3d6fd6; stroke-width: 3.5; stroke-linecap: round; }
     .jm-eleve { stroke: #4a3a2f; stroke-width: 3.5; stroke-linecap: round; }
     .jm-eleve.fini { stroke: #6f6f6f; }
     .jm-sommet { fill: #3d6fd6; }
     .jm-sommet.axe { fill: #22406a; }
-    .jm-pose { fill: #4a3a2f; stroke: #fff; stroke-width: 2; }
+    .jm-pose { fill: #c0392b; fill-opacity: .9; stroke: #fff; stroke-width: 2; }
     .jm-pose.bon { fill: #4ea62e; }
     .jm-pose.faux { fill: #c62828; }
     .jm-cible { fill: none; stroke: #4ea62e; stroke-width: 4; stroke-dasharray: 5 4; }
@@ -554,14 +553,26 @@
     .jm-lettre.eleve { fill: #4a3a2f; }
     .jm-lettre.bon, .jm-lettre.ok { fill: #2f6b1c; }
     .jm-lettre.faux { fill: #c62828; }
-    .jm-perp { stroke: #c9a227; stroke-width: 2.5; stroke-dasharray: 8 6; pointer-events: none; }
-    .jm-equerre { cursor: grab; }
-    .jm-equerre .eq-corps { fill: #9cc8e6; fill-opacity: .55; stroke: #2c5e85; stroke-width: 2.5; stroke-linejoin: round; }
-    .jm-equerre .eq-trou { fill: #fff; fill-opacity: .55; stroke: #2c5e85; stroke-width: 1.5; }
-    .jm-equerre .eq-grad { stroke: #1c3f5c; stroke-width: 2; }
-    .jm-equerre .eq-centre { stroke: #1c3f5c; stroke-width: 2; }
-    .jm-equerre .eq-txt { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; fill: #1c3f5c; opacity: .7; pointer-events: none; }
-    .jm-consigne { font-size: 14px; line-height: 1.35; margin-bottom: 8px; }
+    .jm-axe { stroke: #22406a; stroke-width: 2.5; stroke-dasharray: 26 6 4 6; }
+    .jm-arc { fill: none; stroke: #3d6fd6; stroke-width: 2; }
+    .jm-angle { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; fill: #22406a; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+    .outil { cursor: grab; }
+    .jm-latte .lt-corps { fill: #f3e2a6; fill-opacity: .82; stroke: #8a6d1f; stroke-width: .5; }
+    .jm-latte .lt-grad { stroke: #3a2d0c; stroke-width: .25; }
+    .jm-latte .lt-num { font-family: 'Montserrat', sans-serif; font-size: 3.4px; font-weight: 700; fill: #3a2d0c; pointer-events: none; }
+    .jm-latte .lt-cm { font-family: 'Montserrat', sans-serif; font-size: 3px; fill: #6b5520; pointer-events: none; }
+    .jm-equerre .eq-corps { fill: #9cc8e6; fill-opacity: .5; stroke: #2c5e85; stroke-width: .5; stroke-linejoin: round; }
+    .jm-equerre .eq-trou { fill: #fff; fill-opacity: .45; stroke: #2c5e85; stroke-width: .3; }
+    .jm-equerre .eq-grad { stroke: #1c3f5c; stroke-width: .25; }
+    .jm-equerre .eq-grad.fin { stroke-width: .2; }
+    .jm-equerre .eq-centre { stroke: #1c3f5c; stroke-width: .35; }
+    .jm-equerre .eq-arc { fill: none; stroke: #1c3f5c; stroke-width: .25; }
+    .jm-equerre .eq-num { font-family: 'Montserrat', sans-serif; font-size: 3.2px; font-weight: 700; fill: #1c3f5c; pointer-events: none; }
+    .jm-equerre .eq-deg { font-family: 'Montserrat', sans-serif; font-size: 2.5px; fill: #1c3f5c; pointer-events: none; }
+    .poignee { cursor: alias; }
+    .poignee circle { fill: #6b4f3b; stroke: #fff; stroke-width: .6; }
+    .poignee path { fill: none; stroke: #fff; stroke-width: .7; }
+    .jm-astuce { font-size: 12.5px; line-height: 1.3; color: var(--ink-soft); margin: 2px 0 8px; }    .jm-consigne { font-size: 14px; line-height: 1.35; margin-bottom: 8px; }
     .jm-points { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .jm-points span { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; min-width: 42px; text-align: center; padding: 6px 8px; border-radius: 99px; background: #fff; color: var(--ink-soft); border: 2px solid transparent; }
     .jm-points span.ici { border-color: var(--brun); color: var(--brun); }
@@ -593,7 +604,7 @@
       <h2 style="text-align:center;">Dépassement TPB 1.1</h2>
       <p style="text-align:center;margin-bottom:1rem;">Dessin avec une équerre</p>
       <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> : dessiner à l’équerre la moitié manquante des pièces de mon moteur. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> : dessiner à la latte et à l’équerre la moitié manquante des pièces de mon moteur. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
@@ -633,11 +644,13 @@
       <h3>1. L'axe, c'est un miroir</h3>
       <p>L'<strong>axe de symétrie</strong> partage la pièce en deux moitiés identiques, retournées comme dans un miroir. Sur un dessin technique, l'axe se trace en <strong>trait mixte</strong> (long trait, point, long trait).</p>
       <h3>2. Placer le symétrique d'un point</h3>
-      <div class="tip"><strong>1.</strong> Pose l'équerre sur l'axe et fais-la glisser jusqu'au point : tu as la <strong>perpendiculaire</strong> à l'axe.<br><strong>2.</strong> Compte la distance entre le point et l'axe.<br><strong>3.</strong> Reporte <strong>la même distance</strong> de l'autre côté, sur la même perpendiculaire.</div>
-      <h3>3. Les points de l'axe</h3>
+      <div class="tip"><strong>1.</strong> Pose l'équerre sur l'axe et fais-la glisser jusqu'au point : tu as la <strong>perpendiculaire</strong> à l'axe.<br><strong>2.</strong> Mesure à la latte la distance entre le point et l'axe.<br><strong>3.</strong> Reporte <strong>la même distance</strong> de l'autre côté, sur la même perpendiculaire.</div>
+      <h3>3. Les angles</h3>
+      <p>Les angles inscrits sur la pièce restent <strong>les mêmes</strong> de l'autre côté de l'axe. Pour reprendre un angle, pose le milieu de l'hypoténuse de l'équerre sur le sommet et lis son rapporteur.</p>
+      <h3>4. Les outils du jeu</h3>
+      <p>Glisse un outil pour le déplacer, tourne-le avec sa <strong>poignée ronde</strong>. Le 0 de la latte et le milieu de l'équerre s'accrochent aux points et à l'axe quand ils en sont tout près. Touche le <strong>bord</strong> d'un outil pour poser un point juste dessus. Tu peux encore faire glisser un point posé avant d'imprimer.</p>
+      <h3>5. Les points de l'axe</h3>
       <p>Un point posé <strong>sur</strong> l'axe est son propre symétrique : il ne bouge pas.</p>
-      <h3>4. L'axe penché</h3>
-      <p>Quand l'axe est penché, la perpendiculaire traverse les carreaux en diagonale. Fais confiance au trait central de l'équerre et compte les nœuds sur la perpendiculaire.</p>
 </div>
   </div>
 
@@ -1094,101 +1107,89 @@ const TESTB11 = [
 const banqueTest = () => TESTB11;
 
 /* ══════════════════════════════════════════════════════════════
-   LE JUMEAU DU MOTEUR (★★★ — 400 pts)
-   Le moteur du vaisseau de Jude est cassé : il ne reste qu'une moitié de chaque pièce.
-   L'élève dessine la moitié manquante par symétrie orthogonale (point par point, à l'équerre),
-   puis la pièce est imprimée et emboîtée. Si un point est faux, elle ne s'emboîte pas.
-   ANTI-FARM : chaque pièce est tirée au hasard (nombre de points, positions, traits intérieurs)
-   à chaque partie et à chaque « Recommencer » ; un point ne compte que s'il est EXACTEMENT
-   au bon nœud du quadrillage (plus de 150 nœuds possibles : toucher au hasard ne rapporte ~rien).
+   LE JUMEAU DU MOTEUR (★★★ — 400 pts) — version 2 (demande de Denis, 9/12/2026, 21 h 55)
+   Feuille BLANCHE (plus de quadrillage). L'élève travaille avec de vrais outils :
+   une LATTE graduée (cm, mm) et une ÉQUERRE ARISTO graduée (cm + rapporteur), qu'il fait glisser
+   et TOURNER au doigt. Les ANGLES sont inscrits sur la pièce modèle pour l'aider à replacer le bon angle.
+   Il pose les points A', B'… où il veut ; un point est noté à la PRÉCISION (en mm) :
+   ≤ 1,5 mm = juste ; puis de moins en moins ; ≥ 5 mm = 0.
+   ANTI-FARM : pièce, axe, longueurs et angles tirés au hasard à chaque partie et à chaque « Recommencer » ;
+   toucher au hasard sur la feuille ne rapporte ~rien (vérifié par simulation).
    ══════════════════════════════════════════════════════════════ */
 const JM = {
   noms: ['Le piston', 'La turbine', 'La tuyère'],
   axes: ['vertical', 'horizontal', 'oblique'],
-  nb:   [5, 7, 7],                // points à placer
-  cordes: [2, 3, 3],              // traits intérieurs de la pièce
+  nb:   [3, 4, 4],                // points à placer
   max:  [100, 140, 160],          // total 400 = jeu ★★★
-  temps: [60, 100, 140]           // secondes : en dessous, bonus de rapidité complet
+  temps: [120, 180, 240],         // secondes : en dessous, bonus de rapidité complet
+  juste: 1.5, rate: 5             // mm : précision complète / nulle
 };
-const C = 40;                     // taille d'un carreau dans le dessin (unités du SVG)
-const MARGE = 30;
+const K = 5;                      // 1 mm = 5 unités du dessin
+const PW = 170, PH = 115;         // feuille en mm
 const LETTRES = 'ABCDEFGHIJ';
-let P = null;                     // pièce courante
-let jmRes = [];                   // résultat de chaque manche
+const CARREAU = 5;   // mm : pièce 1 sur quadrillage (difficulté qui monte : quadrillage, puis feuille blanche, puis axe penché)
+const grille = () => P && P.n === 0;
+const surNoeud = p => grille() ? [Math.round(p[0] / CARREAU) * CARREAU, Math.round(p[1] / CARREAU) * CARREAU] : p;
+let P = null, E = null;
+let jmRes = [];
 const jmTotal = () => jmRes.reduce((a, r) => a + (r ? r.gagne : 0), 0);
 
-/* Pièce = moitié modèle (sommets sur des nœuds du quadrillage) + axe.
-   On la fabrique dans un repère « axe » (s = le long de l'axe, d = écart à l'axe), puis on la place. */
+/* ── petits calculs de géométrie (en mm) ── */
+const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1]], sub: (a, b) => [a[0] - b[0], a[1] - b[1]],
+  mul: (a, k) => [a[0] * k, a[1] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1],
+  cross: (a, b) => a[0] * b[1] - a[1] * b[0], len: a => Math.hypot(a[0], a[1]),
+  unit: a => { const l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; },
+  rot: (a, t) => [a[0] * Math.cos(t) - a[1] * Math.sin(t), a[0] * Math.sin(t) + a[1] * Math.cos(t)]
+};
+const deg = r => r * 180 / Math.PI, rad = d => d * Math.PI / 180;
+const fmm = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
+
+/* ════════════════ LA PIÈCE ════════════════ */
+const jmDiag = { long: 0, ecart: 0, dehors: 0, angle: 0 };
 function genererPiece(n){
-  const type = JM.axes[n], N = JM.nb[n];
-  let g;   // géométrie : taille du quadrillage, passage repère → nœud, symétrie
-  if (type === 'vertical') {
-    const W = 7, L = 11;
-    g = { cols: 2 * W, rows: L, L, dMax: 6, pas: 1,
-      noeud: (s, d) => [W - d, s], miroir: ([x, y]) => [2 * W - x, y],
-      axe: [[W, 0], [W, L]], cote: ([x]) => x > W };
-  } else if (type === 'horizontal') {
-    const H = 6, L = 14;
-    g = { cols: L, rows: 2 * H, L, dMax: 5, pas: 1,
-      noeud: (s, d) => [s, H - d], miroir: ([x, y]) => [x, 2 * H - y],
-      axe: [[0, H], [L, H]], cote: ([, y]) => y > H };
-  } else {   // oblique : l'axe est la diagonale x = y ; modèle au-dessus (x > y), élève en dessous
-    const G = 11;
-    g = { cols: G, rows: G, L: 2 * G, dMax: 7, pas: 1, oblique: true,
-      noeud: (s, d) => [(s + d) / 2, (s - d) / 2], miroir: ([x, y]) => [y, x],
-      axe: [[0, 0], [G, G]], cote: ([x, y]) => y > x };
-  }
-  for (let essai = 0; essai < 500; essai++) {
-    // extrémités sur l'axe
-    const s0 = g.oblique ? 2 * (1 + Math.floor(Math.random() * 2)) : Math.floor(Math.random() * 2);
-    const s1 = g.oblique ? g.L - 2 * (1 + Math.floor(Math.random() * 2)) : g.L - Math.floor(Math.random() * 2);
-    // positions le long de l'axe : toutes différentes, assez espacées pour lire les lettres
-    const ecart = g.oblique ? 2 : 1;
-    const dispo = [];
-    for (let s = s0 + ecart; s <= s1 - ecart; s++) dispo.push(s);
-    const choisis = shuffle(dispo).slice(0, N).sort((a, b) => a - b);
-    if (choisis.length < N || choisis.some((s, i) => i && s - choisis[i - 1] < ecart)) continue;
-    const pts = [];
+  const type = JM.axes[n], N = JM.nb[n], c = [PW / 2, PH / 2];
+  for (let essai = 0; essai < 3000; essai++) {
+    let u, v;
+    if (type === 'vertical') { u = [0, 1]; v = [1, 0]; }
+    else if (type === 'horizontal') { u = [1, 0]; v = [0, 1]; }
+    else { const t = rad(28 + Math.random() * 34) * (Math.random() < 0.5 ? 1 : -1); u = [Math.cos(t), Math.sin(t)]; v = [-u[1], u[0]]; }
+    if (Math.random() < 0.5 && type !== 'oblique') v = V.mul(v, -1);   // modèle à gauche ou à droite, en haut ou en bas
+    const pt = (s, d) => V.add(c, V.add(V.mul(u, s), V.mul(v, -d)));    // modèle : côté -v ; l'élève : côté +v
+    const dedans = p => p[0] > 7 && p[0] < PW - 7 && p[1] > 7 && p[1] < PH - 7;
+    // étendue de l'axe dans la feuille
+    let sMax = 0; while (dedans(pt(sMax + 1, 0)) && dedans(pt(-sMax - 1, 0))) sMax++;
+    const s0 = -sMax + Math.random() * 12, s1 = sMax - Math.random() * 12;
+    if (s1 - s0 < 18 * (N + 1)) { jmDiag.long++; continue; }
+    const ss = [];
+    const pas = (s1 - s0) / (N + 1);   // points répartis le long de l'axe, chacun un peu décalé au hasard
+    for (let k = 1; k <= N; k++) ss.push(s0 + k * pas + (Math.random() - 0.5) * 0.6 * pas);
+    if (ss.some((s, i) => i && s - ss[i - 1] < 14)) { jmDiag.ecart++; continue; }
+    // profil « en bosse » (la pièce reste bombée, sans angle rentrant), avec un peu de hasard
+    const D = type === 'oblique' ? 24 + Math.random() * 14 : 30 + Math.random() * 20;
+    const pts = ss.map(s => { const t = (s - s0) / (s1 - s0); const d = Math.max(12, Math.round(D * Math.pow(Math.sin(Math.PI * t), 0.6) * (0.82 + Math.random() * 0.3))); return pt(Math.round(s), d); });
+    const g = p => n === 0 ? [Math.round(p[0] / CARREAU) * CARREAU, Math.round(p[1] / CARREAU) * CARREAU] : p;
+    for (let k = 0; k < pts.length; k++) pts[k] = g(pts[k]);
+    const tous = [g(pt(Math.round(s0), 0)), ...pts, g(pt(Math.round(s1), 0))];
+    const miroir = p => { const w = V.sub(p, c); return V.add(c, V.add(V.mul(u, V.dot(w, u)), V.mul(v, V.dot(w, v) * -1))); };
+    const cibles = pts.map(miroir);
+    if (![...tous, ...cibles].every(dedans)) { jmDiag.dehors++; continue; }
+    // côtés assez longs, angles ni trop plats ni trop pointus (pas d'angle rentrant)
     let ok = true;
-    for (const s of choisis) {
-      const cands = [];
-      for (let d = 1; d <= g.dMax; d++) {
-        if (g.oblique && (s + d) % 2) continue;                 // nœud du quadrillage seulement
-        const [x, y] = g.noeud(s, d);
-        if (x < 0 || y < 0 || x > g.cols || y > g.rows) continue;
-        if (pts.length && Math.abs(d - pts[pts.length - 1].d) > 4) continue;   // pas de pics trop pointus
-        cands.push(d);
-      }
-      if (!cands.length) { ok = false; break; }
-      const d = tirer(cands);
-      pts.push({ s, d, p: g.noeud(s, d) });
-    }
-    if (!ok) continue;
-    // la pièce doit être assez « large » et pas plate
-    const ds = pts.map(q => q.d);
-    if (Math.max(...ds) < (g.oblique ? 4 : 3) || new Set(ds).size < 3) continue;
-    if (ds.reduce((a, b) => a + b, 0) / N < 0.45 * g.dMax) continue;                       // pas une pièce toute mince
-    if (choisis[0] - s0 > 2 * ecart || s1 - choisis[N - 1] > 2 * ecart) continue;        // pas de long bord collé à l'axe
-    // pas trois sommets alignés à la suite (sinon un point « disparaît » dans un trait droit)
-    const tous = [g.noeud(s0, 0), ...pts.map(q => q.p), g.noeud(s1, 0)];
-    let aligne = false;
-    for (let i = 1; i < tous.length - 1; i++) {
-      const [a, b, c] = [tous[i - 1], tous[i], tous[i + 1]];
-      if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-9) aligne = true;
-    }
-    if (aligne) continue;
-    // traits intérieurs : entre sommets non voisins (indices dans « tous »)
-    const cordes = [], vus = new Set();
-    for (let k = 0; k < 40 && cordes.length < JM.cordes[n]; k++) {
-      const i = Math.floor(Math.random() * tous.length), j = Math.floor(Math.random() * tous.length);
-      const a = Math.min(i, j), b = Math.max(i, j);
-      if (b - a < 2 || (a === 0 && b === tous.length - 1) || vus.has(a + '-' + b)) continue;
-      vus.add(a + '-' + b); cordes.push([a, b]);
-    }
-    return { n, type, g, tous, nb: N, cordes,
-      cibles: tous.slice(1, -1).map(g.miroir) };   // ce que l'élève doit placer, dans l'ordre A', B', …
+    for (let i = 0; i + 1 < tous.length; i++) if (V.len(V.sub(tous[i + 1], tous[i])) < 15) ok = false;
+    const aire2 = tous.reduce((a, p, i) => a + V.cross(p, tous[(i + 1) % tous.length]), 0);
+    const angles = tous.map((p, i) => {
+      const prev = i === 0 ? tous[tous.length - 1] : tous[i - 1], next = i === tous.length - 1 ? tous[0] : tous[i + 1];
+      const a = V.sub(p, prev), b = V.sub(next, p);
+      const tour = Math.atan2(V.cross(a, b), V.dot(a, b));
+      const int = deg(aire2 > 0 ? Math.PI - tour : Math.PI + tour);
+      if (int < 25 || int > 168) ok = false;
+      return { p, prev, next, val: Math.round(int) };
+    });
+    if (!ok) { jmDiag.angle++; continue; }
+    return { n, type, N, c, u, v, tous, cibles, angles };
   }
-  return genererPiece(n);   // (très improbable)
+  throw new Error('pièce impossible');
 }
 
 /* ════════════════ ÉCRANS ════════════════ */
@@ -1198,19 +1199,25 @@ function jmAccueil(){
   main.innerHTML = `
     <div class="card">
       <div class="titre-jeu">Le jumeau du moteur</div>
-      <div class="jude">Catastrophe ! Dans le crash, les pièces de mon moteur se sont cassées en deux. Heureusement, chaque pièce est <strong>symétrique</strong> : avec la moitié qui reste, tu peux dessiner l'autre. <strong>Place</strong> les symétriques à l'équerre, puis on <strong>imprime</strong> la pièce. Un seul point faux… et elle ne s'emboîtera pas dans le moteur !</div>
-      <p><strong>3 pièces</strong> : le piston (axe vertical), la turbine (axe horizontal), puis la tuyère (axe penché). Plus tes points sont justes, plus tu gagnes de points.</p>
+      <div class="jude">Catastrophe ! Dans le crash, les pièces de mon moteur se sont cassées en deux. Chaque pièce est <strong>symétrique</strong> : avec la moitié qui reste, tu peux dessiner l'autre. La première pièce est sur <strong>quadrillage</strong> ; ensuite, feuille blanche : <strong>mesure</strong> avec la latte, <strong>trace</strong> les perpendiculaires et <strong>reprends</strong> les angles avec l'équerre. Si un point est à plus d'un millimètre et demi de sa place… la pièce ne s'emboîtera pas !</div>
+      <p><strong>3 pièces, de plus en plus dures</strong> : le piston (axe vertical, sur quadrillage), la turbine (axe horizontal, feuille blanche), puis la tuyère (axe penché, feuille blanche). Plus tes points sont précis, plus tu gagnes de points.</p>
       <div class="actions"><button class="btn btn-accent" onclick="jmManche(0)">C'est parti !</button></div>
     </div>`;
 }
 
-let E = null;   // état de la manche
 function jmManche(n){
   P = genererPiece(n);
-  E = { n, places: [], equerre: false, t: Math.round(P.g.L / 2), fini: false, t0: performance.now() };
-  const consigne = P.type === 'oblique'
-    ? "L'axe est <strong>penché</strong> : le quadrillage ne suffit plus, fais glisser l'<strong>équerre</strong> le long de l'axe pour trouver chaque perpendiculaire."
-    : `Axe ${P.type} : <strong>place</strong> le symétrique de chaque point, dans l'ordre. Touche un nœud du quadrillage pour poser un point.`;
+  E = { n, places: [], fini: false, t0: performance.now(),
+    latte: { on: false, x: 0, y: 0, a: 0 }, equerre: { on: false, x: 0, y: 0, a: 0 } };
+  // les outils arrivent posés du côté de l'élève, droits
+  const cote = V.add(P.c, V.mul(P.v, 30));
+  E.latte.x = Math.max(8, Math.min(PW - 160, cote[0] - 70)); E.latte.y = Math.min(PH - 30, Math.max(5, cote[1] + 10));
+  E.equerre.x = cote[0]; E.equerre.y = Math.max(8, Math.min(PH - 75, cote[1] - 35));
+  const consigne = n === 0
+    ? "Pièce 1 : le <strong>quadrillage</strong> t'aide (un carreau = 5 mm), tes points tombent sur les croisements. Compte les carreaux ou mesure à la latte."
+    : P.type === 'oblique'
+    ? "L'axe est <strong>penché</strong> : tourne l'équerre pour poser son hypoténuse sur l'axe, puis fais-la glisser."
+    : `<strong>Feuille blanche</strong>, axe ${P.type} : place le symétrique de chaque point, dans l'ordre. Mesure avec la latte, reprends les angles avec l'équerre.`;
   main.innerHTML = `
     <div class="card">
       <div class="ligne-haut">
@@ -1220,7 +1227,7 @@ function jmManche(n){
       </div>
       <div class="jeu">
         <div>
-          <div class="plan jm-plan" id="jmplan"><svg id="svg" role="img" aria-label="Moitié de la pièce et son axe de symétrie"></svg>
+          <div class="plan jm-plan" id="jmplan"><svg id="svg" viewBox="0 0 ${PW * K} ${PH * K}" role="img" aria-label="Moitié de la pièce, son axe de symétrie et les outils"></svg>
             <div class="jm-atelier" id="atelier"></div></div>
         </div>
         <div class="commande">
@@ -1228,9 +1235,11 @@ function jmManche(n){
           <p class="jm-consigne">${consigne}</p>
           <div class="jm-points" id="jmpoints"></div>
           <div class="jm-outils">
-            <button class="btn btn-ghost" id="btnEq" onclick="jmEquerre()">Prendre l'équerre</button>
+            <button class="btn btn-ghost" id="btnLatte" onclick="jmOutil('latte')">Prendre la latte</button>
+            <button class="btn btn-ghost" id="btnEq" onclick="jmOutil('equerre')">Prendre l'équerre</button>
             <button class="btn btn-ghost" id="btnAnnul" onclick="jmAnnuler()">Effacer le dernier point</button>
           </div>
+          <p class="jm-astuce">Glisse un outil pour le déplacer, tourne-le avec sa poignée ronde. Touche le bord d'un outil pour poser un point dessus.</p>
           <button class="btn btn-accent jm-imprimer" id="btnImp" onclick="jmImprimer()" disabled>Imprimer la pièce</button>
         </div>
       </div>
@@ -1242,84 +1251,92 @@ function jmManche(n){
 }
 
 /* ════════════════ DESSIN ════════════════ */
-const px = ([x, y]) => [MARGE + x * C, MARGE + y * C];
-function trait(a, b, cls){ const [x1, y1] = px(a), [x2, y2] = px(b); return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+const Q = p => `${(p[0] * K).toFixed(1)},${(p[1] * K).toFixed(1)}`;
+const ligne = (a, b, cls) => `<line class="${cls}" x1="${(a[0] * K).toFixed(1)}" y1="${(a[1] * K).toFixed(1)}" x2="${(b[0] * K).toFixed(1)}" y2="${(b[1] * K).toFixed(1)}"/>`;
 function jmDessiner(){
-  const g = P.g, W = 2 * MARGE + g.cols * C, H = 2 * MARGE + g.rows * C;
-  const svg = $('#svg');
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   let s = '';
-  // côté de l'élève, légèrement teinté
-  const coin = g.oblique ? [[0, 0], [0, g.rows], [g.cols, g.rows]]
-    : P.type === 'vertical' ? [[g.cols / 2, 0], [g.cols, 0], [g.cols, g.rows], [g.cols / 2, g.rows]]
-    : [[0, g.rows / 2], [g.cols, g.rows / 2], [g.cols, g.rows], [0, g.rows]];
-  s += `<polygon class="jm-zone" points="${coin.map(c => px(c).join(',')).join(' ')}"/>`;
-  // quadrillage
-  for (let x = 0; x <= g.cols; x++) s += trait([x, 0], [x, g.rows], 'jm-grille');
-  for (let y = 0; y <= g.rows; y++) s += trait([0, y], [g.cols, y], 'jm-grille');
-  // axe de symétrie : trait mixte (convention du dessin technique)
-  s += trait(g.axe[0], g.axe[1], 'jm-axe');
-  // équerre (sous les points)
-  if (E.equerre) s += jmDessinEquerre();
-  // moitié modèle
+  // côté de l'élève, légèrement teinté ; axe en trait mixte (convention du dessin technique)
+  const L = 400, a = V.add(P.c, V.mul(P.u, -L)), b = V.add(P.c, V.mul(P.u, L));
+  s += `<polygon class="jm-zone" points="${[a, b, V.add(b, V.mul(P.v, L)), V.add(a, V.mul(P.v, L))].map(Q).join(' ')}"/>`;
+  if (grille()) { for (let x = 0; x <= PW; x += CARREAU) s += ligne([x, 0], [x, PH], x % 10 ? 'jm-grille' : 'jm-grille cm'); for (let y = 0; y <= PH; y += CARREAU) s += ligne([0, y], [PW, y], y % 10 ? 'jm-grille' : 'jm-grille cm'); }
+  s += ligne(a, b, 'jm-axe');
+  // moitié modèle + ses angles
   const T = P.tous;
-  for (let i = 0; i + 1 < T.length; i++) s += trait(T[i], T[i + 1], 'jm-modele');
-  P.cordes.forEach(([a, b]) => s += trait(T[a], T[b], 'jm-modele'));
-  // moitié de l'élève : chaque point posé prend la place du symétrique de T[i+1]
+  for (let i = 0; i + 1 < T.length; i++) s += ligne(T[i], T[i + 1], 'jm-modele');
+  P.angles.forEach(an => {
+    const e1 = V.unit(V.sub(an.prev, an.p)), e2 = V.unit(V.sub(an.next, an.p)), r = 6;
+    const d1 = V.add(an.p, V.mul(e1, r)), d2 = V.add(an.p, V.mul(e2, r));
+    const sweep = V.cross(e1, e2) > 0 ? 1 : 0;
+    const bis = V.unit(V.add(e1, e2)), lab = V.add(an.p, V.mul(bis, 12));
+    s += `<path class="jm-arc" d="M${Q(d1)} A${r * K} ${r * K} 0 0 ${sweep} ${Q(d2)}"/>`;
+    s += `<text class="jm-angle" x="${(lab[0] * K).toFixed(1)}" y="${(lab[1] * K + 6).toFixed(1)}" text-anchor="middle">${an.val}°</text>`;
+  });
+  // moitié de l'élève
+  const fini = E.fini ? ' fini' : '';
   const moi = i => i === 0 || i === T.length - 1 ? T[i] : E.places[i - 1];
-  for (let i = 0; i + 1 < T.length; i++) if (moi(i) && moi(i + 1)) s += trait(moi(i), moi(i + 1), 'jm-eleve' + (E.fini ? ' fini' : ''));
-  P.cordes.forEach(([a, b]) => { if (moi(a) && moi(b)) s += trait(moi(a), moi(b), 'jm-eleve' + (E.fini ? ' fini' : '')); });
-  // corrections (après l'impression)
+  for (let i = 0; i + 1 < T.length; i++) if (moi(i) && moi(i + 1)) s += ligne(moi(i), moi(i + 1), 'jm-eleve' + fini);
+  // corrections
   if (E.fini) P.cibles.forEach((c, k) => {
     if (E.bons[k]) return;
-    const [x, y] = px(c);
-    s += `<circle class="jm-cible" cx="${x}" cy="${y}" r="9"/>`;
-    s += `<text class="jm-lettre ok" x="${x}" y="${y - 14}" text-anchor="middle">${LETTRES[k]}'</text>`;
+    s += `<circle class="jm-cible" cx="${c[0] * K}" cy="${c[1] * K}" r="${JM.juste * K}"/>`;
   });
-  // sommets du modèle et lettres
-  const versModele = (p, k) => {
-    // la lettre est écartée du côté du modèle, loin de l'axe
-    const q = P.tous[k + 1], [x, y] = px(q);
-    const dx = P.type === 'vertical' ? -18 : P.type === 'oblique' ? 14 : 0, dy = P.type === 'horizontal' ? -14 : P.type === 'oblique' ? -10 : 5;
-    return `<circle class="jm-sommet" cx="${x}" cy="${y}" r="5"/><text class="jm-lettre" x="${x + dx}" y="${y + dy}" text-anchor="middle">${LETTRES[k]}</text>`;
-  };
-  P.cibles.forEach((_, k) => s += versModele(null, k));
-  [T[0], T[T.length - 1]].forEach(p => { const [x, y] = px(p); s += `<circle class="jm-sommet axe" cx="${x}" cy="${y}" r="5"/>`; });
-  // points posés par l'élève
+  // lettres du modèle (écartées vers l'extérieur de la pièce)
+  P.cibles.forEach((_, k) => {
+    const p = T[k + 1], out = V.unit(V.sub(p, V.add(P.c, V.mul(P.u, V.dot(V.sub(p, P.c), P.u))))), l = V.add(p, V.mul(out, 5));
+    s += `<circle class="jm-sommet" cx="${p[0] * K}" cy="${p[1] * K}" r="5"/><text class="jm-lettre" x="${l[0] * K}" y="${l[1] * K + 7}" text-anchor="middle">${LETTRES[k]}</text>`;
+  });
+  [T[0], T[T.length - 1]].forEach(p => s += `<circle class="jm-sommet axe" cx="${p[0] * K}" cy="${p[1] * K}" r="5"/>`);
+  // outils (au-dessus du dessin, sous les points posés)
+  if (E.latte.on) s += dessinLatte();
+  if (E.equerre.on) s += dessinEquerre();
+  // points de l'élève
   E.places.forEach((p, k) => {
-    const [x, y] = px(p), etat = E.fini ? (E.bons[k] ? ' bon' : ' faux') : '';
-    const dx = P.type === 'vertical' ? 18 : P.type === 'oblique' ? -14 : 0, dy = P.type === 'horizontal' ? 22 : P.type === 'oblique' ? 20 : 5;
-    s += `<circle class="jm-pose${etat}" cx="${x}" cy="${y}" r="7"/><text class="jm-lettre eleve${etat}" x="${x + dx}" y="${y + dy}" text-anchor="middle">${LETTRES[k]}'</text>`;
+    const etat = E.fini ? (E.bons[k] ? ' bon' : ' faux') : '';
+    const out = V.unit(V.sub(p, V.add(P.c, V.mul(P.u, V.dot(V.sub(p, P.c), P.u))))), l = V.add(p, V.mul(out, 5));
+    s += `<circle class="jm-pose${etat}" cx="${p[0] * K}" cy="${p[1] * K}" r="6"/><text class="jm-lettre eleve${etat}" x="${l[0] * K}" y="${l[1] * K + 7}" text-anchor="middle">${LETTRES[k]}'</text>`;
   });
-  svg.innerHTML = s;
+  $('#svg').innerHTML = s;
 }
 
-/* L'équerre Aristo : l'hypoténuse posée sur l'axe, l'angle droit du côté de l'élève.
-   Son trait central (perpendiculaire à l'hypoténuse) montre la perpendiculaire à l'axe ;
-   on la fait glisser le long de l'axe. Dessinée dans le repère de l'axe puis tournée. */
-function repereAxe(){
-  const g = P.g;
-  if (P.type === 'vertical') return { o: px([g.cols / 2, 0]), u: [0, 1], v: [1, 0], unite: C };
-  if (P.type === 'horizontal') return { o: px([0, g.rows / 2]), u: [1, 0], v: [0, 1], unite: C };
-  const r = Math.SQRT1_2; return { o: px([0, 0]), u: [r, r], v: [-r, r], unite: C * Math.SQRT1_2 };   // 1 pas de s = ½ diagonale
+/* La latte : 15 cm, graduée en mm sur son bord du haut (repère local en mm, le 0 à l'origine). */
+const LATTE = { x0: -6, x1: 156, h: 24 };
+function dessinLatte(){
+  const t = E.latte;
+  let g = `<g class="outil jm-latte" data-outil="latte" transform="translate(${t.x * K} ${t.y * K}) rotate(${deg(t.a)}) scale(${K})">`;
+  g += `<rect class="lt-corps" x="${LATTE.x0}" y="0" width="${LATTE.x1 - LATTE.x0}" height="${LATTE.h}" rx="1.5"/>`;
+  for (let mm = 0; mm <= 150; mm++) {
+    const h = mm % 10 === 0 ? 5 : mm % 5 === 0 ? 3.5 : 2;
+    g += `<line class="lt-grad" x1="${mm}" y1="0" x2="${mm}" y2="${h}"/>`;
+    if (mm % 10 === 0) g += `<text class="lt-num" x="${mm}" y="9.6" text-anchor="middle">${mm / 10}</text>`;
+  }
+  g += `<text class="lt-cm" x="${LATTE.x1 - 8}" y="${LATTE.h - 4}" text-anchor="end">cm</text>`;
+  g += `<g class="poignee" data-outil="latte"><circle cx="${LATTE.x1 + 7}" cy="${LATTE.h / 2}" r="6.5"/><path d="M${LATTE.x1 + 4} ${LATTE.h / 2 - 2.5} a3.5 3.5 0 1 1 0 5" /></g>`;
+  return g + '</g>';
 }
-function jmDessinEquerre(){
-  const R = repereAxe(), ta = E.t * R.unite;   // position du centre de l'hypoténuse, le long de l'axe
-  const demi = 5 * C;                           // demi-hypoténuse = hauteur de l'équerre
-  const m = `matrix(${R.u[0]} ${R.u[1]} ${R.v[0]} ${R.v[1]} ${R.o[0] + R.u[0] * ta} ${R.o[1] + R.u[1] * ta})`;
-  let s = `<g class="jm-equerre" id="equerre" transform="${m}">`;
-  s += `<path class="eq-corps" d="M${-demi} 0 L${demi} 0 L0 ${demi} Z"/>`;
-  s += `<path class="eq-trou" d="M${-demi * 0.42} ${demi * 0.18} L${demi * 0.42} ${demi * 0.18} L0 ${demi * 0.6} Z"/>`;
-  // graduations de l'hypoténuse (un trait par carreau, 0 au milieu)
-  const nb = Math.floor(demi / R.unite) - 1;
-  for (let k = -nb; k <= nb; k++) s += `<line class="eq-grad" x1="${k * R.unite}" y1="0" x2="${k * R.unite}" y2="${k % 2 ? 7 : 12}"/>`;
-  s += `<line class="eq-centre" x1="0" y1="0" x2="0" y2="${demi}"/>`;
- s += `</g>`;
-  // la perpendiculaire à l'axe, prolongée des deux côtés (trait de construction, léger)
-  const L = 30 * C;
-  const a = [R.o[0] + R.u[0] * ta - R.v[0] * L, R.o[1] + R.u[1] * ta - R.v[1] * L];
-  const b = [R.o[0] + R.u[0] * ta + R.v[0] * L, R.o[1] + R.u[1] * ta + R.v[1] * L];
-  return `<line class="jm-perp" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>` + s;
+/* L'équerre Aristo : hypoténuse de 14 cm graduée (0 au milieu), trait central perpendiculaire,
+   rapporteur de 0° à 180° centré au milieu de l'hypoténuse. */
+const EQ = { demi: 70 };
+function dessinEquerre(){
+  const t = E.equerre, D = EQ.demi;
+  let g = `<g class="outil jm-equerre" data-outil="equerre" transform="translate(${t.x * K} ${t.y * K}) rotate(${deg(t.a)}) scale(${K})">`;
+  g += `<path class="eq-corps" d="M${-D} 0 L${D} 0 L0 ${D} Z"/>`;
+  g += `<path class="eq-trou" d="M-17 27 L17 27 L0 44 Z"/>`;
+  for (let mm = -65; mm <= 65; mm++) {
+    const h = mm % 10 === 0 ? 4.5 : mm % 5 === 0 ? 3 : 1.8;
+    g += `<line class="eq-grad" x1="${mm}" y1="0" x2="${mm}" y2="${h}"/>`;
+    if (mm % 10 === 0) g += `<text class="eq-num" x="${mm}" y="8.4" text-anchor="middle">${Math.abs(mm / 10)}</text>`;
+  }
+  g += `<line class="eq-centre" x1="0" y1="0" x2="0" y2="${D}"/>`;
+  const R = 46;
+  for (let d = 0; d <= 180; d++) {
+    const h = d % 10 === 0 ? 3.5 : d % 5 === 0 ? 2.3 : 1.2, a = rad(d);
+    const p1 = [R * Math.cos(a), R * Math.sin(a)], p2 = [(R - h) * Math.cos(a), (R - h) * Math.sin(a)];
+    g += `<line class="eq-grad fin" x1="${p1[0].toFixed(2)}" y1="${p1[1].toFixed(2)}" x2="${p2[0].toFixed(2)}" y2="${p2[1].toFixed(2)}"/>`;
+    if (d % 10 === 0 && d > 0 && d < 180) { const q = [(R - 6.5) * Math.cos(a), (R - 6.5) * Math.sin(a)]; g += `<text class="eq-deg" x="${q[0].toFixed(2)}" y="${(q[1] + 1.2).toFixed(2)}" text-anchor="middle">${d}</text>`; }
+  }
+  g += `<path class="eq-arc" d="M${R} 0 A${R} ${R} 0 0 1 ${-R} 0"/>`;
+  g += `<g class="poignee" data-outil="equerre"><circle cx="0" cy="${D + 8}" r="6.5"/><path d="M-3 ${D + 6} a3.5 3.5 0 1 1 0 5"/></g>`;
+  return g + '</g>';
 }
 
 function jmMaj(){
@@ -1327,100 +1344,149 @@ function jmMaj(){
   const k = E.places.length;
   $('#jmpoints').innerHTML = P.cibles.map((_, i) => {
     const cls = E.fini ? (E.bons[i] ? 'bon' : 'faux') : i < k ? 'pose' : i === k ? 'ici' : '';
-    return `<span class="${cls}">${LETTRES[i]}'</span>`;
+    return `<span class="${cls}">${LETTRES[i]}'${E.fini ? ' · ' + fmm(E.ecarts[i]) + ' mm' : ''}</span>`;
   }).join('');
   if (!E.fini) {
-    $('#btnImp').disabled = k < P.nb;
+    $('#btnImp').disabled = k < P.N;
     $('#btnAnnul').disabled = k === 0;
-    $('#btnEq').textContent = E.equerre ? "Ranger l'équerre" : "Prendre l'équerre";
+    $('#btnLatte').textContent = E.latte.on ? 'Ranger la latte' : 'Prendre la latte';
+    $('#btnEq').textContent = E.equerre.on ? "Ranger l'équerre" : "Prendre l'équerre";
   }
 }
 
+/* ════════════════ OUTILS : AIMANTS DOUX ════════════════
+   Comme sur une vraie feuille, un outil « tombe » sur un point ou une ligne quand on en est tout près :
+   - son repère (le 0 de la latte, le milieu de l'hypoténuse) s'accroche aux points de la pièce et à l'axe (2,5 mm) ;
+   - en tournant, il s'aligne sur l'axe, sur sa perpendiculaire ou sur un côté de la pièce (3°).
+   Ces aimants n'apportent aucune réponse : il faut toujours mesurer et reporter soi-même. */
+const versLocal = (t, p) => V.rot(V.sub(p, [t.x, t.y]), -t.a);
+const versMonde = (t, q) => V.add([t.x, t.y], V.rot(q, t.a));
+function bords(nom){
+  const t = E[nom];
+  const seg = nom === 'latte' ? [[[LATTE.x0, 0], [LATTE.x1, 0]]]
+    : [[[-EQ.demi, 0], [EQ.demi, 0]], [[0, 0], [0, EQ.demi]], [[-EQ.demi, 0], [0, EQ.demi]], [[EQ.demi, 0], [0, EQ.demi]]];
+  return seg.map(([a, b]) => [versMonde(t, a), versMonde(t, b)]);
+}
+function surBord(p){   // le point de bord d'outil le plus proche (≤ 2,5 mm), sinon p
+  let best = null, dmin = 2.5;
+  ['latte', 'equerre'].forEach(nom => { if (!E[nom].on) return; bords(nom).forEach(([a, b]) => {
+    const ab = V.sub(b, a), t = Math.max(0, Math.min(1, V.dot(V.sub(p, a), ab) / V.dot(ab, ab))), q = V.add(a, V.mul(ab, t)), d = V.len(V.sub(p, q));
+    if (d < dmin) { dmin = d; best = q; }
+  }); });
+  return best || p;
+}
+function aimantPosition(p){
+  const pts = [...P.tous, ...E.places];
+  let best = null, dmin = 2.5;
+  pts.forEach(q => { const d = V.len(V.sub(p, q)); if (d < dmin) { dmin = d; best = q.slice(); } });
+  if (best) return best;
+  const w = V.sub(p, P.c), dAxe = V.dot(w, P.v);
+  if (Math.abs(dAxe) < 2.5) return V.sub(p, V.mul(P.v, dAxe));   // sur l'axe
+  return p;
+}
+function aimantAngle(a){
+  const dirs = [Math.atan2(P.u[1], P.u[0]), Math.atan2(P.v[1], P.v[0])];
+  for (let i = 0; i + 1 < P.tous.length; i++) { const d = V.sub(P.tous[i + 1], P.tous[i]); dirs.push(Math.atan2(d[1], d[0])); }
+  for (const d0 of dirs) for (const k of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+    const d = d0 + k, ecart = Math.atan2(Math.sin(a - d), Math.cos(a - d));
+    if (Math.abs(ecart) < rad(3)) return d;
+  }
+  return a;
+}
+
 /* ════════════════ TOUCHER ════════════════ */
-function versGrille(ev){
+function versMM(ev){
   const svg = $('#svg'), pt = svg.createSVGPoint();
   pt.x = ev.clientX; pt.y = ev.clientY;
   const q = pt.matrixTransform(svg.getScreenCTM().inverse());
-  return [(q.x - MARGE) / C, (q.y - MARGE) / C, q.x, q.y];
+  return [q.x / K, q.y / K];
 }
 function jmBrancher(){
   const svg = $('#svg');
-  let glisse = null, depart = null;
+  let G = null;   // geste en cours
   svg.addEventListener('pointerdown', ev => {
     if (E.fini) return;
-    depart = [ev.clientX, ev.clientY];
-    glisse = ev.target.closest('#equerre') ? 'equerre' : 'poser';
-    if (glisse === 'equerre') { svg.setPointerCapture(ev.pointerId); ev.preventDefault(); }
+    const p = versMM(ev);
+    const ip = E.places.findIndex(q => V.len(V.sub(q, p)) < 3.5);
+    const poignee = ev.target.closest('.poignee'), outil = ev.target.closest('.outil');
+    if (ip >= 0) G = { mode: 'point', i: ip };
+    else if (poignee) { const t = E[poignee.dataset.outil]; G = { mode: 'tourne', nom: poignee.dataset.outil, a0: t.a - Math.atan2(p[1] - t.y, p[0] - t.x) }; }
+    else if (outil) { const t = E[outil.dataset.outil]; G = { mode: 'outil', nom: outil.dataset.outil, dx: t.x - p[0], dy: t.y - p[1] }; }
+    else G = { mode: 'papier' };
+    G.depart = [ev.clientX, ev.clientY]; G.bouge = false;
+    svg.setPointerCapture(ev.pointerId);
+    ev.preventDefault();
   });
   svg.addEventListener('pointermove', ev => {
-    if (glisse !== 'equerre') return;
-    const [, , sx, sy] = versGrille(ev), R = repereAxe();
-    let t = ((sx - R.o[0]) * R.u[0] + (sy - R.o[1]) * R.u[1]) / R.unite;   // projection sur l'axe
-    t = Math.round(t);
-    t = Math.max(0, Math.min(P.g.L, t));
-    if (t !== E.t) { E.t = t; jmDessiner(); }
+    if (!G) return;
+    if (!G.bouge && Math.hypot(ev.clientX - G.depart[0], ev.clientY - G.depart[1]) > 8) G.bouge = true;
+    if (!G.bouge) return;
+    const p = versMM(ev);
+    if (G.mode === 'point') { E.places[G.i] = surNoeud(surBord(p)); jmDessiner(); }
+    else if (G.mode === 'outil') {
+      const t = E[G.nom], o = aimantPosition([p[0] + G.dx, p[1] + G.dy]);
+      t.x = Math.max(-40, Math.min(PW + 40, o[0])); t.y = Math.max(-40, Math.min(PH + 40, o[1])); jmDessiner();
+    } else if (G.mode === 'tourne') {
+      const t = E[G.nom]; t.a = aimantAngle(Math.atan2(p[1] - t.y, p[0] - t.x) + G.a0); jmDessiner();
+    }
   });
   const fin = ev => {
-    if (depart && Math.hypot(ev.clientX - depart[0], ev.clientY - depart[1]) < 12) jmPoser(ev);
-    glisse = null; depart = null;
+    if (G && !G.bouge && (G.mode === 'papier' || G.mode === 'outil')) jmPoser(versMM(ev));
+    G = null;
   };
   svg.addEventListener('pointerup', fin);
-  svg.addEventListener('pointercancel', () => { glisse = null; depart = null; });
+  svg.addEventListener('pointercancel', () => { G = null; });
 }
-function jmPoser(ev){
-  if (E.places.length >= P.nb) return;
-  const [gx, gy] = versGrille(ev);
-  const x = Math.round(gx), y = Math.round(gy);
-  if (x < 0 || y < 0 || x > P.g.cols || y > P.g.rows) return;
-  if (Math.hypot(gx - x, gy - y) > 0.45) return;            // trop loin d'un nœud : on ne pose rien
-  E.places.push([x, y]);
+function jmPoser(p){
+  if (E.places.length >= P.N) return;
+  if (p[0] < 0 || p[1] < 0 || p[0] > PW || p[1] > PH) return;
+  E.places.push(surNoeud(surBord(p)));
   jmMaj();
 }
 function jmAnnuler(){ if (E.fini) return; E.places.pop(); jmMaj(); }
-function jmEquerre(){ if (E.fini) return; E.equerre = !E.equerre; jmMaj(); }
+function jmOutil(nom){ if (E.fini) return; E[nom].on = !E[nom].on; jmMaj(); }
 
 /* ════════════════ IMPRESSION + POINTS ════════════════ */
-function jmImprimer(){
-  if (E.fini || E.places.length < P.nb) return;
-  E.duree = (performance.now() - E.t0) / 1000;
-  E.bons = P.cibles.map((c, k) => E.places[k][0] === c[0] && E.places[k][1] === c[1]);
-  const bons = E.bons.filter(Boolean).length, prec = bons / P.nb;
-  const n = E.n, max = JM.max[n];
-  const T = JM.temps[n], vite = Math.max(0, Math.min(1, (3 * T - E.duree) / (2 * T)));
-  const emboite = prec === 1;
-  // 75 % justesse des points, 15 % si la pièce s'emboîte (tout juste), 10 % rapidité (multipliée par la justesse)
+const partPoint = e => e <= JM.juste ? 1 : e >= JM.rate ? 0 : (JM.rate - e) / (JM.rate - JM.juste);
+function jmScore(n, ecarts, duree){
+  const max = JM.max[n], prec = ecarts.reduce((a, e) => a + partPoint(e), 0) / ecarts.length;
+  const emboite = ecarts.every(e => e <= JM.juste);
+  const T = JM.temps[n], vite = Math.max(0, Math.min(1, (3 * T - duree) / (2 * T)));
+  // 75 % précision des points, 15 % si la pièce s'emboîte (tous les points justes), 10 % rapidité (multipliée par la précision)
   const bonusVite = Math.round(max * 0.10 * prec * vite);
-  const gagne = Math.round(max * 0.75 * prec) + (emboite ? Math.round(max * 0.15) : 0) + bonusVite;
+  return { gagne: Math.round(max * 0.75 * prec) + (emboite ? Math.round(max * 0.15) : 0) + bonusVite, bonusVite, emboite, prec };
+}
+function jmImprimer(){
+  if (E.fini || E.places.length < P.N) return;
+  E.duree = (performance.now() - E.t0) / 1000;
+  E.ecarts = P.cibles.map((c, k) => V.len(V.sub(E.places[k], c)));
+  E.bons = E.ecarts.map(e => e <= JM.juste);
+  const n = E.n, r = jmScore(n, E.ecarts, E.duree);
   E.fini = true;
-  E.equerre = false;
-  jmRes[n] = { nom: JM.noms[n], gagne, max, bons, nb: P.nb, emboite };
-  $('.jm-outils').style.display = 'none';
+  jmRes[n] = { nom: JM.noms[n], gagne: r.gagne, max: JM.max[n], bons: E.bons.filter(Boolean).length, nb: P.N };
+  $('.jm-outils').style.display = 'none'; $('.jm-astuce').style.display = 'none';
   $('#btnImp').style.display = 'none';
   jmMaj();
   $('#jmpts').textContent = jmTotal() + ' pts';
-  // l'imprimante 3D
   const at = $('#atelier');
-  at.className = 'jm-atelier on ' + (emboite ? 'reussi' : 'rate');
-  at.innerHTML = emboite
-    ? `<div class="jm-machine">Impression…</div>`
-    : `<div class="jm-machine">Impression…</div><span class="fumee f1"></span><span class="fumee f2"></span><span class="fumee f3"></span>`;
+  at.className = 'jm-atelier on ' + (r.emboite ? 'reussi' : 'rate');
+  at.innerHTML = `<div class="jm-machine">Impression…</div>` + (r.emboite ? '' : `<span class="fumee f1"></span><span class="fumee f2"></span><span class="fumee f3"></span>`);
   later(() => {
-    at.querySelector('.jm-machine').textContent = emboite ? 'La pièce s’emboîte !' : 'La pièce ne s’emboîte pas…';
-    $('#jmplan').classList.add(emboite ? 'emboite' : 'secoue');
-    const r = $('#retour');
-    r.className = 'retour-jeu on ' + (emboite ? 'bien' : 'mal');
-    r.innerHTML = (emboite
-      ? `<strong>Parfait !</strong> Tous les points sont exactement symétriques : la pièce glisse dans le moteur, qui se remet à ronronner.`
-      : `<strong>Aïe !</strong> ${P.nb - bons} point${P.nb - bons > 1 ? 's' : ''} sur ${P.nb} ${P.nb - bons > 1 ? 'ne sont' : 'n’est'} pas au bon endroit : la pièce est tordue et le moteur fume. Les bonnes places sont entourées en vert. Rappel : même distance de l’axe, sur la <strong>perpendiculaire</strong>.`)
-      + ` <strong>+${gagne} pts</strong>` + (bonusVite ? ` (dont ${bonusVite} pts de rapidité)` : '');
+    at.querySelector('.jm-machine').textContent = r.emboite ? 'La pièce s’emboîte !' : 'La pièce ne s’emboîte pas…';
+    $('#jmplan').classList.add(r.emboite ? 'emboite' : 'secoue');
+    const faux = E.bons.filter(b => !b).length, re = $('#retour');
+    re.className = 'retour-jeu on ' + (r.emboite ? 'bien' : 'mal');
+    re.innerHTML = (r.emboite
+      ? `<strong>Parfait !</strong> Tous tes points sont à moins de ${fmm(JM.juste)} mm de leur place : la pièce glisse dans le moteur, qui se remet à ronronner.`
+      : `<strong>Aïe !</strong> ${faux} point${faux > 1 ? 's' : ''} sur ${P.N} ${faux > 1 ? 'sont' : 'est'} à plus de ${fmm(JM.juste)} mm de sa place : la pièce est tordue et le moteur fume. Les bonnes places sont entourées en vert, l'écart est noté à côté de chaque lettre.`)
+      + ` <strong>+${r.gagne} pts</strong>` + (r.bonusVite ? ` (dont ${r.bonusVite} pts de rapidité)` : '');
     const a = $('#actions');
     a.style.display = '';
     a.innerHTML = `<button class="btn btn-ghost" onclick="jmManche(${n})">Recommencer avec une nouvelle pièce</button>` +
       (n + 1 < JM.noms.length ? `<button class="btn btn-accent" onclick="jmManche(${n + 1})">Pièce suivante</button>` : `<button class="btn btn-accent" onclick="jmFin()">Voir mon score</button>`);
   }, 1300);
 }
-/* « Recommencer » remplace les points de cette pièce (jmRes[n] est réécrit à la nouvelle impression) ;
-   sans réimprimer, l'ancien résultat est retiré pour ne pas garder un score meilleur par erreur. */
+/* « Recommencer » efface le résultat de cette pièce (il sera réécrit à la nouvelle impression) */
 const _jmManche = jmManche;
 jmManche = function(n){ if (jmRes[n] && E && E.n === n) jmRes[n] = null; _jmManche(n); };
 
@@ -1429,29 +1495,27 @@ function jmFin(){
   finish(JEUX[0], total, JM.noms.map((nom, k) => jmRes[k]
       ? [nom + ` (${jmRes[k].bons}/${jmRes[k].nb} points justes)`, jmRes[k].gagne + ' / ' + jmRes[k].max]
       : [nom, '0 / ' + JM.max[k]]),
-    total >= 360 ? "Mon moteur tourne comme au premier jour ! Tu es le meilleur dessinateur de l'atelier."
-    : total >= 200 ? "Beau travail ! Vérifie bien chaque distance sur la perpendiculaire : un carreau de trop et la pièce ne rentre pas."
+    total >= 360 ? "Mon moteur tourne comme au premier jour ! Tu manies la latte et l'équerre comme un vrai dessinateur."
+    : total >= 200 ? "Beau travail ! Pose bien le 0 de la latte sur l'axe et vérifie chaque angle avec le rapporteur de l'équerre."
     : "Rappelle-toi : le symétrique est de l'autre côté de l'axe, à la même distance, sur la perpendiculaire. Relis l'aide (?) et réessaie !");
 }
 
 /* ════════════════ SIMULATIONS (console, pour les vérifications) ════════════════ */
-window.jmSimuler = function(mode){   // 'parfait' | 'hasard' | 'presque'
+window.jmSimuler = function(mode, ecartMM = 0){   // 'parfait' | 'ecart' (tous les points à ecartMM) | 'hasard'
   let total = 0;
   for (let n = 0; n < 3; n++) {
-    const p = genererPiece(n), max = JM.max[n];
-    let bons;
-    if (mode === 'parfait') bons = p.nb;
-    else if (mode === 'presque') bons = p.nb - 1;
-    else {   // toucher des nœuds au hasard du côté de l'élève
-      bons = 0;
-      p.cibles.forEach(c => { let x, y; do { x = Math.floor(Math.random() * (p.g.cols + 1)); y = Math.floor(Math.random() * (p.g.rows + 1)); } while (!p.g.cote([x, y])); if (x === c[0] && y === c[1]) bons++; });
-    }
-    const prec = bons / p.nb;
-    total += Math.round(max * 0.75 * prec) + (prec === 1 ? Math.round(max * 0.15) : 0) + Math.round(max * 0.10 * prec * (mode === 'hasard' ? 1 : 1));
+    const p = genererPiece(n);
+    const ecarts = p.cibles.map(c => {
+      if (mode === 'parfait') return 0;
+      if (mode === 'ecart') return ecartMM;
+      let q; do { q = [Math.random() * PW, Math.random() * PH]; } while (V.dot(V.sub(q, p.c), p.v) <= 0);   // au hasard, du côté de l'élève
+      return V.len(V.sub(q, c));
+    });
+    total += jmScore(n, ecarts, 0).gagne;
   }
   return total;
 };
-window.jmPieces = (n, k = 300) => { const vus = new Set(); for (let i = 0; i < k; i++) vus.add(JSON.stringify(genererPiece(n).tous)); return vus.size; };
+window.jmPieces = (n, k = 300) => { const vus = new Set(); for (let i = 0; i < k; i++) vus.add(JSON.stringify(genererPiece(n).tous.map(p => p.map(Math.round)))); return vus.size; };
 
 
 /* ════════════════ DÉMARRAGE ════════════════ */
