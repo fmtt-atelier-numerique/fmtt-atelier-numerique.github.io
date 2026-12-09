@@ -4,11 +4,13 @@
    fermé le week-end et pendant les congés scolaires FWB (liste CONGES ci-dessous,
    à compléter chaque année).
    À charger dans le <head> de chaque page, le plus haut possible :
-     <script src="fermeture.js?v=4"></script>
+     <script src="fermeture.js?v=5"></script>
    Accès prof : lien « Accès prof » sur l'écran fermé → code professeur
    (vérifié par son empreinte SHA-256, jamais écrit en clair) → l'appareil
    reste ouvert jusqu'à la prochaine ouverture de l'atelier, pas plus
    (demande de Denis 9/12/2026 : le soir suivant, il faut retaper le code).
+   Auto-évaluations (demande de Denis 9/12/2026) : bouton sur l'écran fermé → auto-evaluations.html,
+   page sans fermeture.js, donc toujours ouverte (les jeux, le classement et les fiches restent fermés).
    Aperçu : ajouter ?ferme à l'adresse, avec en option &jour=AAAA-MM-JJ et &heure=
    (ex. index.html?ferme&jour=2026-12-12&heure=10 = un samedi à 10 h).
    ═══════════════════════════════════════════════════════════════ */
@@ -33,6 +35,8 @@
   const EMPREINTE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044';
   const CLE = 'fmtt-acces-prof';
 
+  // Adresse de la page des auto-évaluations, à côté de ce script (marche aussi depuis m/)
+  const PAGE_AUTOEVAL = (function () { try { return new URL('auto-evaluations.html', document.currentScript.src).href; } catch (e) { return '/auto-evaluations.html'; } })();
   const params = new URLSearchParams(location.search);
   const demo = params.has('ferme');
 
@@ -117,6 +121,18 @@
   #fermeture .f-horaires { margin: 16px 0 0; border: 2px solid var(--taupe); border-radius: 0 18px 18px 18px; padding: 12px 22px;
     font-family: 'Montserrat', sans-serif; font-size: 16px; background: var(--taupe-clair); }
   #fermeture .f-horaires b { color: var(--brun); }
+  #fermeture .f-autoeval { display: inline-flex; align-items: center; gap: 12px; margin: 16px 0 0; min-height: 52px; padding: 6px 20px 6px 8px;
+    background: var(--brun); color: #fff; text-decoration: none; border-radius: 0 16px 16px 16px; font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 17px; -webkit-tap-highlight-color: transparent; }
+  #fermeture .f-autoeval:active { background: #5a4231; }
+  #fermeture .f-autoeval .ic { width: 40px; height: 40px; border-radius: 0 11px 11px 11px; background: #fff; color: var(--brun);
+    display: flex; align-items: center; justify-content: center; }
+  #fermeture .f-autoeval .ic svg { width: 26px; height: 26px; }
+  #fermeture .f-autoeval .fl { font-size: 26px; line-height: 1; }
+  @media (max-height: 820px) {   /* iPad couché (1180 × 732) : tout tient dans l'écran avec le bouton des auto-évaluations */
+    #fermeture .f-minuteur svg { max-height: 165px; }
+    #fermeture .f-horaires, #fermeture .f-autoeval { margin-top: 12px; }
+  }
   #fermeture .f-prof { padding-top: 4px; font-size: 14px; }
   #fermeture .f-prof button.lien { background: none; border: 0; color: #777; font: inherit; text-decoration: underline;
     cursor: pointer; padding: 10px; }
@@ -224,6 +240,7 @@
           <div class="f-chiffres" id="f-chiffres">–</div>
         </div>
         <p class="f-horaires">Ouvert <b>du lundi au vendredi, de 8 h à 18 h</b><br>Fermé le week-end et pendant les congés scolaires</p>
+        <a class="f-autoeval" href="${PAGE_AUTOEVAL}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>Mes auto-évaluations, toujours ouvertes <span class="fl" aria-hidden="true">›</span></a>
       </div>
       <div class="f-prof">
         <button type="button" class="lien" id="f-prof-btn">Accès prof</button>
