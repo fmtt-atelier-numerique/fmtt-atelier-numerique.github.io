@@ -48,6 +48,7 @@ function doGet(e) {
   try {
     res = p.action === 'ajouter' ? ajouter(p)
         : p.action === 'stats' ? statistiques()
+        : p.action === 'tous' ? tous()
         : lire(String(p.tp || ''));
   } catch (err) {
     res = { ok: false, erreur: String(err) };
@@ -98,11 +99,22 @@ function ajouter(p) {
   try {
     if (id && cache.get('partie-' + id)) return lire(tp);   // déjà notée
     if (id) cache.put('partie-' + id, '1', 900);
-    feuille().appendRow([new Date(), tp, classe, jeu, points]);
+    const sh = feuille();
+    sh.appendRow([new Date(), tp, classe, jeu, points]);
+    // Les totaux gardés en mémoire sont mis à jour tout de suite (pas besoin de tout relire)
+    const t = totauxEnCache(cache);
+    if (t && t.lignes + 1 === sh.getLastRow() - 1) {   // rien n'a changé à la main depuis : on ajoute juste cette partie
+      const c = (t.tps[tp] = t.tps[tp] || {});
+      const v = (c[classe] = c[classe] || { points: 0, parties: 0 });
+      v.points += points; v.parties += 1;
+      t.lignes += 1;
+      rangerTotaux(cache, t);
+    } else {
+      cache.remove('totaux');
+    }
   } finally {
     lock.releaseLock();
   }
-  cache.remove('lire-' + tp);
   return lire(tp);
 }
 
@@ -286,25 +298,47 @@ function testerNotion() {
   console.log(ok ? 'Ça marche : regarde dans Notion.' : 'Notion a refusé : vérifie la clé et la connexion de la base (voir le journal).');
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   Totaux du classement, gardés en mémoire (plus rapide, 9/12/2026)
+   Avant : chaque TP relisait toute la feuille, à chaque visite.
+   Maintenant : la feuille est lue UNE fois, les totaux de tous les TP sont
+   gardés en mémoire 6 h et mis à jour à chaque nouvelle partie.
+   Si des lignes sont supprimées ou ajoutées à la main dans « Parties »,
+   le nombre de lignes change : les totaux sont recalculés tout seuls.
+   ═══════════════════════════════════════════════════════════════ */
+function totauxEnCache(cache) {
+  try { const t = cache.get('totaux'); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+}
+function rangerTotaux(cache, t) {
+  try { cache.put('totaux', JSON.stringify(t), 21600); } catch (e) { cache.remove('totaux'); }
+}
+function totaux() {
+  const cache = CacheService.getScriptCache();
+  const sh = feuille();
+  const n = sh.getLastRow() - 1;
+  const t = totauxEnCache(cache);
+  if (t && t.lignes === n) return t;
+  const lignes = n > 0 ? sh.getRange(2, 2, n, 4).getValues() : [];   // colonnes TP, Classe, Jeu, Points
+  const tps = {};
+  for (let i = 0; i < lignes.length; i++) {
+    const tp = String(lignes[i][0]), c = String(lignes[i][1]);
+    if (!tpValide(tp) || !c) continue;
+    const parTp = (tps[tp] = tps[tp] || {});
+    const v = (parTp[c] = parTp[c] || { points: 0, parties: 0 });
+    v.points += Number(lignes[i][3]) || 0;
+    v.parties += 1;
+  }
+  const res = { lignes: n, tps: tps };
+  rangerTotaux(cache, res);
+  return res;
+}
+
+/* Tous les TP en une seule réponse (accueil : classement général) */
+function tous() { return { ok: true, tps: totaux().tps }; }
+
 function lire(tp) {
   if (!tpValide(tp)) return { ok: false, erreur: 'TP inconnu' };
-  const cache = CacheService.getScriptCache();
-  const enCache = cache.get('lire-' + tp);
-  if (enCache) return JSON.parse(enCache);
-
-  const lignes = feuille().getDataRange().getValues();
-  const classes = {};
-  for (let i = 1; i < lignes.length; i++) {
-    const l = lignes[i];
-    if (String(l[1]) !== tp) continue;
-    const c = String(l[2]);
-    if (!classes[c]) classes[c] = { points: 0, parties: 0 };
-    classes[c].points += Number(l[4]) || 0;
-    classes[c].parties += 1;
-  }
-  const res = { ok: true, tp: tp, classes: classes };
-  cache.put('lire-' + tp, JSON.stringify(res), 20);
-  return res;
+  return { ok: true, tp: tp, classes: totaux().tps[tp] || {} };
 }
 
 /* ═══════════════════════════════════════════════════════════════
