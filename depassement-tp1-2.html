@@ -6,9 +6,9 @@
   <title>Dépassement TP 1.2 : Respect des conventions</title>
   <script src="fermeture.js?v=5"></script>
   <script src="retour.js?v=1"></script>
-  <meta name="description" content="Dépassement TP 1.2 : 3 mini-jeux sur les plans, les échelles et les légendes. Chaque partie rapporte des points à ta classe." />
+  <meta name="description" content="Dépassement TP 1.2 : un jeu sur les plans, les échelles et les légendes. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Dépassement TP 1.2 : Respect des conventions" />
-  <meta property="og:description" content="Tu as terminé le TP 1.2 ? 3 mini-jeux sur les plans et les échelles, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:description" content="Tu as terminé le TP 1.2 ? Un jeu sur les plans et les échelles, et chaque partie rapporte des points à ta classe !" />
   <meta property="og:site_name" content="FMTT" />
   <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
   <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
@@ -546,7 +546,7 @@
       <h2 style="text-align:center;">Dépassement TP 1.2</h2>
       <p style="text-align:center;margin-bottom:1rem;">Respect des conventions</p>
       <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur les plans et les échelles. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> sur les plans et les échelles. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
@@ -629,6 +629,7 @@
 
 <script src="classement.js?v=19"></script>
 <script src="signalement.js?v=1"></script>
+<script src="test-entree.js?v=1"></script>
 <script>
 const TP = '1.2';
 
@@ -681,14 +682,20 @@ async function confirmClass(){
   $('#classbar').style.display = 'flex';
   closeModal('welcome');
   // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
-  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
   if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
   else showHub();
 }
 
 /* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
-function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
+   Avant de jouer : le test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp1-2.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id });
+}
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
@@ -696,22 +703,25 @@ function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
 const BAREME = { plan: 200, inspecteur: 300, montagnes: 400 };
 const MODE_TEST = false;  // ► true pendant les tests (et $modeTest = $true plus haut) : les points seront alors envoyés au classement
 const JEUX = [
-  { id: 'plan',       nom: 'Le plan de Jude',               tag: 'classique', diff: '★',   desc: "Quiz, légende, et calculs à l'échelle : du plan au réel, et du réel au plan.", start: () => startPlan() },
+  { id: 'plan',       retire: true, nom: 'Le plan de Jude',               tag: 'classique', diff: '★',   desc: "Quiz, légende, et calculs à l'échelle : du plan au réel, et du réel au plan.", start: () => startPlan() },
   { id: 'inspecteur', nom: "L'inspecteur de chantier",      tag: 'jeu',       diff: '★★',  desc: "Mesure, compte et calcule sur 3 plans à des échelles différentes, et repère les erreurs de l'entrepreneur.", start: () => startInspecteur() },
-  { id: 'montagnes',  nom: 'Les montagnes russes de Funland', tag: 'jeu',     diff: '★★★', desc: "Construis le circuit à l'échelle… et lance le wagon !", start: () => mrAccueil() }
+  { id: 'montagnes',  retire: true, nom: 'Les montagnes russes de Funland', tag: 'jeu',     diff: '★★★', desc: "Construis le circuit à l'échelle… et lance le wagon !", start: () => mrAccueil() }
 ];
 function showHub(){
+  // Un seul jeu par TP : pas de menu, on va droit au test d'entrée puis au jeu
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));
   stopTimers();
   setPhase(-1);
   jeuCourant = null;
   window.scrollTo({ top: 0 });
   main.innerHTML = `
     <div class="card">
-      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="section-label" style="margin-bottom:10px;">Le jeu du TP</div>
       <div class="games">
-        ${JEUX.map((j, i) => `
+        ${JEUX.map((j, i) => j.retire ? '' : `
           <button class="game" onclick="lancer(${i})">
-            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span class="g-emoji">Le jeu</span>
             <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
             <span class="g-go">Jouer ›</span>
           </button>`).join('')}
@@ -761,7 +771,6 @@ function finish(jeu, points, lignes, message){
     <div class="apres-contrat">
       <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
       <div class="btn-row">
-        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
@@ -1015,6 +1024,34 @@ const GENERATEURS = [
     return { q: `« 1 cm représente ${K} m », c'est la même chose que l'échelle…`, o: opts4(`1/${K * 100}`, [`1/${K}`, `1/${K * 10}`, `1/${K * 1000}`]), e: `${K} m = ${K * 100} cm : 1 cm sur le plan pour ${K * 100} cm en vrai, donc 1/${K * 100}.` };
   }
 ];
+
+/* ════════════════ BANQUE DU TEST D'ENTRÉE (niveau 1-2) ════════════════
+   Le quiz de l'ancien jeu 1 + ses questions fabriquées au hasard + quelques questions sur la légende.
+   Bonne réponse = toujours la première (le test mélange). Vérifié avec le manuel corrigé (plan de la classe au 1/50, légende). */
+const TEST12_LEGENDE = [
+  { q: "Où place-t-on la légende d'un plan ?",
+    o: ["Dans un cadre à côté du plan", "Au milieu de la plus grande pièce", "Sur une autre feuille, à part", "Juste sous le titre, en tout petit"],
+    e: "La légende est dans un cadre à côté du plan : chaque symbole avec ce qu'il veut dire." },
+  { q: "Sur le plan, comment montre-t-on où se trouve l'extincteur ?",
+    o: ["Avec son symbole, à sa vraie place", "En écrivant « extincteur » en grand", "Avec son symbole, dans un coin du plan", "On ne le dessine pas sur un plan"],
+    e: "On dessine le symbole de la légende à l'endroit où se trouve vraiment l'extincteur." },
+  { q: "Combien y a-t-il de prises dans la pièce ? Sur le plan, je…",
+    o: ["compte les symboles « prise » de la légende", "mesure la longueur des murs", "multiplie par l'échelle", "regarde le titre du plan"],
+    e: "Chaque symbole représente un objet réel : il suffit de les compter." },
+  { q: "Pourquoi indique-t-on l'extincteur et le gaz sur le plan de la classe ?",
+    o: ["Pour les trouver vite en cas de danger", "Pour décorer le plan", "Parce qu'ils sont les plus grands objets", "Pour calculer la surface de la classe"],
+    e: "En cas de danger, on doit savoir tout de suite où ils sont." },
+  { q: "Deux élèves dessinent la même classe à 1/50. Leurs plans ont…",
+    o: ["la même taille", "des tailles différentes", "la même taille seulement si la classe est carrée", "la même taille seulement avec la même légende"],
+    e: "Même objet, même échelle : même dessin, quel que soit le dessinateur." },
+  () => {   // du plan au réel, à 1/50 ou 1/100
+    const N = tirer([50, 100]), X = tirer([2, 3, 4, 5, 6, 8, 10, 12, 14]), m = X * N / 100;
+    return { q: `Sur un plan à 1/${N}, un mur mesure ${X} cm. En vrai, il mesure…`,
+      o: opts4(fmtN(m) + ' m', [fmtN(m * 10) + ' m', fmtN(m / 10) + ' m', X * N + ' m', fmtN(X / N) + ' m']),
+      e: `Du plan au réel, je multiplie : ${X} × ${N} cm = ${X * N} cm = ${fmtN(m)} m.` };
+  }
+];
+const banqueTest = () => QUIZ12.concat(GENERATEURS, TEST12_LEGENDE);
 
 /* Symboles de la légende du manuel (p. 10) */
 const SYMBOLES = {
