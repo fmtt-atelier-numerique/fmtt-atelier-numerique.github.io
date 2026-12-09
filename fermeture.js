@@ -35,6 +35,8 @@
   const EMPREINTE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044';
   const CLE = 'fmtt-acces-prof';
 
+  // Adresse de la page des auto-évaluations, à côté de ce script (marche aussi depuis m/)
+  const PAGE_AUTOEVAL = (function () { try { return new URL('auto-evaluations.html', document.currentScript.src).href; } catch (e) { return '/auto-evaluations.html'; } })();
   const params = new URLSearchParams(location.search);
   const demo = params.has('ferme');
 
@@ -238,7 +240,7 @@
           <div class="f-chiffres" id="f-chiffres">–</div>
         </div>
         <p class="f-horaires">Ouvert <b>du lundi au vendredi, de 8 h à 18 h</b><br>Fermé le week-end et pendant les congés scolaires</p>
-        <a class="f-autoeval" href="auto-evaluations.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>Mes auto-évaluations, toujours ouvertes <span class="fl" aria-hidden="true">›</span></a>
+        <a class="f-autoeval" href="${PAGE_AUTOEVAL}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>Mes auto-évaluations, toujours ouvertes <span class="fl" aria-hidden="true">›</span></a>
       </div>
       <div class="f-prof">
         <button type="button" class="lien" id="f-prof-btn">Accès prof</button>
