@@ -66,12 +66,12 @@ const Classement = (() => {
      deja = { '1.6': données } : scores d'un TP déjà reçus (ex. juste après l'envoi des points), pas relus */
   const CLE_DERNIER = 'fmtt-classement-general';   // dernier classement reçu : montré seulement s'il n'y a pas de connexion
   async function lireGeneral(deja = {}) {
-    let tous = null;
+    let tous = null, duJour = null;
     if (enLigne()) {
       // Une seule demande pour tous les TP (script Google du 9/12/2026) ; ancien script : une demande par TP
       try {
         const r = await appel({ action: 'tous' });
-        if (r.tps) tous = TP_JEUX.map(t => deja[t.tp] || r.tps['TP ' + t.tp] || {});
+        if (r.tps) { tous = TP_JEUX.map(t => deja[t.tp] || r.tps['TP ' + t.tp] || {}); duJour = r.aujourdhui || null; }
       } catch (e) { if (!e.refus) throw e; }
     }
     if (!tous) tous = await Promise.all(TP_JEUX.map(t => deja[t.tp] || lire(t.tp)));
@@ -81,6 +81,11 @@ const Classement = (() => {
       total[c].points += v.points || 0;
       total[c].parties += v.parties || 0;
     }));
+    // Parties jouées aujourd'hui par classe (tous les jeux, même les jeux retirés)
+    if (duJour) Object.keys(total).concat(Object.keys(duJour)).forEach(c => {
+      total[c] = total[c] || { points: 0, parties: 0 };
+      total[c].aujourdhui = duJour[c] || 0;
+    });
     if (enLigne()) try { localStorage.setItem(CLE_DERNIER, JSON.stringify(total)); } catch (e) {}
     return total;
   }
@@ -140,6 +145,12 @@ const Classement = (() => {
       .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
       .cl-pts { font-weight: 700; color: #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .cl-pts small { font-weight: 500; color: #8e8e93; font-size: 11px; }
+      .cl-list.avec-jour .cl-row { grid-template-columns: 34px 104px 1fr auto 92px; }
+      .cl-jour { font-size: 12px; color: #6f625a; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .cl-jour b { color: #000; font-size: 14px; }
+      .cl-jour.zero { opacity: .5; }
+      .cl-entete { text-align: right; padding: 0 12px 4px; font-size: 13px; color: #6f625a; }
+      .cl-entete b { color: #000; }
       .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
         border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
       .cl-note { font-size: 12px; color: #8e8e93; margin-top: 8px; }
@@ -192,13 +203,17 @@ const Classement = (() => {
         const idx = lignes.findIndex(([c]) => c === maClasse);
         if (idx >= limite) montrees.push(lignes[idx]);
       }
-      out = '<div class="cl-list">' + montrees.map(([c, v]) => {
+      const avecJour = montrees.some(([, v]) => v.aujourdhui !== undefined);
+      const totalJour = lignes.reduce((s, [, v]) => s + (v.aujourdhui || 0), 0);
+      out = (avecJour ? `<div class="cl-entete">Aujourd’hui : <b>${totalJour}</b> partie${totalJour > 1 ? 's' : ''} jouée${totalJour > 1 ? 's' : ''}</div>` : '')
+        + `<div class="cl-list ${avecJour ? 'avec-jour' : ''}">` + montrees.map(([c, v]) => {
         const rang = lignes.findIndex(([x]) => x === c);
         return `<div class="cl-row ${c === maClasse ? 'moi' : ''}">
           <span class="cl-rang">${medailles[rang] || (rang + 1)}</span>
           <span class="cl-classe">${nomClasse(c)}</span>
           <span class="cl-barre"><span style="width:${Math.max(4, Math.round(v.points / max * 100))}%"></span></span>
           <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small></span>
+          ${avecJour ? `<span class="cl-jour ${v.aujourdhui ? '' : 'zero'}"><b>${v.aujourdhui || 0}</b> auj.</span>` : ''}
         </div>`;
       }).join('') + '</div>';
       if (maClasse && maClasse !== PROF.id && !lignes.some(([c]) => c === maClasse)) {
@@ -231,6 +246,7 @@ const Classement = (() => {
       } catch (e) {
         let dernier = null;
         try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e2) {}
+        if (dernier) Object.values(dernier).forEach(v => { delete v.aujourdhui; });   // les parties du jour ne sont plus à jour
         if (dernier) zone.innerHTML = html(dernier, maClasse, limite) + '<p class="cl-note">Pas de connexion : classement de ta dernière visite.</p>';
         else zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
       }
