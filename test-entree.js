@@ -8,7 +8,7 @@
      TestEntree.avant(() => JEUX[i].start(), {
        tp: '1.2', fiche: 'rattraper-tp1-2.html', main: document.getElementById('main'),
        banque: [ {q, o: [bonne, fausse, fausse, fausse], e}, () => ({...}), ... ],
-       prof: () => maClasse === PROF.id     // accès prof : pas de test
+       prof: () => maClasse === PROF.id     // en plus du mode prof commun (ModeProf) : bouton rouge « Passer »
      });
    ► Dans la banque, la BONNE réponse est la première de « o » (le test mélange), sauf si « a » donne sa place.
      Une fonction = question fabriquée au hasard (nombres, objets…) : impossible à apprendre par cœur.
@@ -23,6 +23,12 @@ const TestEntree = (function () {
   const reussis = {};          // TP réussis depuis l'ouverture de la page
   const vues = {};             // questions déjà posées (par TP), pour donner de nouvelles questions
   let T = null;
+  const css = document.createElement('style');
+  css.textContent = `.te-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .te-passer { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #fff; background: #c62828; border: 0;
+      border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
+    .te-passer:hover, .te-passer:focus-visible { background: #a31f1f; }`;
+  document.head.appendChild(css);
 
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -50,8 +56,16 @@ const TestEntree = (function () {
     commencer();   // « Jouer » mène directement au test, puis au jeu (demande de Denis, 9/12 : plus d'écran d'arrivée ni de bannière)
   }
 
+  /* Mode prof (mode-prof.js, ou classe « prof » choisie dans la page) : le test s'affiche comme pour un élève,
+     avec en plus un bouton rouge « Passer » qui mène au jeu (demande de Denis, 9/12, 21 h). Jamais pour un élève. */
+  function estProf() {
+    if (T && T.opt.prof && T.opt.prof()) return true;
+    try { return typeof ModeProf !== 'undefined' && ModeProf.actif(); } catch (e) { return false; }
+  }
+  const boutonPasser = () => estProf()
+    ? '<button type="button" class="te-passer" onclick="TestEntree._passer()">Passer le test (prof) ›</button>' : '';
+
   function commencer() {
-    if (T.opt.prof && T.opt.prof()) return passer();   // accès prof : le test est passé automatiquement (demande de Denis, 9/12)
     T.essai++;
     T.questions = tirer(T.opt);
     T.i = 0; T.erreurs = 0;
@@ -63,7 +77,7 @@ const TestEntree = (function () {
     window.scrollTo({ top: 0 });
     T.opt.main.innerHTML = `
       <div class="card">
-        <div class="step-title">Test d'entrée</div>
+        <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
         ${T.i === 0 ? `<div class="jude"><span>Avant de jouer, montre-moi que tu as compris le TP : <strong>${NB} questions</strong>, <strong>${MAX_ERREURS} erreurs</strong> permises. Les points, c'est dans le jeu !</span></div>` : ''}
         <div class="q-count">Question ${T.i + 1} / ${NB}</div>
         <div class="q-text">${esc(it.q)}</div>
@@ -106,6 +120,7 @@ const TestEntree = (function () {
           <div class="btn-row">
             ${T.opt.fiche ? `<a class="btn btn-ghost" href="${esc(T.opt.fiche)}">Ouvrir la fiche ›</a>` : ''}
             <button class="btn btn-accent" onclick="TestEntree._commencer()">Nouvelles questions ›</button>
+            ${boutonPasser()}
           </div>
         </div>`;
     }

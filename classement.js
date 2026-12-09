@@ -64,14 +64,29 @@ const Classement = (() => {
 
   /* Classement général : somme de tous les TP de TP_JEUX.
      deja = { '1.6': données } : scores d'un TP déjà reçus (ex. juste après l'envoi des points), pas relus */
+  const CLE_DERNIER = 'fmtt-classement-general';   // dernier classement reçu : montré seulement s'il n'y a pas de connexion
   async function lireGeneral(deja = {}) {
-    const tous = await Promise.all(TP_JEUX.map(t => deja[t.tp] || lire(t.tp)));
+    let tous = null, duJour = null;
+    if (enLigne()) {
+      // Une seule demande pour tous les TP (script Google du 9/12/2026) ; ancien script : une demande par TP
+      try {
+        const r = await appel({ action: 'tous' });
+        if (r.tps) { tous = TP_JEUX.map(t => deja[t.tp] || r.tps['TP ' + t.tp] || {}); duJour = r.aujourdhui || null; }
+      } catch (e) { if (!e.refus) throw e; }
+    }
+    if (!tous) tous = await Promise.all(TP_JEUX.map(t => deja[t.tp] || lire(t.tp)));
     const total = {};
     tous.forEach(data => Object.entries(data || {}).forEach(([c, v]) => {
       total[c] = total[c] || { points: 0, parties: 0 };
       total[c].points += v.points || 0;
       total[c].parties += v.parties || 0;
     }));
+    // Parties jouées aujourd'hui par classe (tous les jeux, même les jeux retirés)
+    if (duJour) Object.keys(total).concat(Object.keys(duJour)).forEach(c => {
+      total[c] = total[c] || { points: 0, parties: 0 };
+      total[c].aujourdhui = duJour[c] || 0;
+    });
+    if (enLigne()) try { localStorage.setItem(CLE_DERNIER, JSON.stringify(total)); } catch (e) {}
     return total;
   }
 
@@ -130,6 +145,8 @@ const Classement = (() => {
       .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
       .cl-pts { font-weight: 700; color: #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .cl-pts small { font-weight: 500; color: #8e8e93; font-size: 11px; }
+      .cl-titre .cl-jour-total { color: #6f625a; font-weight: 500; }
+      .cl-titre .cl-jour-total b { color: #000; }
       .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
         border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
       .cl-note { font-size: 12px; color: #8e8e93; margin-top: 8px; }
@@ -182,6 +199,10 @@ const Classement = (() => {
         const idx = lignes.findIndex(([c]) => c === maClasse);
         if (idx >= limite) montrees.push(lignes[idx]);
       }
+      const avecJour = montrees.some(([, v]) => v.aujourdhui !== undefined);
+      const totalJour = lignes.reduce((s, [, v]) => s + (v.aujourdhui || 0), 0);
+      // Seulement le total du jour, dans le titre du bloc, à la place de « Classement par TP » (demande de Denis 9/12 : pas par classe)
+      if (avecJour) html.totalJour = totalJour;
       out = '<div class="cl-list">' + montrees.map(([c, v]) => {
         const rang = lignes.findIndex(([x]) => x === c);
         return `<div class="cl-row ${c === maClasse ? 'moi' : ''}">
@@ -205,19 +226,27 @@ const Classement = (() => {
   function bloc(el, maClasse, o = {}) {
     styles();
     const limite = o.limite || 10;
-    const carnet = 'ma-classe.html' + (maClasse && maClasse !== PROF.id ? '#' + maClasse : '');
     async function afficher() {
       el.innerHTML = `
         <div class="cl-titre">
           <span>Top ${limite} · total des points de tous les jeux</span>
-          <a href="${carnet}">Classement par TP ›</a>
+          <span class="cl-jour-total"></span>
         </div>
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       const zone = el.querySelector('.cl-tableau');
+      // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
+      // ne sert que s'il n'y a pas de connexion.
       try {
+        html.totalJour = null;
         zone.innerHTML = html(await lireGeneral(), maClasse, limite);
+        const t = html.totalJour;
+        if (t !== null) el.querySelector('.cl-jour-total').innerHTML = `Aujourd’hui : <b>${t}</b> partie${t > 1 ? 's' : ''} jouée${t > 1 ? 's' : ''}`;
       } catch (e) {
-        zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
+        let dernier = null;
+        try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e2) {}
+        if (dernier) Object.values(dernier).forEach(v => { delete v.aujourdhui; });   // les parties du jour ne sont plus à jour
+        if (dernier) zone.innerHTML = html(dernier, maClasse, limite) + '<p class="cl-note">Pas de connexion : classement de ta dernière visite.</p>';
+        else zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
       }
     }
     afficher();
