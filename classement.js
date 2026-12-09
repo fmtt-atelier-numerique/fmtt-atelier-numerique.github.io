@@ -64,14 +64,24 @@ const Classement = (() => {
 
   /* Classement général : somme de tous les TP de TP_JEUX.
      deja = { '1.6': données } : scores d'un TP déjà reçus (ex. juste après l'envoi des points), pas relus */
+  const CLE_DERNIER = 'fmtt-classement-general';   // dernier classement reçu : affiché tout de suite à la visite suivante
   async function lireGeneral(deja = {}) {
-    const tous = await Promise.all(TP_JEUX.map(t => deja[t.tp] || lire(t.tp)));
+    let tous = null;
+    if (enLigne()) {
+      // Une seule demande pour tous les TP (script Google du 9/12/2026) ; ancien script : une demande par TP
+      try {
+        const r = await appel({ action: 'tous' });
+        if (r.tps) tous = TP_JEUX.map(t => deja[t.tp] || r.tps['TP ' + t.tp] || {});
+      } catch (e) { if (!e.refus) throw e; }
+    }
+    if (!tous) tous = await Promise.all(TP_JEUX.map(t => deja[t.tp] || lire(t.tp)));
     const total = {};
     tous.forEach(data => Object.entries(data || {}).forEach(([c, v]) => {
       total[c] = total[c] || { points: 0, parties: 0 };
       total[c].points += v.points || 0;
       total[c].parties += v.parties || 0;
     }));
+    if (enLigne()) try { localStorage.setItem(CLE_DERNIER, JSON.stringify(total)); } catch (e) {}
     return total;
   }
 
@@ -214,10 +224,15 @@ const Classement = (() => {
         </div>
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       const zone = el.querySelector('.cl-tableau');
+      // Le dernier classement connu s'affiche tout de suite, le nouveau le remplace dès qu'il arrive
+      let dernier = null;
+      try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e) {}
+      if (dernier) zone.innerHTML = html(dernier, maClasse, limite) + '<p class="cl-note cl-maj">Mise à jour…</p>';
       try {
         zone.innerHTML = html(await lireGeneral(), maClasse, limite);
       } catch (e) {
-        zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
+        if (dernier) { const m = zone.querySelector('.cl-maj'); if (m) m.textContent = 'Pas de connexion : classement de ta dernière visite.'; }
+        else zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
       }
     }
     afficher();
