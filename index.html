@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FMTT - Atelier numérique</title>
   <script src="fermeture.js?v=4"></script>
+  <script src="retour.js?v=1"></script>
   <meta name="description" content="L’atelier numérique du cours de FMTT : auto-évaluations, mini-jeux et fiches pour rattraper un TP, pour la 1re et la 2e secondaire — Mr. Van Damme" />
 
   <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
@@ -158,15 +159,6 @@
     .act-txt b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
     .act-txt small { display: block; font-size: 13px; color: var(--encre-douce); line-height: 1.3; }
     .act .fl { font-size: 28px; line-height: 1; color: var(--vert); font-weight: 700; }
-    /* « Nouveau » (data-nouveau sur un bouton a.act, 7 jours) : banderole en coin sur la carte du TP, étiquette verte, pastille sur le filtre */
-    .tp.nouveau { position: relative; overflow: hidden; box-shadow: 0 0 0 3px var(--vert), 0 6px 18px rgba(78,166,46,.18); }
-    .tp.nouveau .tp-titre { padding-right: 70px; }
-    .banderole { position: absolute; top: 17px; right: -40px; width: 150px; transform: rotate(45deg); background: var(--vert); color: #fff;
-      text-align: center; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      padding: 5px 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); pointer-events: none; animation: brille 2.4s ease-in-out infinite; }
-    @keyframes brille { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
-    .etiq.neuf { background: var(--vert); }
-    @media (prefers-reduced-motion: reduce) { .banderole { animation: none; } }
     .etiq { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px;
       margin-left: 6px; vertical-align: 2px; background: var(--brun); color: #fff; }
     .etiq.revise { background: #e6f2e0; color: #2f6b1a; }
@@ -198,12 +190,6 @@
     .vue.parcourir .act-txt b { font-size: 15px; }
     .vue.parcourir .act[data-envie="revision"] .act-txt b { font-size: 14px; line-height: 1.2; }
     .vue.parcourir .act-txt small, .vue.parcourir .act .fl { display: none; }
-    /* « Nouveau » : trait vert à gauche de la ligne + étiquette verte après le titre (plus de banderole en coin) */
-    .vue.parcourir .tp.nouveau { overflow: visible; box-shadow: inset 4px 0 0 var(--vert); padding-left: 12px; }
-    .vue.parcourir .tp.nouveau .tp-titre { padding-right: 0; }
-    .vue.parcourir .tp .banderole, .vue.parcourir .act .etiq.neuf { display: none; }
-    .vue.parcourir .tp.nouveau h4::after { content: 'Nouveau'; display: inline-block; margin-left: 8px; vertical-align: 2px; background: var(--vert); color: #fff;
-      font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
     /* Écran plus étroit : le titre au-dessus, les boutons en dessous (toujours alignés) ; téléphone : un bouton par ligne */
     @media (max-width: 900px) {
       .vue.parcourir .tp { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
@@ -319,8 +305,7 @@
        Pour ajouter une activité à un TP déjà présent : copier un bouton a.act dans sa carte (data-envie = autoeval / jeu / rattraper).
        Pour un nouveau TP : copier toute une carte article.tp sous la bonne bande de chantier (dans l'ordre du manuel).
        Ne pas créer de carte pour un TP sans activité ; une activité réservée à une année : data-annee="1sec" ou "2sec" sur ses boutons.
-       NOUVEAU : ajouter data-nouveau="AAAA-MM-JJ" (jour de la mise en ligne) sur le bouton a.act → banderole « Nouveau » sur la carte du TP,
-       étiquette sur le bouton, pendant 7 jours (puis tout disparaît seul). -->
+       Plus de marque « Nouveau » en vert depuis le 2026-12-09 (choix de Denis). -->
   <section class="partie etroit" id="trouver">
     <h2 class="rubrique">Trouve ton activité</h2>
 
@@ -342,7 +327,7 @@
           </article>
           <article class="tp">
             <div class="tp-titre"><span class="num">TP 1.3</span><h4>Mon premier rapport de manipulation</h4></div>
-            <a class="act" data-envie="jeu" data-annee="1sec 2sec" data-nouveau="2026-12-06" href="depassement-tp1-3.html">
+            <a class="act" data-envie="jeu" data-annee="1sec 2sec" href="depassement-tp1-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>3 mini-jeux</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="1.3" href="rattraper-tp1-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, exemple complet, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
@@ -369,7 +354,7 @@
         <div class="grille-tp">
           <article class="tp">
             <div class="tp-titre"><span class="num">TP 2.3</span><h4>La gestion de l’établi et du poste de travail</h4><a class="voir-manuel" href="m/#Jx02wDwZZzvE.1fvLz739rJw2k8ycbDe1Bg" aria-label="Voir les pages du manuel" title="Voir les pages du manuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></a></div>
-            <a class="act" data-envie="jeu" data-annee="1sec 2sec" data-nouveau="2026-12-06" href="depassement-tp2-3.html">
+            <a class="act" data-envie="jeu" data-annee="1sec 2sec" href="depassement-tp2-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>3 mini-jeux</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.3" href="rattraper-tp2-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, danger ou pas, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
@@ -508,21 +493,6 @@
   let fichesRevisees = {};
   try { fichesRevisees = JSON.parse(localStorage.getItem('fmtt-rattraper')) || {}; } catch (e) {}
   acts.forEach(a => { if (a.dataset.tp && fichesRevisees[a.dataset.tp]) a.querySelector('.act-txt b').insertAdjacentHTML('beforeend', '<span class="etiq revise">Révisé ✓</span>'); });
-
-  // « Nouveau » : bouton avec data-nouveau="AAAA-MM-JJ", affiché pendant 7 jours après cette date
-  const JOURS_NOUVEAU = 7;
-  const estNouveau = a => {
-    const d = a.dataset.nouveau && new Date(a.dataset.nouveau + 'T00:00:00');
-    return !!d && !isNaN(d) && Date.now() >= d.getTime() && Date.now() < d.getTime() + JOURS_NOUVEAU * 864e5;
-  };
-  acts.filter(estNouveau).forEach(a => {
-    a.querySelector('.act-txt b').insertAdjacentHTML('beforeend', '<span class="etiq neuf">Nouveau</span>');
-    const carte = a.closest('.tp');
-    if (carte && !carte.classList.contains('nouveau')) {
-      carte.classList.add('nouveau');
-      carte.insertAdjacentHTML('afterbegin', '<span class="banderole" aria-hidden="true">Nouveau</span>');
-    }
-  });
 
   // Anciens liens directs (#jeu, #1sec-jeu, #rattraper…) : on arrive simplement sur la liste complète
   if (/^#(?:(1sec|2sec)-?)?(jeu|autoeval|revision|rattraper)$|^#(1sec|2sec)$/.test(location.hash)) {
