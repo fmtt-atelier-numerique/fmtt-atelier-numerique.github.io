@@ -6,7 +6,7 @@
   <title>Scanner un QR code - FMTT</title>
   <script src="fermeture.js?v=3"></script>
   <!-- Scanner de QR code : ouvre la caméra de l'iPad, lit le QR code (jsqr.min.js) et ouvre la page.
-       N'accepte que les QR codes qui mènent vers ce site (fmtt-atelier-numerique.github.io). -->
+       Accepte : les QR codes qui mènent vers ce site, et les vidéos YouTube du manuel (ouvertes dans video.html, sans quitter l'application). Le reste est refusé. -->
   <meta name="description" content="Scanne un QR code de ton manuel de FMTT pour ouvrir la page sur l’atelier numérique." />
   <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-title" content="FMTT" />
@@ -136,21 +136,41 @@
     requestAnimationFrame(lire);
   }
 
+  // Vidéo YouTube (QR codes imprimés dans le manuel) → identifiant + début, sinon null
+  function videoYouTube(url) {
+    const h = url.hostname.replace(/^(www|m)\./, '');
+    let id = null;
+    if (h === 'youtu.be') id = url.pathname.slice(1).split('/')[0];
+    else if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+      if (url.pathname === '/watch') id = url.searchParams.get('v');
+      else { const m = url.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/); if (m) id = m[1]; }
+    }
+    if (!id || !/^[\w-]{11}$/.test(id)) return null;
+    const t = url.searchParams.get('t') || url.searchParams.get('start') || '';
+    const sec = /^\d+$/.test(t) ? +t : (t.match(/(\d+)m/) ? +t.match(/(\d+)m/)[1] * 60 : 0) + (t.match(/(\d+)s/) ? +t.match(/(\d+)s/)[1] : 0);
+    return { id, sec };
+  }
+
+  function ouvrir(adresse) {
+    fini = true; viseur.classList.add('ok'); dire('QR code trouvé ! Ouverture…');
+    arreter();
+    setTimeout(() => { location.href = adresse; }, 250);
+  }
+
   function traiter(texte) {
     let url = null;
     try { url = new URL(texte); } catch (e) {}
-    if (url && url.protocol === 'https:' || url && url.protocol === 'http:' && url.host === location.host) {
-      if (SITES.indexOf(url.host) !== -1) {
-        fini = true; viseur.classList.add('ok'); dire('QR code trouvé ! Ouverture…');
-        arreter();
-        setTimeout(() => { location.href = url.href; }, 250);
-        return;
-      }
+    if (url && (url.protocol === 'https:' || url.protocol === 'http:')) {
+      // 1. Une page du site (QR codes fabriqués pour le site)
+      if (SITES.indexOf(url.host) !== -1 && (url.protocol === 'https:' || url.host === location.host)) { ouvrir(url.href); return; }
+      // 2. Une vidéo YouTube du manuel : elle s'ouvre dans le site (video.html)
+      const v = videoYouTube(url);
+      if (v) { ouvrir('video.html?v=' + encodeURIComponent(v.id) + (v.sec ? '&t=' + v.sec : '')); return; }
     }
     if (texte !== dernierRefus) {
       dernierRefus = texte;
-      dire('Ce QR code ne mène pas vers l’atelier : je ne l’ouvre pas.', true);
-      setTimeout(() => { if (!fini) { dernierRefus = ''; dire('Je cherche un QR code…'); } }, 2500);
+      dire(url ? 'Ce QR code mène vers ' + url.hostname + ' : je ne l’ouvre pas. Demande à ton prof.' : 'Ce QR code ne contient pas d’adresse.', true);
+      setTimeout(() => { if (!fini) { dernierRefus = ''; dire('Je cherche un QR code…'); } }, 3000);
     }
   }
 
