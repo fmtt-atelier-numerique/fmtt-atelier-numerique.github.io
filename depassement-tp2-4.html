@@ -641,7 +641,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=19"></script>
+<script src="classement.js?v=20"></script>
 <script src="test-entree.js?v=3"></script>
 <script src="signalement.js?v=1"></script>
 <script>
@@ -714,7 +714,7 @@ function lancer(i){
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
    (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
 const BAREME = { pictos: 200, equipe: 300, rush: 400 };
-const MODE_TEST = true;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
+const MODE_TEST = false;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
 const JEUX = [
   { id: 'pictos',      retire: true, nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
   { id: 'equipe',      retire: true, nom: 'Équipe l’élève',                    tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont l'élève a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
