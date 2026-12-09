@@ -82,16 +82,16 @@
     .ligne-pdf .quoi { color: var(--encre-douce); font-size: 14px; }
 
     /* Installer le site comme une application */
-    .installer { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; background: #fff; border: 2px solid var(--taupe-clair);
+    .installer { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; background: #fff; border: 2px solid var(--taupe-clair);
       border-radius: var(--coin); padding: 20px; }
-    .installer .qr { width: 260px; height: 260px; border: 2px solid var(--taupe); border-radius: 12px; padding: 8px; }
+    .installer .qr { width: min(calc(100vh - 190px), 54vw, 560px); height: min(calc(100vh - 190px), 54vw, 560px); border: 2px solid var(--taupe); border-radius: 12px; padding: 8px; }
     .installer .qr svg { display: block; width: 100%; height: 100%; }
-    .installer .adresse { font: 600 14px 'Montserrat', sans-serif; text-align: center; margin-top: 8px; word-break: break-all; }
+    .installer .adresse { font: 700 20px 'Montserrat', sans-serif; text-align: center; margin-top: 8px; word-break: break-all; }
     .etapes { background: var(--taupe-clair); border-radius: 0 18px 18px 18px; padding: 16px 18px; }
-    .etapes h3 { font: 700 18px 'Montserrat', sans-serif; color: var(--brun); margin-bottom: 4px; }
+    .etapes h3 { font: 700 24px 'Montserrat', sans-serif; color: var(--brun); margin-bottom: 4px; }
     .etapes > p { font-size: 14px; color: var(--encre-douce); margin-bottom: 10px; }
     .etapes ol { list-style: none; counter-reset: etape; }
-    .etapes li { counter-increment: etape; position: relative; padding: 0 0 12px 40px; font-size: 15px; line-height: 1.45; }
+    .etapes li { counter-increment: etape; position: relative; padding: 0 0 14px 44px; font-size: 19px; line-height: 1.45; }
     .etapes li::before { content: counter(etape); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%;
       background: var(--brun); color: #fff; font: 700 14px/28px 'Montserrat', sans-serif; text-align: center; }
     .etapes .ico { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; color: #1a73e8; }
@@ -107,7 +107,7 @@
 
     .bientot { color: var(--encre-douce); font-size: 15px; margin-top: .8rem; }
     footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
-    @media (max-width: 760px) { .carte, .installer { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .carte, .installer { grid-template-columns: 1fr; } .installer .qr { width: 80vw; height: 80vw; } }
   </style>
 </head>
 <body>
@@ -132,19 +132,7 @@
 
   <!-- 2. Contenu, visible après le code -->
   <div id="contenu" hidden>
-    <span class="bande-tp">Espace prof</span>
-    <h1>Les outils du prof</h1>
-    <p class="chapeau">Cette page n’est visible qu’avec ton code. Les liens des QR codes ne sont écrits nulle part ailleurs sur le site.</p>
-
-    <h2>QR codes du manuel</h2>
-    <div class="cartes" id="cartes"><p class="vide">Chargement…</p></div>
-    <p class="bientot">Pour ajouter une page du manuel : envoie l’image à Claude, il fabrique le QR code et l’ajoute ici.</p>
-
-    <h2>PDF du manuel sur le site</h2>
-    <p class="chapeau" style="margin-bottom:1rem">Les élèves les ouvrent avec le bouton « Visualiser », à côté de « Rattraper ». Pages en images, avec filigrane, sans téléchargement.</p>
-    <div class="cartes" id="pdfs"><p class="vide">Chargement…</p></div>
-
-    <h2>Installer le site comme une application</h2>
+    <!-- 1. Installer le site : QR code déjà en grand, pour projeter en classe (choix de Denis, 9/12) -->
     <div class="installer">
       <div>
         <div class="qr" id="qr-site"></div>
@@ -165,12 +153,13 @@
           </ol>
           <p style="margin:2px 0 0">L’icône <b>FMTT</b> apparaît sur ton écran d’accueil.</p>
         </div>
-        <div class="actions">
-          <button class="btn" type="button" id="site-grand">Afficher en grand (pour projeter)</button>
-          <button class="btn clair" type="button" id="site-png">Télécharger le QR code</button>
-        </div>
       </div>
     </div>
+
+
+    <h2>PDF du manuel sur le site</h2>
+    <div class="cartes" id="pdfs"><p class="vide">Chargement…</p></div>
+
   </div>
 </main>
 
@@ -268,7 +257,7 @@
         const mini = document.createElement('div'); mini.className = 'miniatures'; l.appendChild(mini); miniatures(p, mini, 3);
         const inf = document.createElement('div'); inf.className = 'infos';
         const h = document.createElement('h3'); h.textContent = p.titre; inf.appendChild(h);
-        const q = document.createElement('p'); q.className = 'quoi'; q.textContent = p.bande + ' · ' + p.contenu + ' · ajouté le ' + p.date.split('-').reverse().join('/'); inf.appendChild(q);
+        const q = document.createElement('p'); q.className = 'quoi'; q.textContent = p.bande; inf.appendChild(q);   // seulement le TP et les pages (choix de Denis, 9/12)
         l.appendChild(inf);
         const o = document.createElement('a'); o.className = 'btn'; o.href = 'm/#' + p.id + '.' + p.cle; o.target = '_blank'; o.textContent = 'Ouvrir'; l.appendChild(o);
         g.appendChild(l);
@@ -280,7 +269,8 @@
   function afficherListe(tout) {
     afficherPdfs(tout.filter(p => p.type === 'pdf'));
     const liste = tout.filter(p => p.type !== 'pdf');
-    const zone = $('cartes'); zone.innerHTML = '';
+    const zone = $('cartes'); if (!zone) return;   // partie « QR codes du manuel » retirée (choix de Denis, 9/12)
+    zone.innerHTML = '';
     if (!liste.length) { zone.innerHTML = '<p class="vide">Aucun QR code pour l’instant.</p>'; return; }
     liste.forEach(p => {
       const url = SITE + 'm/#' + p.id + '.' + p.cle;
@@ -307,11 +297,9 @@
     $('verrou').hidden = true; $('contenu').hidden = false; $('sortir').hidden = false;
     $('qr-site').innerHTML = svgQR(SITE);
     try { afficherListe(await lireListe(code)); }
-    catch (e) { $('cartes').innerHTML = $('pdfs').innerHTML = '<p class="vide">Impossible de lire la liste.</p>'; }
+    catch (e) { $('pdfs').innerHTML = '<p class="vide">Impossible de lire la liste.</p>'; }
   }
 
-  $('site-grand').onclick = () => enGrand(SITE, 'Installe le site sur ton iPad');
-  $('site-png').onclick = () => pngQR(SITE, 'L’atelier numérique', 'qr-site-fmtt');
   $('sortir').onclick = () => { try { sessionStorage.removeItem(MEMO); } catch (e) {} location.href = 'index.html'; };
 
   $('form-code').onsubmit = async e => {

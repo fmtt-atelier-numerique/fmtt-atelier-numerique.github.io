@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidéo - FMTT</title>
+  <script src="fermeture.js?v=3"></script>
+  <!-- Lecteur vidéo dans le site : les QR codes YouTube du manuel, lus par scanner.html, s'ouvrent ici
+       (video.html?v=<identifiant YouTube>&t=<secondes>), sans quitter l'application.
+       Lecteur youtube-nocookie : pas de cookies publicitaires, pas de vidéos proposées d'autres chaînes. -->
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6; --coin: 0 22px 22px 22px; }
+    html, body { height: 100%; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+    .barre { border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; gap: 1rem; min-height: 60px; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .scanner { margin-left: auto; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; color: var(--brun); text-decoration: none;
+      border: 2px solid var(--brun); border-radius: 99px; padding: 8px 16px; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { flex: 1; min-height: 0; width: 100%; max-width: 1320px; margin: 0 auto; padding: 14px 1.4rem 0; display: flex; align-items: center; justify-content: center; }
+    .lecteur { position: relative; height: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 0 18px 18px 18px; overflow: hidden; }
+    .lecteur iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .message { margin: auto; max-width: 520px; text-align: center; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin); padding: 26px 28px; }
+    .message h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: .4rem; }
+    .message p { color: var(--encre-douce); }
+    footer { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); padding: 10px 0 12px; }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html" id="retour">‹ Retour à l’atelier</a>
+    <a class="scanner" href="scanner.html">Scanner un autre QR code</a>
+  </div>
+</header>
+<main class="page" id="page"></main>
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+<script>
+(function () {
+  'use strict';
+  const page = document.getElementById('page');
+  const q = new URLSearchParams(location.search);
+  const id = q.get('v') || '';
+  const debut = parseInt(q.get('t') || '0', 10) || 0;
+  if (!/^[\w-]{11}$/.test(id)) {
+    page.innerHTML = '<div class="message"><h1>Vidéo introuvable</h1><p>Scanne à nouveau le QR code de ton manuel.</p></div>';
+    return;
+  }
+  const cadre = document.createElement('div'); cadre.className = 'lecteur';
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1&modestbranding=1' + (debut ? '&start=' + debut : '');
+  f.title = 'Vidéo du manuel';
+  f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  cadre.appendChild(f); page.appendChild(cadre);
+  // Arrivé depuis le scanner : « Retour » revient à la page d'avant
+  if (document.referrer && new URL(document.referrer).host === location.host && history.length > 1) {
+    document.getElementById('retour').addEventListener('click', e => { e.preventDefault(); history.back(); });
+    document.getElementById('retour').textContent = '‹ Retour';
+  }
+})();
+</script>
+</body>
+</html>
