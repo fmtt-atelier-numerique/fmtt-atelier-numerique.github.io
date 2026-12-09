@@ -642,6 +642,7 @@
   <main id="main"></main>
 
 <script src="classement.js?v=19"></script>
+<script src="test-entree.js?v=1"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '2.4';
@@ -695,14 +696,20 @@ async function confirmClass(){
   $('#classbar').style.display = 'flex';
   closeModal('welcome');
   // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
-  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
   if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
   else showHub();
 }
 
 /* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
-function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste ; leurs points restent comptés). Avant de jouer : le test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp2-4.html', main, banque: banqueTest24(), prof: () => maClasse === PROF.id,
+    titre: JEUX[i].nom, desc: JEUX[i].desc, banniere: JEUX[i].banniere });
+}
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
@@ -710,11 +717,13 @@ function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
 const BAREME = { pictos: 200, equipe: 300, rush: 400 };
 const MODE_TEST = true;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
 const JEUX = [
-  { id: 'pictos',      nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
-  { id: 'equipe',      nom: 'Équipe l’élève',                    tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont l'élève a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
+  { id: 'pictos',      retire: true, nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
+  { id: 'equipe',      retire: true, nom: 'Équipe l’élève',                    tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont l'élève a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
   { id: 'rush',        nom: 'Rush à l’atelier',                  tag: 'jeu',       diff: '★★★', desc: "Équipe les élèves qui arrivent aux postes et règle les incidents avant l'accident. Le plus grave d'abord !", start: () => startRush() }
 ];
 function showHub(){
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));   // un seul jeu : pas de menu
   stopTimers();
   setPhase(-1);
   jeuCourant = null;
@@ -775,7 +784,6 @@ function finish(jeu, points, lignes, message){
     <div class="apres-contrat">
       <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
       <div class="btn-row">
-        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
@@ -1325,6 +1333,37 @@ function finManche(){
 
 /* Version de test : petit bandeau sous l'en-tête */
 if (MODE_TEST) document.querySelector('header').insertAdjacentHTML('afterend', '<div class="bandeau-test">Version de test : les points ne sont pas envoyés au classement.</div>');
+/* ══════════════════════════════════════════════════════════════
+   TEST D'ENTRÉE DU TP 2.4 (un seul jeu par TP, décision de Denis du 9/12) : les anciens jeux 1 (pictogrammes) et 2 (EPI)
+   deviennent la banque. Bonne réponse toujours en premier. Contenu vérifié avec le manuel corrigé p. 79-86.
+   ══════════════════════════════════════════════════════════════ */
+const FAMILLES24 = { o: 'Un rond bleu : une obligation', i: 'Un rond barré de rouge : une interdiction', v: 'Un rectangle vert : secours ou évacuation', a: 'Un triangle jaune : un avertissement' };
+const GROUPES24 = ['yeux', 'oreilles', 'vetement', 'masque', 'gants', 'chaussures', 'casque', 'manuel'];
+const banqueTest24 = () => [
+  () => { const S = tirer(SENS);
+    return { q: `Le pictogramme « ${S.nom} » : à quoi ressemble-t-il ?`, o: [FAMILLES24[S.f]].concat(shuffle(Object.keys(FAMILLES24).filter(f => f !== S.f)).slice(0, 3).map(f => FAMILLES24[f])), e: S.e }; },
+  () => { const S = tirer(SENS.filter(s => s.f === 'o'));
+    return { q: `Tu vois un rond bleu avec ce dessin : « ${S.nom.replace(/ obligatoires?$/, '').replace(/obligatoirement$/, '').trim()} ». Qu’est-ce qu’il veut dire ?`,
+      o: ['Tu dois le faire ou le porter', 'C’est interdit', 'Attention, danger', 'C’est la sortie'], e: S.e }; },
+  () => { const T = tirer(TACHES2), r = tirer(T.req);
+    const faux = shuffle(GROUPES24.filter(g => !T.req.includes(g) && !T.ok.includes(g) && !T.int[g])).slice(0, 3);
+    while (faux.length < 3) faux.push(['Des écouteurs de musique', 'Une écharpe', 'Des bijoux'][faux.length]);
+    return { q: `${T.t} Quel équipement est indispensable ?`, o: [Maj(NOM_REQ[r])].concat(faux.map(g => NOM_REQ[g] ? Maj(NOM_REQ[g]) : g)),
+      e: `Il fallait : ${T.req.map(x => NOM_REQ[x]).join(', ')}.` }; },
+  () => { const T = tirer(TACHES2.filter(t => t.int.gants));
+    return { q: `${T.t} Peut-il porter des gants ?`, o: ['Non : une pièce qui tourne peut attraper le gant', 'Oui, toujours', 'Oui, s’ils sont épais', 'Oui, mais un seul'], e: T.int.gants }; },
+  { q: 'Que veut dire « EPI » ?', o: ['Équipement de protection individuelle', 'Engin pour l’industrie', 'Étape de préparation intérieure', 'Espace de premiers soins'], e: 'Un EPI protège la personne qui le porte : lunettes, gants, casque…' },
+  { q: 'Quelle est la différence entre « Sortie » et « Sortie de secours » ?', o: ['La sortie de secours sert en cas de danger (évacuation)', 'Aucune différence', 'La sortie de secours est réservée au professeur', 'La sortie est toujours fermée à clé'], e: 'La sortie, c’est tous les jours. La sortie de secours sert à évacuer en cas de danger : elle reste toujours libre.' },
+  { q: 'Après une évacuation, où vas-tu ?', o: ['Au point de rassemblement', 'Je rentre chez moi', 'Je retourne chercher mon sac', 'Dans le couloir'], e: 'Au point de rassemblement, on compte les élèves pour vérifier que personne ne manque.' },
+  { q: 'Des cartons sont posés devant la sortie de secours. Que fais-tu ?', o: ['Je les déplace : une sortie de secours doit rester libre', 'Rien, ce n’est pas grave', 'J’en ajoute d’autres', 'Je ferme la porte à clé'], e: 'En cas d’alarme, tout le monde doit pouvoir sortir vite.' },
+  { q: 'Un pistolet à colle est allumé et personne ne s’en sert. Que fais-tu ?', o: ['Je l’éteins (ou je préviens)', 'Je le laisse chauffer', 'Je le range allumé dans l’armoire', 'Je le touche pour voir s’il est chaud'], e: 'On éteint un appareil qu’on n’utilise pas.' },
+  { q: 'Que fais-tu avec ton cutter après l’avoir utilisé ?', o: ['Je rentre la lame', 'Je le laisse ouvert sur la table', 'Je le mets dans ma poche ouvert', 'Je le donne lame sortie'], e: 'On rentre la lame du cutter après chaque utilisation.' },
+  { q: 'Pourquoi porter un casque antibruit près des machines ?', o: ['Pour protéger mes oreilles du bruit', 'Pour avoir chaud', 'Pour écouter de la musique', 'Pour protéger mes yeux'], e: 'La protection auditive protège tes oreilles du bruit des machines.' },
+  { q: 'Pourquoi porter un masque quand on ponce ?', o: ['Pour ne pas respirer la poussière', 'Pour ne pas être reconnu', 'Pour protéger ses yeux', 'Pour avoir moins de bruit'], e: 'Le masque protège les voies respiratoires (poussière, vapeurs).' },
+  { q: 'Un câble traverse l’allée de l’atelier. Quel est le risque ?', o: ['Quelqu’un peut trébucher', 'Il n’y a aucun risque', 'Le câble va s’user', 'Il fait trop de bruit'], e: 'On range les objets et les câbles hors des lieux de passage.' },
+  { q: 'Ton vêtement de protection est ouvert et pend. Que fais-tu ?', o: ['Je le ferme correctement', 'Je le laisse comme ça', 'Je l’enlève et je travaille sans', 'Je le mets à l’envers'], e: 'Un EPI ne protège que s’il est bien porté.' },
+  { q: 'Que montre un rectangle vert avec une croix blanche ?', o: ['Le poste de premiers secours', 'Une interdiction', 'Une obligation', 'Un danger électrique'], e: 'Vert = secours. La croix blanche montre où trouver de quoi soigner.' }
+];
 
 /* ════════════════ DÉMARRAGE ════════════════ */
 /* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
