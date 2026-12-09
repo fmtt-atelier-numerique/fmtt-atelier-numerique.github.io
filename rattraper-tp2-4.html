@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattraper le TP 2.4 : les pictogrammes de sécurité - FMTT</title>
+  <script src="fermeture.js?v=4"></script>
+  <meta name="description" content="Fiche de rattrapage du TP 2.4 : lire un pictogramme de sécurité, les équipements de protection, les bons réflexes dans l’atelier. Avec un petit test." />
+  <meta property="og:title" content="Rattraper le TP 2.4 : les pictogrammes de sécurité" />
+  <meta property="og:description" content="Fiche de rattrapage du TP 2.4 : lire un pictogramme de sécurité, les équipements de protection, les bons réflexes dans l’atelier. Avec un petit test." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/rattraper-tp2-4.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    /* ═══ Fiche « Rattraper » — même modèle pour toutes les fiches (copier ce bloc <style> tel quel) ═══ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .barre-in .aller-test { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; background: var(--brun);
+      border-radius: var(--coin); padding: 10px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.8rem 1.4rem 3rem; }
+
+    /* En-tête de la fiche : bande taupe comme les titres de TP du manuel */
+    .bande-tp { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 12px 28px 12px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 1rem 0 .6rem; }
+    .chapeau { color: var(--encre-douce); font-size: 17px; }
+    .etat-revise { display: inline-block; margin-top: .8rem; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      background: #e6f2e0; color: #2f6b1a; border-radius: 99px; padding: 5px 12px; }
+    .etat-revise[hidden] { display: none; }
+
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--brun); color: #fff; font-size: 16px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; }
+    h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
+
+    /* L'essentiel : encadré gris du manuel */
+    .essentiel { background: var(--taupe-clair); border-radius: var(--coin); padding: 18px 22px; }
+    .essentiel ul { list-style: none; }
+    .essentiel li { position: relative; padding: 8px 0 8px 30px; border-bottom: 2px solid #fff; }
+    .essentiel li:last-child { border-bottom: 0; }
+    .essentiel li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 12px; height: 12px; border-radius: 0 5px 5px 5px; background: var(--brun); }
+    .formule { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; background: #fff; border: 2px solid var(--taupe);
+      border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+
+    /* Bulle de Jude (signée, sans dessin) */
+    .bulle { background: #fff; border: 2.5px solid #000; border-radius: 26px; padding: 14px 20px; font-family: 'Andika', sans-serif; font-size: 17px;
+      margin: 1.2rem 0; position: relative; }
+    .bulle .signe { display: block; text-align: right; font-weight: 700; margin-top: 4px; }
+
+    /* Vocabulaire */
+    .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .mot span { font-size: 15px; }
+
+    /* Encadré blanc pour les exemples et les outils interactifs */
+    .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .carte + .carte { margin-top: 12px; }
+    .consigne { margin-bottom: 10px; }
+    figure { margin: 0; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+    figcaption { font-size: 14px; color: var(--encre-douce); text-align: center; margin-top: 6px; }
+
+    /* ── Petit test ── */
+    .test { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px; }
+    .test-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); }
+    .points { display: flex; gap: 6px; }
+    .points span { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--taupe); }
+    .points span.ok { background: var(--vert); border-color: var(--vert); }
+    .points span.ko { background: var(--rouge); border-color: var(--rouge); }
+    .points span.ici { border-color: var(--brun); }
+    .question { background: #fff; border-radius: var(--coin); padding: 18px 18px 16px; }
+    .question .enonce { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .reponses { grid-template-columns: 1fr; } }
+    .reponses button { font: inherit; font-size: 16px; text-align: left; color: var(--encre); background: var(--papier); cursor: pointer;
+      border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 14px 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
+    .reponses button:hover:not(:disabled), .reponses button:focus-visible { border-color: var(--taupe); }
+    .reponses button:disabled { cursor: default; }
+    .reponses button.bonne { background: #e6f2e0; border-color: var(--vert); box-shadow: inset 6px 0 0 var(--vert); }
+    .reponses button.fausse { background: #f6e3e0; border-color: var(--rouge); box-shadow: inset 6px 0 0 var(--rouge); }
+    .explication { margin-top: 14px; padding: 12px 16px; border-radius: var(--coin); background: var(--papier); font-size: 16px; }
+    .explication b.ok { color: #2f6b1a; } .explication b.ko { color: var(--rouge); }
+    .bouton { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: var(--brun); border: 0; cursor: pointer;
+      border-radius: var(--coin); padding: 12px 22px; min-height: 48px; margin-top: 14px; }
+    .bouton.clair { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .resultat { text-align: center; padding: 10px 6px 4px; }
+    .resultat .score { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 44px; color: var(--brun); line-height: 1.1; }
+    .resultat p { margin-top: 6px; }
+    .resultat .bouton { margin: 14px 6px 0; }
+
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+
+
+    /* ── Propre à cette fiche : les familles de pictogrammes, les équipements et le tri « problème ou bonne pratique » ── */
+    .picto { width: 64px; height: 64px; flex-shrink: 0; display: block; }
+    .familles { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .famille { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: var(--coin); padding: 14px 16px;
+      box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .famille > div > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .famille > div > span { font-size: 15px; display: block; }
+    .epi { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .epi div { display: flex; gap: 12px; align-items: center; background: var(--papier); border-radius: var(--coin); padding: 10px 12px; font-size: 15px; }
+    .epi .picto { width: 52px; height: 52px; }
+    .epi b { font-family: 'Montserrat', sans-serif; display: block; font-size: 15px; }
+    .tri-ligne { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--taupe-clair); }
+    .tri-ligne:last-child { border-bottom: 0; }
+    .tri-ligne .objet { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; }
+    .tri-ligne button { font: 600 15px 'Montserrat', sans-serif; padding: 10px 14px; min-height: 46px; cursor: pointer; border-radius: var(--coin);
+      border: 2px solid var(--taupe); background: var(--papier); color: var(--encre); }
+    .tri-ligne button.bonne { background: #e6f2e0; border-color: var(--vert); }
+    .tri-ligne button.fausse { background: #f6e3e0; border-color: var(--rouge); }
+    .tri-ligne button:disabled { cursor: default; }
+    .tri-ligne .pourquoi { grid-column: 1 / -1; font-size: 14px; color: var(--encre-douce); }
+    .tri-bilan { margin-top: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--brun); }
+    .q-dessin { margin-bottom: 12px; }
+    .q-dessin .picto { width: 96px; height: 96px; }
+    @media (max-width: 700px) { .tri-ligne { grid-template-columns: 1fr 1fr; } .tri-ligne .objet { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html#atelier" id="retour">‹ Retour à l’atelier</a>
+    <a class="aller-test" href="#test-titre">Teste-toi ›</a>
+  </div>
+</header>
+
+<main class="page">
+  <span class="bande-tp">Rattraper · Chantier II · TP 2.4</span>
+  <h1>Les équipements et pictogrammes de sécurité</h1>
+  <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b> l’essentiel, <b>apprends</b> à lire un pictogramme, <b>repère</b> les problèmes dans l’atelier, puis <b>teste-toi</b>.</p>
+  <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+
+  <h2><span class="n">1</span>L’essentiel</h2>
+  <div class="essentiel">
+    <ul>
+      <li>Un <b>pictogramme</b> est un petit dessin qui donne une information <b>sans phrase</b>. On le comprend <b>vite</b>, même sans savoir lire la langue du pays.</li>
+      <li>Dans l’atelier, certains outils et machines sont <b>dangereux</b>. Avant de travailler, on <b>s’équipe</b> : les pictogrammes affichés disent <b>quoi mettre</b>.</li>
+      <li>La <b>forme</b> et la <b>couleur</b> donnent le sens : <b>rond bleu</b> = obligation (tu dois), <b>rond barré de rouge</b> = interdiction, <b>triangle jaune</b> = attention danger, <b>vert</b> = secours et évacuation, <b>rouge</b> = matériel contre le feu.</li>
+      <li>Les <b>équipements de protection individuelle</b> (<b>EPI</b>) : protection oculaire ou visière (les yeux), casque (la tête), protection auditive (les oreilles), masque (les voies respiratoires), gants (les mains), chaussures de sécurité (les pieds), vêtement de protection (le corps). On choisit l’EPI <b>adapté</b> au travail, et on le porte <b>correctement</b>.</li>
+      <li><b>Pas de gants</b> près de <b>pièces mobiles</b> (ce qui tourne ou bouge dans une machine ou un outil électrique) : le gant peut être <b>attrapé</b> et entraîner ta main ou ton bras dans le mécanisme.</li>
+      <li>Le professeur ne peut pas tout voir : <b>chacun</b> veille à sa sécurité <b>et à celle des autres</b>. On éteint un appareil qu’on n’utilise pas, on range ce qui encombre le <b>passage</b>, on rentre la lame du cutter, on jette ses déchets dans la bonne poubelle et on reste <b>attentif</b> à ce qui se passe autour de soi.</li>
+      <li>La <b>sortie</b>, c’est la porte normale de tous les jours. La <b>sortie de secours</b> sert seulement en cas d’<b>urgence</b> (incendie, évacuation) : elle doit toujours rester <b>libre</b>. Connais le chemin le plus court vers chacune. Après l’évacuation, on se rend au <b>point de rassemblement</b>.</li>
+      <li><b>Pour aller plus loin</b> : les pictogrammes existent depuis très longtemps (les <b>hiéroglyphes</b> égyptiens). Les <b>Jeux Olympiques</b> de Tokyo (1964) et de Munich (1972) les ont rendus célèbres. Aujourd’hui, la norme <b>ISO 7010</b> les rend pareils partout dans le monde, et le <b>SGH</b> signale les dangers des <b>produits chimiques</b> (losange bordé de rouge).</li>
+    </ul>
+  </div>
+
+  <div class="bulle">
+    Mon astuce : avant de regarder le dessin, je regarde la <b>forme</b> et la <b>couleur</b>. Bleu ? Je dois le faire. Barré de rouge ? C’est interdit. Jaune ? Attention, danger !
+    <span class="signe">— Jude</span>
+  </div>
+
+  <h2><span class="n">2</span>Les mots du TP</h2>
+  <div class="mots">
+    <div class="mot"><b>Pictogramme</b><span>Petit dessin simple qui donne une information sans utiliser de phrase.</span></div>
+    <div class="mot"><b>Obligation</b><span>Ce que tu dois faire. Pictogramme rond et bleu.</span></div>
+    <div class="mot"><b>Interdiction</b><span>Ce que tu ne dois pas faire. Rond blanc, bordé et barré de rouge.</span></div>
+    <div class="mot"><b>Avertissement</b><span>Prévient d’un danger. Triangle jaune bordé de noir.</span></div>
+    <div class="mot"><b>EPI</b><span>Équipement de protection individuelle : ce que tu portes pour protéger ton corps (lunettes, gants, casque…).</span></div>
+    <div class="mot"><b>Protection auditive</b><span>Casque ou bouchons qui protègent tes oreilles du bruit.</span></div>
+    <div class="mot"><b>Voies respiratoires</b><span>Le nez, la bouche et le chemin de l’air jusqu’aux poumons.</span></div>
+    <div class="mot"><b>Sortie de secours</b><span>Sortie prévue pour quitter le bâtiment en cas d’urgence. Elle doit rester libre.</span></div>
+    <div class="mot"><b>Point de rassemblement</b><span>Endroit où tout le monde se retrouve après une évacuation, pour vérifier que personne ne manque.</span></div>
+    <div class="mot"><b>Pièces mobiles</b><span>Parties d’une machine qui tournent ou qui bougent (mèche, lame, courroie…).</span></div>
+    <div class="mot"><b>SGH</b><span>Système mondial de pictogrammes pour les dangers des produits chimiques.</span></div>
+  </div>
+
+  <h2><span class="n">3</span>Lire un pictogramme</h2>
+  <p class="consigne"><b>Regarde</b> d’abord la forme et la couleur : elles te disent quel genre de message c’est.</p>
+  <div class="familles">
+    <div class="famille"><i data-p="lunettes"></i><div><b>Obligation</b><span>Rond bleu, dessin blanc. Tu <b>dois</b> le faire. Ici : mets tes lunettes.</span></div></div>
+    <div class="famille"><i data-p="pasGants"></i><div><b>Interdiction</b><span>Rond bordé et barré de rouge. Tu <b>ne dois pas</b> le faire. Ici : pas de gants.</span></div></div>
+    <div class="famille"><i data-p="attention"></i><div><b>Avertissement</b><span>Triangle jaune bordé de noir. <b>Attention</b>, il y a un danger.</span></div></div>
+    <div class="famille"><i data-p="sortie"></i><div><b>Secours et évacuation</b><span>Carré ou rectangle vert. Où <b>fuir</b> et où trouver de l’<b>aide</b>.</span></div></div>
+    <div class="famille"><i data-p="extincteur"></i><div><b>Lutte contre le feu</b><span>Carré rouge. Où trouver le <b>matériel contre l’incendie</b>.</span></div></div>
+    <div class="famille"><i data-p="sghFlamme"></i><div><b>Produit chimique (SGH)</b><span>Losange bordé de rouge, sur les flacons. Le produit est <b>dangereux</b>.</span></div></div>
+  </div>
+
+  <h3>Les équipements obligatoires</h3>
+  <div class="carte">
+    <div class="epi">
+      <div><i data-p="lunettes"></i><span><b>Protection oculaire</b>Éclats, copeaux, étincelles.</span></div>
+      <div><i data-p="visiere"></i><span><b>Visière</b>Protège tout le visage.</span></div>
+      <div><i data-p="casque"></i><span><b>Casque</b>Objets qui peuvent tomber.</span></div>
+      <div><i data-p="oreilles"></i><span><b>Protection auditive</b>Machines très bruyantes.</span></div>
+      <div><i data-p="masque"></i><span><b>Voies respiratoires</b>Poussières et vapeurs.</span></div>
+      <div><i data-p="gants"></i><span><b>Gants</b>Bords coupants, chaleur, produits.</span></div>
+      <div><i data-p="chaussures"></i><span><b>Chaussures</b>Objets lourds sur les pieds.</span></div>
+      <div><i data-p="vetement"></i><span><b>Vêtement</b>Projections et salissures.</span></div>
+      <div><i data-p="manuel"></i><span><b>Consulter le manuel</b>Lis la notice avant d’utiliser.</span></div>
+    </div>
+  </div>
+
+  <h3>Les pictogrammes verts de l’école</h3>
+  <div class="carte">
+    <div class="epi">
+      <div><i data-p="secours"></i><span><b>Premiers secours</b>Ici, on trouve de quoi soigner.</span></div>
+      <div><i data-p="rassemblement"></i><span><b>Point de rassemblement</b>On s’y retrouve après l’évacuation.</span></div>
+      <div><i data-p="sortie"></i><span><b>Sortie de secours</b>Seulement en cas d’urgence.</span></div>
+      <div><i data-p="porte"></i><span><b>Sortie</b>La porte de tous les jours.</span></div>
+      <div><i data-p="fleche"></i><span><b>Direction</b>Le chemin vers la sortie.</span></div>
+    </div>
+  </div>
+
+  <h2><span class="n">4</span>Problème ou bonne pratique ?</h2>
+  <div class="carte">
+    <p class="consigne"><b>Lis</b> chaque situation dans l’atelier : est-ce un problème de sécurité, ou une bonne pratique ?</p>
+    <div id="tri"></div>
+    <p class="tri-bilan" id="tri-bilan" aria-live="polite"></p>
+    <button type="button" class="bouton clair" id="tri-rejouer" hidden>Recommencer avec d’autres situations</button>
+  </div>
+
+  <h2 id="test-titre"><span class="n">5</span>Teste-toi</h2>
+  <p class="consigne">5 questions, tirées au hasard. Pas de points pour la classe : c’est juste pour toi. Tu peux recommencer autant que tu veux.</p>
+  <section class="test" id="test" aria-live="polite"></section>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</main>
+
+<script>
+  /* ═══ Identité de la fiche ═══ */
+  const FICHE = { tp: '2.4' };
+
+  /* ═══ Nos pictogrammes (dessinés pour le site, d’après les familles de la norme ISO 7010) ═══ */
+  const BL = '#1f5aa6', VE = '#1f8a3c', RO = '#c8102e', B = 'fill="#fff"';
+  const rond = g => `<circle cx="50" cy="50" r="48" fill="${BL}"/>${g}`;
+  const carre = (c, g) => `<rect x="2" y="2" width="96" height="96" rx="6" fill="${c}"/>${g}`;
+  const GANT = c => `<g fill="${c}"><rect x="34" y="22" width="7" height="30" rx="3.5"/><rect x="42.5" y="18" width="7" height="34" rx="3.5"/><rect x="51" y="20" width="7" height="32" rx="3.5"/><rect x="59.5" y="26" width="7" height="26" rx="3.5"/><rect x="24" y="40" width="7" height="22" rx="3.5" transform="rotate(-35 27 51)"/><rect x="34" y="44" width="32.5" height="26" rx="6"/><rect x="32" y="68" width="36.5" height="12" rx="2"/></g>`;
+  const FLAMME = c => `<path d="M50 24 c9 11 16 18 16 30 a16 16 0 0 1 -32 0 c0 -7 4 -12 7 -16 c2 7 4 10 7 10 c0 -9 -3 -16 2 -24z" fill="${c}"/>`;
+  const PICTOS = {
+    lunettes: rond(`<path d="M14 40 h72 v7 c0 13 -7 19 -17 19 c-8 0 -12 -5 -14 -11 h-10 c-2 6 -6 11 -14 11 c-10 0 -17 -6 -17 -19z" ${B}/><path d="M22 46 h21 v2 c0 7 -3 11 -10 11 c-7 0 -11 -4 -11 -11z M57 46 h21 v2 c0 7 -4 11 -11 11 c-7 0 -10 -4 -10 -11z" fill="${BL}"/>`),
+    visiere: rond(`<circle cx="50" cy="56" r="19" ${B}/><rect x="26" y="24" width="48" height="9" rx="3" ${B}/><path d="M28 34 h44 l-3 44 h-38z" fill="${BL}" fill-opacity=".45" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`),
+    casque: rond(`<path d="M20 63 c0 -23 13 -36 30 -36 s30 13 30 36z" ${B}/><rect x="13" y="61" width="74" height="10" rx="5" ${B}/><path d="M50 30 v30 M38 33 v27 M62 33 v27" stroke="${BL}" stroke-width="3"/>`),
+    oreilles: rond(`<path d="M25 56 c0 -34 50 -34 50 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="15" y="48" width="20" height="30" rx="9" ${B}/><rect x="65" y="48" width="20" height="30" rx="9" ${B}/>`),
+    masque: rond(`<path d="M18 38 l14 6 M82 38 l-14 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 40 q20 -12 40 0 l-4 26 q-16 10 -32 0z" ${B}/><circle cx="29" cy="66" r="10" ${B} stroke="${BL}" stroke-width="3"/><circle cx="71" cy="66" r="10" ${B} stroke="${BL}" stroke-width="3"/><path d="M42 56 h16" stroke="${BL}" stroke-width="3"/>`),
+    gants: rond(GANT('#fff')),
+    chaussures: rond(`<path d="M30 20 h24 v38 l18 5 q11 3 11 12 v5 h-53z" ${B}/><path d="M30 72 h53" stroke="${BL}" stroke-width="3"/><path d="M38 28 h10 M38 36 h10 M38 44 h10" stroke="${BL}" stroke-width="3"/>`),
+    vetement: rond(`<circle cx="50" cy="22" r="8" ${B}/><path d="M37 33 h26 l9 30 h-8 l-5 -15 v36 h-8 v-26 h-2 v26 h-8 v-36 l-5 15 h-8z" ${B}/>`),
+    manuel: rond(`<path d="M18 34 q16 -7 32 2 q16 -9 32 -2 v38 q-16 -7 -32 2 q-16 -9 -32 -2z" ${B}/><path d="M50 36 v38" stroke="${BL}" stroke-width="3"/><path d="M25 44 q9 -3 18 1 M25 52 q9 -3 18 1 M57 45 q9 -4 18 -1 M57 53 q9 -4 18 -1" stroke="${BL}" stroke-width="2.5" fill="none"/>`),
+    pasGants: `<circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(6 4) scale(.88)">${GANT('#1a1a1a')}</g><circle cx="50" cy="50" r="42" fill="none" stroke="${RO}" stroke-width="9"/><path d="M20 20 L80 80" stroke="${RO}" stroke-width="9"/>`,
+    attention: `<path d="M50 8 L94 88 H6Z" fill="#f2c230" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="4" fill="#1a1a1a"/><circle cx="50" cy="74" r="5.5" fill="#1a1a1a"/>`,
+    secours: carre(VE, `<path d="M40 18 h20 v22 h22 v20 h-22 v22 h-20 v-22 h-22 v-20 h22z" ${B}/>`),
+    sortie: carre(VE, `<rect x="60" y="18" width="26" height="64" fill="none" stroke="#fff" stroke-width="5"/><circle cx="38" cy="24" r="7" ${B}/><path d="M36 34 l-8 20 l14 6 l-6 20 M34 40 l14 10 h10 M30 46 l-12 2 M28 56 l-10 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+    rassemblement: carre(VE, `<g ${B}><circle cx="36" cy="44" r="5"/><circle cx="50" cy="40" r="5.5"/><circle cx="64" cy="44" r="5"/><rect x="31" y="51" width="10" height="20" rx="4"/><rect x="44.5" y="48" width="11" height="24" rx="4"/><rect x="59" y="51" width="10" height="20" rx="4"/></g><g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 12 l14 14 M26 16 v10 h-10"/><path d="M88 12 l-14 14 M74 16 v10 h10"/><path d="M12 88 l14 -14 M26 84 v-10 h-10"/><path d="M88 88 l-14 -14 M74 84 v-10 h10"/></g>`),
+    porte: carre(VE, `<rect x="28" y="16" width="44" height="60" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 34 v40 M38 62 l12 14 l12 -14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+    fleche: carre(VE, `<path d="M26 26 L70 70 M70 40 V70 H40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`),
+    extincteur: carre(RO, `<rect x="38" y="34" width="22" height="50" rx="8" ${B}/><rect x="44" y="24" width="10" height="11" ${B}/><path d="M54 27 h12 l8 6 M44 27 q-14 0 -16 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+    sghFlamme: `<path d="M50 5 L95 50 L50 95 L5 50Z" fill="#fff" stroke="${RO}" stroke-width="7" stroke-linejoin="round"/><g transform="translate(9 5) scale(.82)">${FLAMME('#1a1a1a')}</g><rect x="34" y="70" width="32" height="5" fill="#1a1a1a"/>`
+  };
+  const picto = id => `<svg class="picto" viewBox="0 0 100 100" aria-hidden="true">${PICTOS[id]}</svg>`;
+  document.querySelectorAll('i[data-p]').forEach(e => { e.outerHTML = picto(e.dataset.p); });
+
+  const hasard = t => t[Math.floor(Math.random() * t.length)];
+  const autres = (liste, bon, n) => melanger(liste.filter(x => x !== bon)).slice(0, n);
+  const SENS = [
+    ['lunettes', 'Protection oculaire obligatoire'], ['visiere', 'Visière de protection obligatoire'], ['casque', 'Casque de protection obligatoire'],
+    ['oreilles', 'Protection auditive obligatoire'], ['masque', 'Protection obligatoire des voies respiratoires'], ['gants', 'Gants de protection obligatoires'],
+    ['chaussures', 'Chaussures de sécurité obligatoires'], ['vetement', 'Vêtement de protection obligatoire'], ['manuel', 'Consulter le manuel obligatoirement'],
+    ['pasGants', 'Interdiction de porter des gants'], ['secours', 'Poste de premiers secours'], ['sortie', 'Sortie de secours'],
+    ['rassemblement', 'Point de rassemblement'], ['porte', 'Sortie'], ['fleche', 'Direction vers la sortie']
+  ];
+  const FAMILLES = [
+    ['rond et bleu', 'Une chose que tu dois faire'],
+    ['rond, bordé et barré de rouge', 'Une chose interdite'],
+    ['triangulaire et jaune', 'Un danger : attention'],
+    ['carré et vert', 'Les secours ou le chemin pour évacuer'],
+    ['carré et rouge', 'Du matériel pour lutter contre le feu']
+  ];
+  const SITUATIONS_EPI = [
+    ['Tu coupes du métal à la tronçonneuse : des étincelles volent.', 'Une protection oculaire ou une visière'],
+    ['Tu ponces une planche et il y a beaucoup de poussière.', 'Un masque pour les voies respiratoires'],
+    ['Tu travailles longtemps à côté d’une machine très bruyante.', 'Une protection auditive'],
+    ['Tu dois ramasser des morceaux de verre aux bords coupants.', 'Des gants de protection'],
+    ['Tu peins une pièce et la peinture peut éclabousser.', 'Un vêtement de protection'],
+    ['Tu déplaces une lourde caisse qui pourrait tomber sur tes pieds.', 'Des chaussures de sécurité']
+  ];
+  // Les situations de la p. 83 et leur bonne pratique (d'après le corrigé)
+  const SITU13 = [
+    ['un pistolet à colle reste allumé alors que personne ne l’utilise', 'Éteindre l’appareil qu’on n’utilise pas'],
+    ['des plaques traînent par terre au milieu du passage', 'Ranger les objets hors des lieux de passage'],
+    ['un câble électrique traverse le passage', 'Ranger les objets hors des lieux de passage'],
+    ['un élève tronçonne du métal sans casque antibruit ni lunettes', 'Porter les EPI adaptés au travail'],
+    ['un élève ramasse du verre cassé à mains nues', 'Porter les EPI adaptés au travail'],
+    ['un élève utilise la perceuse à colonne sans protection oculaire', 'Porter les EPI adaptés au travail'],
+    ['un élève soude un circuit électronique avec de gros gants épais', 'Porter correctement des EPI adaptés au travail'],
+    ['un cutter est posé avec la lame sortie', 'Rentrer la lame du cutter après chaque utilisation'],
+    ['des cartons bloquent la sortie de secours', 'Laisser les sorties de secours libres'],
+    ['un élève regarde son téléphone près d’une machine en marche', 'Rester attentif à ce qui se passe autour de soi'],
+    ['des déchets traînent par terre, à côté de la poubelle', 'Trier et jeter correctement les déchets']
+  ];
+  const BANQUE = [
+    () => { const [id, sens] = hasard(SENS); return { dessin: picto(id), q: 'Que veut dire ce pictogramme ?', bonne: sens,
+      faux: autres(SENS.map(s => s[1]), sens, 3), expl: `Ce pictogramme veut dire : « ${sens} ». Regarde d’abord sa forme et sa couleur.` }; },
+    () => { const [id, sens] = hasard(SENS); return { dessin: picto(id), q: 'Que veut dire ce pictogramme ?', bonne: sens,
+      faux: autres(SENS.map(s => s[1]), sens, 3), expl: `Ce pictogramme veut dire : « ${sens} ».` }; },
+    () => { const [forme, sens] = hasard(FAMILLES); return { q: `Un pictogramme est ${forme}. Que t’indique-t-il ?`, bonne: sens,
+      faux: autres(FAMILLES.map(f => f[1]), sens, 3), expl: 'Rond bleu = obligation, barré de rouge = interdiction, triangle jaune = danger, vert = secours, carré rouge = feu.' }; },
+    () => { const [sit, epi] = hasard(SITUATIONS_EPI); return { q: `${sit} Que dois-tu mettre ?`, bonne: epi,
+      faux: autres(SITUATIONS_EPI.map(s => s[1]), epi, 3), expl: `Ici, il faut : ${epi.charAt(0).toLowerCase() + epi.slice(1)}.` }; },
+    () => ({ q: 'Quand ne faut-il pas mettre de gants ?', bonne: 'Près de pièces qui tournent ou qui bougent',
+      faux: ['Quand on manipule du verre cassé', 'Quand on porte des objets tranchants', 'Quand il fait froid dans l’atelier'],
+      expl: 'Les pièces mobiles d’une machine ou d’un outil électrique peuvent attraper le gant et entraîner la main ou le bras dans le mécanisme.' }),
+    () => ({ q: 'Quelle est la différence entre une sortie et une sortie de secours ?', bonne: 'La sortie de secours sert seulement en cas d’urgence',
+      faux: ['La sortie de secours est réservée aux professeurs', 'Il n’y a aucune différence entre les deux', 'La sortie est seulement pour les visiteurs'],
+      expl: 'La sortie, c’est la porte de tous les jours. La sortie de secours sert seulement en cas d’urgence, et son chemin doit toujours rester libre.' }),
+    () => ({ q: 'Des cartons sont empilés devant la sortie de secours. Que faut-il faire ?', bonne: 'Les déplacer pour libérer le passage',
+      faux: ['Les laisser : on peut passer par-dessus', 'Les laisser jusqu’à la fin de l’année', 'Mettre un pictogramme sur les cartons'],
+      expl: 'En cas d’urgence, chaque seconde compte : rien ne doit bloquer le chemin vers la sortie de secours.' }),
+    () => ({ q: 'Pourquoi utilise-t-on des pictogrammes plutôt que des phrases ?', bonne: 'Tout le monde les comprend vite, même sans lire',
+      faux: ['Parce qu’ils coûtent moins cher à imprimer', 'Parce qu’ils sont plus jolis sur les murs', 'Parce qu’il est interdit d’écrire sur les murs'],
+      expl: 'Un pictogramme se comprend en un coup d’œil, quelle que soit la langue que l’on parle.' }),
+    () => ({ q: 'Sur un flacon, tu vois un losange bordé de rouge. Que t’indique-t-il ?', bonne: 'Le produit est dangereux',
+      faux: ['Le produit est un produit bio', 'Le flacon peut être recyclé', 'Le produit se range au frigo'],
+      expl: 'C’est un pictogramme du SGH : il signale le danger d’un produit chimique (inflammable, toxique…).' }),
+    () => ({ q: 'Dans l’atelier, qui doit veiller à la sécurité ?', bonne: 'Chacun, élèves et professeur',
+      faux: ['Seulement le professeur', 'Seulement l’élève qui utilise une machine', 'Personne : les pictogrammes suffisent'],
+      expl: 'Le professeur ne peut pas avoir des yeux partout. Chacun fait attention à lui et aux autres.' }),
+    () => { const [sit, bon] = hasard(SITU13); return { q: `Dans l’atelier, ${sit}. Quelle est la bonne pratique ?`, bonne: bon,
+      faux: autres([...new Set(SITU13.map(x => x[1]))], bon, 3), expl: `La bonne pratique : ${bon.charAt(0).toLowerCase() + bon.slice(1)}.` }; },
+    () => ({ q: 'Après une évacuation, où dois-tu aller ?', bonne: 'Au point de rassemblement',
+      faux: ['À la maison, directement', 'Dans la classe d’à côté', 'Je reste près de la porte de l’atelier'],
+      expl: 'Au point de rassemblement, on compte les élèves pour vérifier que personne ne manque.' }),
+    () => ({ q: 'D’où viennent les premiers pictogrammes ?', bonne: 'Des premières écritures, comme les hiéroglyphes',
+      faux: ['Des premiers ordinateurs', 'Des jeux vidéo', 'Des panneaux de la route, il y a 50 ans'],
+      expl: 'Les pictogrammes existent depuis très longtemps : les hiéroglyphes égyptiens en utilisaient déjà.' })
+  ];
+
+  /* ═══ Moteur du petit test — commun à toutes les fiches ═══ */
+  const NB_QUESTIONS = 5, SEUIL_REVISE = 4, CLE = 'fmtt-rattraper';
+  const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+  const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zone = document.getElementById('test');
+  let serie = [], rang = 0, resultats = [];
+
+  function lireRevises() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  function afficherEtat() { document.getElementById('etat-revise').hidden = !lireRevises()[FICHE.tp]; }
+
+  function nouvellePartie() {
+    serie = melanger(BANQUE.slice()).slice(0, NB_QUESTIONS).map(f => f());
+    rang = 0; resultats = [];
+    montrerQuestion();
+  }
+  function enteteTest() {
+    const pts = serie.map((_, i) => `<span class="${resultats[i] === true ? 'ok' : resultats[i] === false ? 'ko' : i === rang ? 'ici' : ''}"></span>`).join('');
+    return `<div class="test-haut"><span>Question ${Math.min(rang + 1, serie.length)} sur ${serie.length}</span><span class="points" aria-hidden="true">${pts}</span></div>`;
+  }
+  function montrerQuestion() {
+    const Q = serie[rang];
+    const choix = melanger([Q.bonne, ...Q.faux.slice(0, 3)]);
+    zone.innerHTML = enteteTest() + `<div class="question">${Q.dessin ? '<div class="q-dessin">' + Q.dessin + '</div>' : ''}<p class="enonce">${echapper(Q.q)}</p><div class="reponses">` +
+      choix.map(c => `<button type="button">${echapper(c)}</button>`).join('') + `</div><div id="suite"></div></div>`;
+    zone.querySelectorAll('.reponses button').forEach(b => b.addEventListener('click', () => repondre(b, Q)));
+  }
+  function repondre(bouton, Q) {
+    const juste = bouton.textContent === Q.bonne;
+    resultats[rang] = juste;
+    zone.querySelectorAll('.reponses button').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === Q.bonne) b.classList.add('bonne');
+    });
+    if (!juste) bouton.classList.add('fausse');
+    zone.querySelector('.test-haut').outerHTML = enteteTest();
+    const dernier = rang === serie.length - 1;
+    document.getElementById('suite').innerHTML =
+      `<div class="explication">${juste ? '<b class="ok">Bravo !</b>' : '<b class="ko">Pas tout à fait.</b>'} ${echapper(Q.expl)}</div>` +
+      `<button type="button" class="bouton" id="suivant">${dernier ? 'Voir mon résultat ›' : 'Question suivante ›'}</button>`;
+    document.getElementById('suivant').addEventListener('click', () => { rang++; dernier ? montrerResultat() : montrerQuestion(); });
+  }
+  function montrerResultat() {
+    const score = resultats.filter(Boolean).length;
+    const reussi = score >= SEUIL_REVISE;
+    if (reussi) {
+      const r = lireRevises(); r[FICHE.tp] = new Date().toISOString().slice(0, 10);
+      try { localStorage.setItem(CLE, JSON.stringify(r)); } catch (e) {}
+      afficherEtat();
+    }
+    const message = score === serie.length ? 'Parfait ! Tu maîtrises ce TP.'
+      : reussi ? 'Très bien ! Ce TP est noté « Révisé » sur ta tablette.'
+      : score >= 2 ? '<b>Relis</b> l’essentiel, puis <b>réessaie</b> : il en faut 4 sur 5.'
+      : '<b>Relis</b> calmement la fiche depuis le début, puis <b>réessaie</b>.';
+    zone.innerHTML = `<div class="question resultat"><div class="score">${score} / ${serie.length}</div><p>${message}</p>` +
+      `<button type="button" class="bouton" id="rejouer">Recommencer avec d’autres questions</button>` +
+      (reussi ? '' : `<a class="bouton clair" href="#haut-fiche" style="display:inline-block;text-decoration:none">Relire l’essentiel</a>`) + `</div>`;
+    document.getElementById('rejouer').addEventListener('click', nouvellePartie);
+  }
+
+  /* ═══ Propre à cette fiche : « Problème ou bonne pratique ? » ═══ */
+  const SITU_TRI = [
+    ['Le pistolet à colle reste allumé, posé tout seul sur la table.', 1, 'Un appareil qu’on n’utilise pas, on l’éteint.'],
+    ['Des plaques de bois traînent par terre, au milieu du passage.', 1, 'On peut trébucher : on range hors des lieux de passage.'],
+    ['Un élève tronçonne du métal sans casque antibruit ni lunettes.', 1, 'Il faut les EPI adaptés : protection auditive et oculaire.'],
+    ['Un élève ramasse du verre cassé à mains nues.', 1, 'Pour un objet tranchant, on met des gants de protection.'],
+    ['Un élève utilise la perceuse à colonne sans lunettes.', 1, 'Les copeaux peuvent toucher ses yeux : protection oculaire.'],
+    ['Un élève soude un petit circuit avec de gros gants épais.', 1, 'Ces gants ne sont pas adaptés : il perd en précision.'],
+    ['Un cutter est posé sur la table, la lame sortie.', 1, 'On rentre la lame après chaque utilisation.'],
+    ['Des cartons sont empilés devant la sortie de secours.', 1, 'Les sorties de secours doivent rester libres.'],
+    ['Un élève regarde son téléphone près d’une machine en marche.', 1, 'Il faut rester attentif à ce qui se passe autour de soi.'],
+    ['Un câble électrique traverse le passage.', 1, 'On peut trébucher : on range hors des lieux de passage.'],
+    ['Des déchets traînent par terre, à côté de la poubelle.', 1, 'On trie et on jette correctement ses déchets.'],
+    ['Un élève met ses lunettes avant d’utiliser la perceuse à colonne.', 0, 'La protection oculaire protège ses yeux des copeaux.'],
+    ['Un élève travaille à la perceuse à colonne sans gants.', 0, 'Près de pièces qui tournent, pas de gants : ils pourraient être attrapés.'],
+    ['Un élève met des gants pour ramasser du verre cassé.', 0, 'Les gants protègent ses mains des bords coupants.'],
+    ['Après usage, le pistolet à colle est éteint et posé sur son support.', 0, 'Il refroidit sans danger.'],
+    ['Un élève porte un casque antibruit et des lunettes à la tronçonneuse.', 0, 'Ce sont les EPI adaptés à ce travail.'],
+    ['Un élève met un vêtement de protection pour peindre.', 0, 'Ses habits sont protégés des éclaboussures.'],
+    ['Un élève lit la notice avant d’utiliser une nouvelle machine.', 0, 'Il sait comment l’utiliser sans danger.'],
+    ['Le passage vers la sortie de secours est dégagé.', 0, 'En cas d’urgence, tout le monde peut sortir vite.']
+  ];
+  const zoneTri = document.getElementById('tri'), bilanTri = document.getElementById('tri-bilan'), rejouerTri = document.getElementById('tri-rejouer');
+  function nouveauTri() {
+    // 4 problèmes et 4 bonnes pratiques, tirés au hasard
+    const p = melanger(SITU_TRI.filter(s => s[1])).slice(0, 4), b = melanger(SITU_TRI.filter(s => !s[1])).slice(0, 4);
+    const situations = melanger(p.concat(b));
+    let faits = 0, justes = 0;
+    bilanTri.textContent = ''; rejouerTri.hidden = true;
+    zoneTri.innerHTML = situations.map(([texte, t, pq]) => `<div class="tri-ligne" data-t="${t}"><span class="objet">${texte}</span>` +
+      `<button type="button" data-r="1">Problème</button><button type="button" data-r="0">Bonne pratique</button><span class="pourquoi" hidden>${pq}</span></div>`).join('');
+    zoneTri.querySelectorAll('.tri-ligne').forEach(l => l.querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => {
+      const ok = bt.dataset.r === l.dataset.t;
+      l.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.r === l.dataset.t) x.classList.add('bonne'); });
+      if (!ok) bt.classList.add('fausse');
+      l.querySelector('.pourquoi').hidden = false;
+      faits++; if (ok) justes++;
+      if (faits === situations.length) {
+        bilanTri.textContent = `${justes} sur ${situations.length} bien vus. ` + (justes === situations.length ? 'Parfait !' : 'Regarde les cases vertes : ce sont les bonnes réponses.');
+        rejouerTri.hidden = false;
+      }
+    })));
+  }
+  rejouerTri.addEventListener('click', nouveauTri);
+
+  document.querySelector('main').id = 'haut-fiche';
+  afficherEtat();
+  nouveauTri();
+  nouvellePartie();
+</script>
+<script src="classement.js?v=19"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=1"></script>
+<script>
+  // Arrivé depuis l’aide « ? » d’un jeu : le bouton du haut ramène au jeu (pas à l’accueil)
+  (function () { const r = document.referrer, b = document.getElementById("retour");
+    if (b && r.startsWith(location.origin) && /^(depassement|jeux|apercu)-/.test(r.split("/").pop())) { b.href = r; b.textContent = "‹ Retour au jeu"; } })();
+</script>
+</body>
+</html>
+
