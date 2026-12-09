@@ -113,57 +113,14 @@
       display: flex; align-items: center; gap: 12px; margin: .2rem 0 .4rem; }
     .rubrique::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
     .chapeau { color: var(--encre-douce); margin-bottom: 1.2rem; }
-    #trouver .rubrique { margin-bottom: 1.1rem; }  /* plus de petite phrase sous ce titre : un peu d’air avant la question */
+    #trouver .rubrique { margin-bottom: 1.1rem; }  /* un peu d’air avant la consigne */
 
-    /* ── 3. La question (5 cases : Parcourir + 4 filtres) ── */
-    .question { background: #fff; border-radius: var(--coin); padding: 18px 20px 20px; margin-bottom: 14px;
-      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .question h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; }
-    .question h3 .n { width: 36px; height: 36px; border-radius: 50%; background: var(--brun); color: #fff;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .question.repondue h3 .n { background: var(--vert); }
-    /* pastille : main qui touche et qui pulse (« choisis ici »), puis coche verte après le premier choix */
-    .n.icone svg { width: 22px; height: 22px; }
-    .n.icone .ok { display: none; }
-    .question.repondue h3 .n.icone .tap { display: none; }
-    .question.repondue h3 .n.icone .ok { display: block; }
-    .question:not(.repondue) h3 .n.icone { animation: invite 1.6s ease-in-out infinite; }
-    @keyframes invite { 0%, 100% { box-shadow: 0 0 0 0 rgba(107,79,59,.45); } 50% { box-shadow: 0 0 0 9px rgba(107,79,59,0); } }
-    @media (prefers-reduced-motion: reduce) { .question h3 .n.icone { animation: none !important; } }
-    .question > p { font-size: 14px; color: var(--encre-douce); margin: 4px 0 14px 46px; }
-    /* 5 cases côte à côte sur iPad couché et PC, 3 + 2 en dessous de 1000 px, 1 par ligne sur téléphone */
-    .choix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    @media (max-width: 1000px) { .choix { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 560px) { .choix { grid-template-columns: 1fr; } }
-    /* Hauteur FIXE des cases (demande de Denis : sur iPad, elles s’étiraient parfois en hauteur) */
-    .choix { grid-auto-rows: 80px; align-items: stretch; }
-    .choix button { text-align: left; background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: var(--coin);
-      padding: 10px 12px; cursor: pointer; font: inherit; color: var(--encre); height: 80px; min-height: 0; max-height: 80px; overflow: hidden; box-sizing: border-box;
-      display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto; gap: 2px 10px; align-items: center; align-content: center;  /* titre et petite phrase collés, centrés dans la case */ -webkit-tap-highlight-color: transparent; }
-    .choix button:hover, .choix button:focus-visible { border-color: var(--taupe); }
-    .choix button[aria-pressed="true"] { background: #fff; border-color: var(--brun); box-shadow: inset 6px 0 0 var(--brun); }
-    .choix .ico { grid-row: span 2; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
-    .choix .ico svg { width: 32px; height: 32px; }
-    .choix b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; align-self: end; white-space: nowrap; }
-    .choix small { font-size: 13px; color: var(--encre-douce); line-height: 1.3; align-self: start; }
-    /* Petit iPad couché (1024 px) : cases un peu plus serrées pour que « M’auto-évaluer » tienne sur une ligne */
-    @media (max-width: 1100px) and (min-width: 1001px) {
-      .choix button { grid-template-columns: 26px 1fr; gap: 2px 8px; padding: 8px 10px; }
-      .choix .ico { width: 26px; } .choix .ico svg { width: 26px; height: 26px; }
-      .choix b { font-size: 14.5px; } .choix small { font-size: 12.5px; }
-    }
-    /* Filtre d'année facultatif (affiché seulement s'il sert à quelque chose) */
-    .annees { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: -4px 0 12px 46px; font-size: 14px; color: var(--encre-douce); }
-    .annees[hidden] { display: none; }
-    .annees button { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; min-width: 64px; min-height: 44px;
-      background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: 99px; cursor: pointer; color: var(--encre); -webkit-tap-highlight-color: transparent; }
-    .annees button[aria-pressed="true"] { background: var(--brun); border-color: var(--brun); color: #fff; }
-    /* iPad couché : le bandeau + « Trouve ton activité » et ses 5 cases doivent tenir dans le premier écran */
+    /* ── 3. Une seule vue, « Parcourir » (choix de Denis, 2026-12-09 : plus de cases filtres, les élèves ne savaient pas où cliquer) ── */
+    .consigne-liste { font-size: 15px; color: var(--encre-douce); margin: 0 0 .2rem; }
+    /* iPad couché : le bandeau + « Trouve ton activité » doivent tenir dans le premier écran */
     @media (orientation: landscape) and (max-height: 900px) and (min-width: 700px) {
       #trouver { margin-top: 1rem; }
       #trouver .rubrique { margin-bottom: .6rem; }  /* plus de petite phrase sous ce titre (retirée le 2026-12-06) */
-      #trouver .question { padding: 12px 18px 14px; }
-      #trouver .question > p { margin-bottom: 8px; }
     }
 
     /* ── 4. La vue : bandes de chantier, une carte par TP, un gros bouton par activité ── */
@@ -202,9 +159,6 @@
       padding: 5px 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); pointer-events: none; animation: brille 2.4s ease-in-out infinite; }
     @keyframes brille { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
     .etiq.neuf { background: var(--vert); }
-    .choix button { position: relative; }
-    .choix .pastille-neuf { position: absolute; top: 6px; right: 6px; background: var(--vert); color: #fff; font-family: 'Montserrat', sans-serif;
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 99px; }
     @media (prefers-reduced-motion: reduce) { .banderole { animation: none; } }
     .etiq { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px;
       margin-left: 6px; vertical-align: 2px; background: var(--brun); color: #fff; }
@@ -216,7 +170,7 @@
       background: #fff url(jude-rond.png) center / cover no-repeat; }
     .vide b { font-family: 'Montserrat', sans-serif; display: block; }
     .vide p { font-size: 14px; color: var(--encre-douce); }
-    /* ── Vue « Liste fine » (choix de Denis, 2026-12-06), SEULEMENT pour « Parcourir » (classe .parcourir sur #atelier ; les 4 autres cases gardent les cartes) : un encadré blanc par chantier, une ligne par TP,
+    /* ── Vue « Liste fine » (choix de Denis, 2026-12-06), la seule vue de l’accueil depuis le 2026-12-09 (classe .parcourir sur #atelier) : un encadré blanc par chantier, une ligne par TP,
           boutons en colonnes alignées : M’auto-évaluer | Jouer | Rattraper (une case vide si le TP n’a pas cette activité) ── */
     .vue.parcourir .chantier { padding: 10px 20px; margin: 1rem 0 8px; font-size: 17px; }
     .vue.parcourir .grille-tp { display: block; background: #fff; border-radius: var(--coin); padding: 2px 14px;
@@ -354,45 +308,19 @@
 
 <div class="page">
 
-  <!-- 3. Trouve ton activité : 5 cases (Parcourir = tout, les 4 autres = filtres) + la vue TP par TP en dessous.
+  <!-- 3. Trouve ton activité : une seule liste, TP par TP (plus de cases filtres depuis le 2026-12-09).
        Pour ajouter une activité à un TP déjà présent : copier un bouton a.act dans sa carte (data-envie = autoeval / jeu / rattraper).
        Pour un nouveau TP : copier toute une carte article.tp sous la bonne bande de chantier (dans l'ordre du manuel).
-       Un TP sans activité n'apparaît pas ; un TP réservé à une année : data-annee="1sec" ou "2sec" sur ses boutons.
+       Ne pas créer de carte pour un TP sans activité ; une activité réservée à une année : data-annee="1sec" ou "2sec" sur ses boutons.
        NOUVEAU : ajouter data-nouveau="AAAA-MM-JJ" (jour de la mise en ligne) sur le bouton a.act → banderole « Nouveau » sur la carte du TP,
-       étiquette sur le bouton et pastille sur la case du filtre, pendant 7 jours (puis tout disparaît seul). -->
+       étiquette sur le bouton, pendant 7 jours (puis tout disparaît seul). -->
   <section class="partie etroit" id="trouver">
     <h2 class="rubrique">Trouve ton activité</h2>
 
-    <div class="question" data-q="envie">
-      <h3><span class="n icone" aria-hidden="true"></span>Qu’est-ce que tu veux faire ?</h3>
-      <p>Demande à ton prof si tu hésites.</p>
-      <!-- Filtre d'année facultatif : caché tant qu'aucune activité n'est réservée à une seule année -->
-      <div class="annees" hidden>
-        <span>Ton année (si tu veux) :</span>
-        <button type="button" data-annee="1sec" aria-pressed="false">1re</button>
-        <button type="button" data-annee="2sec" aria-pressed="false">2e</button>
-      </div>
-      <div class="choix">
-        <button type="button" data-val="tout" aria-pressed="true">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><rect x="18" y="5" width="9" height="9" rx="1.5"/><rect x="5" y="18" width="9" height="9" rx="1.5"/><rect x="18" y="18" width="9" height="9" rx="1.5"/></svg></span>
-          <b>Parcourir</b><small>Tout voir, TP par TP</small></button>
-        <button type="button" data-val="autoeval" aria-pressed="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg></span>
-          <b>M’auto-évaluer</b><small>Mon prof me l’a demandé</small></button>
-        <button type="button" data-val="revision" aria-pressed="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="15" height="19" rx="2" transform="rotate(-8 12 18)"/><rect x="12" y="5" width="15" height="19" rx="2"/><path d="M16 11h7M16 15h7M16 19h4"/></svg></span>
-          <b>Réviser</b><small>Tous les mots du cours</small></button>
-        <button type="button" data-val="jeu" aria-pressed="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg></span>
-          <b>Jouer</b><small>Des mini-jeux après mon TP</small></button>
-        <button type="button" data-val="rattraper" aria-pressed="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg></span>
-          <b>Rattraper</b><small>J’étais absent ou j’ai oublié</small></button>
-      </div>
-    </div>
+    <p class="consigne-liste">Trouve ton TP, puis <b>touche</b> ce que tu veux faire.</p>
 
     <!-- La vue : toutes les activités, rangées comme dans le manuel (#atelier = ancienne adresse « Tout l'atelier ») -->
-    <div class="vue" id="atelier" aria-live="polite">
+    <div class="vue parcourir" id="atelier">
       <p class="etat" id="etat" aria-hidden="true"></p>
 
       <div class="bloc-chantier">
@@ -532,17 +460,13 @@
   const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true });
   document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
 
-  // ── Trouve ton activité : 5 cases (Parcourir = tout ; les 4 autres = un seul type d'activité) ──
+  // ── Trouve ton activité : une seule vue (Parcourir), plus de filtres depuis le 2026-12-09 ──
   const ICONES = {
-    tap: '<svg class="tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15"/><path d="M6 4.5 4.5 3M12 2.5V1M17.5 4.5 19 3"/></svg>',
-    ok: '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     autoeval: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg>',
     jeu: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg>',
     revision: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="15" height="19" rx="2" transform="rotate(-8 12 18)"/><rect x="12" y="5" width="15" height="19" rx="2"/><path d="M16 11h7M16 15h7M16 19h4"/></svg>',
     rattraper: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg>'
   };
-  const question = document.querySelector('.question[data-q="envie"]');
-  question.querySelector('.n').innerHTML = ICONES.tap + ICONES.ok;
   const acts = [...document.querySelectorAll('#atelier a.act')];
   const pourAnnee = (a, an) => a.dataset.annee.split(' ').includes(an);
   acts.forEach(a => {
@@ -570,66 +494,13 @@
       carte.classList.add('nouveau');
       carte.insertAdjacentHTML('afterbegin', '<span class="banderole" aria-hidden="true">Nouveau</span>');
     }
-    const caseFiltre = question.querySelector(`.choix button[data-val="${a.dataset.envie}"]`);
-    if (caseFiltre && !caseFiltre.querySelector('.pastille-neuf')) caseFiltre.insertAdjacentHTML('beforeend', '<span class="pastille-neuf">Nouveau</span>');
   });
 
-  // Le filtre 1re / 2e ne s'affiche que si au moins une activité est réservée à une seule année
-  const anneeUtile = acts.some(a => pourAnnee(a, '1sec') !== pourAnnee(a, '2sec'));
-  const boiteAnnees = document.querySelector('.annees');
-  boiteAnnees.hidden = !anneeUtile;
-
-  let envie = 'tout', annee = null;
-  function afficher() {
-    question.querySelectorAll('.choix button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === envie)));
-    boiteAnnees.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.annee === annee)));
-    document.getElementById('atelier').classList.toggle('parcourir', envie === 'tout');   // liste fine seulement pour Parcourir
-    let n = 0;
-    acts.forEach(a => {
-      const ok = (envie === 'tout' || a.dataset.envie === envie) && (!annee || pourAnnee(a, annee));
-      a.hidden = !ok; if (ok) n++;
-    });
-    // un TP sans bouton visible disparaît ; une bande de chantier sans TP visible aussi
-    document.querySelectorAll('#atelier .tp').forEach(t => { t.hidden = !t.querySelector('a.act:not([hidden])'); });
-    document.querySelectorAll('#atelier .bloc-chantier').forEach(c => { c.hidden = !c.querySelector('.tp:not([hidden])'); });
-    // (plus de phrase « N activités… » sous les cases depuis le 2026-12-06 : #etat reste vide, il sert de repère pour l’encadré « Pas encore d’activité ici »)
-    let vide = document.querySelector('#atelier .vide');
-    if (!n && !vide) {
-      document.getElementById('etat').insertAdjacentHTML('afterend', '<div class="vide"><div class="mini-jude" aria-hidden="true"></div><div><b>Pas encore d’activité ici</b><p>Elles arrivent au fil de l’année. <b>Touche</b> « Parcourir » pour tout voir.</p></div></div>');
-    } else if (n && vide) vide.remove();
-    // l'adresse garde le choix (#jeu, #1sec-jeu…) pour pouvoir donner un lien direct
-    const h = (annee ? annee + (envie === 'tout' ? '' : '-') : '') + (envie === 'tout' ? '' : envie);
-    history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+  // Anciens liens directs (#jeu, #1sec-jeu, #rattraper…) : on arrive simplement sur la liste complète
+  if (/^#(?:(1sec|2sec)-?)?(jeu|autoeval|revision|rattraper)$|^#(1sec|2sec)$/.test(location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search);
+    document.getElementById('trouver').scrollIntoView();
   }
-  // Après un clic : « Trouve ton activité » en haut de l'écran ; si la liste filtrée ne tient pas en entier en dessous,
-  // on descend jusqu'à sa fin, sans jamais cacher le début de la liste.
-  const allerALaListe = () => {
-    const barre = document.querySelector('.barre'), hBarre = barre ? barre.getBoundingClientRect().height : 0;
-    const y = el => el.getBoundingClientRect().top + window.scrollY;
-    const yTitre = y(document.getElementById('trouver')) - hBarre - 12;
-    const vue = document.getElementById('atelier');
-    const yFin = vue.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 16;
-    const yDebut = y(vue) - 12;
-    window.scrollTo({ top: Math.max(yTitre, Math.min(yFin, yDebut)), behavior: 'smooth' });
-  };
-  question.querySelector('.choix').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    envie = b.dataset.val; question.classList.add('repondue');
-    afficher(); allerALaListe();
-  });
-  boiteAnnees.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    annee = annee === b.dataset.annee ? null : b.dataset.annee;   // re-toucher l'année l'enlève
-    afficher();
-  });
-  // Liens directs : #jeu, #1sec-jeu, #1sec… ; #atelier (ancien « Tout l'atelier ») = Parcourir
-  const m = location.hash.match(/^#(?:(1sec|2sec)-?)?(jeu|autoeval|revision|rattraper)?$/);
-  if (m && (m[1] || m[2])) { annee = anneeUtile ? (m[1] || null) : null; envie = m[2] || 'tout'; question.classList.add('repondue'); }
-  const arriveeDirecte = location.hash.length > 1;
-  afficher();
-  if (arriveeDirecte) document.getElementById('trouver').scrollIntoView();
-
-
 
   /* Barre du haut : glisse vers le haut quand on descend, revient dès qu'on remonte un peu */
   (function () {
