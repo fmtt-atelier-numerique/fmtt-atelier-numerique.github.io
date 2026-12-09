@@ -843,6 +843,7 @@ const PICTOS = {
   rassemblement: carre(VE, `<g ${B}><circle cx="36" cy="44" r="5"/><circle cx="50" cy="40" r="5.5"/><circle cx="64" cy="44" r="5"/><rect x="31" y="51" width="10" height="20" rx="4"/><rect x="44.5" y="48" width="11" height="24" rx="4"/><rect x="59" y="51" width="10" height="20" rx="4"/></g><g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 12 l14 14 M26 16 v10 h-10"/><path d="M88 12 l-14 14 M74 16 v10 h10"/><path d="M12 88 l14 -14 M26 84 v-10 h-10"/><path d="M88 88 l-14 -14 M74 84 v-10 h10"/></g>`),
   porte: carre(VE, `<rect x="28" y="16" width="44" height="60" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 34 v40 M38 62 l12 14 l12 -14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
   fleche: carre(VE, `<path d="M26 26 L70 70 M70 40 V70 H40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`),
+  directionSecours: `<rect x="2" y="14" width="96" height="72" rx="6" fill="${VE}"/><circle cx="20" cy="30" r="6" ${B}/><path d="M19 38 l-6 16 l10 4 l-4 16 M18 42 l10 8 h6 M14 46 l-8 2 M13 54 l-6 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 50 h22 M54 40 l10 10 l-10 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="72" y="24" width="18" height="52" ${B}/>`,
   extincteur: carre(RO, `<rect x="38" y="34" width="22" height="50" rx="8" ${B}/><rect x="44" y="24" width="10" height="11" ${B}/><path d="M54 27 h12 l8 6 M44 27 q-14 0 -16 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
   sghFlamme: `<path d="M50 5 L95 50 L50 95 L5 50Z" fill="#fff" stroke="${RO}" stroke-width="7" stroke-linejoin="round"/><g transform="translate(9 5) scale(.82)">${FLAMME('#1a1a1a')}</g><rect x="34" y="70" width="32" height="5" fill="#1a1a1a"/>`
 };
@@ -865,7 +866,8 @@ const SENS = [
   { id: 'rassemblement', f: 'v', nom: 'Point de rassemblement',          e: 'Vert = secours. Après une évacuation, tout le monde se retrouve ici.' },
   { id: 'sortie',     f: 'v', nom: 'Sortie de secours',                  e: 'Vert = secours. Une personne qui court vers une porte : la sortie de secours.' },
   { id: 'porte',      f: 'v', nom: 'Sortie',                             e: 'Vert = secours. Une porte avec une flèche : la sortie de tous les jours.' },
-  { id: 'fleche',     f: 'v', nom: 'Direction vers la sortie',           e: 'Vert = secours. La flèche montre le chemin vers la sortie.' }
+  { id: 'fleche',     f: 'v', nom: 'Direction vers la sortie',           e: 'Vert = secours. La flèche montre le chemin vers la sortie.' },
+  { id: 'directionSecours', f: 'v', nom: 'Direction vers la sortie de secours', e: 'Vert = secours. Une personne, une flèche et une porte : le chemin vers la sortie de secours.' }
 ];
 const EPI = ['lunettes', 'visiere', 'casque', 'oreilles', 'masque', 'gants', 'chaussures', 'vetement', 'manuel'];
 const NOM_EPI = { lunettes: 'Protection oculaire', visiere: 'Visière', casque: 'Casque', oreilles: 'Protection auditive', masque: 'Masque', gants: 'Gants',
@@ -873,7 +875,7 @@ const NOM_EPI = { lunettes: 'Protection oculaire', visiere: 'Visière', casque: 
 
 /* ══════════════════════════════════════════════════════════════
    JEU 1 : LE BON PICTOGRAMME (★ — 200 pts) : il vérifie seulement que l'élève reconnaît les pictogrammes du TP.
-   10 questions, 10 pictogrammes différents tirés parmi les 15 du manuel (p. 79 et p. 84).
+   10 questions, 10 pictogrammes différents tirés parmi les 16 du manuel (p. 79 et p. 84).
    Deux sortes de questions : pictogramme → sa signification, ou signification → le bon pictogramme.
    Les pièges viennent de préférence de la même famille (bleu avec bleu, vert avec vert). 20 pts par bonne réponse.
    ══════════════════════════════════════════════════════════════ */
@@ -942,10 +944,12 @@ function suitePicto(){
    Points : 60 par tâche × (bons − erreurs) / nombre d'obligatoires.
    ══════════════════════════════════════════════════════════════ */
 const TACHES2 = [
-  { t: 'Jude tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['gants', 'chaussures'], int: {} },
+  { t: 'Jude tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
+    int: { gants: 'Pas de gants près de pièces mobiles : le disque qui tourne peut attraper le gant.' } },
   { t: 'Jude perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
     int: { gants: 'Pas de gants près de pièces mobiles : la mèche qui tourne peut attraper le gant et entraîner la main.' } },
-  { t: 'Jude ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'gants', 'chaussures'], int: {} },
+  { t: 'Jude ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'chaussures'],
+    int: { gants: 'Pas de gants près de pièces mobiles : la ponceuse peut attraper le gant.' } },
   { t: 'Jude peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
   { t: 'Jude ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
   { t: 'Jude découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
@@ -1026,7 +1030,7 @@ function suiteEquipe(){
 /* ══════════════════════════════════════════════════════════════
    JEU 3 : RESPONSABLE SÉCURITÉ DE LA CLASSE (★★★ — 400 pts) : un vrai jeu, avec deux nouveautés de dépassement.
    Le plan de l'atelier (vu du dessus) est fabriqué au hasard à chaque partie.
-   1. Repérer (150) : 5 problèmes cachés parmi 9 situations du corrigé (p. 83) + 3 objets sans problème.
+   1. Repérer (150) : 5 problèmes cachés parmi 10 situations du corrigé (p. 83) + 3 objets sans problème.
       Problème touché → choisir la bonne pratique : 30 pts (10 si la pratique est fausse). Fausse alerte : −10.
    2. Afficher (100) — NOUVEAU : où accrocher chaque pictogramme dans l'atelier (5 × 20 pts).
    3. Évacuer (150) — NOUVEAU : l'alarme sonne, tracer le chemin le plus court vers la sortie de secours (120),
@@ -1062,6 +1066,7 @@ const PRATIQUES = {
   issue:    'Laisser les sorties de secours libres',
   dechets:  'Trier et jeter correctement les déchets',
   epi:      'Porter les EPI adaptés au travail',
+  epiBien:  'Porter correctement ses EPI',
   attentif: 'Rester attentif à ce qui se passe autour de soi',
   pasGants: 'Enlever ses gants près des pièces mobiles'
 };
@@ -1074,7 +1079,8 @@ const PROBS3 = [
   { id: 'papier',   ou: 'sol', pr: 'dechets', nom: 'déchets par terre' },
   { id: 'verre',    ou: 'sol', pr: 'epi', nom: 'verre cassé à ramasser (avec des gants)' },
   { id: 'telephone',ou: 'pres', poste: 'tronconneuse', pr: 'attentif', nom: 'élève sur son téléphone près de la tronçonneuse' },
-  { id: 'gantsPerc',ou: 'pres', poste: 'perceuse', pr: 'pasGants', nom: 'élève avec des gants à la perceuse' }
+  { id: 'gantsPerc',ou: 'pres', poste: 'perceuse', pr: 'pasGants', nom: 'élève avec des gants à la perceuse' },
+  { id: 'tache',    ou: 'pres', poste: 'peinture', pr: 'epiBien', nom: 'élève couvert de peinture : son vêtement de protection est mal porté' }
 ];
 const LEURRES3 = [
   { id: 'poubelle', ou: 'sol', e: 'Une poubelle : c’est là qu’on jette ses déchets.' },
@@ -1097,6 +1103,7 @@ const DES3 = {
   verre:    `<path d="M14 70 L30 40 L40 66 Z M44 76 L58 30 L66 72 Z M70 66 L84 46 L90 74 Z M30 82 L46 80 L36 90 Z" fill="#d8eef7" ${T3}/>`,
   telephone:ELEVE(`<rect x="58" y="40" width="16" height="26" rx="3" fill="#1a1a1a" ${T3}/><rect x="61" y="44" width="10" height="16" fill="#7fd1ff"/><path d="M66 6 l4 -4 M74 10 l6 -2" stroke="#d9442b" stroke-width="3"/>`),
   gantsPerc:ELEVE(`<rect x="14" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/><rect x="64" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/>`),
+  tache:    ELEVE(`<circle cx="40" cy="52" r="6" fill="#4ea62e"/><circle cx="58" cy="62" r="5" fill="#d9442b"/><circle cx="46" cy="68" r="4" fill="#f2c230"/><circle cx="60" cy="46" r="4" fill="#4ea62e"/><path d="M24 40 l-8 -6 M76 40 l8 -6" stroke="#4ea62e" stroke-width="4" stroke-linecap="round"/>`),
   eleveOk:  ELEVE(`<path d="M36 18 h28 v8 q-4 6 -14 0 q-10 6 -14 0z" fill="#d8eef7" stroke="#2b2b2b" stroke-width="2.5"/>`),
   poubelle: `<path d="M24 30 h52 l-6 62 h-40 z" fill="#7d8a90" ${T3}/><rect x="18" y="20" width="64" height="12" rx="3" fill="#5f6b70" ${T3}/><path d="M40 42 v40 M60 42 v40" stroke="#5f6b70" stroke-width="3"/>`,
   lunettesT:`<path d="M10 40 Q10 30 22 30 H78 Q90 30 90 40 V58 Q90 70 76 68 L60 62 Q50 56 40 62 L24 68 Q10 70 10 58 Z" fill="#d8eef7" ${T3}/>`,
