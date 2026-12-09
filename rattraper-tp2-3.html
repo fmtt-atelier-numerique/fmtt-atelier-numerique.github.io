@@ -89,6 +89,7 @@
     .cm-loin .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
       letter-spacing: .06em; color: var(--encre-douce); margin-bottom: 2px; }
     .cm-regle .cm-chaine { display: flex; flex-direction: column; gap: 3px; }
+    .cm-regle .cm-chaine i { font-style: normal; color: var(--encre-douce); }
     .cm-regle .cm-chaine > span { background: var(--papier); border-radius: 0 12px 12px 12px; padding: 2px 10px; }
     .cm-lien-texte { position: absolute; z-index: 2; transform: translate(-50%, -50%); background: var(--papier); border: 2px dashed var(--taupe);
       border-radius: 14px; padding: 3px 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12.5px; line-height: 1.25; color: var(--brun); text-align: center; width: 104px; }
@@ -204,47 +205,47 @@
     <div class="cm-noeud cm-regle" style="grid-area: regle" data-cm="regle" data-vers="centre">
       <div class="cm-titre">Danger ou risque ?</div>
       <div class="cm-chaine">
-        <span><b>Danger</b> : la lame du cutter</span>
-        <span><span class="fl">›</span> <b>Risque</b> : je me coupe</span>
-        <span><span class="fl">›</span> <b>Je préviens</b> : je rentre la lame</span>
+        <span><b>Danger</b> : ce qui peut blesser <i>(une lame)</i></span>
+        <span><span class="fl">›</span> <b>Risque</b> : l’accident possible <i>(se couper)</i></span>
+        <span><span class="fl">›</span> <b>Je préviens</b> : j’agis avant <i>(je rentre la lame)</i></span>
       </div>
     </div>
 
     <div class="cm-noeud cm-action" style="grid-area: avant" data-cm="avant" data-vers="centre">
       <span class="cm-quand">Avant</span>
       <div class="cm-titre" data-icone="latte">Je prépare</div>
-      <ul><li>seulement le <b>matériel utile</b></li><li>le reste : <b>rangé</b></li><li>désordre <span class="fl">›</span> <b>plus de risques</b></li></ul>
+      <ul><li>je prends <b>seulement ce qui sert</b></li><li>je <b>range</b> le reste</li><li>moins d’objets <span class="fl">›</span> <b>moins d’accidents</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-action" style="grid-area: apres" data-cm="apres" data-vers="centre">
       <span class="cm-quand">À la fin</span>
       <div class="cm-titre" data-icone="boiteCarton">Je range et je trie</div>
-      <ul><li>je <b>nettoie</b></li><li>je <b>trie</b> : recycler · composter · récupérer</li><li>déchets mélangés <span class="fl">›</span> <b>feu</b></li></ul>
+      <ul><li>je <b>nettoie</b> mon poste</li><li>chaque déchet dans la <b>bonne poubelle</b></li><li>certains déchets mélangés sont <b>dangereux</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-danger" style="grid-area: coupe" data-cm="coupe" data-vers="centre">
-      <div class="cm-titre" data-icone="cutterS">Ça coupe ?</div>
-      <ul><li>cutter : lame <b>rentrée</b></li><li>ciseaux : <b>fermés, rangés</b></li><li>verre cassé <span class="fl">›</span> <b>professeur</b></li></ul>
+      <div class="cm-titre" data-icone="cutterS">Ce qui coupe</div>
+      <ul><li>lame du cutter <b>rentrée</b></li><li>ciseaux <b>fermés</b></li><li>verre cassé : j’appelle le <b>professeur</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-danger" style="grid-area: feu" data-cm="feu" data-vers="centre">
-      <div class="cm-titre" data-icone="bougieA">Ça brûle ?</div>
-      <ul><li>pas de flamme <b>inutile</b></li><li>inflammable : <b>loin des flammes</b></li><li>pile <b>loin du métal</b> <span class="fl">›</span> sinon <b>étincelles</b></li></ul>
+      <div class="cm-titre" data-icone="bougieA">Ce qui brûle</div>
+      <ul><li>pas de flamme allumée <b>pour rien</b></li><li>ce qui brûle facilement : <b>loin des flammes</b></li><li>piles <b>rangées</b> : elles peuvent faire des étincelles</li></ul>
     </div>
 
     <div class="cm-noeud cm-danger" style="grid-area: coule" data-cm="coule" data-vers="centre">
-      <div class="cm-titre" data-icone="flaconC">Ça coule ?</div>
-      <ul><li>flacons <b>debout, bouchés</b></li><li>j’<b>essuie</b> tout de suite</li><li>produits mélangés <span class="fl">›</span> <b>feu, fumée</b></li></ul>
+      <div class="cm-titre" data-icone="flaconC">Ce qui coule</div>
+      <ul><li>flacons <b>debout et fermés</b></li><li>une goutte ? j’<b>essuie</b> tout de suite</li><li>certains produits mélangés sont <b>dangereux</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-danger" style="grid-area: attention" data-cm="attention" data-vers="centre">
-      <div class="cm-titre" data-icone="chips">Ça distrait ?</div>
-      <ul><li>je ne <b>mange</b> pas, je ne <b>bois</b> pas</li><li>je ne <b>fume</b> pas</li><li>je reste <b>concentré</b></li></ul>
+      <div class="cm-titre" data-icone="chips">Mon attention</div>
+      <ul><li>je ne <b>mange</b> pas, je ne <b>bois</b> pas</li><li>je garde les <b>mains libres</b></li><li>je reste <b>concentré</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-loin" style="grid-area: loin" data-cm="loin" data-vers="feu" data-pointille="1">
       <span class="cm-quand">Pour aller plus loin</span>
-      <ul><li><b>Triangle du feu</b> : combustible + air + énergie</li><li><b>Gaz</b> : odeur à 1 % <span class="fl">›</span> explosion à 5 %</li></ul>
+      <ul><li><b>Triangle du feu</b> : il faut 3 choses pour un feu : ce qui brûle, l’air, la chaleur</li><li><b>Odeur de gaz</b> : je préviens, j’aère, je sors</li></ul>
     </div>
 
   </div>
@@ -259,8 +260,8 @@
     <div class="mot"><b>Prévenir</b><span>Agir avant, pour éviter l’accident : ranger, éteindre, fermer.</span></div>
     <div class="mot"><b>Équipement de protection</b><span>Ce que tu portes pour te protéger : lunettes, vêtements de sécurité.</span></div>
     <div class="mot"><b>Liquide inflammable</b><span>Liquide qui prend feu facilement (alcool à brûler).</span></div>
-    <div class="mot"><b>Étincelle</b><span>Petit point très chaud. Pile + métal = étincelles.</span></div>
-    <div class="mot"><b>Réaction</b><span>Deux produits mélangés qui chauffent, fument ou prennent feu.</span></div>
+    <div class="mot"><b>Étincelle</b><span>Petit point très chaud qui peut allumer un feu.</span></div>
+    <div class="mot"><b>Réaction</b><span>Deux produits mélangés qui peuvent chauffer, fumer ou prendre feu.</span></div>
     <div class="mot"><b>Trier les déchets</b><span>Mettre chaque déchet au bon endroit : à recycler, à composter, à récupérer.</span></div>
     <div class="mot"><b>Compost</b><span>Bac pour les déchets naturels qui pourrissent.</span></div>
     <div class="mot"><b>Réemploi</b><span>Donner une 2e vie à un objet propre.</span></div>
