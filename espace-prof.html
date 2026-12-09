@@ -117,6 +117,7 @@
 <header class="barre">
   <div class="barre-in">
     <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+    <span data-mode-prof style="margin-left:auto;margin-right:10px;"></span>
     <button class="sortir" type="button" id="sortir" hidden>Fermer l’espace prof</button>
   </div>
 </header>
@@ -174,6 +175,7 @@
 <footer>Cours de FMTT - Mr. Van Damme</footer>
 
 <script src="qrcode.js"></script>
+<script src="mode-prof.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -310,6 +312,7 @@
     $('verrou').hidden = true; $('contenu').hidden = false; $('sortir').hidden = false;
     $('qr-site').innerHTML = svgQR(SITE);
     afficherListe(liste);
+    ModeProf.placer();
   }
   // Le même code ouvre aussi le site hors des heures d'ouverture (fermeture.js), au moins jusqu'à minuit
   function ouvrirHorsHeures() {
@@ -328,6 +331,8 @@
     btn.disabled = true;
     if (await empreinte(code) === EMPREINTE_PROF) {
       ouvrirHorsHeures();
+      // Mode prof (mode-prof.js) : les jeux ne redemandent plus le code sur cet appareil
+      try { localStorage.setItem('fmtt-code-prof', code); localStorage.setItem('fmtt-classe', 'MVD'); } catch (e) {}
       try {
         const d = await telechargerListe();
         const cle = d && await cleDepuisCode(code, d);
@@ -350,6 +355,11 @@
       } catch (e) {}   // liste changée depuis : on redemande le code
     }
     try { localStorage.removeItem(MEMO); } catch (e) {}
+    // Code prof déjà tapé ailleurs sur cet appareil (écran fermé, jeux) : on l'utilise sans le redemander
+    let deja = ''; try { deja = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+    if (deja && window.crypto && crypto.subtle && await empreinte(deja) === EMPREINTE_PROF) {
+      $('code').value = deja; $('form-code').requestSubmit ? $('form-code').requestSubmit() : $('btn-code').click(); return;
+    }
     $('code').focus();
   })();
 })();

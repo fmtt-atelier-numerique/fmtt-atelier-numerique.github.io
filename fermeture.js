@@ -7,8 +7,9 @@
      <script src="fermeture.js?v=5"></script>
    Accès prof : lien « Accès prof » sur l'écran fermé → code professeur
    (vérifié par son empreinte SHA-256, jamais écrit en clair) → l'appareil
-   reste ouvert jusqu'à la prochaine ouverture de l'atelier, pas plus
-   (demande de Denis 9/12/2026 : le soir suivant, il faut retaper le code).
+   reste ouvert tant que le mode prof est actif (code tapé une fois sur l'appareil,
+   ici, dans l'espace prof ou dans un jeu : voir mode-prof.js). Il se ferme
+   seulement avec le bouton rouge « Mode prof · Se déconnecter » (choix de Denis 9/12/2026).
    Auto-évaluations (demande de Denis 9/12/2026) : bouton sur l'écran fermé → auto-evaluations.html,
    page sans fermeture.js, donc toujours ouverte (les jeux, le classement et les fiches restent fermés).
    Aperçu : ajouter ?ferme à l'adresse, avec en option &jour=AAAA-MM-JJ et &heure=
@@ -72,6 +73,8 @@
   // Accès prof = { e: empreinte, jusqua: heure de la prochaine ouverture } : il expire tout seul
   function accesProf() {
     try {
+      // Mode prof : le code a déjà été vérifié avant d'être retenu (écran fermé, espace prof, jeux)
+      if (localStorage.getItem('fmtt-code-prof')) return true;
       const a = JSON.parse(localStorage.getItem(CLE));
       if (a && a.e === EMPREINTE_PROF && maintenant().getTime() < a.jusqua) return true;
       localStorage.removeItem(CLE);
@@ -266,7 +269,12 @@
         const hex = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
         if (hex === EMPREINTE_PROF) {
           const fin = ouverture(maintenant());
-          try { localStorage.setItem(CLE, JSON.stringify({ e: EMPREINTE_PROF, jusqua: fin ? fin.getTime() : 0 })); } catch (e2) {}
+          try {
+            localStorage.setItem(CLE, JSON.stringify({ e: EMPREINTE_PROF, jusqua: fin ? fin.getTime() : 0 }));
+            // Mode prof (mode-prof.js) : les jeux et l'espace prof ne redemandent plus le code
+            localStorage.setItem('fmtt-code-prof', document.getElementById('f-code').value.trim());
+            localStorage.setItem('fmtt-classe', 'MVD');
+          } catch (e2) {}
           location.href = location.pathname + location.hash;   // recharge sans ?ferme
         } else { err.textContent = 'Ce code ne marche pas.'; }
       } catch (e3) { err.textContent = 'Impossible de vérifier le code sur cet appareil.'; }
