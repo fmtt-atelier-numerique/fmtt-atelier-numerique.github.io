@@ -104,7 +104,6 @@
 (function () {
   'use strict';
   const page = document.getElementById('page');
-  const FILIGRANE = 'FMTT · usage en classe';
 
   function message(titre, texte, lienScanner) {
     page.innerHTML = '';
@@ -122,27 +121,13 @@
     return out;
   }
 
-  // Dessine l'image dans un canvas (pas de balise <img> à enregistrer) avec le filigrane incrusté dans les pixels
+  // Dessine l'image dans un canvas (pas de balise <img> à enregistrer)
   function dessiner(canvas, img) {
     const echelle = 2;
     canvas.width = img.naturalWidth * echelle; canvas.height = img.naturalHeight * echelle;
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    ctx.save();
-    const taille = Math.max(18, Math.round(canvas.width / 26));
-    ctx.font = '700 ' + taille + 'px Montserrat, sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(-Math.PI / 9);
-    const pasX = taille * 17, pasY = taille * 6, R = Math.hypot(canvas.width, canvas.height);
-    for (let y = -R, ligne = 0; y < R; y += pasY, ligne++) {
-      for (let x = -R + (ligne % 2) * pasX / 2; x < R; x += pasX) {
-        ctx.fillStyle = 'rgba(0,0,0,.10)'; ctx.fillText(FILIGRANE, x + 1.5, y + 1.5);
-        ctx.fillStyle = 'rgba(255,255,255,.24)'; ctx.fillText(FILIGRANE, x, y);
-      }
-    }
-    ctx.restore();
   }
 
   function chargerImage(base64) {
@@ -183,7 +168,6 @@
     if (c.titre) document.title = c.titre + ' - FMTT';
     document.getElementById('bande').textContent = c.bande || '';
     const images = await Promise.all(c.images.map(i => chargerImage(i.data)));
-    try { await document.fonts.load('700 20px Montserrat'); } catch (e) {}
     page.innerHTML = '';
     const h = document.createElement('h1'); h.textContent = c.titre || ''; page.appendChild(h);
     const p = document.createElement('p'); p.className = 'consigne'; p.textContent = c.consigne || ''; page.appendChild(p);
