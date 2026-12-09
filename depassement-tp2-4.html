@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité</title>
+  <script src="fermeture.js?v=4"></script>
+  <meta name="description" content="Dépassement TP 2.4 : 3 mini-jeux sur les pictogrammes et les équipements de sécurité. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité" />
+  <meta property="og:description" content="Tu as terminé le TP 2.4 ? 3 mini-jeux sur les pictogrammes et les équipements de sécurité, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp2-4.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(1320px - 2.8rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+    /* ═════════ JEUX DU TP 2.4 ═════════ */
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .picto-xl { width: 100%; max-width: 230px; height: auto; display: block; margin: 0 auto; }
+    .picto-l { width: 120px; height: 120px; display: block; }
+    .picto-m { width: 64px; height: 64px; display: block; flex-shrink: 0; }
+    .vert-fonce { color: var(--brun); }
+    /* Jeu 1 */
+    .duo-picto { display: grid; grid-template-columns: 260px 1fr; gap: 22px; align-items: center; margin-top: 8px; }
+    .picto-question { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 16px; }
+    @media (max-width: 700px) { .duo-picto { grid-template-columns: 1fr; } }
+    .choix-pictos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+    .choix-picto { background: #fff; border: 3px solid var(--taupe); border-radius: 18px; padding: 14px; cursor: pointer; display: flex; justify-content: center; }
+    .choix-picto .picto-l { width: 100%; max-width: 150px; height: auto; }
+    .choix-picto.good { border-color: var(--green); background: var(--green-soft); }
+    .choix-picto.bad { border-color: var(--red); background: var(--red-soft); }
+    .choix-picto[disabled] { cursor: default; }
+    /* Jeu 2 */
+    .epi-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .epi-btn { display: flex; align-items: center; gap: 12px; text-align: left; font: 600 15px 'Montserrat', sans-serif; color: var(--ink); background: #fff;
+      border: 3px solid var(--taupe-clair); border-radius: 16px; padding: 6px 10px; min-height: 74px; cursor: pointer; position: relative; }
+    .epi-btn.on { border-color: var(--brun); background: var(--taupe-clair); }
+    .epi-btn.on::after { content: '✓'; position: absolute; top: 6px; right: 10px; color: var(--brun); font-weight: 700; }
+    .epi-btn.good { border-color: var(--green); background: var(--green-soft); }
+    .epi-btn.bad { border-color: var(--red); background: var(--red-soft); }
+    .epi-btn.manque { border: 3px dashed var(--amber); background: var(--amber-soft); }
+    .epi-btn.accepte { border-color: var(--taupe); }
+    .epi-btn[disabled] { cursor: default; color: var(--ink); }
+    /* Jeu 3 */
+    .plan-atelier { display: block; width: 100%; height: auto; border-radius: 10px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .plan-atelier .obj, .plan-atelier .zone, .plan-atelier .case { cursor: pointer; }
+    .jeu-insp { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; margin-top: 8px; align-items: start; }
+    @media (orientation: portrait) and (max-width: 900px) { .jeu-insp { grid-template-columns: 1fr; } }
+    .insp-panel p { font-size: 15px; margin-bottom: 8px; }
+    .insp-panel .opt { font-size: 14px; }
+    .det { margin: 6px 0 0 1.1em; font-size: 14px; }
+    .compteur { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); }
+    .signe-a-placer { display: flex; align-items: center; gap: 12px; background: var(--taupe-clair); border-radius: 0 18px 18px 18px; padding: 10px; margin: 6px 0 10px; font-family: 'Montserrat', sans-serif; }
+    .signe-a-placer .picto-l { width: 80px; height: 80px; }
+    .alarme { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #fff; background: var(--red); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; animation: clignote 1s steps(2) infinite; }
+    @keyframes clignote { 50% { background: #8f2f1a; } }
+    .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      <h2 style="text-align:center;">Dépassement TP 2.4</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Les équipements et pictogrammes de sécurité</p>
+      <div class="jude" style="margin-bottom:0;">
+        <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur les pictogrammes et les équipements de sécurité. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <div class="modal modal-classement card tablette">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="row-between" style="margin:0 48px 12px 0;">
+        <span class="section-label">Tableau des scores</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>Les pictogrammes de sécurité</h2>
+      <h3>1. La forme et la couleur</h3>
+      <p><strong>Rond bleu</strong> = obligation (tu dois). <strong>Rond barré de rouge</strong> = interdiction. <strong>Vert</strong> = secours et évacuation.</p>
+      <h3>2. Les équipements de protection (EPI)</h3>
+      <p>Protection oculaire ou visière (éclats, étincelles), protection auditive (bruit), masque (poussières, vapeurs), gants (bords coupants, produits), chaussures de sécurité (objets lourds), casque (objets qui tombent), vêtement de protection (projections).</p>
+      <div class="tip">Pas de gants près de pièces mobiles (perceuse à colonne…) : le gant peut être attrapé et entraîner ta main.</div>
+      <h3>3. Les bons réflexes</h3>
+      <p>Éteins un appareil que tu n’utilises pas, range ce qui encombre le passage, rentre la lame du cutter, jette tes déchets, reste attentif. Les sorties de secours restent toujours libres.</p>
+      <h3>4. En cas d’alarme</h3>
+      <p>On sort par le chemin le plus court vers la sortie de secours, puis on va au point de rassemblement.</p>
+      <div class="vers-fiche">
+        <b>Tu ne comprends toujours pas ?</b>
+        <p>La fiche du TP 2.4 t’explique tout, pas à pas.</p>
+        <a href="rattraper-tp2-4.html">Ouvrir la fiche ›</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Dépassement TP 2.4</div>
+      <h1>Les équipements et pictogrammes de sécurité</h1>
+    </div>
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+  </div>
+
+  <div class="phases" id="phases" style="display:none;"></div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=19"></script>
+<script src="signalement.js?v=1"></script>
+<script>
+const TP = '2.4';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ LANCER UN JEU ════════════════ */
+let jeuCourant = null;
+function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { pictos: 200, equipe: 300, responsable: 400 };
+const MODE_TEST = true;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
+const JEUX = [
+  { id: 'pictos',      nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
+  { id: 'equipe',      nom: 'Équipe Jude',                       tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont Jude a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
+  { id: 'responsable', nom: 'Responsable sécurité de la classe', tag: 'jeu',       diff: '★★★', desc: "Repère les problèmes dans l'atelier, affiche les bons pictogrammes, puis évacue par le chemin le plus court !", start: () => startResponsable() }
+];
+function showHub(){
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="games">
+        ${JEUX.map((j, i) => `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>`;
+}
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
+let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
+}
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
+  main.innerHTML = `
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
+    let general = null;
+    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
+    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
+    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX DU TP 2.4 (les équipements et pictogrammes de sécurité)
+   Vérifié avec le manuel corrigé (p. 79-86), le référentiel et le découpage (9/12/2026) :
+   savoirs « Équipements de protection » et « Dangers et risques », savoir-faire « Gérer l'espace de travail »,
+   compétence « Exécuter une tâche en toute sécurité » (pour soi et pour les autres).
+   ══════════════════════════════════════════════════════════════ */
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+const Maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* Barre des phases (noms donnés au début du jeu) */
+let phase = -1, phasesNoms = [], ptsCourant = null;
+function setPhase(p, noms){
+  const bar = $('#phases');
+  if (noms) {
+    phasesNoms = noms;
+    bar.innerHTML = noms.map((n, i) => `<div class="phase" id="ph${i}">${i + 1}. ${n}</div>`).join('');
+    bar.style.gridTemplateColumns = `repeat(${noms.length}, 1fr)`;
+  }
+  phase = p;
+  const on = p >= 0 && p < phasesNoms.length;
+  bar.style.display = on ? 'grid' : 'none';
+  phasesNoms.forEach((_, i) => {
+    const el = document.getElementById('ph' + i);
+    if (!el) return;
+    el.classList.toggle('active', i === p);
+    el.classList.toggle('done', i < p);
+  });
+  const sb = $('#scorebar');
+  if (!on || !ptsCourant) sb.style.display = 'none';
+  else { sb.style.display = 'block'; sb.textContent = ptsCourant() + ' pts'; }
+  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════════════════ NOS PICTOGRAMMES (dessinés pour le site, comme sur la fiche Rattraper du TP 2.4) ════════════════ */
+const BL = '#1f5aa6', VE = '#1f8a3c', RO = '#c8102e', B = 'fill="#fff"';
+const rond = g => `<circle cx="50" cy="50" r="48" fill="${BL}"/>${g}`;
+const carre = (c, g) => `<rect x="2" y="2" width="96" height="96" rx="6" fill="${c}"/>${g}`;
+const GANT = c => `<g fill="${c}"><rect x="34" y="22" width="7" height="30" rx="3.5"/><rect x="42.5" y="18" width="7" height="34" rx="3.5"/><rect x="51" y="20" width="7" height="32" rx="3.5"/><rect x="59.5" y="26" width="7" height="26" rx="3.5"/><rect x="24" y="40" width="7" height="22" rx="3.5" transform="rotate(-35 27 51)"/><rect x="34" y="44" width="32.5" height="26" rx="6"/><rect x="32" y="68" width="36.5" height="12" rx="2"/></g>`;
+const FLAMME = c => `<path d="M50 24 c9 11 16 18 16 30 a16 16 0 0 1 -32 0 c0 -7 4 -12 7 -16 c2 7 4 10 7 10 c0 -9 -3 -16 2 -24z" fill="${c}"/>`;
+const PICTOS = {
+  lunettes: rond(`<path d="M14 40 h72 v7 c0 13 -7 19 -17 19 c-8 0 -12 -5 -14 -11 h-10 c-2 6 -6 11 -14 11 c-10 0 -17 -6 -17 -19z" ${B}/><path d="M22 46 h21 v2 c0 7 -3 11 -10 11 c-7 0 -11 -4 -11 -11z M57 46 h21 v2 c0 7 -4 11 -11 11 c-7 0 -10 -4 -10 -11z" fill="${BL}"/>`),
+  visiere: rond(`<path d="M20 92 q0 -22 30 -22 q30 0 30 22z" ${B}/><ellipse cx="50" cy="48" rx="18" ry="22" ${B}/><rect x="27" y="20" width="46" height="9" rx="4" ${B}/><path d="M24 30 h52 q2 18 -4 34 q-22 8 -44 0 q-6 -16 -4 -34z" fill="${BL}" fill-opacity=".55" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`),
+  casque: rond(`<path d="M20 63 c0 -23 13 -36 30 -36 s30 13 30 36z" ${B}/><rect x="13" y="61" width="74" height="10" rx="5" ${B}/><path d="M50 30 v30 M38 33 v27 M62 33 v27" stroke="${BL}" stroke-width="3"/>`),
+  oreilles: rond(`<path d="M25 56 c0 -34 50 -34 50 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="15" y="48" width="20" height="30" rx="9" ${B}/><rect x="65" y="48" width="20" height="30" rx="9" ${B}/>`),
+  masque: rond(`<path d="M18 38 l14 6 M82 38 l-14 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 40 q20 -12 40 0 l-4 26 q-16 10 -32 0z" ${B}/><circle cx="29" cy="66" r="10" ${B} stroke="${BL}" stroke-width="3"/><circle cx="71" cy="66" r="10" ${B} stroke="${BL}" stroke-width="3"/><path d="M42 56 h16" stroke="${BL}" stroke-width="3"/>`),
+  gants: rond(GANT('#fff')),
+  chaussures: rond(`<path d="M30 20 h24 v38 l18 5 q11 3 11 12 v5 h-53z" ${B}/><path d="M30 72 h53" stroke="${BL}" stroke-width="3"/><path d="M38 28 h10 M38 36 h10 M38 44 h10" stroke="${BL}" stroke-width="3"/>`),
+  vetement: rond(`<circle cx="50" cy="22" r="8" ${B}/><path d="M37 33 h26 l9 30 h-8 l-5 -15 v36 h-8 v-26 h-2 v26 h-8 v-36 l-5 15 h-8z" ${B}/>`),
+  manuel: rond(`<path d="M18 34 q16 -7 32 2 q16 -9 32 -2 v38 q-16 -7 -32 2 q-16 -9 -32 -2z" ${B}/><path d="M50 36 v38" stroke="${BL}" stroke-width="3"/><path d="M25 44 q9 -3 18 1 M25 52 q9 -3 18 1 M57 45 q9 -4 18 -1 M57 53 q9 -4 18 -1" stroke="${BL}" stroke-width="2.5" fill="none"/>`),
+  pasGants: `<circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(6 4) scale(.88)">${GANT('#1a1a1a')}</g><circle cx="50" cy="50" r="42" fill="none" stroke="${RO}" stroke-width="9"/><path d="M20 20 L80 80" stroke="${RO}" stroke-width="9"/>`,
+  attention: `<path d="M50 8 L94 88 H6Z" fill="#f2c230" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="4" fill="#1a1a1a"/><circle cx="50" cy="74" r="5.5" fill="#1a1a1a"/>`,
+  secours: carre(VE, `<path d="M40 18 h20 v22 h22 v20 h-22 v22 h-20 v-22 h-22 v-20 h22z" ${B}/>`),
+  sortie: carre(VE, `<rect x="60" y="18" width="26" height="64" fill="none" stroke="#fff" stroke-width="5"/><circle cx="38" cy="24" r="7" ${B}/><path d="M36 34 l-8 20 l14 6 l-6 20 M34 40 l14 10 h10 M30 46 l-12 2 M28 56 l-10 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+  rassemblement: carre(VE, `<g ${B}><circle cx="36" cy="44" r="5"/><circle cx="50" cy="40" r="5.5"/><circle cx="64" cy="44" r="5"/><rect x="31" y="51" width="10" height="20" rx="4"/><rect x="44.5" y="48" width="11" height="24" rx="4"/><rect x="59" y="51" width="10" height="20" rx="4"/></g><g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 12 l14 14 M26 16 v10 h-10"/><path d="M88 12 l-14 14 M74 16 v10 h10"/><path d="M12 88 l14 -14 M26 84 v-10 h-10"/><path d="M88 88 l-14 -14 M74 84 v-10 h10"/></g>`),
+  porte: carre(VE, `<rect x="28" y="16" width="44" height="60" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 34 v40 M38 62 l12 14 l12 -14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+  fleche: carre(VE, `<path d="M26 26 L70 70 M70 40 V70 H40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`),
+  extincteur: carre(RO, `<rect x="38" y="34" width="22" height="50" rx="8" ${B}/><rect x="44" y="24" width="10" height="11" ${B}/><path d="M54 27 h12 l8 6 M44 27 q-14 0 -16 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+  sghFlamme: `<path d="M50 5 L95 50 L50 95 L5 50Z" fill="#fff" stroke="${RO}" stroke-width="7" stroke-linejoin="round"/><g transform="translate(9 5) scale(.82)">${FLAMME('#1a1a1a')}</g><rect x="34" y="70" width="32" height="5" fill="#1a1a1a"/>`
+};
+const picto = (id, cl = 'picto') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${PICTOS[id]}</svg>`;
+const piG = (id, x, y, t) => `<g transform="translate(${x} ${y}) scale(${t / 100})">${PICTOS[id]}</g>`;
+
+/* Les 10 pictogrammes de la p. 79 et les 6 pictogrammes verts de la p. 84 (noms du corrigé) */
+const SENS = [
+  { id: 'lunettes',   f: 'o', nom: 'Protection oculaire obligatoire',    e: 'Rond bleu = obligation. Les lunettes protègent tes yeux des éclats et des étincelles.' },
+  { id: 'casque',     f: 'o', nom: 'Casque de protection obligatoire',   e: 'Rond bleu = obligation. Le casque protège ta tête des objets qui peuvent tomber.' },
+  { id: 'oreilles',   f: 'o', nom: 'Protection auditive obligatoire',    e: 'Rond bleu = obligation. Le casque antibruit protège tes oreilles du bruit des machines.' },
+  { id: 'masque',     f: 'o', nom: 'Protection des voies respiratoires obligatoire', e: 'Rond bleu = obligation. Le masque t’empêche de respirer les poussières et les vapeurs.' },
+  { id: 'chaussures', f: 'o', nom: 'Chaussures de sécurité obligatoires', e: 'Rond bleu = obligation. Les chaussures de sécurité protègent tes pieds des objets lourds.' },
+  { id: 'gants',      f: 'o', nom: 'Gants de protection obligatoires',   e: 'Rond bleu = obligation. Les gants protègent tes mains (bords coupants, produits, chaleur).' },
+  { id: 'manuel',     f: 'o', nom: 'Consulter le manuel obligatoirement', e: 'Rond bleu = obligation. Avant d’utiliser la machine, on lit sa notice.' },
+  { id: 'visiere',    f: 'o', nom: 'Visière de protection obligatoire',  e: 'Rond bleu = obligation. La visière protège tout le visage, pas seulement les yeux.' },
+  { id: 'vetement',   f: 'o', nom: 'Vêtement de protection obligatoire', e: 'Rond bleu = obligation. Le vêtement protège ton corps des projections et des salissures.' },
+  { id: 'pasGants',   f: 'i', nom: 'Interdiction de porter des gants',   e: 'Rond barré de rouge = interdiction. Près de pièces mobiles, un gant peut être attrapé.' },
+  { id: 'secours',    f: 'v', nom: 'Poste de premiers secours',          e: 'Vert = secours. La croix blanche montre où trouver de quoi soigner.' },
+  { id: 'rassemblement', f: 'v', nom: 'Point de rassemblement',          e: 'Vert = secours. Après une évacuation, tout le monde se retrouve ici.' },
+  { id: 'sortie',     f: 'v', nom: 'Sortie de secours',                  e: 'Vert = secours. Une personne qui court vers une porte : la sortie de secours.' },
+  { id: 'porte',      f: 'v', nom: 'Sortie',                             e: 'Vert = secours. Une porte avec une flèche : la sortie de tous les jours.' },
+  { id: 'fleche',     f: 'v', nom: 'Direction vers la sortie',           e: 'Vert = secours. La flèche montre le chemin vers la sortie.' }
+];
+const EPI = ['lunettes', 'visiere', 'casque', 'oreilles', 'masque', 'gants', 'chaussures', 'vetement', 'manuel'];
+const NOM_EPI = { lunettes: 'Protection oculaire', visiere: 'Visière', casque: 'Casque', oreilles: 'Protection auditive', masque: 'Masque', gants: 'Gants',
+  chaussures: 'Chaussures de sécurité', vetement: 'Vêtement de protection', manuel: 'Consulter le manuel' };
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 1 : LE BON PICTOGRAMME (★ — 200 pts) : il vérifie seulement que l'élève reconnaît les pictogrammes du TP.
+   10 questions, 10 pictogrammes différents tirés parmi les 15 du manuel (p. 79 et p. 84).
+   Deux sortes de questions : pictogramme → sa signification, ou signification → le bon pictogramme.
+   Les pièges viennent de préférence de la même famille (bleu avec bleu, vert avec vert). 20 pts par bonne réponse.
+   ══════════════════════════════════════════════════════════════ */
+const j1 = { q: [], i: 0, bons: 0 };
+const pts1 = () => j1.bons * 20;
+function piegesDe(S, n){
+  const meme = shuffle(SENS.filter(x => x !== S && x.f === S.f)), autres = shuffle(SENS.filter(x => x !== S && x.f !== S.f));
+  return meme.concat(autres).slice(0, n);
+}
+function startPictos(){
+  ptsCourant = pts1;
+  const cibles = shuffle(SENS).slice(0, 10);
+  j1.q = cibles.map((S, k) => {
+    const sorte = k % 5 < 3 ? 'nom' : 'dessin';            // 6 questions « que veut dire ? », 4 questions « lequel ? »
+    const o = shuffle([S].concat(piegesDe(S, 3)));
+    return { S, sorte, o, a: o.indexOf(S) };
+  });
+  j1.q = shuffle(j1.q);
+  j1.i = 0; j1.bons = 0; j1.rep = null;
+  setPhase(0, ['10 pictogrammes']);
+  dessinerPictos();
+}
+function dessinerPictos(){
+  const Q = j1.q[j1.i], fini = j1.rep !== null;
+  const etat = k => !fini ? '' : k === Q.a ? 'good' : k === j1.rep ? 'bad' : '';
+  let corps;
+  if (Q.sorte === 'nom') {
+    corps = `<div class="duo-picto"><div class="picto-question">${picto(Q.S.id, 'picto-xl')}</div><div>
+      <div class="q-text">Que veut dire ce pictogramme ?</div>
+      <div class="options">${Q.o.map((S, k) => `<button class="opt ${etat(k)}" ${fini ? 'disabled' : ''} onclick="repondrePicto(${k})">${esc(S.nom)}</button>`).join('')}</div></div></div>`;
+  } else {
+    corps = `<div class="q-text">Touche le pictogramme : <span class="vert-fonce">« ${esc(Q.S.nom)} »</span></div>
+      <div class="choix-pictos">${Q.o.map((S, k) => `<button class="choix-picto ${etat(k)}" ${fini ? 'disabled' : ''} onclick="repondrePicto(${k})" aria-label="Pictogramme ${k + 1}">${picto(S.id, 'picto-l')}</button>`).join('')}</div>`;
+  }
+  const fb = fini ? `<div class="feedback show ${j1.rep === Q.a ? 'ok' : 'ko'}">${j1.rep === Q.a ? '<strong>Bravo !</strong> ' : `<strong>Pas tout à fait.</strong> C’était : « ${esc(Q.S.nom)} ». `}${esc(Q.S.e)}</div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="suitePicto()">${j1.i < 9 ? 'Question suivante →' : 'Voir mon score'}</button></div>` : '';
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">Le bon pictogramme</span><span class="pts">Question ${j1.i + 1} / 10 · ${pts1()} pts</span></div>
+      ${corps}${fb}
+    </div>`;
+}
+function repondrePicto(k){
+  if (j1.rep !== null) return;
+  j1.rep = k;
+  if (k === j1.q[j1.i].a) j1.bons++;
+  setPhase(0);
+  dessinerPictos();
+}
+function suitePicto(){
+  j1.i++; j1.rep = null;
+  if (j1.i < 10) return dessinerPictos();
+  const parFamille = f => j1.q.filter((Q, k) => Q.S.f === f).length;
+  finish(JEUX[0], pts1(), [['Bonnes réponses', j1.bons + ' / 10'], ['Pictogrammes bleus et rouges vus', parFamille('o') + parFamille('i')], ['Pictogrammes verts vus', parFamille('v')]],
+    j1.bons >= 9 ? 'Tu lis les pictogrammes comme un vrai responsable sécurité ! Je n’aurais pas dû me blesser avec toi à côté.'
+    : j1.bons >= 6 ? 'Bien joué ! Regarde toujours d’abord la forme et la couleur : rond bleu = obligation, barré de rouge = interdiction, vert = secours.'
+    : 'Les pictogrammes, ça s’apprend ! Relis l’aide (?) ou la fiche du TP 2.4, puis réessaie.');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 2 : ÉQUIPE JUDE (★★ — 300 pts) : plus complexe, toujours avec le contenu du TP.
+   Référentiel : « énoncer les équipements requis selon l'environnement, les consommables, outils, machines et techniques ».
+   5 tâches tirées parmi 11 : l'élève choisit TOUS les EPI nécessaires, et aucun de trop.
+   req : obligatoires (« yeux » = protection oculaire OU visière) ; ok : acceptés (jamais comptés faux) ;
+   interdit : erreur double (gants près de pièces mobiles, gros gants pour l'électronique : situations du corrigé).
+   Points : 60 par tâche × (bons − erreurs) / nombre d'obligatoires.
+   ══════════════════════════════════════════════════════════════ */
+const TACHES2 = [
+  { t: 'Jude tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['gants', 'chaussures'], int: {} },
+  { t: 'Jude perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
+    int: { gants: 'Pas de gants près de pièces mobiles : la mèche qui tourne peut attraper le gant et entraîner la main.' } },
+  { t: 'Jude ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'gants', 'chaussures'], int: {} },
+  { t: 'Jude peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
+  { t: 'Jude ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
+  { t: 'Jude découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
+  { t: 'Jude soude un petit circuit électronique avec le fer à souder.', req: ['yeux'], ok: ['masque', 'vetement'],
+    int: { gants: 'De gros gants ne sont pas adaptés à l’électronique : on perd toute la précision des doigts.' } },
+  { t: 'Jude transporte de lourdes planches dans l’atelier.', req: ['chaussures', 'gants'], ok: ['vetement'], int: {} },
+  { t: 'Jude aide sur un chantier : des outils peuvent tomber de l’échafaudage.', req: ['casque', 'chaussures'], ok: ['gants', 'vetement', 'yeux'], int: {} },
+  { t: 'Jude utilise la scie sauteuse pour la première fois. Elle est bruyante et projette des copeaux.', req: ['manuel', 'yeux', 'oreilles'], ok: ['vetement', 'chaussures'],
+    int: { gants: 'Pas de gants près de pièces mobiles : la lame qui bouge peut attraper le gant.' } },
+  { t: 'Jude scie une planche à la scie à main.', req: ['gants'], ok: ['yeux', 'vetement', 'chaussures'], int: {} }
+];
+const NOM_REQ = { yeux: 'protection oculaire ou visière', oreilles: 'protection auditive', vetement: 'vêtement de protection', masque: 'masque', gants: 'gants',
+  chaussures: 'chaussures de sécurité', casque: 'casque', manuel: 'consulter le manuel' };
+const j2 = { taches: [], n: 0, sel: new Set(), verifie: false, gains: [] };
+const pts2 = () => Math.round(j2.gains.reduce((s, x) => s + x, 0));
+function startEquipe(){
+  ptsCourant = pts2;
+  j2.taches = shuffle(TACHES2).slice(0, 5);
+  j2.n = 0; j2.gains = []; j2.sel = new Set(); j2.verifie = false;
+  setPhase(0, ['Tâche 1', 'Tâche 2', 'Tâche 3', 'Tâche 4', 'Tâche 5']);
+  dessinerEquipe();
+}
+const groupeDe = id => id === 'lunettes' || id === 'visiere' ? 'yeux' : id;
+function bilanEquipe(T){
+  const bons = new Set(), statut = {};
+  let erreurs = 0;
+  EPI.forEach(id => {
+    const g = groupeDe(id), choisi = j2.sel.has(id);
+    if (T.int[id]) { statut[id] = choisi ? 'interdit' : 'evite'; if (choisi) erreurs += 2; }
+    else if (T.req.includes(g)) { statut[id] = choisi ? 'bon' : 'manque'; if (choisi) bons.add(g); }
+    else if (T.ok.includes(g)) statut[id] = choisi ? 'accepte' : '';
+    else { statut[id] = choisi ? 'trop' : ''; if (choisi) erreurs++; }
+  });
+  // « yeux » : une seule des deux suffit, l'autre n'est pas « manquante »
+  if (bons.has('yeux')) ['lunettes', 'visiere'].forEach(id => { if (statut[id] === 'manque') statut[id] = ''; });
+  const gain = Math.max(0, 60 * (bons.size - erreurs) / T.req.length);
+  return { bons: bons.size, erreurs, statut, gain };
+}
+function dessinerEquipe(){
+  const T = j2.taches[j2.n], R = j2.verifie ? bilanEquipe(T) : null;
+  const marque = { bon: 'good', interdit: 'bad', trop: 'bad', manque: 'manque', accepte: 'accepte', evite: '' };
+  const grille = EPI.map(id => `<button class="epi-btn ${j2.sel.has(id) ? 'on' : ''} ${R ? marque[R.statut[id]] || '' : ''}" ${R ? 'disabled' : ''} onclick="choisirEpi('${id}')">${picto(id, 'picto-m')}<span>${NOM_EPI[id]}</span></button>`).join('');
+  let panneau;
+  if (!R) panneau = `<div class="btn-row"><button class="btn btn-accent" onclick="validerEquipe()" ${j2.sel.size ? '' : 'disabled'}>Équiper Jude</button></div>`;
+  else {
+    const notes = [];
+    notes.push(`Il fallait : <strong>${T.req.map(r => NOM_REQ[r]).join(', ')}</strong>.`);
+    Object.entries(T.int).forEach(([id, raison]) => notes.push(`<strong>${j2.sel.has(id) ? 'Attention' : 'Bien vu'} :</strong> ${esc(raison)}`));
+    if (Object.values(R.statut).includes('trop')) notes.push('Les cases rouges ne servent pas à cette tâche.');
+    panneau = `<div class="feedback show ${R.erreurs === 0 && R.bons === T.req.length ? 'ok' : 'ko'}">${notes.join('<br>')} <br><strong>+${Math.round(R.gain)} pts</strong></div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="suiteEquipe()">${j2.n < 4 ? 'Tâche suivante →' : 'Voir mon score'}</button></div>`;
+  }
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">Équipe Jude</span><span class="pts">${pts2()} pts</span></div>
+      <div class="jude"><span>${esc(T.t)} <strong>Choisis tous les équipements dont il a besoin</strong>, et aucun de trop !</span></div>
+      <div class="epi-grille">${grille}</div>
+      ${panneau}
+    </div>`;
+}
+function choisirEpi(id){ if (j2.verifie) return; j2.sel.has(id) ? j2.sel.delete(id) : j2.sel.add(id); dessinerEquipe(); }
+function validerEquipe(){
+  j2.verifie = true;
+  j2.gains[j2.n] = bilanEquipe(j2.taches[j2.n]).gain;
+  setPhase(j2.n);
+  dessinerEquipe();
+}
+function suiteEquipe(){
+  j2.n++; j2.sel = new Set(); j2.verifie = false;
+  if (j2.n < 5) { setPhase(j2.n); return dessinerEquipe(); }
+  const parfaites = j2.gains.filter(g => g >= 59.5).length;
+  finish(JEUX[1], pts2(), j2.taches.map((T, i) => ['Tâche ' + (i + 1), Math.round(j2.gains[i]) + ' / 60 pts']),
+    parfaites === 5 ? 'Parfait ! Avec toi, je suis toujours bien protégé, et jamais trop chargé.'
+    : parfaites >= 3 ? 'Bien joué ! Demande-toi toujours : qu’est-ce qui peut me blesser ici ? Les yeux, les oreilles, les mains, la respiration ?'
+    : 'Pour chaque tâche, cherche ce qui peut blesser (éclats, bruit, poussière, bords coupants…) et l’EPI qui protège de ça. Relis l’aide (?) et réessaie !');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 3 : RESPONSABLE SÉCURITÉ DE LA CLASSE (★★★ — 400 pts) : un vrai jeu, avec deux nouveautés de dépassement.
+   Le plan de l'atelier (vu du dessus) est fabriqué au hasard à chaque partie.
+   1. Repérer (150) : 5 problèmes cachés parmi 9 situations du corrigé (p. 83) + 3 objets sans problème.
+      Problème touché → choisir la bonne pratique : 30 pts (10 si la pratique est fausse). Fausse alerte : −10.
+   2. Afficher (100) — NOUVEAU : où accrocher chaque pictogramme dans l'atelier (5 × 20 pts).
+   3. Évacuer (150) — NOUVEAU : l'alarme sonne, tracer le chemin le plus court vers la sortie de secours (120),
+      puis dire où aller (point de rassemblement, 30). Question de Jude p. 84 : « connais-tu le chemin le plus court ? »
+   ══════════════════════════════════════════════════════════════ */
+const GC = 12, GR = 8, CEL = 76, OX = 22, OY = 22;           // grille de 12 × 8 cases, marge pour les murs
+const PW = OX * 2 + GC * CEL, PH = OY * 2 + GR * CEL;
+const cx = c => OX + c * CEL + CEL / 2, cy = r => OY + r * CEL + CEL / 2;
+const POSTES = [
+  { id: 'perceuse',     nom: ['Perceuse', 'à colonne'], signes: ['lunettes', 'pasGants'] },
+  { id: 'tronconneuse', nom: ['Tronçonneuse'],     signes: ['lunettes', 'oreilles', 'vetement'] },
+  { id: 'peinture',     nom: ['Poste de', 'peinture'],  signes: ['masque', 'vetement', 'gants'] },
+  { id: 'soudure',      nom: ['Poste de', 'soudure'],   signes: ['lunettes'] },
+  { id: 'ponceuse',     nom: ['Ponceuse'],              signes: ['lunettes', 'masque', 'oreilles'] },
+  { id: 'sciage',       nom: ['Établi de', 'sciage'],   signes: ['gants', 'lunettes'] }
+];
+/* Où accrocher chaque pictogramme (étape 2) : les postes qui ont ce signe, ou un endroit précis */
+const SIGNES = [
+  { id: 'pasGants', ou: ['perceuse'],               e: 'À la perceuse à colonne : la mèche tourne et peut attraper un gant.' },
+  { id: 'oreilles', ou: ['tronconneuse', 'ponceuse'], e: 'Aux machines bruyantes : la tronçonneuse et la ponceuse.' },
+  { id: 'masque',   ou: ['peinture', 'ponceuse'],   e: 'Là où il y a des vapeurs ou de la poussière : la peinture et la ponceuse.' },
+  { id: 'vetement', ou: ['peinture', 'tronconneuse'], e: 'Là où il y a des projections : la peinture et la tronçonneuse.' },
+  { id: 'gants',    ou: ['peinture', 'sciage'],     e: 'Là où on touche des produits ou des objets tranchants : la peinture et le sciage.' },
+  { id: 'sortie',   ou: ['porteSecours'],           e: 'Sur la porte de la sortie de secours.' },
+  { id: 'porte',    ou: ['porte'],                  e: 'Sur la porte de tous les jours.' },
+  { id: 'secours',  ou: ['armoire'],                e: 'Sur l’armoire de premiers secours.' }
+];
+/* Les situations du corrigé (p. 83) et leur bonne pratique */
+const PRATIQUES = {
+  eteindre: 'Éteindre l’appareil qu’on n’utilise pas',
+  passage:  'Ranger les objets hors des lieux de passage',
+  lame:     'Rentrer la lame du cutter après chaque utilisation',
+  issue:    'Laisser les sorties de secours libres',
+  dechets:  'Trier et jeter correctement les déchets',
+  epi:      'Porter les EPI adaptés au travail',
+  attentif: 'Rester attentif à ce qui se passe autour de soi',
+  pasGants: 'Enlever ses gants près des pièces mobiles'
+};
+const PROBS3 = [
+  { id: 'pistolet', ou: 'table', poste: 'soudure', pr: 'eteindre', nom: 'pistolet à colle allumé, sans surveillance' },
+  { id: 'plaques',  ou: 'sol', pr: 'passage', nom: 'plaques au milieu du passage' },
+  { id: 'cable',    ou: 'sol', pr: 'passage', nom: 'câble qui traverse le passage' },
+  { id: 'cutterS',  ou: 'table', poste: 'sciage', pr: 'lame', nom: 'cutter avec la lame sortie' },
+  { id: 'cartons',  ou: 'issue', pr: 'issue', nom: 'cartons devant la sortie de secours' },
+  { id: 'papier',   ou: 'sol', pr: 'dechets', nom: 'déchets par terre' },
+  { id: 'verre',    ou: 'sol', pr: 'epi', nom: 'verre cassé à ramasser (avec des gants)' },
+  { id: 'telephone',ou: 'pres', poste: 'tronconneuse', pr: 'attentif', nom: 'élève sur son téléphone près de la tronçonneuse' },
+  { id: 'gantsPerc',ou: 'pres', poste: 'perceuse', pr: 'pasGants', nom: 'élève avec des gants à la perceuse' }
+];
+const LEURRES3 = [
+  { id: 'poubelle', ou: 'sol', e: 'Une poubelle : c’est là qu’on jette ses déchets.' },
+  { id: 'cutterR',  ou: 'table', e: 'Un cutter avec la lame rentrée : pas de danger.' },
+  { id: 'lunettesT',ou: 'table', e: 'Des lunettes de protection prêtes : très bien !' },
+  { id: 'eleveOk',  ou: 'pres', e: 'Un élève avec ses lunettes, concentré sur son travail : parfait.' },
+  { id: 'balai',    ou: 'sol', e: 'Un balai rangé contre le mur : pas de danger.' }
+];
+/* Nos dessins pour le plan (boîte 100 × 100) */
+const T3 = 'stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const ELEVE = (bras = '') => `<circle cx="50" cy="22" r="12" fill="#f1c9a5" ${T3}/><path d="M32 44 q0 -10 18 -10 q18 0 18 10 v30 h-36z" fill="#4a90c2" ${T3}/><rect x="36" y="74" width="11" height="20" fill="#3b3b4f" ${T3}/><rect x="53" y="74" width="11" height="20" fill="#3b3b4f" ${T3}/>${bras}`;
+const DES3 = {
+  pistolet: `<path d="M14 40 h50 a10 10 0 0 1 10 10 v4 h-60z" fill="#4a7fd1" ${T3}/><path d="M64 46 h20 l6 4 -6 4 h-20" fill="#c9ced3" ${T3}/><path d="M26 54 h16 l-6 30 h-14z" fill="#4a7fd1" ${T3}/><path d="M78 30 q-6 -8 0 -16 M88 32 q-6 -8 0 -16" stroke="#d9442b" stroke-width="3" fill="none"/><path d="M14 46 q-10 0 -10 14 v26" stroke="#2b2b2b" stroke-width="3" fill="none"/>`,
+  plaques:  `<g transform="rotate(-12 50 50)"><rect x="8" y="30" width="70" height="40" rx="2" fill="#c89b62" ${T3}/></g><g transform="rotate(10 50 50)"><rect x="22" y="40" width="70" height="40" rx="2" fill="#d5dade" ${T3}/></g>`,
+  cable:    `<path d="M2 60 q16 -30 30 -6 t30 -4 t36 -10" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><rect x="84" y="30" width="14" height="18" rx="3" fill="#f6f6f6" ${T3}/>`,
+  cutterS:  `<g transform="rotate(-25 50 50)"><path d="M78 44 L98 44 L90 56 L78 56 Z" fill="#dfe4e8" ${T3}/><rect x="4" y="40" width="74" height="20" rx="6" fill="#f2c230" ${T3}/><rect x="58" y="36" width="12" height="6" rx="2" fill="#555" ${T3}/></g>`,
+  cutterR:  `<g transform="rotate(-25 50 50)"><rect x="10" y="40" width="70" height="20" rx="6" fill="#f2c230" ${T3}/><rect x="34" y="36" width="12" height="6" rx="2" fill="#555" ${T3}/><path d="M80 44 h6 v12 h-6" fill="#c9ced3" ${T3}/></g>`,
+  cartons:  `<rect x="8" y="46" width="48" height="44" fill="#c89b62" ${T3}/><rect x="44" y="52" width="48" height="38" fill="#b98a52" ${T3}/><rect x="22" y="10" width="46" height="38" fill="#d2a873" ${T3}/><path d="M8 58 h48 M44 64 h48 M22 22 h46" stroke="#8a6233" stroke-width="2"/>`,
+  papier:   `<path d="M10 52 L24 40 L40 46 L46 60 L36 74 L16 72 Z" fill="#fff" ${T3}/><path d="M54 30 L72 24 L88 36 L84 54 L66 58 L56 46 Z" fill="#fff" ${T3}/><path d="M56 72 h30 l-4 16 h-22 z" fill="#f2c230" ${T3}/>`,
+  verre:    `<path d="M14 70 L30 40 L40 66 Z M44 76 L58 30 L66 72 Z M70 66 L84 46 L90 74 Z M30 82 L46 80 L36 90 Z" fill="#d8eef7" ${T3}/>`,
+  telephone:ELEVE(`<rect x="58" y="40" width="16" height="26" rx="3" fill="#1a1a1a" ${T3}/><rect x="61" y="44" width="10" height="16" fill="#7fd1ff"/><path d="M66 6 l4 -4 M74 10 l6 -2" stroke="#d9442b" stroke-width="3"/>`),
+  gantsPerc:ELEVE(`<rect x="14" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/><rect x="64" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/>`),
+  eleveOk:  ELEVE(`<path d="M36 18 h28 v8 q-4 6 -14 0 q-10 6 -14 0z" fill="#d8eef7" stroke="#2b2b2b" stroke-width="2.5"/>`),
+  poubelle: `<path d="M24 30 h52 l-6 62 h-40 z" fill="#7d8a90" ${T3}/><rect x="18" y="20" width="64" height="12" rx="3" fill="#5f6b70" ${T3}/><path d="M40 42 v40 M60 42 v40" stroke="#5f6b70" stroke-width="3"/>`,
+  lunettesT:`<path d="M10 40 Q10 30 22 30 H78 Q90 30 90 40 V58 Q90 70 76 68 L60 62 Q50 56 40 62 L24 68 Q10 70 10 58 Z" fill="#d8eef7" ${T3}/>`,
+  balai:    `<path d="M50 6 V62" stroke="#a0662a" stroke-width="6"/><path d="M30 62 h40 l8 30 h-56z" fill="#e3c46a" ${T3}/><path d="M36 70 l-4 20 M50 70 v20 M64 70 l4 20" stroke="#a88a2a" stroke-width="2"/>`
+};
+const ico3 = (id, c, r, t = 64) => `<g transform="translate(${cx(c) - t / 2} ${cy(r) - t / 2}) scale(${t / 100})">${DES3[id]}</g>`;
+
+const j3 = {};
+const pts3 = () => Math.max(0, Math.round(j3.p1 + j3.p2 + j3.p3));
+const cle = (c, r) => c + ',' + r;
+function voisins(c, r){ return [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < GC && b < GR); }
+function plusCourt(dep, arr, bloque){                // nombre de pas (largeur d'abord), Infinity si impossible
+  const vu = new Map([[cle(...dep), 0]]), file = [dep];
+  while (file.length) {
+    const [c, r] = file.shift(), d = vu.get(cle(c, r));
+    if (c === arr[0] && r === arr[1]) return d;
+    voisins(c, r).forEach(([a, b]) => { const k = cle(a, b); if (!vu.has(k) && !bloque.has(k)) { vu.set(k, d + 1); file.push([a, b]); } });
+  }
+  return Infinity;
+}
+function genererAtelier(){
+  for (let essai = 0; essai < 200; essai++) {
+    const A = { tables: [], bloque: new Set(), objets: [] };
+    // les 6 postes (tables de 2 cases) sur 6 des 9 emplacements, et 2 étagères
+    const places = shuffle([[1, 1], [5, 1], [8, 1], [1, 3], [5, 3], [8, 3], [1, 5], [5, 5], [8, 5]]).slice(0, 6);
+    shuffle(POSTES).forEach((P, i) => { const [c, r] = places[i]; A.tables.push({ P, c, r }); A.bloque.add(cle(c, r)); A.bloque.add(cle(c + 1, r)); });
+    A.issue = [GC - 1, rnd(1, GR - 2)];               // sortie de secours : mur de droite
+    A.porte = [rnd(2, 8), GR - 1];                    // sortie de tous les jours : mur du bas
+    A.armoire = rnd(1, 9);                            // armoire de secours : mur du haut
+    const libres = () => { const l = []; for (let c = 0; c < GC; c++) for (let r = 0; r < GR; r++) if (!A.bloque.has(cle(c, r)) && !(c === A.issue[0] && r === A.issue[1]) && !(c === A.porte[0] && r === A.porte[1])) l.push([c, r]); return l; };
+    shuffle(libres()).filter(([c, r]) => c < GC - 1 && Math.abs(c - A.porte[0]) + Math.abs(r - A.porte[1]) > 1).slice(0, 6).forEach(([c, r]) => { A.bloque.add(cle(c, r)); A.etageres = (A.etageres || []).concat([[c, r]]); });
+    // départ de l'évacuation : à côté d'un poste, du côté gauche, loin de la sortie de secours
+    // il faut contourner des obstacles : le plus court chemin est plus long que la ligne droite « en escalier »
+    const departs = libres().filter(([c]) => c <= 3).map(p => ({ p, d: plusCourt(p, A.issue, A.bloque), m: Math.abs(p[0] - A.issue[0]) + Math.abs(p[1] - A.issue[1]) }))
+      .filter(x => x.d < Infinity && x.d >= 10 && x.d >= x.m + 2).sort((a, b) => b.d - a.d);
+    if (!departs.length) continue;
+    // la sortie de secours doit rester joignable depuis toutes les cases libres (sinon un objet serait inaccessible)
+    if (libres().some(p => plusCourt(p, A.issue, A.bloque) === Infinity)) continue;
+    A.depart = tirer(departs.slice(0, 3)).p;
+    // les problèmes et les leurres
+    const probs = shuffle(PROBS3).slice(0, 5), leurres = shuffle(LEURRES3).slice(0, 3);
+    const pris = new Set([cle(...A.depart)]);
+    const table = id => A.tables.find(t => t.P.id === id);
+    let ok = true;
+    const poser = (o, estProb) => {
+      let place = null;
+      if (o.ou === 'issue') place = A.issue;
+      else if (o.ou === 'pres' || o.ou === 'table') {
+        const t = o.poste ? table(o.poste) : tirer(A.tables);
+        place = shuffle([[t.c, t.r + 1], [t.c + 1, t.r + 1], [t.c, t.r - 1], [t.c + 1, t.r - 1], [t.c - 1, t.r], [t.c + 2, t.r]]).find(([c, r]) => c >= 0 && r >= 0 && c < GC && r < GR && !A.bloque.has(cle(c, r)) && !pris.has(cle(c, r)) && !(c === A.issue[0] && r === A.issue[1]));
+      } else place = shuffle(libres()).find(([c, r]) => !pris.has(cle(c, r)) && c < GC - 1);
+      if (!place || pris.has(cle(...place))) { ok = false; return; }
+      pris.add(cle(...place));
+      A.objets.push({ o, c: place[0], r: place[1], prob: estProb, etat: null });
+    };
+    probs.forEach(p => poser(p, true)); leurres.forEach(l => poser(l, false));
+    if (ok) return A;
+  }
+  return null;
+}
+function startResponsable(){
+  ptsCourant = pts3;
+  Object.assign(j3, { A: genererAtelier(), p1: 0, p2: 0, p3: 0, etape: 0, q: null, msg: null, fini1: false, fausses: 0 });
+  j3.A.objets = shuffle(j3.A.objets);
+  setPhase(0, ['Repérer', 'Afficher', 'Évacuer']);
+  dessinerResp();
+}
+/* Le plan de l'atelier */
+function planSVG(){
+  const A = j3.A;
+  let g = `<rect x="0" y="0" width="${PW}" height="${PH}" fill="#5c4a3d"/><rect x="${OX}" y="${OY}" width="${GC * CEL}" height="${GR * CEL}" fill="#efe9e2"/>`;
+  for (let c = 1; c < GC; c++) g += `<line x1="${OX + c * CEL}" y1="${OY}" x2="${OX + c * CEL}" y2="${OY + GR * CEL}" stroke="#e0d7cd" stroke-width="1.5"/>`;
+  for (let r = 1; r < GR; r++) g += `<line x1="${OX}" y1="${OY + r * CEL}" x2="${OX + GC * CEL}" y2="${OY + r * CEL}" stroke="#e0d7cd" stroke-width="1.5"/>`;
+  // portes et armoire (zones à toucher à l'étape 2)
+  const [ic, ir] = A.issue, [pc] = A.porte;
+  const cible = (id, x, y, w, h, dessinInt) => `<g class="zone" onclick="toucherZone('${id}')">${dessinInt}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`;
+  g += cible('porteSecours', OX + GC * CEL - 10, OY + ir * CEL + 4, 32, CEL - 8,
+    `<rect x="${OX + GC * CEL}" y="${OY + ir * CEL + 6}" width="${OX}" height="${CEL - 12}" fill="#1f8a3c"/><path d="M${OX + GC * CEL} ${OY + ir * CEL + 6} a${CEL - 12} ${CEL - 12} 0 0 0 ${-(CEL - 12)} ${CEL - 12}" fill="none" stroke="#1f8a3c" stroke-width="2" stroke-dasharray="5 4"/>`);
+  g += cible('porte', OX + pc * CEL + 4, OY + GR * CEL - 10, CEL - 8, 32,
+    `<rect x="${OX + pc * CEL + 6}" y="${OY + GR * CEL}" width="${CEL - 12}" height="${OY}" fill="#a87c48"/><path d="M${OX + pc * CEL + 6} ${OY + GR * CEL} a${CEL - 12} ${CEL - 12} 0 0 1 ${CEL - 12} ${-(CEL - 12)}" fill="none" stroke="#a87c48" stroke-width="2" stroke-dasharray="5 4"/>`);
+  g += cible('armoire', OX + A.armoire * CEL + 8, 0, CEL - 16, OY + 30,
+    `<rect x="${OX + A.armoire * CEL + 10}" y="${OY - 6}" width="${CEL - 20}" height="30" rx="3" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><path d="M${cx(A.armoire) - 4} ${OY - 2} h8 v7 h7 v8 h-7 v7 h-8 v-7 h-7 v-8 h7z" fill="#1f8a3c"/>`);
+  // étagères
+  (A.etageres || []).forEach(([c, r]) => g += `<rect x="${OX + c * CEL + 8}" y="${OY + r * CEL + 8}" width="${CEL - 16}" height="${CEL - 16}" rx="4" fill="#8a7a70" ${T3}/><path d="M${OX + c * CEL + 8} ${cy(r)} h${CEL - 16}" stroke="#2b2b2b" stroke-width="2"/>`);
+  // postes
+  A.tables.forEach(({ P, c, r }) => {
+    const x = OX + c * CEL + 5, y = OY + r * CEL + 6;
+    const signes = (j3.affiches || []).filter(a => a.ou === P.id).map((a, k) => piG(a.id, x + 4 + k * 30, y - 16, 28)).join('');
+    g += `<g class="zone" onclick="toucherZone('${P.id}')"><rect x="${x}" y="${y}" width="${CEL * 2 - 10}" height="${CEL - 12}" rx="8" fill="#c9a170" ${T3}/>
+      ${P.nom.map((l, k) => `<text x="${cx(c) + CEL / 2}" y="${cy(r) + (P.nom.length === 1 ? 6 : k * 19 - 3)}" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="15" fill="#3a2a1d">${l}</text>`).join('')}${signes}</g>`;
+  });
+  // signes déjà accrochés sur les portes et l'armoire
+  (j3.affiches || []).filter(a => ['porteSecours', 'porte', 'armoire'].includes(a.ou)).forEach(a => {
+    if (a.ou === 'porteSecours') g += piG(a.id, OX + GC * CEL - 40, OY + ir * CEL + 4, 34);
+    if (a.ou === 'porte') g += piG(a.id, OX + pc * CEL + 20, OY + GR * CEL - 40, 34);
+    if (a.ou === 'armoire') g += piG(a.id, OX + A.armoire * CEL + 56, OY + 2, 30);
+  });
+  return g;
+}
+function dessinerResp(){
+  const A = j3.A;
+  let g = planSVG(), panneau = '', titre = '';
+  if (j3.etape === 0) {
+    titre = 'Repère les problèmes';
+    A.objets.forEach((O, k) => {
+      let marque = '';
+      if (O.prob && O.etat !== null) marque = `<circle cx="${cx(O.c)}" cy="${cy(O.r)}" r="36" fill="none" stroke="${O.etat ? '#1f9d55' : '#e08a00'}" stroke-width="5"/>`;
+      else if (O.prob && j3.fini1) marque = `<circle cx="${cx(O.c)}" cy="${cy(O.r)}" r="36" fill="none" stroke="#d93025" stroke-width="4" stroke-dasharray="9 7"/>`;
+      if (O.faux) marque = `<path d="M${cx(O.c) - 24} ${cy(O.r) - 24} l48 48 m0 -48 l-48 48" stroke="#d93025" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
+      const sel = j3.q && j3.q.k === k ? `<circle cx="${cx(O.c)}" cy="${cy(O.r)}" r="36" fill="rgba(255,255,255,.6)" stroke="#6b4f3b" stroke-width="4"/>` : '';
+      const desserte = O.o.ou === 'table' ? `<rect x="${OX + O.c * CEL + 8}" y="${OY + O.r * CEL + 8}" width="${CEL - 16}" height="${CEL - 16}" rx="6" fill="#dcbc8e" stroke="#2b2b2b" stroke-width="2.5"/>` : '';
+      g += `<g class="obj" onclick="toucherProb(${k})">${desserte}${sel}${ico3(O.o.id, O.c, O.r, O.o.ou === 'table' ? 58 : 70)}<rect x="${OX + O.c * CEL}" y="${OY + O.r * CEL}" width="${CEL}" height="${CEL}" fill="transparent"/>${marque}</g>`;
+    });
+    const trouves = A.objets.filter(O => O.prob && O.etat !== null).length;
+    if (j3.q) {
+      const O = A.objets[j3.q.k];
+      panneau = `<p><strong>Problème trouvé !</strong> Quelle est la bonne pratique ?</p>
+        <div class="options">${j3.q.opts.map((p, i) => `<button class="opt" onclick="pratique(${i})">${esc(PRATIQUES[p])}</button>`).join('')}</div>`;
+    } else if (j3.fini1) {
+      const rates = A.objets.filter(O => O.prob && O.etat === null);
+      panneau = `<div class="feedback show ${rates.length ? 'ko' : 'ok'}">${rates.length ? `<strong>Problèmes oubliés</strong> (cercles rouges) :<ul class="det">${rates.map(O => `<li>${esc(O.o.nom)} : ${esc(PRATIQUES[O.o.pr].toLowerCase())}</li>`).join('')}</ul>` : '<strong>Les 5 problèmes sont trouvés !</strong>'}</div>
+        <p class="hint">Repérer : <strong>${Math.round(j3.p1)} pts</strong>. Jude range tout avant la suite.</p>
+        <div class="btn-row"><button class="btn btn-accent" onclick="etapeAfficher()">Afficher les pictogrammes →</button></div>`;
+    } else {
+      panneau = `<p>Le professeur ne peut pas avoir des yeux partout ! <strong>Touche les 5 problèmes</strong> de sécurité. Une fausse alerte coûte 10 points.</p>
+        <p class="compteur">${trouves} / 5 trouvés</p>
+        ${j3.msg ? `<div class="feedback show ${j3.msg[0]}">${j3.msg[1]}</div>` : ''}
+        <div class="btn-row"><button class="btn btn-ghost" onclick="finRepere()">J'ai fini de chercher</button></div>`;
+    }
+  } else if (j3.etape === 1) {
+    titre = 'Affiche les pictogrammes';
+    const S = j3.signes[j3.si];
+    if (j3.rep) {
+      (j3.rep.bons || []).forEach(id => g += surligner(id, '#1f9d55'));
+      panneau = `<div class="signe-a-placer">${picto(S.id, 'picto-l')}<strong>${esc(SENS.find(x => x.id === S.id).nom)}</strong></div>
+        <div class="feedback show ${j3.rep.ok ? 'ok' : 'ko'}">${j3.rep.ok ? '<strong>Bien placé !</strong> ' : '<strong>Pas là.</strong> '}${esc(S.e)}</div>
+        <div class="btn-row"><button class="btn btn-accent" onclick="suiteSigne()">${j3.si < 4 ? 'Pictogramme suivant →' : 'L’alarme sonne… →'}</button></div>`;
+    } else panneau = `<p>Où accroches-tu ce pictogramme ? <strong>Touche l’endroit</strong> sur le plan (un poste, une porte ou l’armoire).</p>
+        <div class="signe-a-placer">${picto(S.id, 'picto-l')}<strong>${esc(SENS.find(x => x.id === S.id).nom)}</strong></div>
+        <p class="compteur">Pictogramme ${j3.si + 1} / 5</p>`;
+  } else {
+    titre = 'Évacue l’atelier';
+    const ch = j3.chemin;
+    g += `<polyline points="${ch.map(([c, r]) => cx(c) + ',' + cy(r)).join(' ')}" fill="none" stroke="#1f8a3c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
+    if (j3.fini3 && j3.ideal) g += `<polyline points="${j3.ideal.map(([c, r]) => cx(c) + ',' + cy(r)).join(' ')}" fill="none" stroke="#1f5aa6" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>`;
+    if (!j3.fini3) for (let c = 0; c < GC; c++) for (let r = 0; r < GR; r++) if (!A.bloque.has(cle(c, r))) g += `<rect class="case" x="${OX + c * CEL}" y="${OY + r * CEL}" width="${CEL}" height="${CEL}" fill="transparent" onclick="pas(${c},${r})"/>`;
+    const [dc, dr] = ch[ch.length - 1];
+    g += `<g transform="translate(${cx(dc) - 30} ${cy(dr) - 32}) scale(.6)">${DES3.eleveOk}</g>`;
+    g += `<circle cx="${cx(ch[0][0])}" cy="${cy(ch[0][1])}" r="9" fill="#1f8a3c"/>`;
+    if (j3.q3) panneau = `<div class="feedback show ok"><strong>Tu es sorti en ${ch.length - 1} pas</strong> (le plus court : ${j3.court} pas). <strong>+${Math.round(j3.gainChemin)} pts</strong></div>
+        <p><strong>Tu es dehors. Où vas-tu maintenant ?</strong></p>
+        <div class="options">${j3.q3.o.map((t, i) => `<button class="opt ${j3.q3.rep === null ? '' : i === j3.q3.a ? 'good' : i === j3.q3.rep ? 'bad' : ''}" ${j3.q3.rep === null ? '' : 'disabled'} onclick="rassembler(${i})">${esc(t)}</button>`).join('')}</div>
+        ${j3.q3.rep === null ? '' : `<div class="feedback show ${j3.q3.rep === j3.q3.a ? 'ok' : 'ko'}">Au <strong>point de rassemblement</strong>, on compte les élèves pour vérifier que personne ne manque.</div>
+        <div class="btn-row"><button class="btn btn-accent" onclick="finResponsable()">Voir mon score</button></div>`}`;
+    else panneau = `<div class="alarme">L’alarme incendie sonne !</div>
+        <p>Trace le <strong>chemin le plus court</strong> jusqu’à la <strong>sortie de secours</strong> (porte verte) : touche les cases une à une. Pour revenir en arrière, touche une case du chemin.</p>
+        <p class="compteur">${ch.length - 1} pas</p>
+        <div class="btn-row"><button class="btn btn-ghost" onclick="j3.chemin = [j3.chemin[0]]; dessinerResp()">Recommencer le chemin</button></div>`;
+  }
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">${titre}</span><span class="pts">${pts3()} pts</span></div>
+      <div class="jeu-insp">
+        <svg viewBox="0 0 ${PW} ${PH}" class="plan-atelier" role="img" aria-label="Plan de l’atelier vu du dessus">${g}</svg>
+        <div class="insp-panel">${panneau}</div>
+      </div>
+    </div>`;
+}
+/* Étape 1 : repérer */
+function toucherProb(k){
+  if (j3.etape !== 0 || j3.fini1) return;
+  const O = j3.A.objets[k];
+  if (O.prob) {
+    if (O.etat !== null) return;
+    const autres = shuffle(Object.keys(PRATIQUES).filter(p => p !== O.o.pr)).slice(0, 3);
+    j3.q = { k, opts: shuffle([O.o.pr].concat(autres)) };
+    j3.msg = null;
+  } else {
+    if (O.faux) return;
+    O.faux = true; j3.p1 -= 10; j3.fausses++;
+    j3.msg = ['ko', `<strong>Fausse alerte (−10).</strong> ${esc(O.o.e)}`];
+  }
+  setPhase(0);
+  dessinerResp();
+}
+function pratique(i){
+  const O = j3.A.objets[j3.q.k], bon = j3.q.opts[i] === O.o.pr;
+  O.etat = bon;
+  j3.p1 += bon ? 30 : 10;
+  j3.msg = bon ? ['ok', `<strong>Bravo !</strong> ${esc(PRATIQUES[O.o.pr])}.`] : ['ko', `<strong>Problème trouvé (+10)</strong>, mais la bonne pratique était : ${esc(PRATIQUES[O.o.pr].toLowerCase())}.`];
+  j3.q = null;
+  if (j3.A.objets.filter(O => O.prob && O.etat === null).length === 0) j3.fini1 = true;
+  setPhase(0);
+  dessinerResp();
+}
+function finRepere(){ j3.fini1 = true; j3.q = null; dessinerResp(); }
+/* Étape 2 : afficher (au moins 1 pictogramme vert et 3 bleus ou rouges) */
+function etapeAfficher(){
+  j3.p1 = Math.max(0, j3.p1);
+  j3.etape = 1; j3.si = 0; j3.rep = null; j3.affiches = [];
+  const verts = shuffle(SIGNES.filter(s => ['sortie', 'porte', 'secours'].includes(s.id))), autres = shuffle(SIGNES.filter(s => !['sortie', 'porte', 'secours'].includes(s.id)));
+  j3.signes = shuffle(verts.slice(0, rnd(1, 2)).concat(autres)).slice(0, 5);
+  if (!j3.signes.some(s => ['sortie', 'porte', 'secours'].includes(s.id))) j3.signes[4] = verts[0];
+  setPhase(1);
+  dessinerResp();
+}
+function surligner(id, coul){
+  const A = j3.A;
+  const t = A.tables.find(t => t.P.id === id);
+  if (t) return `<rect x="${OX + t.c * CEL + 1}" y="${OY + t.r * CEL + 2}" width="${CEL * 2 - 2}" height="${CEL - 4}" rx="10" fill="none" stroke="${coul}" stroke-width="6"/>`;
+  if (id === 'porteSecours') return `<rect x="${OX + GC * CEL - 14}" y="${OY + A.issue[1] * CEL}" width="36" height="${CEL}" rx="6" fill="none" stroke="${coul}" stroke-width="6"/>`;
+  if (id === 'porte') return `<rect x="${OX + A.porte[0] * CEL}" y="${OY + GR * CEL - 14}" width="${CEL}" height="36" rx="6" fill="none" stroke="${coul}" stroke-width="6"/>`;
+  if (id === 'armoire') return `<rect x="${OX + A.armoire * CEL + 4}" y="2" width="${CEL - 8}" height="${OY + 28}" rx="6" fill="none" stroke="${coul}" stroke-width="6"/>`;
+  return '';
+}
+function toucherZone(id){
+  if (j3.etape !== 1 || j3.rep) return;
+  const S = j3.signes[j3.si], ok = S.ou.includes(id);
+  if (ok) { j3.p2 += 20; j3.affiches.push({ id: S.id, ou: id }); }
+  j3.rep = { ok, bons: S.ou };
+  setPhase(1);
+  dessinerResp();
+}
+function suiteSigne(){
+  j3.si++; j3.rep = null;
+  if (j3.si < 5) return dessinerResp();
+  j3.etape = 2; j3.chemin = [j3.A.depart]; j3.fini3 = false; j3.q3 = null;
+  setPhase(2);
+  dessinerResp();
+}
+/* Étape 3 : évacuer */
+function pas(c, r){
+  if (j3.fini3) return;
+  const ch = j3.chemin, k = ch.findIndex(([a, b]) => a === c && b === r);
+  if (k >= 0) { j3.chemin = ch.slice(0, k + 1); return dessinerResp(); }
+  const [lc, lr] = ch[ch.length - 1];
+  if (Math.abs(lc - c) + Math.abs(lr - r) !== 1) return;
+  ch.push([c, r]);
+  if (c === j3.A.issue[0] && r === j3.A.issue[1]) {
+    j3.fini3 = true;
+    j3.court = plusCourt(j3.A.depart, j3.A.issue, j3.A.bloque);
+    j3.ideal = cheminIdeal();
+    j3.gainChemin = 120 * j3.court / (ch.length - 1);
+    j3.p3 += j3.gainChemin;
+    const o = ['Au point de rassemblement', 'Je retourne chercher mon sac en classe', 'Je rentre chez moi', 'J’attends devant la porte de l’atelier'];
+    const ordre = shuffle([0, 1, 2, 3]);
+    j3.q3 = { o: ordre.map(i => o[i]), a: ordre.indexOf(0), rep: null };
+    setPhase(2);
+  }
+  dessinerResp();
+}
+function cheminIdeal(){
+  const A = j3.A, prec = new Map([[cle(...A.depart), null]]), file = [A.depart];
+  while (file.length) {
+    const p = file.shift();
+    if (p[0] === A.issue[0] && p[1] === A.issue[1]) break;
+    voisins(...p).forEach(v => { const k = cle(...v); if (!prec.has(k) && !A.bloque.has(k)) { prec.set(k, p); file.push(v); } });
+  }
+  const ch = []; let p = A.issue;
+  while (p) { ch.unshift(p); p = prec.get(cle(...p)); }
+  return ch;
+}
+function rassembler(i){
+  if (j3.q3.rep !== null) return;
+  j3.q3.rep = i;
+  if (i === j3.q3.a) j3.p3 += 30;
+  setPhase(2);
+  dessinerResp();
+}
+function finResponsable(){
+  const t = pts3();
+  finish(JEUX[2], t, [['Repérer', Math.round(j3.p1) + ' / 150 pts'], ['Afficher', j3.p2 + ' / 100 pts'], ['Évacuer', Math.round(j3.p3) + ' / 150 pts']],
+    t >= 340 ? 'Tu es le meilleur responsable sécurité de la galaxie ! Avec toi, la classe-chantier est entre de bonnes mains.'
+    : t >= 220 ? 'Bon travail ! Chacun est garant de la sécurité : regarde partout, affiche les bons pictogrammes et connais ton chemin vers la sortie de secours.'
+    : 'Ce n’est pas facile de surveiller toute une classe ! Relis l’aide (?) et la fiche du TP 2.4, puis réessaie.');
+}
+/* Version de test : petit bandeau sous l'en-tête */
+if (MODE_TEST) document.querySelector('header').insertAdjacentHTML('afterend', '<div class="bandeau-test">Version de test : les points ne sont pas envoyés au classement.</div>');
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page,
+   ET ce que l'élève manipule doit être le plus grand possible.
+   La zone de jeu principale (le plus grand dessin SVG, le canvas ou le ciel de la pluie de mots)
+   prend toute la hauteur libre de l'écran : elle grandit s'il reste de la place, rétrécit si ça déborde.
+   Elle garde ses proportions : sa largeur ne dépasse jamais celle de sa colonne. */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de jeu (px)
+function zonesSouples(){
+  return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
+    if (!e.getClientRects().length) return false;                                   // caché
+    if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
+    if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
+    if (e.closest('.modal-bg, .choix-picto, .epi-btn, .signe-a-placer')) return false;
+    return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
+  });
+}
+function proportion(e){                           // largeur / hauteur du dessin (0 = pas de limite)
+  const t = e.tagName.toLowerCase();
+  if (t === 'svg') { const vb = e.viewBox && e.viewBox.baseVal; if (vb && vb.width && vb.height) return vb.width / vb.height; }
+  if (t === 'canvas' && e.height) return e.width / e.height;
+  return 0;
+}
+function largeurDispo(e){                         // largeur intérieure du parent
+  const p = e.parentElement, cs = getComputedStyle(p);
+  return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function reglerZone(e, h){
+  e.style.height = Math.round(h) + 'px';
+  e.dataset.souple = '1';
+  if (e.classList.contains('ciel')) return;
+  e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
+  e.style.maxWidth = '100%';
+  if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
+  e.style.marginLeft = e.style.marginRight = 'auto';
+}
+/* Écrans de jeu SANS dessin (questions, cases à placer…) : on agrandit tout l'écran (texte, cases, boutons)
+   jusqu'à remplir la hauteur libre, au plus 1,5 fois. Pas sur la liste des jeux. */
+const ZOOM_MAX = 1.5;
+function zoomerEcran(){
+  main.style.zoom = '';
+  if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  const haut = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.getBoundingClientRect().height;
+  if (!h) return;
+  let z = Math.min(ZOOM_MAX, (window.innerHeight - haut - 2) / h);
+  if (z <= 1.03) return;
+  main.style.zoom = z.toFixed(3);
+  // sécurité : si ça déborde quand même (texte qui passe à la ligne), on réduit un peu
+  for (let i = 0; i < 6 && main.getBoundingClientRect().bottom + window.scrollY > window.innerHeight + 1 && z > 1; i++) {
+    z = Math.max(1, z - 0.05); main.style.zoom = z.toFixed(3);
+  }
+}
+let ajustEnCours = false;
+function ajusterHauteur(){
+  if (ajustEnCours) return;
+  ajustEnCours = true;
+  try {
+    if (!zonesSouples().length) { zoomerEcran(); return; }   // écran sans dessin (quiz, étapes…) : on agrandit tout l'écran
+    main.style.zoom = '';
+    for (let essai = 0; essai < 4; essai++) {
+      const zones = zonesSouples();
+      if (!zones.length) break;
+      // bas réel du contenu (la page fait toujours au moins la hauteur de l'écran : on ne peut pas se fier à scrollHeight)
+      const bas = main.getBoundingClientRect().bottom + window.scrollY;
+      const ecart = window.innerHeight - 4 - bas; // > 0 : place libre ; < 0 : ça déborde (4 px de marge de sécurité)
+      if (Math.abs(ecart) < 2) break;
+      const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+      const h = z.getBoundingClientRect().height;
+      const r = proportion(z);
+      const hMaxLargeur = r ? largeurDispo(z) / r : Infinity;                       // plus haut, il serait trop large
+      const hMaxEcran = window.innerHeight * 0.75;                                  // jamais tout l'écran pour une seule zone
+      const cible = Math.max(AJUST.min, Math.min(h + ecart, hMaxLargeur, hMaxEcran));
+      if (Math.abs(cible - h) < 2) break;
+      reglerZone(z, cible);
+    }
+  } finally { ajustEnCours = false; }
+}
+new MutationObserver(muts => {
+  if (muts.every(m => m.target.closest && (m.target.closest('.ciel') || m.target.closest('svg')))) return;   // ce qui bouge DANS un dessin ne compte pas
+  ajusterHauteur();
+}).observe(main, { childList: true, subtree: true });
+window.addEventListener('resize', ajusterHauteur);
+window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterHauteur);   // les polices changent la hauteur des textes
+window.addEventListener('load', ajusterHauteur);
+
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+</script>
+</body>
+</html>
+
