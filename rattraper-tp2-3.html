@@ -65,34 +65,34 @@
     h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
 
     /* L'essentiel : carte mentale (les liens sont tracés par le script « carte mentale » en bas de page) */
-    .cm { position: relative; display: grid; gap: 34px 80px; grid-template-columns: 1fr 1fr 1fr; align-items: center;
+    .cm { position: relative; display: grid; gap: 16px 76px; grid-template-columns: 1fr 1fr 1fr; align-items: center;
       grid-template-areas: "coupe avant feu" "regle centre loin" "coule apres attention";
-      background: var(--taupe-clair); border-radius: var(--coin); padding: 26px 24px; }
+      background: var(--taupe-clair); border-radius: var(--coin); padding: 16px 20px; }
     .cm-liens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-    .cm-noeud { position: relative; z-index: 1; background: #fff; border-radius: var(--coin); padding: 10px 14px 12px;
-      box-shadow: 0 1px 0 var(--taupe), 0 6px 16px rgba(107,79,59,.08); font-size: 15px; line-height: 1.4; }
-    .cm-noeud .cm-titre { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px;
-      color: var(--brun); margin-bottom: 4px; }
-    .cm-noeud .cm-titre svg { width: 38px; height: 38px; flex-shrink: 0; }
+    .cm-noeud { position: relative; z-index: 1; background: #fff; border-radius: var(--coin); padding: 8px 12px 9px;
+      box-shadow: 0 1px 0 var(--taupe), 0 6px 16px rgba(107,79,59,.08); font-size: 14.5px; line-height: 1.35; }
+    .cm-noeud .cm-titre { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px;
+      color: var(--brun); margin-bottom: 2px; }
+    .cm-noeud .cm-titre svg { width: 30px; height: 30px; flex-shrink: 0; }
     .cm-noeud ul { list-style: none; }
-    .cm-noeud li { padding: 2px 0 2px 16px; position: relative; }
-    .cm-noeud li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 0 3px 3px 3px; background: var(--taupe); }
+    .cm-noeud li { padding: 1px 0 1px 16px; position: relative; }
+    .cm-noeud li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 0 3px 3px 3px; background: var(--taupe); }
     .cm-noeud .fl { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); }
-    .cm-centre { background: var(--brun); color: #fff; text-align: center; padding: 18px 16px; border-radius: 26px; }
+    .cm-centre { background: var(--brun); color: #fff; text-align: center; padding: 14px 14px; border-radius: 26px; }
     .cm-centre .cm-titre { color: #fff; justify-content: center; font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
-    .cm-centre p { font-size: 15px; }
-    .cm-action { box-shadow: inset 0 5px 0 var(--vert), 0 6px 16px rgba(107,79,59,.08); padding-top: 14px; }
+    .cm-centre p { font-size: 14.5px; }
+    .cm-action { box-shadow: inset 0 5px 0 var(--vert), 0 6px 16px rgba(107,79,59,.08); padding-top: 10px; }
     .cm-action .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
-      letter-spacing: .06em; color: #fff; background: var(--vert); border-radius: 0 9px 9px 9px; padding: 2px 9px; margin-bottom: 4px; }
+      letter-spacing: .06em; color: #fff; background: var(--vert); border-radius: 0 9px 9px 9px; padding: 1px 8px; margin-bottom: 1px; }
     .cm-danger .cm-titre { color: var(--rouge); }
     .cm-loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
     .cm-loin .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
       letter-spacing: .06em; color: var(--encre-douce); margin-bottom: 2px; }
-    .cm-regle .cm-chaine { display: flex; flex-direction: column; gap: 4px; }
-    .cm-regle .cm-chaine > span { background: var(--papier); border-radius: 0 12px 12px 12px; padding: 4px 10px; }
+    .cm-regle .cm-chaine { display: flex; flex-direction: column; gap: 3px; }
+    .cm-regle .cm-chaine > span { background: var(--papier); border-radius: 0 12px 12px 12px; padding: 2px 10px; }
     .cm-lien-texte { position: absolute; z-index: 2; transform: translate(-50%, -50%); background: var(--papier); border: 2px dashed var(--taupe);
       border-radius: 14px; padding: 3px 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12.5px; line-height: 1.25; color: var(--brun); text-align: center; width: 104px; }
-    .cm-aide { margin-bottom: 10px; }
+    .cm-aide { margin: -6px 0 8px; }
     @media (max-width: 820px) {
       .cm { grid-template-columns: 1fr; grid-template-areas: "centre" "regle" "avant" "coupe" "feu" "coule" "attention" "apres" "loin"; gap: 12px; }
       .cm-liens, .cm-lien-texte { display: none; }
@@ -193,14 +193,14 @@
   <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
 
   <h2><span class="n">1</span>L’essentiel</h2>
-  <p class="consigne cm-aide">Pars du <b>centre</b> et suis chaque branche. Les traits en pointillés montrent des <b>liens</b> entre deux branches.</p>
+  <p class="consigne cm-aide">Pars du <b>centre</b>, puis suis chaque branche.</p>
   <div class="cm" id="carte-mentale" role="group" aria-label="Carte mentale : mon poste de travail">
     <svg class="cm-liens" id="cm-liens" aria-hidden="true"></svg>
 
     <div class="cm-noeud cm-centre" style="grid-area: centre" data-cm="centre">
       <div class="cm-titre">Mon poste de travail</div>
       <p>l’établi et ce qu’il y a autour<br><b>partagé</b> avec les autres</p>
-      <p style="margin-top:6px">en désordre <span style="font-weight:700">›</span> <b>plus de risques</b></p>
+      <p style="margin-top:4px">en désordre <span style="font-weight:700">›</span> <b>plus de risques</b></p>
     </div>
 
     <div class="cm-noeud cm-regle" style="grid-area: regle" data-cm="regle" data-vers="centre">
@@ -208,8 +208,8 @@
       <div class="cm-chaine">
         <span><b>Danger</b> : ce qui peut blesser</span>
         <span><span class="fl">›</span> <b>Risque</b> : l’accident peut arriver</span>
-        <span><span class="fl">›</span> <b>Je préviens</b> : je range, j’éteins, je ferme</span>
-        <span><span class="fl">›</span> <b>Je me protège</b> : lunettes, vêtements de sécurité</span>
+        <span><span class="fl">›</span> <b>Je préviens</b> : je range</span>
+        <span><span class="fl">›</span> <b>Je me protège</b> : lunettes</span>
       </div>
     </div>
 
@@ -222,7 +222,7 @@
     <div class="cm-noeud cm-action" style="grid-area: apres" data-cm="apres" data-vers="centre">
       <span class="cm-quand">À la fin</span>
       <div class="cm-titre" data-icone="boiteCarton">Je range et je trie</div>
-      <ul><li>je <b>nettoie</b></li><li>je <b>trie</b> : à recycler · à composter · à récupérer</li><li>déchets mélangés <span class="fl">›</span> <b>feu</b> ou <b>explosion</b></li></ul>
+      <ul><li>je <b>nettoie</b></li><li>je <b>trie</b> : recycler · composter · récupérer</li><li>déchets mélangés <span class="fl">›</span> <b>feu</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-danger" style="grid-area: coupe" data-cm="coupe" data-vers="centre">
@@ -232,7 +232,7 @@
 
     <div class="cm-noeud cm-danger" style="grid-area: feu" data-cm="feu" data-vers="centre">
       <div class="cm-titre" data-icone="bougieA">Ça brûle ?</div>
-      <ul><li>pas de flamme <b>inutile</b></li><li>liquide inflammable : <b>bouché, loin</b> des flammes</li><li>pile <b>loin du métal</b> <span class="fl">›</span> sinon <b>étincelles</b></li></ul>
+      <ul><li>pas de flamme <b>inutile</b></li><li>inflammable : <b>loin des flammes</b></li><li>pile <b>loin du métal</b> <span class="fl">›</span> sinon <b>étincelles</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-danger" style="grid-area: coule" data-cm="coule" data-vers="centre">
@@ -242,42 +242,36 @@
 
     <div class="cm-noeud cm-danger" style="grid-area: attention" data-cm="attention" data-vers="centre">
       <div class="cm-titre" data-icone="chips">Ça distrait ?</div>
-      <ul><li>je ne <b>mange</b> pas, je ne <b>bois</b> pas</li><li>je ne <b>fume</b> pas</li><li>mains <b>libres</b>, tête <b>concentrée</b></li></ul>
+      <ul><li>je ne <b>mange</b> pas, je ne <b>bois</b> pas</li><li>je ne <b>fume</b> pas</li><li>je reste <b>concentré</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-loin" style="grid-area: loin" data-cm="loin" data-vers="feu" data-pointille="1">
       <span class="cm-quand">Pour aller plus loin</span>
-      <ul><li><b>Triangle du feu</b> : combustible + comburant (l’air) + énergie</li><li><b>Gaz</b> : odeur à 1 % <span class="fl">›</span> explosion à 5 % <span class="fl">›</span> asphyxie à 25 %</li><li>ça sent le gaz <span class="fl">›</span> professeur, pas d’étincelle, j’aère, je sors</li></ul>
+      <ul><li><b>Triangle du feu</b> : combustible + air + énergie</li><li><b>Gaz</b> : odeur à 1 % <span class="fl">›</span> explosion à 5 %</li></ul>
     </div>
 
     <span hidden data-cm-lien="coule apres" data-texte="mélangés : ça peut réagir"></span>
   </div>
 
-  <div class="bulle">
-    Mon astuce : avant de travailler, je fais le tour de mon établi. Pour chaque objet, je me demande : est-ce qu’il peut <b>couper</b>, <b>brûler</b> ou <b>couler</b>… ou est-ce qu’il <b>ne sert à rien</b> pour ma tâche ?
-    <span class="signe">— Jude</span>
-  </div>
-
   <h2><span class="n">2</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Poste de travail</b><span>Ton espace de travail : l’établi et ce qu’il y a autour. Dans l’atelier, on le <b>partage</b> : un poste mal tenu met aussi les autres en danger.</span></div>
-    <div class="mot"><b>Établi</b><span>Table solide de l’atelier, sur laquelle on travaille.</span></div>
-    <div class="mot"><b>Matériel utile</b><span>Seulement ce qui sert à ta tâche. Le reste est rangé : il prend de la place, il peut tomber, et le désordre augmente le risque d’incendie.</span></div>
-    <div class="mot"><b>Danger</b><span>Ce qui peut blesser : une lame, une flamme, un liquide inflammable, une pile, le gaz…</span></div>
-    <div class="mot"><b>Risque</b><span>La possibilité qu’un accident arrive parce qu’on est près d’un danger. Exemple : une flamme à côté d’un liquide inflammable.</span></div>
-    <div class="mot"><b>Prévenir</b><span>Faire ce qu’il faut <b>avant</b>, pour que l’accident n’arrive pas : ranger, éteindre, fermer, rester attentif.</span></div>
-    <div class="mot"><b>Équipement de protection</b><span>Ce que tu portes au cas où un accident arrive quand même : les <b>lunettes de sécurité</b> protègent tes yeux des éclats et des étincelles ; les vêtements de sécurité protègent ton corps.</span></div>
-    <div class="mot"><b>Liquide inflammable</b><span>Liquide qui peut prendre feu facilement (par exemple l’alcool à brûler). On le garde <b>bouché</b>, debout et <b>loin des flammes</b>.</span></div>
-    <div class="mot"><b>Étincelle</b><span>Petit point très chaud. Une pile qui touche du métal (de la laine de fer…) peut en faire : l’étincelle peut allumer un liquide renversé.</span></div>
-    <div class="mot"><b>Réaction</b><span>Deux produits qui se mélangent peuvent réagir : chauffer, fumer, prendre feu, exploser. C’est pour ça qu’un flacon reste debout et bouché, et qu’on essuie tout de suite ce qui coule.</span></div>
-    <div class="mot"><b>Trier les déchets</b><span>Mettre chaque déchet au bon endroit : à recycler (PMC, papier-carton), à composter, à récupérer, piles, déchets résiduels. Des déchets mélangés peuvent réagir et provoquer un incendie.</span></div>
-    <div class="mot"><b>Compost</b><span>Bac pour les déchets naturels qui pourrissent (trognon de pomme, copeaux de bois brut…).</span></div>
-    <div class="mot"><b>Réemploi</b><span>Récupérer un objet propre qui peut encore servir, pour lui donner une 2e vie (chute de carton, bocal…).</span></div>
-    <div class="mot"><b>Rester concentré</b><span>Au poste de travail, on ne mange pas, on ne boit pas et on ne fume pas : on a besoin de ses deux mains et de toute son attention.</span></div>
-    <div class="mot"><b>Hypothèse</b><span>Proposition qui tente d’expliquer ce qu’on a observé. En sciences, on la vérifie par des expériences.</span></div>
-    <div class="mot loin"><i>Pour aller plus loin</i><b>Triangle du feu</b><span>Les trois choses dont un feu a besoin : un combustible (ce qui brûle), un comburant (l’air) et de l’énergie (flamme, étincelle). Retire-en une, et le feu ne démarre pas.</span></div>
-    <div class="mot loin"><i>Pour aller plus loin</i><b>Gaz</b><span>On le sent dès 1 % de l’air de la pièce ; il peut exploser à 5 %. Si ça sent le gaz : préviens le professeur, aucune étincelle (ne touche à aucun interrupteur), éteins les flammes, aère et quitte la pièce.</span></div>
-    <div class="mot loin"><i>Pour aller plus loin</i><b>Asphyxie</b><span>Quand l’oxygène ne circule plus assez dans le corps. Avec le gaz, ce danger arrive à partir de 25 % de l’air de la pièce.</span></div>
+    <div class="mot"><b>Poste de travail</b><span>L’établi et ce qu’il y a autour. On le partage avec les autres.</span></div>
+    <div class="mot"><b>Établi</b><span>La table solide de l’atelier.</span></div>
+    <div class="mot"><b>Matériel utile</b><span>Ce qui sert à ta tâche. Le reste est rangé.</span></div>
+    <div class="mot"><b>Danger</b><span>Ce qui peut blesser : lame, flamme, pile, gaz…</span></div>
+    <div class="mot"><b>Risque</b><span>La possibilité qu’un accident arrive.</span></div>
+    <div class="mot"><b>Prévenir</b><span>Agir avant, pour éviter l’accident : ranger, éteindre, fermer.</span></div>
+    <div class="mot"><b>Équipement de protection</b><span>Ce que tu portes pour te protéger : lunettes, vêtements de sécurité.</span></div>
+    <div class="mot"><b>Liquide inflammable</b><span>Liquide qui prend feu facilement (alcool à brûler).</span></div>
+    <div class="mot"><b>Étincelle</b><span>Petit point très chaud. Pile + métal = étincelles.</span></div>
+    <div class="mot"><b>Réaction</b><span>Deux produits mélangés qui chauffent, fument ou prennent feu.</span></div>
+    <div class="mot"><b>Trier les déchets</b><span>Mettre chaque déchet au bon endroit : à recycler, à composter, à récupérer.</span></div>
+    <div class="mot"><b>Compost</b><span>Bac pour les déchets naturels qui pourrissent.</span></div>
+    <div class="mot"><b>Réemploi</b><span>Donner une 2e vie à un objet propre.</span></div>
+    <div class="mot"><b>Hypothèse</b><span>Une idée pour expliquer ce qu’on observe. On la vérifie par une expérience.</span></div>
+    <div class="mot loin"><i>Pour aller plus loin</i><b>Triangle du feu</b><span>Un feu a besoin de 3 choses : combustible, comburant (l’air), énergie.</span></div>
+    <div class="mot loin"><i>Pour aller plus loin</i><b>Gaz</b><span>Odeur à 1 %, explosion à 5 %. Ça sent ? Préviens, aère, sors.</span></div>
+    <div class="mot loin"><i>Pour aller plus loin</i><b>Asphyxie</b><span>L’oxygène ne circule plus assez dans le corps.</span></div>
   </div>
 
   <h2><span class="n">3</span>Un établi, avant et après</h2>

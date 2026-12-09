@@ -175,11 +175,6 @@
     </ul>
   </div>
 
-  <div class="bulle">
-    Mon astuce pour le vernier : cherche le trait qui forme <b>une seule ligne bien droite</b> avec un trait de la règle, comme s’ils étaient collés. C’est lui qui donne les dixièmes !
-    <span class="signe">— Jude</span>
-  </div>
-
   <h2><span class="n">2</span>Les parties du pied à coulisse</h2>
   <div class="carte">
     <div class="svg-zone" id="schema"></div>
@@ -209,7 +204,7 @@
     <div class="svg-zone" id="simu"></div>
     <div class="simu-commandes">
       <input type="range" id="simu-curseur" min="0" max="1200" step="1" value="236" aria-label="Position du vernier">
-      <button type="button" class="bouton" id="simu-verifier">Vérifier avec Jude</button>
+      <button type="button" class="bouton" id="simu-verifier">Vérifier</button>
       <button type="button" class="bouton clair" id="simu-hasard">Mesure au hasard</button>
     </div>
     <p class="simu-reponse" id="simu-reponse" aria-live="polite"></p>
@@ -444,7 +439,7 @@ function caliperSVG(ids){
       const w = Math.floor(t / 10), d = t % 10;
       simuRep.innerHTML = `Le 0 du vernier (flèche brune) est juste après <b>${w} mm</b>, et le trait n° <b>${d}</b> est aligné (en vert) : <b>${mm(t)} mm</b>, soit ${cm(t)} cm.`;
     } else {
-      simuRep.innerHTML = 'Quelle est la mesure ? <b>Réfléchis</b>, puis touche « Vérifier avec Jude ».';
+      simuRep.innerHTML = 'Quelle est la mesure ? <b>Réfléchis</b>, puis touche « Vérifier ».';
     }
   }
   curseur.addEventListener('input', () => { simuAide = false; dessinerSimu(); });
