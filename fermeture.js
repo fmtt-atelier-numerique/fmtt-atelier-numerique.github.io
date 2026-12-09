@@ -266,7 +266,12 @@
         const hex = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
         if (hex === EMPREINTE_PROF) {
           const fin = ouverture(maintenant());
-          try { localStorage.setItem(CLE, JSON.stringify({ e: EMPREINTE_PROF, jusqua: fin ? fin.getTime() : 0 })); } catch (e2) {}
+          try {
+            localStorage.setItem(CLE, JSON.stringify({ e: EMPREINTE_PROF, jusqua: fin ? fin.getTime() : 0 }));
+            // Mode prof (mode-prof.js) : les jeux et l'espace prof ne redemandent plus le code
+            localStorage.setItem('fmtt-code-prof', document.getElementById('f-code').value.trim());
+            localStorage.setItem('fmtt-classe', 'MVD');
+          } catch (e2) {}
           location.href = location.pathname + location.hash;   // recharge sans ?ferme
         } else { err.textContent = 'Ce code ne marche pas.'; }
       } catch (e3) { err.textContent = 'Impossible de vérifier le code sur cet appareil.'; }
