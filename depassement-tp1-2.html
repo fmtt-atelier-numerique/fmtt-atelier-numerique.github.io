@@ -629,7 +629,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
-<script src="test-entree.js?v=1"></script>
+<script src="test-entree.js?v=2"></script>
 <script>
 const TP = '1.2';
 
@@ -701,11 +701,11 @@ function lancer(i){
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
    (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
-const BAREME = { plan: 200, inspecteur: 300, montagnes: 400 };
+const BAREME = { plan: 200, inspecteur: 400, montagnes: 400 };   // (09/12/2026) inspecteur 300 → 400 : seul jeu du TP (choix de Denis)
 const MODE_TEST = false;  // ► true pendant les tests (et $modeTest = $true plus haut) : les points seront alors envoyés au classement
 const JEUX = [
   { id: 'plan',       retire: true, nom: 'Le plan de Jude',               tag: 'classique', diff: '★',   desc: "Quiz, légende, et calculs à l'échelle : du plan au réel, et du réel au plan.", start: () => startPlan() },
-  { id: 'inspecteur', nom: "L'inspecteur de chantier",      tag: 'jeu',       diff: '★★',  desc: "Mesure, compte et calcule sur 3 plans à des échelles différentes, et repère les erreurs de l'entrepreneur.", start: () => startInspecteur() },
+  { id: 'inspecteur', nom: "L'inspecteur de chantier",      tag: 'jeu',       diff: '★★★',  desc: "Mesure, compte et calcule sur 3 plans à des échelles différentes, et repère les erreurs de l'entrepreneur.", start: () => startInspecteur() },
   { id: 'montagnes',  retire: true, nom: 'Les montagnes russes de Funland', tag: 'jeu',     diff: '★★★', desc: "Construis le circuit à l'échelle… et lance le wagon !", start: () => mrAccueil() }
 ];
 function showHub(){

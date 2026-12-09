@@ -6,9 +6,9 @@
   <title>Dépassement TP 2.3 : La gestion de l'établi et du poste de travail</title>
   <script src="fermeture.js?v=5"></script>
   <script src="retour.js?v=1"></script>
-  <meta name="description" content="Dépassement TP 2.3 : 3 mini-jeux sur la sécurité et le rangement du poste de travail. Chaque partie rapporte des points à ta classe." />
+  <meta name="description" content="Dépassement TP 2.3 : un jeu sur la sécurité et le rangement du poste de travail. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Dépassement TP 2.3 : La gestion de l'établi et du poste de travail" />
-  <meta property="og:description" content="Tu as terminé le TP 2.3 ? 3 mini-jeux sur la sécurité à l'établi, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:description" content="Tu as terminé le TP 2.3 ? Un jeu sur la sécurité à l'établi, et chaque partie rapporte des points à ta classe !" />
   <meta property="og:site_name" content="FMTT" />
   <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
   <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
@@ -615,7 +615,7 @@
       <h2 style="text-align:center;">Dépassement TP 2.3</h2>
       <p style="text-align:center;margin-bottom:1rem;">La gestion de l'établi et du poste de travail</p>
       <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur la sécurité et le rangement de ton poste de travail. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> sur la sécurité et le rangement de ton poste de travail. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
@@ -696,6 +696,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
+<script src="test-entree.js?v=2"></script>
 <script>
 const TP = '2.3';
 
@@ -748,14 +749,35 @@ async function confirmClass(){
   $('#classbar').style.display = 'flex';
   closeModal('welcome');
   // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
-  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
   if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
   else showHub();
 }
 
+/* ════════════════ BANQUE DU TEST D'ENTRÉE (niveau 1-2) ════════════════
+   Le quiz de l'ancien jeu 1 + ses situations et poubelles tirées au hasard + les changements de l'établi
+   (photos avant / après du manuel, nos phrases). Vérifié avec le manuel corrigé. */
+const banqueTest = () => QUIZ23.concat(GENERATEURS23, [
+  () => {   // pourquoi ce changement ?
+    const c = tirer(CHANGEMENTS), autres = shuffle(CHANGEMENTS.filter(x => x.fam !== c.fam)).map(x => x.exp);
+    return { q: `Sur l'établi bien rangé : « ${c.obs} » Pourquoi ?`, o: opts4(c.exp, autres), e: c.exp };
+  },
+  () => {   // quel changement va avec cette raison ?
+    const c = tirer(CHANGEMENTS), autres = shuffle(CHANGEMENTS.filter(x => x.fam !== c.fam)).map(x => x.obs);
+    return { q: `« ${c.exp} » Quel changement de l'établi évite ce danger ?`, o: opts4(c.obs, autres), e: `${c.obs} ${c.exp}` };
+  }
+]);
+
 /* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
-function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
+   Avant de jouer : écran d'arrivée + test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp2-3.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id,
+    titre: JEUX[i].nom, desc: JEUX[i].desc, banniere: JEUX[i].banniere });
+}
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
@@ -763,22 +785,25 @@ function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
 const BAREME = { avantapres: 200, inspecteur: 300, rangement: 400 };
 const MODE_TEST = false;  // ► true pendant les tests (variable $modeTest de assembler-tp23.ps1) : aucun point envoyé
 const JEUX = [
-  { id: 'avantapres', nom: 'Avant / après',             tag: 'classique', diff: '★',   desc: "Relie chaque changement de l'établi à sa raison, trie les déchets, puis réponds au quiz.", start: () => startAvantApres() },
-  { id: 'inspecteur', nom: "L'inspecteur de l'établi",  tag: 'jeu',       diff: '★★',  desc: "Trouve ce qui est dangereux sur 3 établis et dis pourquoi. Attention aux fausses alertes !", start: () => startInspecteur() },
-  { id: 'rangement',  nom: 'Le grand rangement de Jude', tag: 'jeu',      diff: '★★★', desc: "Les objets arrivent de plus en plus vite : range, trie, réutilise, casse le triangle du feu… puis calcule une fuite de gaz !", start: () => startRangement() }
+  { id: 'avantapres', retire: true, nom: 'Avant / après',             tag: 'classique', diff: '★',   desc: "Relie chaque changement de l'établi à sa raison, trie les déchets, puis réponds au quiz.", start: () => startAvantApres() },
+  { id: 'inspecteur', retire: true, nom: "L'inspecteur de l'établi",  tag: 'jeu',       diff: '★★',  desc: "Trouve ce qui est dangereux sur 3 établis et dis pourquoi. Attention aux fausses alertes !", start: () => startInspecteur() },
+  { id: 'rangement',  nom: 'Le grand rangement', tag: 'jeu',      diff: '★★★', desc: "Les objets arrivent de plus en plus vite : range, trie, réutilise, casse le triangle du feu… puis calcule une fuite de gaz !", start: () => startRangement() }
 ];
 function showHub(){
+  // Un seul jeu par TP : pas de menu, on va droit à l'écran d'arrivée (test d'entrée) puis au jeu
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));
   stopTimers();
   setPhase(-1);
   jeuCourant = null;
   window.scrollTo({ top: 0 });
   main.innerHTML = `
     <div class="card">
-      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="section-label" style="margin-bottom:10px;">Le jeu du TP</div>
       <div class="games">
-        ${JEUX.map((j, i) => `
+        ${JEUX.map((j, i) => j.retire ? '' : `
           <button class="game" onclick="lancer(${i})">
-            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span class="g-emoji">Le jeu</span>
             <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
             <span class="g-go">Jouer ›</span>
           </button>`).join('')}
@@ -828,7 +853,6 @@ function finish(jeu, points, lignes, message){
     <div class="apres-contrat">
       <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
       <div class="btn-row">
-        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
@@ -1475,12 +1499,12 @@ const MISSIONS3 = [
   { id: 'fermer', lignes: ['Fermer une boîte avec', 'du ruban adhésif'], objs: ['boiteCarton', 'scotch', 'ciseauxF'], aussi: ['cutterR'] },
   { id: 'rapport', lignes: ['Écrire son rapport', 'au crayon'], objs: ['cahier', 'crayon', 'gomme'], aussi: ['latte'] }
 ];
-/* Les bêtises de Jude : il pose deux objets sur l'établi, et le triangle du feu est complet */
+/* Les bêtises d'un élève distrait (règle de Denis du 9/12 : c'est un élève qui agit, pas Jude) : il pose deux objets sur l'établi, et le triangle du feu est complet */
 const BETISES = [
-  { objs: ['bougieA', 'papier'], msg: "Oups ! J'ai posé une bougie allumée à côté d'un papier…" },
-  { objs: ['pile', 'laine'], msg: "Oups ! J'ai posé une pile sur de la laine de fer…" },
-  { objs: ['alcool', 'bougieA'], msg: "Oups ! J'ai posé l'alcool juste à côté d'une bougie allumée…" },
-  { objs: ['bougieA', 'journal'], msg: "Oups ! J'ai lu le journal à côté d'une bougie allumée…" }
+  { objs: ['bougieA', 'papier'], msg: "Oups ! Un élève a posé une bougie allumée à côté d'un papier…" },
+  { objs: ['pile', 'laine'], msg: "Oups ! Un élève a posé une pile sur de la laine de fer…" },
+  { objs: ['alcool', 'bougieA'], msg: "Oups ! Un élève a posé l'alcool juste à côté d'une bougie allumée…" },
+  { objs: ['bougieA', 'journal'], msg: "Oups ! Un élève a lu le journal à côté d'une bougie allumée…" }
 ];
 const VITESSE3 = [{ spawn: 3600, trajet: 12000, feu: 7000 }, { spawn: 3000, trajet: 10000, feu: 6000 }, { spawn: 2400, trajet: 8200, feu: 5000 }];
 /* 240 pts pour les 32 objets, 4 feux évités × 15 = 60 pts, la fuite de gaz : 4 questions × 25 = 100 pts */
@@ -1494,11 +1518,11 @@ function startRangement(){
   setPhase(-1, ['Manche 1', 'Manche 2', 'Manche 3', 'Fuite de gaz']);
   main.innerHTML = `
     <div class="card">
-      <div class="step-title">Le grand rangement de Jude</div>
+      <div class="step-title">Le grand rangement</div>
       <div class="intro-rang">
         <svg viewBox="-75 0 410 240" class="tri-intro" role="img" aria-label="Le triangle du feu">${triangleSVG(130, 128, 96, { comb: 1, air: 1, chal: 1 }, true)}</svg>
         <div>
-          <div class="jude"><span>Mon atelier à Funland est sens dessus dessous ! Les objets arrivent sur le tapis : <strong>glisse-les</strong> au bon endroit avant qu'ils ne tombent.</span></div>
+          <div class="jude"><span>L'atelier est sens dessus dessous ! Les objets arrivent sur le tapis : <strong>glisse-les</strong> au bon endroit avant qu'ils ne tombent.</span></div>
           <ul class="intro-liste">
             <li><strong>Sur l'établi</strong> : seulement le matériel qui sert à la <strong>mission</strong> (elle change à chaque manche). Un outil qui peut aussi servir est accepté.</li>
             <li><strong>Dans l'armoire</strong> : le matériel propre qui ne sert pas. <strong>Touche</strong> d'abord ce qui est dangereux (bougie allumée, lame sortie, flacon couché) pour le sécuriser.</li>
@@ -1565,7 +1589,7 @@ function dessinerScene(){
   main.innerHTML = `
     <div class="card carte-rang">
       <div class="scene-rang">
-        <svg viewBox="0 0 1160 600" id="sc3" class="sc3" role="img" aria-label="L'atelier de Jude">
+        <svg viewBox="0 0 1160 600" id="sc3" class="sc3" role="img" aria-label="L'atelier">
           ${fond}
           <g id="hud3"></g>
           <g id="feu3"></g>
@@ -1722,7 +1746,7 @@ function finRangement(){
   finish(JEUX[2], pts3(), [['Objets bien placés', R3.ok + ' / ' + N_OBJ3], ['Erreurs de rangement', String(R3.ko)], ['Objets tombés du tapis', String(R3.rates)], ['Feux évités', R3.feux + ' / 4'], ['Vies restantes', R3.vies + ' / 3'], ['Fuite de gaz', R3.gaz + ' / ' + 4 * GAZ3]],
     R3.vies === 3 && R3.feux >= 3 && R3.ok >= 26 ? "Quel rangement ! Pas un seul incendie, et tu as même donné une 2e vie à mes déchets. Tu es engagé à Funland !"
     : R3.vies > 0 ? 'Bien joué ! Souviens-toi : sans énergie, sans comburant ou sans combustible, un feu ne peut pas démarrer.'
-    : "Mon atelier a brûlé trois fois… Retire vite l'énergie (éteins la bougie, écarte la pile) dès que le triangle s'allume. Réessaie !");
+    : "L'atelier a brûlé trois fois… Retire vite l'énergie (éteins la bougie, écarte la pile) dès que le triangle s'allume. Réessaie !");
 }
 
 /* ── Glisser-déposer et toucher ── */
