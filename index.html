@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FMTT - Atelier numérique</title>
-  <script src="fermeture.js?v=5"></script>
+  <script src="fermeture.js?v=7"></script>
   <script src="retour.js?v=1"></script>
   <meta name="description" content="L’atelier numérique du cours de FMTT : auto-évaluations, mini-jeux et fiches pour rattraper un TP, pour la 1re et la 2e secondaire — Mr. Van Damme" />
 
@@ -70,7 +70,8 @@
     .barre.cachee { transform: translateY(-100%); }   /* glisse doucement vers le haut quand on descend */
     @media (prefers-reduced-motion: reduce) { .barre { transition: none; } }
     .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; gap: 1rem; }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); margin-right: auto; }
+    .logo-zone { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
     .logo-pastille { width: 40px; height: 40px; border-radius: 50%; background: var(--brun) url(icone-192.png) center / cover; flex-shrink: 0; }
     .logo b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; display: block; line-height: 1.1; }
     .logo span span { font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--encre-douce); }
@@ -279,7 +280,10 @@
 <!-- 1. Barre du haut -->
 <header class="barre">
   <div class="barre-in">
-    <a class="logo" href="#haut"><span class="logo-pastille" aria-hidden="true"></span><span><b>L’atelier numérique</b><span>Cours de FMTT</span></span></a>
+    <div class="logo-zone">
+      <a class="logo" href="#haut"><span class="logo-pastille" aria-hidden="true"></span><span><b>L’atelier numérique</b><span>Cours de FMTT</span></span></a>
+      <span data-mode-prof></span>
+    </div>
     <nav aria-label="Parties de la page">
       <a href="#trouver">Activités</a>
       <a href="#scores">Scores</a>
@@ -474,6 +478,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
+<script src="mode-prof.js?v=1"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;

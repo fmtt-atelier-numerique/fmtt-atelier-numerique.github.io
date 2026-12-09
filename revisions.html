@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lexique : tous les mots du cours</title>
-  <script src="fermeture.js?v=5"></script>
+  <script src="fermeture.js?v=7"></script>
   <script src="retour.js?v=1"></script>
   <meta name="description" content="Lexique : 2 mini-jeux sur tous les mots du cours. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Lexique : tous les mots du cours" />
@@ -598,6 +598,7 @@
   <div class="classbar" id="classbar" style="display:none;">
     <span>Tu joues pour <strong id="classname"></strong></span>
     <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+    <span data-mode-prof style="margin-left:auto;"></span>
   </div>
 
   <div class="phases" id="phases" style="display:none;">
@@ -611,6 +612,7 @@
   <main id="main"></main>
 
 <script src="classement.js?v=20"></script>
+<script src="mode-prof.js?v=1"></script>
 <script src="signalement.js?v=1"></script>
 <script>
 const TP = '0.1';   // révisions : « TP 0.1 » dans la feuille Google, onglet « Révisions »
@@ -1393,6 +1395,14 @@ window.addEventListener('load', ajusterHauteur);
 
 buildClassGrid();
 if (maClasse) { $('#classname').textContent = pourQui(); }
+// Mode prof : code déjà tapé sur cet appareil (ici, sur l'écran fermé ou dans l'espace prof) → on ne le redemande pas
+if (codeProf) {
+  $('#welcome').classList.remove('open');
+  Classement.codeProfValide(codeProf).then(ok => {
+    if (ok) { choixClasse = PROF.id; buildClassGrid(); confirmClass(); }
+    else { try { localStorage.removeItem('fmtt-code-prof'); } catch (e) {} codeProf = ''; openModal('welcome'); }
+  });
+}
 </script>
 </body>
 </html>
