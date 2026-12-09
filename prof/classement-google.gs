@@ -103,10 +103,12 @@ function ajouter(p) {
     sh.appendRow([new Date(), tp, classe, jeu, points]);
     // Les totaux gardés en mémoire sont mis à jour tout de suite (pas besoin de tout relire)
     const t = totauxEnCache(cache);
-    if (t && t.lignes + 1 === sh.getLastRow() - 1) {   // rien n'a changé à la main depuis : on ajoute juste cette partie
+    if (t && t.lignes + 1 === sh.getLastRow() - 1 && t.jour === aujourdhui()) {   // rien n'a changé à la main depuis : on ajoute juste cette partie
       const c = (t.tps[tp] = t.tps[tp] || {});
       const v = (c[classe] = c[classe] || { points: 0, parties: 0 });
       v.points += points; v.parties += 1;
+      t.aujourdhui = t.aujourdhui || {};
+      t.aujourdhui[classe] = (t.aujourdhui[classe] || 0) + 1;
       t.lignes += 1;
       rangerTotaux(cache, t);
     } else {
@@ -317,24 +319,30 @@ function totaux() {
   const sh = feuille();
   const n = sh.getLastRow() - 1;
   const t = totauxEnCache(cache);
-  if (t && t.lignes === n) return t;
-  const lignes = n > 0 ? sh.getRange(2, 2, n, 4).getValues() : [];   // colonnes TP, Classe, Jeu, Points
-  const tps = {};
+  const jour = aujourdhui();
+  if (t && t.lignes === n && t.jour === jour) return t;
+  const lignes = n > 0 ? sh.getRange(2, 1, n, 5).getValues() : [];   // colonnes Date, TP, Classe, Jeu, Points
+  const tps = {}, duJour = {};
   for (let i = 0; i < lignes.length; i++) {
-    const tp = String(lignes[i][0]), c = String(lignes[i][1]);
+    const tp = String(lignes[i][1]), c = String(lignes[i][2]);
     if (!tpValide(tp) || !c) continue;
     const parTp = (tps[tp] = tps[tp] || {});
     const v = (parTp[c] = parTp[c] || { points: 0, parties: 0 });
-    v.points += Number(lignes[i][3]) || 0;
+    v.points += Number(lignes[i][4]) || 0;
     v.parties += 1;
+    const d = lignes[i][0];
+    if (d instanceof Date && Utilities.formatDate(d, 'Europe/Brussels', 'yyyy-MM-dd') === jour) duJour[c] = (duJour[c] || 0) + 1;
   }
-  const res = { lignes: n, tps: tps };
+  const res = { lignes: n, jour: jour, tps: tps, aujourdhui: duJour };
   rangerTotaux(cache, res);
   return res;
 }
 
-/* Tous les TP en une seule réponse (accueil : classement général) */
-function tous() { return { ok: true, tps: totaux().tps }; }
+/* Date du jour à Bruxelles (les parties « d'aujourd'hui » repartent de zéro chaque jour) */
+function aujourdhui() { return Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd'); }
+
+/* Tous les TP en une seule réponse (accueil : classement général + parties du jour par classe) */
+function tous() { const t = totaux(); return { ok: true, tps: t.tps, aujourdhui: t.aujourdhui || {} }; }
 
 function lire(tp) {
   if (!tpValide(tp)) return { ok: false, erreur: 'TP inconnu' };
