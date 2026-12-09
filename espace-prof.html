@@ -264,8 +264,6 @@
         // QR code de ce PDF : à projeter, les élèves le scannent avec « Scanner » et arrivent directement sur ces pages
         const qr = document.createElement('button'); qr.type = 'button'; qr.className = 'mini-qr'; qr.setAttribute('aria-label', 'Afficher le QR code en grand');
         qr.innerHTML = svgQR(url); qr.onclick = () => enGrand(url, p.bande + ' · ' + p.titre); l.appendChild(qr);
-        const bg = document.createElement('button'); bg.type = 'button'; bg.className = 'btn clair'; bg.textContent = 'QR code en grand';
-        bg.onclick = () => enGrand(url, p.bande + ' · ' + p.titre); l.appendChild(bg);
         const o = document.createElement('a'); o.className = 'btn'; o.href = 'm/#' + p.id + '.' + p.cle; o.target = '_blank'; o.textContent = 'Ouvrir'; l.appendChild(o);
         g.appendChild(l);
       });
