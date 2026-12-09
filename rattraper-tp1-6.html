@@ -64,12 +64,41 @@
       display: inline-flex; align-items: center; justify-content: center; }
     h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
 
-    /* L'essentiel : encadré gris du manuel */
-    .essentiel { background: var(--taupe-clair); border-radius: var(--coin); padding: 18px 22px; }
-    .essentiel ul { list-style: none; }
-    .essentiel li { position: relative; padding: 8px 0 8px 30px; border-bottom: 2px solid #fff; }
-    .essentiel li:last-child { border-bottom: 0; }
-    .essentiel li::before { content: ''; position: absolute; left: 4px; top: 17px; width: 12px; height: 12px; border-radius: 0 5px 5px 5px; background: var(--brun); }
+    /* L'essentiel : carte mentale (les liens sont tracés par le script « carte mentale » en bas de page) */
+    .cm { position: relative; display: grid; gap: 16px 76px; grid-template-columns: 1fr 1fr 1fr; align-items: center;
+      grid-template-areas: "hg h hd" "g centre d" "bg b bd";
+      background: var(--taupe-clair); border-radius: var(--coin); padding: 16px 20px; }
+    .cm-liens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .cm-noeud { position: relative; z-index: 1; background: #fff; border-radius: var(--coin); padding: 8px 12px 9px;
+      box-shadow: 0 1px 0 var(--taupe), 0 6px 16px rgba(107,79,59,.08); font-size: 14.5px; line-height: 1.35; }
+    .cm-noeud .cm-titre { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px;
+      color: var(--brun); margin-bottom: 2px; }
+    .cm-noeud .cm-titre svg { width: 30px; height: 30px; flex-shrink: 0; }
+    .cm-noeud ul { list-style: none; }
+    .cm-noeud li { padding: 1px 0 1px 16px; position: relative; }
+    .cm-noeud li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 0 3px 3px 3px; background: var(--taupe); }
+    .cm-noeud .fl { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); }
+    .cm-centre { background: var(--brun); color: #fff; text-align: center; padding: 14px 14px; border-radius: 26px; }
+    .cm-centre .cm-titre { color: #fff; justify-content: center; font-size: 22px; line-height: 1.2; margin-bottom: 0; }
+    .cm-centre p { font-size: 14.5px; }
+    .cm-action { box-shadow: inset 0 5px 0 var(--vert), 0 6px 16px rgba(107,79,59,.08); padding-top: 10px; }
+    .cm-action .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .06em; color: #fff; background: var(--vert); border-radius: 0 9px 9px 9px; padding: 1px 8px; margin-bottom: 1px; }
+    .cm-danger .cm-titre { color: var(--rouge); }
+    .cm-loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
+    .cm-loin .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--encre-douce); margin-bottom: 2px; }
+    .cm-regle .cm-chaine { display: flex; flex-direction: column; gap: 3px; }
+    .cm-regle .cm-chaine i { font-style: normal; color: var(--encre-douce); }
+    .cm-regle .cm-chaine > span { background: var(--papier); border-radius: 0 12px 12px 12px; padding: 2px 10px; }
+    .cm-lien-texte { position: absolute; z-index: 2; transform: translate(-50%, -50%); background: var(--papier); border: 2px dashed var(--taupe);
+      border-radius: 14px; padding: 3px 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12.5px; line-height: 1.25; color: var(--brun); text-align: center; width: 104px; }
+    .cm-aide { margin: -6px 0 8px; }
+    @media (max-width: 820px) {
+      .cm { grid-template-columns: 1fr; grid-template-areas: "centre" "h" "hg" "hd" "g" "d" "bg" "b" "bd"; gap: 12px; }
+      .cm-liens, .cm-lien-texte { display: none; }
+      .cm-noeud:not(.cm-centre) { margin-left: 18px; }
+    }
     .formule { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; background: #fff; border: 2px solid var(--taupe);
       border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
 
@@ -81,8 +110,10 @@
     /* Vocabulaire */
     .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
     .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
-    .mot b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
     .mot span { font-size: 15px; }
+    .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
+    .mot.loin i { display: block; font-style: normal; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-douce); }
 
     /* Encadré blanc pour les exemples et les outils interactifs */
     .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
@@ -164,20 +195,56 @@
   <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
 
   <h2><span class="n">1</span>L’essentiel</h2>
-  <div class="essentiel">
-    <ul>
-      <li>Le <b>pied à coulisse</b> est un outil de <b>mesure et de contrôle</b>. Il est précis au <b>dixième de millimètre</b> (0,1 mm) : bien plus qu’une latte !</li>
-      <li>Il permet <b>3 mesures</b> : une dimension <b>extérieure</b>, une dimension <b>intérieure</b> (un alésage) et une <b>profondeur</b>.</li>
-      <li>Avant de mesurer, on le <b>calibre</b> : becs fermés, le <b>0 du vernier</b> doit être juste en face du <b>0 de la règle</b>.</li>
-      <li>On place l’objet entre les becs, on pousse la coulisse avec le <b>poussoir</b> jusqu’à tenir l’objet <b>sans forcer</b>, puis on serre la <b>vis de blocage</b> pour que rien ne bouge.</li>
-      <li>On lit en <b>deux temps</b> : les <b>millimètres entiers</b> sur la règle, puis les <b>dixièmes</b> sur le vernier.</li>
-      <li>Les mesures se notent souvent en cm : <span class="formule">1 cm = 10 mm</span>, donc 23,6 mm = 2,36 cm.</li>
-    </ul>
-  </div>
+  <p class="consigne cm-aide">Pars du <b>centre</b>, puis suis chaque branche.</p>
+  <div class="cm" id="carte-mentale" role="group" aria-label="Carte mentale : Le pied à coulisse">
+    <svg class="cm-liens" id="cm-liens" aria-hidden="true"></svg>
 
-  <div class="bulle">
-    Mon astuce pour le vernier : cherche le trait qui forme <b>une seule ligne bien droite</b> avec un trait de la règle, comme s’ils étaient collés. C’est lui qui donne les dixièmes !
-    <span class="signe">— Jude</span>
+    <div class="cm-noeud cm-centre" style="grid-area: centre" data-cm="centre">
+      <div class="cm-titre">Le pied à coulisse</div>
+    </div>
+
+    <div class="cm-noeud" style="grid-area: hg" data-cm="n0" data-vers="centre">
+      <div class="cm-titre">À quoi il sert ?</div>
+      <ul><li><b>mesurer</b> et <b>contrôler</b></li><li>plus <b>précis</b> qu’une latte</li></ul>
+    </div>
+
+    <div class="cm-noeud cm-action" style="grid-area: h" data-cm="n1" data-vers="centre">
+      <span class="cm-quand">Avant</span>
+      <div class="cm-titre">Je calibre</div>
+      <ul><li>becs <b>fermés</b></li><li>0 du vernier <b>en face</b> du 0 de la règle</li></ul>
+    </div>
+
+    <div class="cm-noeud" style="grid-area: hd" data-cm="n2" data-vers="centre">
+      <div class="cm-titre">Mesure extérieure</div>
+      <ul><li>avec le <b>bec fixe</b> et le <b>bec mobile</b></li><li>épaisseur, diamètre d’un tube</li></ul>
+    </div>
+
+    <div class="cm-noeud" style="grid-area: d" data-cm="n3" data-vers="centre">
+      <div class="cm-titre">Mesure intérieure</div>
+      <ul><li>avec les <b>becs d’intérieur</b></li><li>le diamètre d’un trou : un <b>alésage</b></li></ul>
+    </div>
+
+    <div class="cm-noeud" style="grid-area: bd" data-cm="n4" data-vers="centre">
+      <div class="cm-titre">Profondeur</div>
+      <ul><li>avec la <b>jauge de profondeur</b></li><li>la profondeur d’un trou</li></ul>
+    </div>
+
+    <div class="cm-noeud cm-action" style="grid-area: b" data-cm="n5" data-vers="centre">
+      <span class="cm-quand">Pendant</span>
+      <div class="cm-titre">Je mesure</div>
+      <ul><li>je pousse <b>sans forcer</b></li><li>je serre la <b>vis de blocage</b></li><li>je lis les <b>mm</b> sur la règle</li></ul>
+    </div>
+
+    <div class="cm-noeud" style="grid-area: bg" data-cm="n6" data-vers="centre">
+      <div class="cm-titre">Les unités</div>
+      <ul><li><b>1 cm = 10 mm</b></li><li>23 mm = 2,3 cm</li></ul>
+    </div>
+
+    <div class="cm-noeud cm-loin" style="grid-area: g" data-cm="n7" data-vers="centre" data-pointille="1">
+      <span class="cm-quand">Pour aller plus loin</span>
+      <ul><li>les <b>dixièmes</b> de mm se lisent sur le <b>vernier</b></li><li><b>1 pouce = 25,4 mm</b></li></ul>
+    </div>
+
   </div>
 
   <h2><span class="n">2</span>Les parties du pied à coulisse</h2>
@@ -209,7 +276,7 @@
     <div class="svg-zone" id="simu"></div>
     <div class="simu-commandes">
       <input type="range" id="simu-curseur" min="0" max="1200" step="1" value="236" aria-label="Position du vernier">
-      <button type="button" class="bouton" id="simu-verifier">Vérifier avec Jude</button>
+      <button type="button" class="bouton" id="simu-verifier">Vérifier</button>
       <button type="button" class="bouton clair" id="simu-hasard">Mesure au hasard</button>
     </div>
     <p class="simu-reponse" id="simu-reponse" aria-live="polite"></p>
@@ -217,12 +284,12 @@
 
   <h2><span class="n">5</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Pied à coulisse</b><span>Outil permettant de mesurer une longueur extérieure, intérieure ou une profondeur, au dixième de millimètre.</span></div>
-    <div class="mot"><b>Vernier</b><span>Petite règle graduée qui glisse le long de la règle : elle donne les dixièmes de millimètre.</span></div>
-    <div class="mot"><b>Calibrer</b><span>Vérifier le zéro avant de mesurer : becs fermés, le 0 du vernier est en face du 0 de la règle.</span></div>
-    <div class="mot"><b>Alésage</b><span>Diamètre intérieur d’un trou ou d’un objet creux (un tube, un écrou…).</span></div>
-    <div class="mot"><b>Vis de blocage</b><span>Petite vis qu’on serre pour que la coulisse ne bouge plus pendant la lecture.</span></div>
-    <div class="mot"><b>Jauge de profondeur</b><span>Fine tige qui sort au bout de la règle pour mesurer la profondeur d’un trou.</span></div>
+    <div class="mot"><b>Pied à coulisse</b><span>Outil pour mesurer une longueur avec précision.</span></div>
+    <div class="mot"><b>Vernier</b><span>Petite règle qui glisse le long de la règle.</span></div>
+    <div class="mot"><b>Calibrer</b><span>Vérifier le zéro avant de mesurer.</span></div>
+    <div class="mot"><b>Alésage</b><span>Le diamètre intérieur d’un trou.</span></div>
+    <div class="mot"><b>Vis de blocage</b><span>Vis qu’on serre pour que rien ne bouge.</span></div>
+    <div class="mot"><b>Jauge de profondeur</b><span>Fine tige qui mesure la profondeur d’un trou.</span></div>
   </div>
 
   <h2 id="test-titre"><span class="n">6</span>Teste-toi</h2>
@@ -444,13 +511,49 @@ function caliperSVG(ids){
       const w = Math.floor(t / 10), d = t % 10;
       simuRep.innerHTML = `Le 0 du vernier (flèche brune) est juste après <b>${w} mm</b>, et le trait n° <b>${d}</b> est aligné (en vert) : <b>${mm(t)} mm</b>, soit ${cm(t)} cm.`;
     } else {
-      simuRep.innerHTML = 'Quelle est la mesure ? <b>Réfléchis</b>, puis touche « Vérifier avec Jude ».';
+      simuRep.innerHTML = 'Quelle est la mesure ? <b>Réfléchis</b>, puis touche « Vérifier ».';
     }
   }
   curseur.addEventListener('input', () => { simuAide = false; dessinerSimu(); });
   document.getElementById('simu-verifier').addEventListener('click', () => { simuAide = true; dessinerSimu(); });
   document.getElementById('simu-hasard').addEventListener('click', () => { curseur.value = entre(40, 1150); simuAide = false; dessinerSimu(); });
 
+
+  /* ═══ Carte mentale de « L'essentiel » : icônes + traits entre les bulles (retracés si la taille change) ═══ */
+  (function () {
+    const cm = document.getElementById('carte-mentale'), svg = document.getElementById('cm-liens');
+    // icône : dessin de la fiche (icone) ou pictogramme (picto), si la fiche en a
+    const dessine = typeof icone === 'function' ? icone : typeof picto === 'function' ? picto : null;
+    if (dessine) cm.querySelectorAll('[data-icone]').forEach(t => t.insertAdjacentHTML('afterbegin', dessine(t.dataset.icone)));
+    const noeud = id => cm.querySelector(`[data-cm="${id}"]`);
+    function centre(el) { const r = el.getBoundingClientRect(), c = cm.getBoundingClientRect();
+      return [r.left - c.left + r.width / 2, r.top - c.top + r.height / 2]; }
+    function trait(a, b, pointille) {
+      const [x1, y1] = centre(a), [x2, y2] = centre(b);
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${pointille ? '#a8968b' : '#6b4f3b'}" stroke-width="${pointille ? 3 : 5}" stroke-linecap="round"${pointille ? ' stroke-dasharray="2 9"' : ''}/>`;
+    }
+    function tracer() {
+      cm.querySelectorAll('.cm-lien-texte').forEach(e => e.remove());
+      if (getComputedStyle(svg).display === 'none') return;
+      let g = '';
+      cm.querySelectorAll('[data-vers]').forEach(n => g += trait(n, noeud(n.dataset.vers), n.dataset.pointille));
+      cm.querySelectorAll('[data-cm-lien]').forEach(l => {
+        const [a, b] = l.dataset.cmLien.split(' ').map(noeud);
+        g += trait(a, b, true);
+        const [x1, y1] = centre(a), [x2, y2] = centre(b);
+        // l'étiquette se pose au milieu de l'espace vide entre les deux bulles
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), c = cm.getBoundingClientRect();
+        const cote = ra.right < rb.left || rb.right < ra.left;
+        const mx = cote ? (Math.min(ra.right, rb.right) + Math.max(ra.left, rb.left)) / 2 - c.left : (x1 + x2) / 2;
+        const my = cote ? (Math.max(ra.top, rb.top) + Math.min(ra.bottom, rb.bottom)) / 2 - c.top : (y1 + y2) / 2;
+        cm.insertAdjacentHTML('beforeend', `<span class="cm-lien-texte" style="left:${mx}px;top:${my}px">${l.dataset.texte}</span>`);
+      });
+      svg.innerHTML = g;
+    }
+    tracer();
+    window.addEventListener('resize', tracer);
+    if (document.fonts) document.fonts.ready.then(tracer);
+  })();
 
   document.querySelector('main').id = 'haut-fiche';
   afficherEtat();
