@@ -79,7 +79,7 @@
     .cm-noeud li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 0 3px 3px 3px; background: var(--taupe); }
     .cm-noeud .fl { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); }
     .cm-centre { background: var(--brun); color: #fff; text-align: center; padding: 14px 14px; border-radius: 26px; }
-    .cm-centre .cm-titre { color: #fff; justify-content: center; font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+    .cm-centre .cm-titre { color: #fff; justify-content: center; font-size: 22px; line-height: 1.2; margin-bottom: 0; }
     .cm-centre p { font-size: 14.5px; }
     .cm-action { box-shadow: inset 0 5px 0 var(--vert), 0 6px 16px rgba(107,79,59,.08); padding-top: 10px; }
     .cm-action .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
@@ -199,8 +199,6 @@
 
     <div class="cm-noeud cm-centre" style="grid-area: centre" data-cm="centre">
       <div class="cm-titre">Mon poste de travail</div>
-      <p>l’établi et ce qu’il y a autour<br><b>partagé</b> avec les autres</p>
-      <p style="margin-top:4px">en désordre <span style="font-weight:700">›</span> <b>plus de risques</b></p>
     </div>
 
     <div class="cm-noeud cm-regle" style="grid-area: regle" data-cm="regle" data-vers="centre">
@@ -216,7 +214,7 @@
     <div class="cm-noeud cm-action" style="grid-area: avant" data-cm="avant" data-vers="centre">
       <span class="cm-quand">Avant</span>
       <div class="cm-titre" data-icone="latte">Je prépare</div>
-      <ul><li>seulement le <b>matériel utile</b></li><li>le reste : <b>rangé</b></li></ul>
+      <ul><li>seulement le <b>matériel utile</b></li><li>le reste : <b>rangé</b></li><li>désordre <span class="fl">›</span> <b>plus de risques</b></li></ul>
     </div>
 
     <div class="cm-noeud cm-action" style="grid-area: apres" data-cm="apres" data-vers="centre">
