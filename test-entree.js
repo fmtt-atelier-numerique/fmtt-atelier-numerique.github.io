@@ -10,7 +10,7 @@
        banque: [ {q, o: [bonne, fausse, fausse, fausse], e}, () => ({...}), ... ],
        prof: () => maClasse === PROF.id
      });
-   ► Dans la banque, la BONNE réponse est toujours la première de « o » (le test mélange).
+   ► Dans la banque, la BONNE réponse est la première de « o » (le test mélange), sauf si « a » donne sa place.
      Une fonction = question fabriquée au hasard (nombres, objets…) : impossible à apprendre par cœur.
    ► Prévoir au moins 15 éléments : 2 essais ratés de suite reçoivent 10 questions différentes.
    ► La page doit avoir les classes habituelles : .card .step-title .q-text .options .opt
@@ -47,8 +47,9 @@ const TestEntree = (function () {
     return melange(dispo).slice(0, NB).map(k => {
       deja.add(k);
       const b = opt.banque[k], it = typeof b === 'function' ? b() : b;
+      const bonne = typeof it.a === 'number' ? it.a : 0;      // « a » = place de la bonne réponse, sinon la première
       const ordre = melange(it.o.map((_, i) => i));
-      return { q: it.q, o: ordre.map(i => it.o[i]), a: ordre.indexOf(0), e: it.e };
+      return { q: it.q, o: ordre.map(i => it.o[i]), a: ordre.indexOf(bonne), e: it.e };
     });
   }
 
@@ -69,12 +70,12 @@ const TestEntree = (function () {
         ${o.titre ? `<div class="step-title te-titre">${esc(o.titre)}</div>` : ''}
         ${o.desc ? `<p class="te-desc">${esc(o.desc)}</p>` : ''}
         <button class="btn btn-accent te-jouer" onclick="TestEntree._commencer()">Jouer ›</button>
-        <p class="te-note">Avant de jouer : <strong>${NB} petites questions</strong> sur le TP (${MAX_ERREURS} erreurs permises). Les points, c'est dans le jeu !</p>
-        ${prof ? '<div class="btn-row"><button class="btn btn-ghost" onclick="TestEntree._passer()">Passer le test (prof)</button></div>' : ''}
+        ${prof ? '<p class="te-note">Accès prof : pas de test, tu vas directement au jeu.</p>' : `<p class="te-note">Avant de jouer : <strong>${NB} petites questions</strong> sur le TP (${MAX_ERREURS} erreurs permises). Les points, c'est dans le jeu !</p>`}
       </div>`;
   }
 
   function commencer() {
+    if (T.opt.prof && T.opt.prof()) return passer();   // accès prof : le test est passé automatiquement (demande de Denis, 9/12)
     T.essai++;
     T.questions = tirer(T.opt);
     T.i = 0; T.erreurs = 0;
