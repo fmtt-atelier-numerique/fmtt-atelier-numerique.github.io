@@ -497,6 +497,9 @@
     .choix-picto.bad { border-color: var(--red); background: var(--red-soft); }
     .choix-picto[disabled] { cursor: default; }
     /* Jeu 2 */
+    .tache-duo { display: grid; grid-template-columns: 200px 1fr; gap: 26px; align-items: center; margin-bottom: 1.05rem; }
+    .tache-duo .jude { margin-bottom: 0; }
+    .tache-img { width: 200px; height: 112px; object-fit: cover; border-radius: 14px; border: 2.5px solid var(--ink); display: block; background: var(--taupe-clair); }
     .epi-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
     .epi-btn { display: flex; align-items: center; gap: 12px; text-align: left; font: 600 15px 'Montserrat', sans-serif; color: var(--ink); background: #fff;
       border: 3px solid var(--taupe-clair); border-radius: 16px; padding: 6px 10px; min-height: 74px; cursor: pointer; position: relative; }
@@ -507,19 +510,51 @@
     .epi-btn.manque { border: 3px dashed var(--amber); background: var(--amber-soft); }
     .epi-btn.accepte { border-color: var(--taupe); }
     .epi-btn[disabled] { cursor: default; color: var(--ink); }
-    /* Jeu 3 */
-    .plan-atelier { display: block; width: 100%; height: auto; border-radius: 10px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-    .plan-atelier .obj, .plan-atelier .zone, .plan-atelier .case { cursor: pointer; }
-    .jeu-insp { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; margin-top: 8px; align-items: start; }
-    @media (orientation: portrait) and (max-width: 900px) { .jeu-insp { grid-template-columns: 1fr; } }
+    /* Jeu 3 : Rush à l'atelier */
+    .picto-s { width: 34px; height: 34px; display: block; flex-shrink: 0; }
+    .rush .ligne-haut { flex-wrap: nowrap; }
+    .card.rush { padding-top: 10px; padding-bottom: 12px; }
+    .rush .step-title { margin-right: auto; }
+    .vies { display: flex; gap: 4px; } .coeur { width: 24px; height: 22px; }
+    .combo { font: 700 14px 'Montserrat', sans-serif; color: #fff; background: var(--green); border-radius: 99px; padding: 5px 12px; }
+    .barre { height: 10px; background: var(--taupe-clair); border-radius: 99px; overflow: hidden; }
+    .barre i { display: block; height: 100%; width: 100%; background: var(--green); border-radius: 99px; transition: width .2s linear; }
+    .barre i.urgent { background: var(--red); }
+    .barre-temps { margin: 6px 0 8px; height: 8px; } .barre-temps i { background: var(--brun); }
+    .rush-jeu { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; align-items: start; user-select: none; -webkit-user-select: none; }
+    .postes4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .poste4 { display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--taupe-clair);
+      border-radius: 16px; padding: 6px 10px; min-height: 124px; cursor: pointer; touch-action: manipulation; }
+    .poste4.vide { background: transparent; border-style: dashed; cursor: default; }
+    .poste4.choisi { border-color: var(--brun); background: var(--taupe-clair); }
+    .poste4-nom { font: 700 13px 'Montserrat', sans-serif; color: var(--brun); text-transform: uppercase; letter-spacing: .03em; }
+    .poste4-att { font-size: 14px; color: var(--ink-soft); margin: auto 0; }
+    .poste4-corps { display: flex; gap: 10px; align-items: center; }
+    .poste4-img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: var(--taupe-clair); }
+    .poste4-tache { font: 600 15px 'Open Sans', sans-serif; line-height: 1.25; }
+    .poste4-epi { display: flex; flex-wrap: wrap; gap: 3px; min-height: 26px; align-items: center; } .poste4-epi .picto-s { width: 26px; height: 26px; }
+    .poste4-epi small { color: var(--ink-soft); }
+    .incs4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; min-height: 76px; }
+    .inc4 { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: 1fr auto; gap: 4px 8px; text-align: left; font: 600 13px 'Open Sans', sans-serif; color: var(--ink);
+      background: #fff; border: 3px solid var(--amber); border-radius: 14px; padding: 6px 8px; cursor: pointer; touch-action: manipulation; }
+    .inc4.neuf { animation: arrive .3s ease-out; }
+    .inc4.g3 { border-color: var(--red); background: var(--red-soft); } .inc4.g1 { border-color: var(--taupe); }
+    .inc4.choisi { outline: 4px solid var(--brun); outline-offset: 1px; }
+    .inc4 .barre { grid-column: 1 / -1; height: 7px; }
+    .des-inc { width: 44px; height: 44px; }
+    .grav { display: block; font: 800 15px 'Montserrat', sans-serif; color: var(--red); letter-spacing: 2px; }
+    .inc4-rien { grid-column: 1 / -1; color: var(--ink-soft); font-size: 14px; align-self: center; text-align: center; }
+    @keyframes arrive { from { transform: scale(.7); opacity: 0; } }
+    .armoire-titre { font-size: 15px; margin-bottom: 8px; }
+    .armoire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .epi4 { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 600 11px 'Montserrat', sans-serif; color: var(--ink); background: #fff;
+      border: 3px solid var(--taupe-clair); border-radius: 12px; padding: 5px 3px; cursor: pointer; touch-action: manipulation; line-height: 1.15; text-align: center; min-height: 70px; }
+    .epi4 .picto-s { width: 38px; height: 38px; }
+    .epi4.on { border-color: var(--brun); background: var(--taupe-clair); }
     .insp-panel p { font-size: 15px; margin-bottom: 8px; }
     .insp-panel .opt { font-size: 14px; }
-    .det { margin: 6px 0 0 1.1em; font-size: 14px; }
-    .compteur { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); }
-    .signe-a-placer { display: flex; align-items: center; gap: 12px; background: var(--taupe-clair); border-radius: 0 18px 18px 18px; padding: 10px; margin: 6px 0 10px; font-family: 'Montserrat', sans-serif; }
-    .signe-a-placer .picto-l { width: 80px; height: 80px; }
-    .alarme { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #fff; background: var(--red); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; animation: clignote 1s steps(2) infinite; }
-    @keyframes clignote { 50% { background: #8f2f1a; } }
+    .insp-panel .feedback { margin-top: 8px; font-size: 14px; }
+    @media (orientation: portrait) and (max-width: 900px) { .rush-jeu { grid-template-columns: 1fr; } }
     .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
   </style>
 </head>
@@ -573,8 +608,8 @@
       <div class="tip">Pas de gants près de pièces mobiles (perceuse à colonne…) : le gant peut être attrapé et entraîner ta main.</div>
       <h3>3. Les bons réflexes</h3>
       <p>Éteins un appareil que tu n’utilises pas, range ce qui encombre le passage, rentre la lame du cutter, jette tes déchets, reste attentif. Les sorties de secours restent toujours libres.</p>
-      <h3>4. En cas d’alarme</h3>
-      <p>On sort par le chemin le plus court vers la sortie de secours, puis on va au point de rassemblement.</p>
+      <h3>4. Plusieurs dangers en même temps ?</h3>
+      <p>Commence par le plus grave (<strong>!!!</strong>) : une sortie de secours bloquée, un appareil allumé sans personne, des gants près d’une pièce qui tourne.</p>
       <div class="vers-fiche">
         <b>Tu ne comprends toujours pas ?</b>
         <p>La fiche du TP 2.4 t’explique tout, pas à pas.</p>
@@ -670,12 +705,12 @@ function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
    (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
-const BAREME = { pictos: 200, equipe: 300, responsable: 400 };
+const BAREME = { pictos: 200, equipe: 300, rush: 400 };
 const MODE_TEST = true;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
 const JEUX = [
   { id: 'pictos',      nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
   { id: 'equipe',      nom: 'Équipe Jude',                       tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont Jude a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
-  { id: 'responsable', nom: 'Responsable sécurité de la classe', tag: 'jeu',       diff: '★★★', desc: "Repère les problèmes dans l'atelier, affiche les bons pictogrammes, puis évacue par le chemin le plus court !", start: () => startResponsable() }
+  { id: 'rush',        nom: 'Rush à l’atelier',                  tag: 'jeu',       diff: '★★★', desc: "Équipe les élèves qui arrivent aux postes et règle les incidents avant l'accident. Le plus grave d'abord !", start: () => startRush() }
 ];
 function showHub(){
   stopTimers();
@@ -943,23 +978,25 @@ function suitePicto(){
    interdit : erreur double (gants près de pièces mobiles, gros gants pour l'électronique : situations du corrigé).
    Points : 60 par tâche × (bons − erreurs) / nombre d'obligatoires.
    ══════════════════════════════════════════════════════════════ */
+/* Illustrations des tâches : images Canva « cartoon » (demande de Denis du 9/12), sans texte ni EPI visible */
+const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg`;
 const TACHES2 = [
-  { t: 'Jude tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
+  { c: 'Tronçonner un tube de métal', t: 'Jude tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : le disque qui tourne peut attraper le gant.' } },
-  { t: 'Jude perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
+  { c: 'Percer une plaque', t: 'Jude perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
     int: { gants: 'Pas de gants près de pièces mobiles : la mèche qui tourne peut attraper le gant et entraîner la main.' } },
-  { t: 'Jude ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'chaussures'],
+  { c: 'Poncer une planche', t: 'Jude ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : la ponceuse peut attraper le gant.' } },
-  { t: 'Jude peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
-  { t: 'Jude ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
-  { t: 'Jude découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
-  { t: 'Jude soude un petit circuit électronique avec le fer à souder.', req: ['yeux'], ok: ['masque', 'vetement'],
+  { c: 'Peindre à la bombe', t: 'Jude peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
+  { c: 'Ramasser du verre cassé', t: 'Jude ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
+  { c: 'Découper une tôle à la cisaille', t: 'Jude découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
+  { c: 'Souder un circuit', t: 'Jude soude un petit circuit électronique avec le fer à souder.', req: ['yeux'], ok: ['masque', 'vetement'],
     int: { gants: 'De gros gants ne sont pas adaptés à l’électronique : on perd toute la précision des doigts.' } },
-  { t: 'Jude transporte de lourdes planches dans l’atelier.', req: ['chaussures', 'gants'], ok: ['vetement'], int: {} },
-  { t: 'Jude aide sur un chantier : des outils peuvent tomber de l’échafaudage.', req: ['casque', 'chaussures'], ok: ['gants', 'vetement', 'yeux'], int: {} },
-  { t: 'Jude utilise la scie sauteuse pour la première fois. Elle est bruyante et projette des copeaux.', req: ['manuel', 'yeux', 'oreilles'], ok: ['vetement', 'chaussures'],
+  { c: 'Porter de lourdes planches', t: 'Jude transporte de lourdes planches dans l’atelier.', req: ['chaussures', 'gants'], ok: ['vetement'], int: {} },
+  { c: 'Aider sur un chantier', t: 'Jude aide sur un chantier : des outils peuvent tomber de l’échafaudage.', req: ['casque', 'chaussures'], ok: ['gants', 'vetement', 'yeux'], int: {} },
+  { c: 'Scie sauteuse (1re fois)', t: 'Jude utilise la scie sauteuse pour la première fois. Elle est bruyante et projette des copeaux.', req: ['manuel', 'yeux', 'oreilles'], ok: ['vetement', 'chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : la lame qui bouge peut attraper le gant.' } },
-  { t: 'Jude scie une planche à la scie à main.', req: ['gants'], ok: ['yeux', 'vetement', 'chaussures'], int: {} }
+  { c: 'Scier à la main', t: 'Jude scie une planche à la scie à main.', req: ['gants'], ok: ['yeux', 'vetement', 'chaussures'], int: {} }
 ];
 const NOM_REQ = { yeux: 'protection oculaire ou visière', oreilles: 'protection auditive', vetement: 'vêtement de protection', masque: 'masque', gants: 'gants',
   chaussures: 'chaussures de sécurité', casque: 'casque', manuel: 'consulter le manuel' };
@@ -1005,7 +1042,7 @@ function dessinerEquipe(){
   main.innerHTML = `
     <div class="card">
       <div class="ligne-haut"><span class="step-title">Équipe Jude</span><span class="pts">${pts2()} pts</span></div>
-      <div class="jude"><span>${esc(T.t)} <strong>Choisis tous les équipements dont il a besoin</strong>, et aucun de trop !</span></div>
+      <div class="tache-duo"><img class="tache-img" src="${imgTache(TACHES2.indexOf(T))}" alt=""><div class="jude"><span>${esc(T.t)} <strong>Choisis tous les équipements dont il a besoin</strong>, et aucun de trop !</span></div></div>
       <div class="epi-grille">${grille}</div>
       ${panneau}
     </div>`;
@@ -1028,68 +1065,38 @@ function suiteEquipe(){
 }
 
 /* ══════════════════════════════════════════════════════════════
-   JEU 3 : RESPONSABLE SÉCURITÉ DE LA CLASSE (★★★ — 400 pts) : un vrai jeu, avec deux nouveautés de dépassement.
-   Le plan de l'atelier (vu du dessus) est fabriqué au hasard à chaque partie.
-   1. Repérer (150) : 5 problèmes cachés parmi 10 situations du corrigé (p. 83) + 3 objets sans problème.
-      Problème touché → choisir la bonne pratique : 30 pts (10 si la pratique est fausse). Fausse alerte : −10.
-   2. Afficher (100) — NOUVEAU : où accrocher chaque pictogramme dans l'atelier (5 × 20 pts).
-   3. Évacuer (150) — NOUVEAU : l'alarme sonne, tracer le chemin le plus court vers la sortie de secours (120),
-      puis dire où aller (point de rassemblement, 30). Question de Jude p. 84 : « connais-tu le chemin le plus court ? »
+   JEU 3 : RUSH À L'ATELIER (★★★ — 400 pts), jeu en temps réel (idée A choisie par Denis le 9/12).
+   Des élèves arrivent aux postes avec une tâche et une barre de patience : on les équipe avec l'armoire à EPI
+   (gants interdits près des pièces mobiles, comme au jeu 2). En même temps, des incidents (situations du corrigé p. 83)
+   apparaissent avec une gravité et un minuteur : on les touche et on choisit le bon réflexe.
+   NOUVEAU (dépassement) : gérer plusieurs dangers en même temps et traiter le plus grave d'abord.
+   3 manches de plus en plus rapides, 3 vies (un accident = une vie), série de bonnes réponses = bonus.
    ══════════════════════════════════════════════════════════════ */
-const GC = 12, GR = 8, CEL = 76, OX = 22, OY = 22;           // grille de 12 × 8 cases, marge pour les murs
-const PW = OX * 2 + GC * CEL, PH = OY * 2 + GR * CEL;
-const cx = c => OX + c * CEL + CEL / 2, cy = r => OY + r * CEL + CEL / 2;
-const POSTES = [
-  { id: 'perceuse',     nom: ['Perceuse', 'à colonne'], signes: ['lunettes', 'pasGants'] },
-  { id: 'tronconneuse', nom: ['Tronçonneuse'],     signes: ['lunettes', 'oreilles', 'vetement'] },
-  { id: 'peinture',     nom: ['Poste de', 'peinture'],  signes: ['masque', 'vetement', 'gants'] },
-  { id: 'soudure',      nom: ['Poste de', 'soudure'],   signes: ['lunettes'] },
-  { id: 'ponceuse',     nom: ['Ponceuse'],              signes: ['lunettes', 'masque', 'oreilles'] },
-  { id: 'sciage',       nom: ['Établi de', 'sciage'],   signes: ['gants', 'lunettes'] }
-];
-/* Où accrocher chaque pictogramme (étape 2) : les postes qui ont ce signe, ou un endroit précis */
-const SIGNES = [
-  { id: 'pasGants', ou: ['perceuse'],               e: 'À la perceuse à colonne : la mèche tourne et peut attraper un gant.' },
-  { id: 'oreilles', ou: ['tronconneuse', 'ponceuse'], e: 'Aux machines bruyantes : la tronçonneuse et la ponceuse.' },
-  { id: 'masque',   ou: ['peinture', 'ponceuse'],   e: 'Là où il y a des vapeurs ou de la poussière : la peinture et la ponceuse.' },
-  { id: 'vetement', ou: ['peinture', 'tronconneuse'], e: 'Là où il y a des projections : la peinture et la tronçonneuse.' },
-  { id: 'gants',    ou: ['peinture', 'sciage'],     e: 'Là où on touche des produits ou des objets tranchants : la peinture et le sciage.' },
-  { id: 'sortie',   ou: ['porteSecours'],           e: 'Sur la porte de la sortie de secours.' },
-  { id: 'porte',    ou: ['porte'],                  e: 'Sur la porte de tous les jours.' },
-  { id: 'secours',  ou: ['armoire'],                e: 'Sur l’armoire de premiers secours.' }
-];
-/* Les situations du corrigé (p. 83) et leur bonne pratique */
 const PRATIQUES = {
   eteindre: 'Éteindre l’appareil qu’on n’utilise pas',
   passage:  'Ranger les objets hors des lieux de passage',
-  lame:     'Rentrer la lame du cutter après chaque utilisation',
-  issue:    'Laisser les sorties de secours libres',
-  dechets:  'Trier et jeter correctement les déchets',
-  epi:      'Porter les EPI adaptés au travail',
-  epiBien:  'Porter correctement ses EPI',
-  attentif: 'Rester attentif à ce qui se passe autour de soi',
+  lame:     'Rentrer la lame du cutter',
+  issue:    'Libérer la sortie de secours',
+  dechets:  'Trier et jeter les déchets',
+  epi:      'Mettre des gants avant de ramasser',
+  epiBien:  'Bien fermer son vêtement de protection',
+  attentif: 'Ranger le téléphone et rester attentif',
   pasGants: 'Enlever ses gants près des pièces mobiles'
 };
-const PROBS3 = [
-  { id: 'pistolet', ou: 'table', poste: 'soudure', pr: 'eteindre', nom: 'pistolet à colle allumé, sans surveillance' },
-  { id: 'plaques',  ou: 'sol', pr: 'passage', nom: 'plaques au milieu du passage' },
-  { id: 'cable',    ou: 'sol', pr: 'passage', nom: 'câble qui traverse le passage' },
-  { id: 'cutterS',  ou: 'table', poste: 'sciage', pr: 'lame', nom: 'cutter avec la lame sortie' },
-  { id: 'cartons',  ou: 'issue', pr: 'issue', nom: 'cartons devant la sortie de secours' },
-  { id: 'papier',   ou: 'sol', pr: 'dechets', nom: 'déchets par terre' },
-  { id: 'verre',    ou: 'sol', pr: 'epi', nom: 'verre cassé à ramasser (avec des gants)' },
-  { id: 'telephone',ou: 'pres', poste: 'tronconneuse', pr: 'attentif', nom: 'élève sur son téléphone près de la tronçonneuse' },
-  { id: 'gantsPerc',ou: 'pres', poste: 'perceuse', pr: 'pasGants', nom: 'élève avec des gants à la perceuse' },
-  { id: 'tache',    ou: 'pres', poste: 'peinture', pr: 'epiBien', nom: 'élève couvert de peinture : son vêtement de protection est mal porté' }
+/* Incidents (situations du corrigé p. 83). gravité 3 = danger immédiat, 1 = gênant */
+const INCIDENTS = [
+  { id: 'cartons',   g: 3, pr: 'issue',    nom: 'Des cartons bloquent la sortie de secours' },
+  { id: 'pistolet',  g: 3, pr: 'eteindre', nom: 'Un pistolet à colle allumé, sans personne' },
+  { id: 'gantsPerc', g: 3, pr: 'pasGants', nom: 'Un élève met des gants à la perceuse' },
+  { id: 'telephone', g: 2, pr: 'attentif', nom: 'Un élève joue sur son téléphone près d’une machine' },
+  { id: 'cutterS',   g: 2, pr: 'lame',     nom: 'Un cutter traîne avec la lame sortie' },
+  { id: 'cable',     g: 2, pr: 'passage',  nom: 'Un câble traverse le passage' },
+  { id: 'verre',     g: 2, pr: 'epi',      nom: 'Du verre cassé par terre' },
+  { id: 'plaques',   g: 1, pr: 'passage',  nom: 'Des plaques au milieu du passage' },
+  { id: 'papier',    g: 1, pr: 'dechets',  nom: 'Des déchets par terre' },
+  { id: 'tache',     g: 1, pr: 'epiBien',  nom: 'Un élève porte son tablier ouvert' }
 ];
-const LEURRES3 = [
-  { id: 'poubelle', ou: 'sol', e: 'Une poubelle : c’est là qu’on jette ses déchets.' },
-  { id: 'cutterR',  ou: 'table', e: 'Un cutter avec la lame rentrée : pas de danger.' },
-  { id: 'lunettesT',ou: 'table', e: 'Des lunettes de protection prêtes : très bien !' },
-  { id: 'eleveOk',  ou: 'pres', e: 'Un élève avec ses lunettes, concentré sur son travail : parfait.' },
-  { id: 'balai',    ou: 'sol', e: 'Un balai rangé contre le mur : pas de danger.' }
-];
-/* Nos dessins pour le plan (boîte 100 × 100) */
+/* Nos dessins (boîte 100 × 100) */
 const T3 = 'stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
 const ELEVE = (bras = '') => `<circle cx="50" cy="22" r="12" fill="#f1c9a5" ${T3}/><path d="M32 44 q0 -10 18 -10 q18 0 18 10 v30 h-36z" fill="#4a90c2" ${T3}/><rect x="36" y="74" width="11" height="20" fill="#3b3b4f" ${T3}/><rect x="53" y="74" width="11" height="20" fill="#3b3b4f" ${T3}/>${bras}`;
 const DES3 = {
@@ -1097,289 +1104,223 @@ const DES3 = {
   plaques:  `<g transform="rotate(-12 50 50)"><rect x="8" y="30" width="70" height="40" rx="2" fill="#c89b62" ${T3}/></g><g transform="rotate(10 50 50)"><rect x="22" y="40" width="70" height="40" rx="2" fill="#d5dade" ${T3}/></g>`,
   cable:    `<path d="M2 60 q16 -30 30 -6 t30 -4 t36 -10" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><rect x="84" y="30" width="14" height="18" rx="3" fill="#f6f6f6" ${T3}/>`,
   cutterS:  `<g transform="rotate(-25 50 50)"><path d="M78 44 L98 44 L90 56 L78 56 Z" fill="#dfe4e8" ${T3}/><rect x="4" y="40" width="74" height="20" rx="6" fill="#f2c230" ${T3}/><rect x="58" y="36" width="12" height="6" rx="2" fill="#555" ${T3}/></g>`,
-  cutterR:  `<g transform="rotate(-25 50 50)"><rect x="10" y="40" width="70" height="20" rx="6" fill="#f2c230" ${T3}/><rect x="34" y="36" width="12" height="6" rx="2" fill="#555" ${T3}/><path d="M80 44 h6 v12 h-6" fill="#c9ced3" ${T3}/></g>`,
   cartons:  `<rect x="8" y="46" width="48" height="44" fill="#c89b62" ${T3}/><rect x="44" y="52" width="48" height="38" fill="#b98a52" ${T3}/><rect x="22" y="10" width="46" height="38" fill="#d2a873" ${T3}/><path d="M8 58 h48 M44 64 h48 M22 22 h46" stroke="#8a6233" stroke-width="2"/>`,
   papier:   `<path d="M10 52 L24 40 L40 46 L46 60 L36 74 L16 72 Z" fill="#fff" ${T3}/><path d="M54 30 L72 24 L88 36 L84 54 L66 58 L56 46 Z" fill="#fff" ${T3}/><path d="M56 72 h30 l-4 16 h-22 z" fill="#f2c230" ${T3}/>`,
   verre:    `<path d="M14 70 L30 40 L40 66 Z M44 76 L58 30 L66 72 Z M70 66 L84 46 L90 74 Z M30 82 L46 80 L36 90 Z" fill="#d8eef7" ${T3}/>`,
   telephone:ELEVE(`<rect x="58" y="40" width="16" height="26" rx="3" fill="#1a1a1a" ${T3}/><rect x="61" y="44" width="10" height="16" fill="#7fd1ff"/><path d="M66 6 l4 -4 M74 10 l6 -2" stroke="#d9442b" stroke-width="3"/>`),
   gantsPerc:ELEVE(`<rect x="14" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/><rect x="64" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/>`),
-  tache:    ELEVE(`<circle cx="40" cy="52" r="6" fill="#4ea62e"/><circle cx="58" cy="62" r="5" fill="#d9442b"/><circle cx="46" cy="68" r="4" fill="#f2c230"/><circle cx="60" cy="46" r="4" fill="#4ea62e"/><path d="M24 40 l-8 -6 M76 40 l8 -6" stroke="#4ea62e" stroke-width="4" stroke-linecap="round"/>`),
-  eleveOk:  ELEVE(`<path d="M36 18 h28 v8 q-4 6 -14 0 q-10 6 -14 0z" fill="#d8eef7" stroke="#2b2b2b" stroke-width="2.5"/>`),
-  poubelle: `<path d="M24 30 h52 l-6 62 h-40 z" fill="#7d8a90" ${T3}/><rect x="18" y="20" width="64" height="12" rx="3" fill="#5f6b70" ${T3}/><path d="M40 42 v40 M60 42 v40" stroke="#5f6b70" stroke-width="3"/>`,
-  lunettesT:`<path d="M10 40 Q10 30 22 30 H78 Q90 30 90 40 V58 Q90 70 76 68 L60 62 Q50 56 40 62 L24 68 Q10 70 10 58 Z" fill="#d8eef7" ${T3}/>`,
-  balai:    `<path d="M50 6 V62" stroke="#a0662a" stroke-width="6"/><path d="M30 62 h40 l8 30 h-56z" fill="#e3c46a" ${T3}/><path d="M36 70 l-4 20 M50 70 v20 M64 70 l4 20" stroke="#a88a2a" stroke-width="2"/>`
+  tache:    ELEVE(`<path d="M50 34 L40 74 M50 34 L60 74" stroke="#f8f4f2" stroke-width="5"/><circle cx="40" cy="52" r="6" fill="#4ea62e"/><circle cx="58" cy="62" r="5" fill="#d9442b"/>`)
 };
-const ico3 = (id, c, r, t = 64) => `<g transform="translate(${cx(c) - t / 2} ${cy(r) - t / 2}) scale(${t / 100})">${DES3[id]}</g>`;
+const des = (id, cl = 'des-inc') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${DES3[id]}</svg>`;
+const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21z" fill="${on ? '#c8102e' : 'none'}" stroke="#c8102e" stroke-width="2"/></svg>`;
 
-const j3 = {};
-const pts3 = () => Math.max(0, Math.round(j3.p1 + j3.p2 + j3.p3));
-const cle = (c, r) => c + ',' + r;
-function voisins(c, r){ return [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < GC && b < GR); }
-function plusCourt(dep, arr, bloque){                // nombre de pas (largeur d'abord), Infinity si impossible
-  const vu = new Map([[cle(...dep), 0]]), file = [dep];
-  while (file.length) {
-    const [c, r] = file.shift(), d = vu.get(cle(c, r));
-    if (c === arr[0] && r === arr[1]) return d;
-    voisins(c, r).forEach(([a, b]) => { const k = cle(a, b); if (!vu.has(k) && !bloque.has(k)) { vu.set(k, d + 1); file.push([a, b]); } });
-  }
-  return Infinity;
+/* Les postes de l'atelier et leurs tâches (indices dans TACHES2, mêmes réponses que le jeu 2) */
+const POSTES4 = [
+  { id: 'perceuse',     nom: 'Perceuse à colonne', t: [1] },
+  { id: 'tronconneuse', nom: 'Tronçonneuse',       t: [0] },
+  { id: 'ponceuse',     nom: 'Ponceuse',           t: [2] },
+  { id: 'peinture',     nom: 'Poste de peinture',  t: [3] },
+  { id: 'soudure',      nom: 'Électronique',       t: [6] },
+  { id: 'etabli',       nom: 'Établi',             t: [5, 9, 10] }
+];
+/* Réglages des 3 manches : durée, patience des élèves, délai entre incidents, durée des incidents (× gravité) */
+const MANCHES4 = [
+  { duree: 45, patience: 20, inc: 9000, incT: [0, 16, 13, 10] },
+  { duree: 45, patience: 16, inc: 7000, incT: [0, 14, 11, 8.5] },
+  { duree: 45, patience: 13, inc: 5200, incT: [0, 12, 9.5, 7.5] }
+];
+const j4 = {};
+const pts4 = () => Math.min(400, Math.max(0, Math.round(j4.pts || 0)));
+const TICK4 = 200;
+function startRush(){
+  ptsCourant = pts4;
+  Object.assign(j4, { manche: 0, vies: 3, pts: 0, combo: 0, uid: 0, stats: { servis: 0, partis: 0, accidents: 0, inc: 0 },
+    postes: shuffle(POSTES4).slice(0, 4).map(P => ({ P, el: null, attente: 0 })), dernieres: [] });
+  setPhase(0, ['Manche 1', 'Manche 2', 'Manche 3']);
+  introManche();
 }
-function genererAtelier(){
-  for (let essai = 0; essai < 200; essai++) {
-    const A = { tables: [], bloque: new Set(), objets: [] };
-    // les 6 postes (tables de 2 cases) sur 6 des 9 emplacements, et 2 étagères
-    const places = shuffle([[1, 1], [5, 1], [8, 1], [1, 3], [5, 3], [8, 3], [1, 5], [5, 5], [8, 5]]).slice(0, 6);
-    shuffle(POSTES).forEach((P, i) => { const [c, r] = places[i]; A.tables.push({ P, c, r }); A.bloque.add(cle(c, r)); A.bloque.add(cle(c + 1, r)); });
-    A.issue = [GC - 1, rnd(1, GR - 2)];               // sortie de secours : mur de droite
-    A.porte = [rnd(2, 8), GR - 1];                    // sortie de tous les jours : mur du bas
-    A.armoire = rnd(1, 9);                            // armoire de secours : mur du haut
-    const libres = () => { const l = []; for (let c = 0; c < GC; c++) for (let r = 0; r < GR; r++) if (!A.bloque.has(cle(c, r)) && !(c === A.issue[0] && r === A.issue[1]) && !(c === A.porte[0] && r === A.porte[1])) l.push([c, r]); return l; };
-    shuffle(libres()).filter(([c, r]) => c < GC - 1 && Math.abs(c - A.porte[0]) + Math.abs(r - A.porte[1]) > 1).slice(0, 6).forEach(([c, r]) => { A.bloque.add(cle(c, r)); A.etageres = (A.etageres || []).concat([[c, r]]); });
-    // départ de l'évacuation : à côté d'un poste, du côté gauche, loin de la sortie de secours
-    // il faut contourner des obstacles : le plus court chemin est plus long que la ligne droite « en escalier »
-    const departs = libres().filter(([c]) => c <= 3).map(p => ({ p, d: plusCourt(p, A.issue, A.bloque), m: Math.abs(p[0] - A.issue[0]) + Math.abs(p[1] - A.issue[1]) }))
-      .filter(x => x.d < Infinity && x.d >= 10 && x.d >= x.m + 2).sort((a, b) => b.d - a.d);
-    if (!departs.length) continue;
-    // la sortie de secours doit rester joignable depuis toutes les cases libres (sinon un objet serait inaccessible)
-    if (libres().some(p => plusCourt(p, A.issue, A.bloque) === Infinity)) continue;
-    A.depart = tirer(departs.slice(0, 3)).p;
-    // les problèmes et les leurres
-    const probs = shuffle(PROBS3).slice(0, 5), leurres = shuffle(LEURRES3).slice(0, 3);
-    const pris = new Set([cle(...A.depart)]);
-    const table = id => A.tables.find(t => t.P.id === id);
-    let ok = true;
-    const poser = (o, estProb) => {
-      let place = null;
-      if (o.ou === 'issue') place = A.issue;
-      else if (o.ou === 'pres' || o.ou === 'table') {
-        const t = o.poste ? table(o.poste) : tirer(A.tables);
-        place = shuffle([[t.c, t.r + 1], [t.c + 1, t.r + 1], [t.c, t.r - 1], [t.c + 1, t.r - 1], [t.c - 1, t.r], [t.c + 2, t.r]]).find(([c, r]) => c >= 0 && r >= 0 && c < GC && r < GR && !A.bloque.has(cle(c, r)) && !pris.has(cle(c, r)) && !(c === A.issue[0] && r === A.issue[1]));
-      } else place = shuffle(libres()).find(([c, r]) => !pris.has(cle(c, r)) && c < GC - 1);
-      if (!place || pris.has(cle(...place))) { ok = false; return; }
-      pris.add(cle(...place));
-      A.objets.push({ o, c: place[0], r: place[1], prob: estProb, etat: null });
-    };
-    probs.forEach(p => poser(p, true)); leurres.forEach(l => poser(l, false));
-    if (ok) return A;
-  }
-  return null;
-}
-function startResponsable(){
-  ptsCourant = pts3;
-  Object.assign(j3, { A: genererAtelier(), p1: 0, p2: 0, p3: 0, etape: 0, q: null, msg: null, fini1: false, fausses: 0 });
-  j3.A.objets = shuffle(j3.A.objets);
-  setPhase(0, ['Repérer', 'Afficher', 'Évacuer']);
-  dessinerResp();
-}
-/* Le plan de l'atelier */
-function planSVG(){
-  const A = j3.A;
-  let g = `<rect x="0" y="0" width="${PW}" height="${PH}" fill="#5c4a3d"/><rect x="${OX}" y="${OY}" width="${GC * CEL}" height="${GR * CEL}" fill="#efe9e2"/>`;
-  for (let c = 1; c < GC; c++) g += `<line x1="${OX + c * CEL}" y1="${OY}" x2="${OX + c * CEL}" y2="${OY + GR * CEL}" stroke="#e0d7cd" stroke-width="1.5"/>`;
-  for (let r = 1; r < GR; r++) g += `<line x1="${OX}" y1="${OY + r * CEL}" x2="${OX + GC * CEL}" y2="${OY + r * CEL}" stroke="#e0d7cd" stroke-width="1.5"/>`;
-  // portes et armoire (zones à toucher à l'étape 2)
-  const [ic, ir] = A.issue, [pc] = A.porte;
-  const cible = (id, x, y, w, h, dessinInt) => `<g class="zone" onclick="toucherZone('${id}')">${dessinInt}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`;
-  g += cible('porteSecours', OX + GC * CEL - 10, OY + ir * CEL + 4, 32, CEL - 8,
-    `<rect x="${OX + GC * CEL}" y="${OY + ir * CEL + 6}" width="${OX}" height="${CEL - 12}" fill="#1f8a3c"/><path d="M${OX + GC * CEL} ${OY + ir * CEL + 6} a${CEL - 12} ${CEL - 12} 0 0 0 ${-(CEL - 12)} ${CEL - 12}" fill="none" stroke="#1f8a3c" stroke-width="2" stroke-dasharray="5 4"/>`);
-  g += cible('porte', OX + pc * CEL + 4, OY + GR * CEL - 10, CEL - 8, 32,
-    `<rect x="${OX + pc * CEL + 6}" y="${OY + GR * CEL}" width="${CEL - 12}" height="${OY}" fill="#a87c48"/><path d="M${OX + pc * CEL + 6} ${OY + GR * CEL} a${CEL - 12} ${CEL - 12} 0 0 1 ${CEL - 12} ${-(CEL - 12)}" fill="none" stroke="#a87c48" stroke-width="2" stroke-dasharray="5 4"/>`);
-  g += cible('armoire', OX + A.armoire * CEL + 8, 0, CEL - 16, OY + 30,
-    `<rect x="${OX + A.armoire * CEL + 10}" y="${OY - 6}" width="${CEL - 20}" height="30" rx="3" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/><path d="M${cx(A.armoire) - 4} ${OY - 2} h8 v7 h7 v8 h-7 v7 h-8 v-7 h-7 v-8 h7z" fill="#1f8a3c"/>`);
-  // étagères
-  (A.etageres || []).forEach(([c, r]) => g += `<rect x="${OX + c * CEL + 8}" y="${OY + r * CEL + 8}" width="${CEL - 16}" height="${CEL - 16}" rx="4" fill="#8a7a70" ${T3}/><path d="M${OX + c * CEL + 8} ${cy(r)} h${CEL - 16}" stroke="#2b2b2b" stroke-width="2"/>`);
-  // postes
-  A.tables.forEach(({ P, c, r }) => {
-    const x = OX + c * CEL + 5, y = OY + r * CEL + 6;
-    const signes = (j3.affiches || []).filter(a => a.ou === P.id).map((a, k) => piG(a.id, x + 4 + k * 30, y - 16, 28)).join('');
-    g += `<g class="zone" onclick="toucherZone('${P.id}')"><rect x="${x}" y="${y}" width="${CEL * 2 - 10}" height="${CEL - 12}" rx="8" fill="#c9a170" ${T3}/>
-      ${P.nom.map((l, k) => `<text x="${cx(c) + CEL / 2}" y="${cy(r) + (P.nom.length === 1 ? 6 : k * 19 - 3)}" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="15" fill="#3a2a1d">${l}</text>`).join('')}${signes}</g>`;
-  });
-  // signes déjà accrochés sur les portes et l'armoire
-  (j3.affiches || []).filter(a => ['porteSecours', 'porte', 'armoire'].includes(a.ou)).forEach(a => {
-    if (a.ou === 'porteSecours') g += piG(a.id, OX + GC * CEL - 40, OY + ir * CEL + 4, 34);
-    if (a.ou === 'porte') g += piG(a.id, OX + pc * CEL + 20, OY + GR * CEL - 40, 34);
-    if (a.ou === 'armoire') g += piG(a.id, OX + A.armoire * CEL + 56, OY + 2, 30);
-  });
-  return g;
-}
-function dessinerResp(){
-  const A = j3.A;
-  let g = planSVG(), panneau = '', titre = '';
-  if (j3.etape === 0) {
-    titre = 'Repère les problèmes';
-    A.objets.forEach((O, k) => {
-      let marque = '';
-      if (O.prob && O.etat !== null) marque = `<circle cx="${cx(O.c)}" cy="${cy(O.r)}" r="36" fill="none" stroke="${O.etat ? '#1f9d55' : '#e08a00'}" stroke-width="5"/>`;
-      else if (O.prob && j3.fini1) marque = `<circle cx="${cx(O.c)}" cy="${cy(O.r)}" r="36" fill="none" stroke="#d93025" stroke-width="4" stroke-dasharray="9 7"/>`;
-      if (O.faux) marque = `<path d="M${cx(O.c) - 24} ${cy(O.r) - 24} l48 48 m0 -48 l-48 48" stroke="#d93025" stroke-width="6" stroke-linecap="round" opacity=".85"/>`;
-      const sel = j3.q && j3.q.k === k ? `<circle cx="${cx(O.c)}" cy="${cy(O.r)}" r="36" fill="rgba(255,255,255,.6)" stroke="#6b4f3b" stroke-width="4"/>` : '';
-      const desserte = O.o.ou === 'table' ? `<rect x="${OX + O.c * CEL + 8}" y="${OY + O.r * CEL + 8}" width="${CEL - 16}" height="${CEL - 16}" rx="6" fill="#dcbc8e" stroke="#2b2b2b" stroke-width="2.5"/>` : '';
-      g += `<g class="obj" onclick="toucherProb(${k})">${desserte}${sel}${ico3(O.o.id, O.c, O.r, O.o.ou === 'table' ? 58 : 70)}<rect x="${OX + O.c * CEL}" y="${OY + O.r * CEL}" width="${CEL}" height="${CEL}" fill="transparent"/>${marque}</g>`;
-    });
-    const trouves = A.objets.filter(O => O.prob && O.etat !== null).length;
-    if (j3.q) {
-      const O = A.objets[j3.q.k];
-      panneau = `<p><strong>Problème trouvé !</strong> Quelle est la bonne pratique ?</p>
-        <div class="options">${j3.q.opts.map((p, i) => `<button class="opt" onclick="pratique(${i})">${esc(PRATIQUES[p])}</button>`).join('')}</div>`;
-    } else if (j3.fini1) {
-      const rates = A.objets.filter(O => O.prob && O.etat === null);
-      panneau = `<div class="feedback show ${rates.length ? 'ko' : 'ok'}">${rates.length ? `<strong>Problèmes oubliés</strong> (cercles rouges) :<ul class="det">${rates.map(O => `<li>${esc(O.o.nom)} : ${esc(PRATIQUES[O.o.pr].toLowerCase())}</li>`).join('')}</ul>` : '<strong>Les 5 problèmes sont trouvés !</strong>'}</div>
-        <p class="hint">Repérer : <strong>${Math.round(j3.p1)} pts</strong>. Jude range tout avant la suite.</p>
-        <div class="btn-row"><button class="btn btn-accent" onclick="etapeAfficher()">Afficher les pictogrammes →</button></div>`;
-    } else {
-      panneau = `<p>Le professeur ne peut pas avoir des yeux partout ! <strong>Touche les 5 problèmes</strong> de sécurité. Une fausse alerte coûte 10 points.</p>
-        <p class="compteur">${trouves} / 5 trouvés</p>
-        ${j3.msg ? `<div class="feedback show ${j3.msg[0]}">${j3.msg[1]}</div>` : ''}
-        <div class="btn-row"><button class="btn btn-ghost" onclick="finRepere()">J'ai fini de chercher</button></div>`;
-    }
-  } else if (j3.etape === 1) {
-    titre = 'Affiche les pictogrammes';
-    const S = j3.signes[j3.si];
-    if (j3.rep) {
-      (j3.rep.bons || []).forEach(id => g += surligner(id, '#1f9d55'));
-      panneau = `<div class="signe-a-placer">${picto(S.id, 'picto-l')}<strong>${esc(SENS.find(x => x.id === S.id).nom)}</strong></div>
-        <div class="feedback show ${j3.rep.ok ? 'ok' : 'ko'}">${j3.rep.ok ? '<strong>Bien placé !</strong> ' : '<strong>Pas là.</strong> '}${esc(S.e)}</div>
-        <div class="btn-row"><button class="btn btn-accent" onclick="suiteSigne()">${j3.si < 4 ? 'Pictogramme suivant →' : 'L’alarme sonne… →'}</button></div>`;
-    } else panneau = `<p>Où accroches-tu ce pictogramme ? <strong>Touche l’endroit</strong> sur le plan (un poste, une porte ou l’armoire).</p>
-        <div class="signe-a-placer">${picto(S.id, 'picto-l')}<strong>${esc(SENS.find(x => x.id === S.id).nom)}</strong></div>
-        <p class="compteur">Pictogramme ${j3.si + 1} / 5</p>`;
-  } else {
-    titre = 'Évacue l’atelier';
-    const ch = j3.chemin;
-    g += `<polyline points="${ch.map(([c, r]) => cx(c) + ',' + cy(r)).join(' ')}" fill="none" stroke="#1f8a3c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
-    if (j3.fini3 && j3.ideal) g += `<polyline points="${j3.ideal.map(([c, r]) => cx(c) + ',' + cy(r)).join(' ')}" fill="none" stroke="#1f5aa6" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>`;
-    if (!j3.fini3) for (let c = 0; c < GC; c++) for (let r = 0; r < GR; r++) if (!A.bloque.has(cle(c, r))) g += `<rect class="case" x="${OX + c * CEL}" y="${OY + r * CEL}" width="${CEL}" height="${CEL}" fill="transparent" onclick="pas(${c},${r})"/>`;
-    const [dc, dr] = ch[ch.length - 1];
-    g += `<g transform="translate(${cx(dc) - 30} ${cy(dr) - 32}) scale(.6)">${DES3.eleveOk}</g>`;
-    g += `<circle cx="${cx(ch[0][0])}" cy="${cy(ch[0][1])}" r="9" fill="#1f8a3c"/>`;
-    if (j3.q3) panneau = `<div class="feedback show ok"><strong>Tu es sorti en ${ch.length - 1} pas</strong> (le plus court : ${j3.court} pas). <strong>+${Math.round(j3.gainChemin)} pts</strong></div>
-        <p><strong>Tu es dehors. Où vas-tu maintenant ?</strong></p>
-        <div class="options">${j3.q3.o.map((t, i) => `<button class="opt ${j3.q3.rep === null ? '' : i === j3.q3.a ? 'good' : i === j3.q3.rep ? 'bad' : ''}" ${j3.q3.rep === null ? '' : 'disabled'} onclick="rassembler(${i})">${esc(t)}</button>`).join('')}</div>
-        ${j3.q3.rep === null ? '' : `<div class="feedback show ${j3.q3.rep === j3.q3.a ? 'ok' : 'ko'}">Au <strong>point de rassemblement</strong>, on compte les élèves pour vérifier que personne ne manque.</div>
-        <div class="btn-row"><button class="btn btn-accent" onclick="finResponsable()">Voir mon score</button></div>`}`;
-    else panneau = `<div class="alarme">L’alarme incendie sonne !</div>
-        <p>Trace le <strong>chemin le plus court</strong> jusqu’à la <strong>sortie de secours</strong> (porte verte) : touche les cases une à une. Pour revenir en arrière, touche une case du chemin.</p>
-        <p class="compteur">${ch.length - 1} pas</p>
-        <div class="btn-row"><button class="btn btn-ghost" onclick="j3.chemin = [j3.chemin[0]]; dessinerResp()">Recommencer le chemin</button></div>`;
-  }
+function introManche(){
+  stopTimers();
+  const n = j4.manche, R = MANCHES4[n];
+  const txt = [
+    'Les élèves arrivent aux postes. <strong>Touche un élève</strong>, choisis ses EPI dans l’armoire, puis touche <strong>« Au travail ! »</strong>. Des incidents vont aussi apparaître : touche-les et choisis le bon réflexe.',
+    'Ça s’accélère ! Les élèves sont moins patients et les incidents arrivent plus vite. <strong>Règle d’abord les incidents les plus graves</strong> (3 points d’exclamation).',
+    'Dernière manche : c’est le rush ! Garde ton calme : le plus grave d’abord, et jamais de gants près des pièces mobiles.'
+  ][n];
   main.innerHTML = `
     <div class="card">
-      <div class="ligne-haut"><span class="step-title">${titre}</span><span class="pts">${pts3()} pts</span></div>
-      <div class="jeu-insp">
-        <svg viewBox="0 0 ${PW} ${PH}" class="plan-atelier" role="img" aria-label="Plan de l’atelier vu du dessus">${g}</svg>
+      <div class="ligne-haut"><span class="step-title">Rush à l’atelier · Manche ${n + 1} / 3</span><span class="pts">${pts4()} pts</span></div>
+      <div class="jude"><span>${txt}</span></div>
+      <p class="hint">Durée : ${R.duree} secondes · Vies : ${j4.vies} · Un élève mal équipé ou un incident oublié = un accident = une vie en moins.</p>
+      <div class="btn-row"><button class="btn btn-accent" onclick="lancerManche()">C’est parti !</button></div>
+    </div>`;
+}
+function lancerManche(){
+  const R = MANCHES4[j4.manche];
+  Object.assign(j4, { temps: R.duree * 1000, incidents: [], selP: null, selI: null, msg: null, prochainInc: 3500, fin: false });
+  j4.postes.forEach((p, i) => { p.el = null; p.attente = 600 + i * 1400; });
+  setPhase(j4.manche);
+  dessinerRush();
+  const t = setInterval(tickRush, TICK4); timers.push(t);
+}
+function nouvelEleve(p){
+  const R = MANCHES4[j4.manche];
+  let choix = p.P.t.filter(k => !j4.dernieres.includes(k));
+  if (!choix.length) choix = p.P.t;
+  const k = tirer(choix);
+  j4.dernieres = j4.dernieres.concat(k).slice(-3);
+  p.el = { k, T: TACHES2[k], sel: new Set(), t: R.patience * 1000, tMax: R.patience * 1000 };
+}
+function nouvelIncident(){
+  const R = MANCHES4[j4.manche];
+  if (j4.incidents.length >= 3) return;
+  const libres = INCIDENTS.filter(I => !j4.incidents.some(x => x.I.id === I.id));
+  /* plus de chances d'avoir un incident grave dans les dernières manches */
+  const poids = libres.map(I => I.g === 3 ? 1 + j4.manche : I.g === 2 ? 2 : 2 - j4.manche * 0.5);
+  let r = Math.random() * poids.reduce((s, x) => s + x, 0), I = libres[0];
+  for (let i = 0; i < libres.length; i++) { r -= poids[i]; if (r <= 0) { I = libres[i]; break; } }
+  const d = R.incT[I.g] * 1000;
+  j4.incidents.push({ uid: ++j4.uid, I, t: d, tMax: d, faux: [] });
+}
+function tickRush(){
+  if (j4.fin) return;
+  let changer = false;
+  j4.temps -= TICK4;
+  j4.postes.forEach((p, i) => {
+    if (!p.el) { p.attente -= TICK4; if (p.attente <= 0) { nouvelEleve(p); changer = true; } return; }
+    p.el.t -= TICK4;
+    if (p.el.t <= 0) {
+      j4.stats.partis++; j4.combo = 0;
+      j4.msg = ['ko', `<strong>Trop long !</strong> L’élève de la ${esc(p.P.nom.toLowerCase())} est reparti sans travailler.`];
+      if (j4.selP === i) j4.selP = null;
+      p.el = null; p.attente = rnd(1200, 2600); changer = true;
+    }
+  });
+  j4.prochainInc -= TICK4;
+  if (j4.prochainInc <= 0) { nouvelIncident(); j4.prochainInc = MANCHES4[j4.manche].inc * (0.8 + Math.random() * 0.4); changer = true; }
+  for (const x of j4.incidents.slice()) {
+    x.t -= TICK4;
+    if (x.t <= 0) {
+      j4.incidents = j4.incidents.filter(y => y !== x);
+      if (j4.selI === x.uid) j4.selI = null;
+      j4.combo = 0;
+      if (x.I.g >= 2) { j4.vies--; j4.stats.accidents++; j4.msg = ['ko', `<strong>Accident !</strong> ${esc(x.I.nom)} : personne n’a réagi à temps. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`]; }
+      else { j4.pts -= 10; j4.msg = ['ko', `<strong>Oublié (−10).</strong> ${esc(x.I.nom)}. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`]; }
+      changer = true;
+    }
+  }
+  if (j4.vies <= 0 || j4.temps <= 0) return finManche();
+  if (changer) dessinerRush(); else majBarres();
+}
+function majBarres(){
+  const lar = (id, f) => { const e = document.getElementById(id); if (e) { e.style.width = Math.max(0, f * 100) + '%'; e.classList.toggle('urgent', f < 0.3); } };
+  lar('rush-temps', j4.temps / (MANCHES4[j4.manche].duree * 1000));
+  j4.postes.forEach((p, i) => p.el && lar('pat' + i, p.el.t / p.el.tMax));
+  j4.incidents.forEach(x => lar('inc' + x.uid, x.t / x.tMax));
+}
+function dessinerRush(){
+  const vies = [0, 1, 2].map(i => COEUR(i < j4.vies)).join('');
+  const postes = j4.postes.map((p, i) => {
+    if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
+    const T = p.el.T, sel = [...p.el.sel];
+    return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''}" onclick="choisirPoste(${i})">
+      <div class="poste4-nom">${esc(p.P.nom)}</div>
+      <div class="poste4-corps">${illus(p.el.k)}<span class="poste4-tache">${esc(T.c)}</span></div>
+      <div class="poste4-epi">${sel.length ? sel.map(id => picto(id, 'picto-s')).join('') : '<small>Aucun EPI</small>'}</div>
+      <div class="barre"><i id="pat${i}"></i></div>
+    </button>`;
+  }).join('');
+  const incs = j4.incidents.map(x => `<button class="inc4 g${x.I.g} ${j4.selI === x.uid ? 'choisi' : ''} ${x.vu ? '' : 'neuf'}" onclick="choisirIncident(${x.uid})">
+      ${des(x.I.id)}<span class="inc4-txt"><b class="grav">${'!'.repeat(x.I.g)}</b>${esc(x.I.nom)}</span>
+      <div class="barre"><i id="inc${x.uid}"></i></div></button>`).join('') || '<p class="inc4-rien">Aucun incident. Ouvre l’œil !</p>';
+  let panneau;
+  const x = j4.incidents.find(y => y.uid === j4.selI);
+  if (j4.selP !== null && j4.postes[j4.selP].el) {
+    const el = j4.postes[j4.selP].el;
+    panneau = `<p class="armoire-titre">Armoire à EPI · <strong>${esc(el.T.c)}</strong></p>
+      <div class="armoire">${EPI.map(id => `<button class="epi4 ${el.sel.has(id) ? 'on' : ''}" onclick="epiRush('${id}')">${picto(id, 'picto-s')}<span>${NOM_EPI[id]}</span></button>`).join('')}</div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="envoyerRush()" ${el.sel.size ? '' : 'disabled'}>Au travail !</button></div>`;
+  } else if (x) {
+    if (!x.opts) x.opts = shuffle([x.I.pr].concat(shuffle(Object.keys(PRATIQUES).filter(p => p !== x.I.pr)).slice(0, 2)));
+    panneau = `<p class="armoire-titre"><strong>${esc(x.I.nom)}</strong>. Quel est le bon réflexe ?</p>
+      <div class="options">${x.opts.map(p => `<button class="opt ${x.faux.includes(p) ? 'bad' : ''}" ${x.faux.includes(p) ? 'disabled' : ''} onclick="reflexe('${p}')">${esc(PRATIQUES[p])}</button>`).join('')}</div>`;
+  } else panneau = `<p class="armoire-titre">Touche un <strong>élève</strong> pour l’équiper, ou un <strong>incident</strong> pour le régler.</p>`;
+  if (j4.msg) panneau += `<div class="feedback show ${j4.msg[0]}">${j4.msg[1]}</div>`;
+  main.innerHTML = `
+    <div class="card rush">
+      <div class="ligne-haut"><span class="step-title">Manche ${j4.manche + 1}</span><span class="vies">${vies}</span>
+        ${j4.combo >= 2 ? `<span class="combo">Série × ${j4.combo}</span>` : ''}<span class="pts">${pts4()} pts</span></div>
+      <div class="barre barre-temps"><i id="rush-temps"></i></div>
+      <div class="rush-jeu">
+        <div><div class="postes4">${postes}</div><div class="incs4">${incs}</div></div>
         <div class="insp-panel">${panneau}</div>
       </div>
     </div>`;
+  j4.incidents.forEach(x => { x.vu = true; });
+  majBarres();
 }
-/* Étape 1 : repérer */
-function toucherProb(k){
-  if (j3.etape !== 0 || j3.fini1) return;
-  const O = j3.A.objets[k];
-  if (O.prob) {
-    if (O.etat !== null) return;
-    const autres = shuffle(Object.keys(PRATIQUES).filter(p => p !== O.o.pr)).slice(0, 3);
-    j3.q = { k, opts: shuffle([O.o.pr].concat(autres)) };
-    j3.msg = null;
+/* Illustration de la tâche (mêmes images que le jeu 2) */
+const illus = k => `<img class="poste4-img" src="${imgTache(k)}" alt="">`;
+function choisirPoste(i){ if (j4.fin || !j4.postes[i].el) return; j4.selP = j4.selP === i ? null : i; j4.selI = null; j4.msg = null; dessinerRush(); }
+function choisirIncident(u){ if (j4.fin) return; j4.selI = j4.selI === u ? null : u; j4.selP = null; j4.msg = null; dessinerRush(); }
+function epiRush(id){
+  const p = j4.postes[j4.selP]; if (!p || !p.el) return;
+  p.el.sel.has(id) ? p.el.sel.delete(id) : p.el.sel.add(id);
+  dessinerRush();
+}
+function envoyerRush(){
+  const p = j4.postes[j4.selP]; if (!p || !p.el) return;
+  const T = p.el.T, sel = p.el.sel;
+  const manque = T.req.filter(r => !EPI.some(id => sel.has(id) && groupeDe(id) === r));
+  const interdit = [...sel].filter(id => T.int[id]);
+  const trop = [...sel].filter(id => !T.req.includes(groupeDe(id)) && !T.ok.includes(groupeDe(id)) && !T.int[id]);
+  if (interdit.length || manque.length) {
+    j4.vies--; j4.stats.accidents++; j4.combo = 0;
+    const pourquoi = interdit.length ? T.int[interdit[0]] : `Il manquait : ${manque.map(r => NOM_REQ[r]).join(', ')}.`;
+    j4.msg = ['ko', `<strong>Accident !</strong> ${esc(pourquoi)}`];
+  } else if (trop.length) {
+    j4.pts += 5; j4.stats.servis++; j4.combo = 0;
+    j4.msg = ['ko', `<strong>Bien protégé, mais trop chargé (+5).</strong> Inutile ici : ${trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`];
   } else {
-    if (O.faux) return;
-    O.faux = true; j3.p1 -= 10; j3.fausses++;
-    j3.msg = ['ko', `<strong>Fausse alerte (−10).</strong> ${esc(O.o.e)}`];
+    j4.combo++; j4.stats.servis++;
+    const gain = 15 + 5 * Math.min(j4.combo - 1, 3);
+    j4.pts += gain;
+    j4.msg = ['ok', `<strong>Parfait (+${gain}) !</strong> L’élève se met au travail.`];
   }
-  setPhase(0);
-  dessinerResp();
+  p.el = null; p.attente = rnd(1500, 3000); j4.selP = null;
+  if (j4.vies <= 0) return finManche();
+  dessinerRush();
 }
-function pratique(i){
-  const O = j3.A.objets[j3.q.k], bon = j3.q.opts[i] === O.o.pr;
-  O.etat = bon;
-  j3.p1 += bon ? 30 : 10;
-  j3.msg = bon ? ['ok', `<strong>Bravo !</strong> ${esc(PRATIQUES[O.o.pr])}.`] : ['ko', `<strong>Problème trouvé (+10)</strong>, mais la bonne pratique était : ${esc(PRATIQUES[O.o.pr].toLowerCase())}.`];
-  j3.q = null;
-  if (j3.A.objets.filter(O => O.prob && O.etat === null).length === 0) j3.fini1 = true;
-  setPhase(0);
-  dessinerResp();
-}
-function finRepere(){ j3.fini1 = true; j3.q = null; dessinerResp(); }
-/* Étape 2 : afficher (au moins 1 pictogramme vert et 3 bleus ou rouges) */
-function etapeAfficher(){
-  j3.p1 = Math.max(0, j3.p1);
-  j3.etape = 1; j3.si = 0; j3.rep = null; j3.affiches = [];
-  const verts = shuffle(SIGNES.filter(s => ['sortie', 'porte', 'secours'].includes(s.id))), autres = shuffle(SIGNES.filter(s => !['sortie', 'porte', 'secours'].includes(s.id)));
-  j3.signes = shuffle(verts.slice(0, rnd(1, 2)).concat(autres)).slice(0, 5);
-  if (!j3.signes.some(s => ['sortie', 'porte', 'secours'].includes(s.id))) j3.signes[4] = verts[0];
-  setPhase(1);
-  dessinerResp();
-}
-function surligner(id, coul){
-  const A = j3.A;
-  const t = A.tables.find(t => t.P.id === id);
-  if (t) return `<rect x="${OX + t.c * CEL + 1}" y="${OY + t.r * CEL + 2}" width="${CEL * 2 - 2}" height="${CEL - 4}" rx="10" fill="none" stroke="${coul}" stroke-width="6"/>`;
-  if (id === 'porteSecours') return `<rect x="${OX + GC * CEL - 14}" y="${OY + A.issue[1] * CEL}" width="36" height="${CEL}" rx="6" fill="none" stroke="${coul}" stroke-width="6"/>`;
-  if (id === 'porte') return `<rect x="${OX + A.porte[0] * CEL}" y="${OY + GR * CEL - 14}" width="${CEL}" height="36" rx="6" fill="none" stroke="${coul}" stroke-width="6"/>`;
-  if (id === 'armoire') return `<rect x="${OX + A.armoire * CEL + 4}" y="2" width="${CEL - 8}" height="${OY + 28}" rx="6" fill="none" stroke="${coul}" stroke-width="6"/>`;
-  return '';
-}
-function toucherZone(id){
-  if (j3.etape !== 1 || j3.rep) return;
-  const S = j3.signes[j3.si], ok = S.ou.includes(id);
-  if (ok) { j3.p2 += 20; j3.affiches.push({ id: S.id, ou: id }); }
-  j3.rep = { ok, bons: S.ou };
-  setPhase(1);
-  dessinerResp();
-}
-function suiteSigne(){
-  j3.si++; j3.rep = null;
-  if (j3.si < 5) return dessinerResp();
-  j3.etape = 2; j3.chemin = [j3.A.depart]; j3.fini3 = false; j3.q3 = null;
-  setPhase(2);
-  dessinerResp();
-}
-/* Étape 3 : évacuer */
-function pas(c, r){
-  if (j3.fini3) return;
-  const ch = j3.chemin, k = ch.findIndex(([a, b]) => a === c && b === r);
-  if (k >= 0) { j3.chemin = ch.slice(0, k + 1); return dessinerResp(); }
-  const [lc, lr] = ch[ch.length - 1];
-  if (Math.abs(lc - c) + Math.abs(lr - r) !== 1) return;
-  ch.push([c, r]);
-  if (c === j3.A.issue[0] && r === j3.A.issue[1]) {
-    j3.fini3 = true;
-    j3.court = plusCourt(j3.A.depart, j3.A.issue, j3.A.bloque);
-    j3.ideal = cheminIdeal();
-    j3.gainChemin = 120 * j3.court / (ch.length - 1);
-    j3.p3 += j3.gainChemin;
-    const o = ['Au point de rassemblement', 'Je retourne chercher mon sac en classe', 'Je rentre chez moi', 'J’attends devant la porte de l’atelier'];
-    const ordre = shuffle([0, 1, 2, 3]);
-    j3.q3 = { o: ordre.map(i => o[i]), a: ordre.indexOf(0), rep: null };
-    setPhase(2);
+function reflexe(pr){
+  const x = j4.incidents.find(y => y.uid === j4.selI); if (!x) return;
+  if (pr === x.I.pr) {
+    j4.combo++; j4.stats.inc++;
+    const gain = 10 * x.I.g + 5 * Math.min(j4.combo - 1, 3);
+    j4.pts += gain;
+    j4.incidents = j4.incidents.filter(y => y !== x); j4.selI = null;
+    j4.msg = ['ok', `<strong>Réglé (+${gain}) !</strong> ${esc(PRATIQUES[pr])}.`];
+  } else {
+    x.faux.push(pr); j4.pts -= 5; j4.combo = 0;
+    j4.msg = ['ko', '<strong>Ce n’est pas le bon réflexe (−5).</strong> Essaie encore, vite !'];
   }
-  dessinerResp();
+  dessinerRush();
 }
-function cheminIdeal(){
-  const A = j3.A, prec = new Map([[cle(...A.depart), null]]), file = [A.depart];
-  while (file.length) {
-    const p = file.shift();
-    if (p[0] === A.issue[0] && p[1] === A.issue[1]) break;
-    voisins(...p).forEach(v => { const k = cle(...v); if (!prec.has(k) && !A.bloque.has(k)) { prec.set(k, p); file.push(v); } });
+function finManche(){
+  j4.fin = true; stopTimers();
+  if (j4.vies > 0 && j4.manche < 2) {
+    j4.manche++;
+    j4.postes.forEach(p => { p.el = null; });
+    return introManche();
   }
-  const ch = []; let p = A.issue;
-  while (p) { ch.unshift(p); p = prec.get(cle(...p)); }
-  return ch;
+  setPhase(3);
+  const t = pts4(), s = j4.stats;
+  finish(JEUX[2], t, [['Élèves bien équipés', s.servis + ''], ['Incidents réglés', s.inc + ''], ['Accidents', s.accidents + ''], ['Élèves repartis', s.partis + '']],
+    j4.vies <= 0 ? 'Trois accidents… Pense d’abord aux pièces mobiles (pas de gants !) et règle les incidents graves en premier. Relis l’aide (?) et réessaie !'
+    : t >= 320 ? 'Incroyable ! Tu gères tout l’atelier sans un seul faux pas. Tu es un vrai responsable sécurité !'
+    : t >= 200 ? 'Bien joué ! Pour aller plus vite, repère d’un coup d’œil les incidents à 3 points d’exclamation.'
+    : 'L’atelier, c’est beaucoup de choses à surveiller ! Entraîne-toi au jeu 2, puis reviens.');
 }
-function rassembler(i){
-  if (j3.q3.rep !== null) return;
-  j3.q3.rep = i;
-  if (i === j3.q3.a) j3.p3 += 30;
-  setPhase(2);
-  dessinerResp();
-}
-function finResponsable(){
-  const t = pts3();
-  finish(JEUX[2], t, [['Repérer', Math.round(j3.p1) + ' / 150 pts'], ['Afficher', j3.p2 + ' / 100 pts'], ['Évacuer', Math.round(j3.p3) + ' / 150 pts']],
-    t >= 340 ? 'Tu es le meilleur responsable sécurité de la galaxie ! Avec toi, la classe-chantier est entre de bonnes mains.'
-    : t >= 220 ? 'Bon travail ! Chacun est garant de la sécurité : regarde partout, affiche les bons pictogrammes et connais ton chemin vers la sortie de secours.'
-    : 'Ce n’est pas facile de surveiller toute une classe ! Relis l’aide (?) et la fiche du TP 2.4, puis réessaie.');
-}
+
 /* Version de test : petit bandeau sous l'en-tête */
 if (MODE_TEST) document.querySelector('header').insertAdjacentHTML('afterend', '<div class="bandeau-test">Version de test : les points ne sont pas envoyés au classement.</div>');
 
@@ -1396,7 +1337,7 @@ function zonesSouples(){
     if (!e.getClientRects().length) return false;                                   // caché
     if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
     if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
-    if (e.closest('.modal-bg, .choix-picto, .epi-btn, .signe-a-placer')) return false;
+    if (e.closest('.modal-bg, .choix-picto, .epi-btn, .signe-a-placer, .rush')) return false;
     return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
   });
 }
