@@ -526,6 +526,7 @@
     .poste4 { display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--taupe-clair);
       border-radius: 16px; padding: 6px 10px; min-height: 124px; cursor: pointer; touch-action: manipulation; }
     .poste4.vide { background: transparent; border-style: dashed; cursor: default; }
+    .poste4.ferme { opacity: .55; }
     .poste4.choisi { border-color: var(--brun); background: var(--taupe-clair); }
     .poste4-nom { font: 700 13px 'Montserrat', sans-serif; color: var(--brun); text-transform: uppercase; letter-spacing: .03em; }
     .poste4-att { font-size: 14px; color: var(--ink-soft); margin: auto 0; }
@@ -1124,10 +1125,10 @@ const POSTES4 = [
   { id: 'etabli',       nom: 'Établi',             t: [5, 9, 10] }
 ];
 /* Réglages des 3 manches : durée, patience des élèves, délai entre incidents, durée des incidents (× gravité) */
-const MANCHES4 = [
-  { duree: 45, patience: 20, inc: 9000, incT: [0, 16, 13, 10] },
-  { duree: 45, patience: 16, inc: 7000, incT: [0, 14, 11, 8.5] },
-  { duree: 45, patience: 13, inc: 5200, incT: [0, 12, 9.5, 7.5] }
+const MANCHES4 = [   // ralenti le 9/12 à la demande de Denis (« ça va trop vite ») ; postes ouverts : 2, puis 3, puis 4
+  { duree: 60, postes: 2, patience: 32, inc: 14000, incT: [0, 26, 21, 17] },
+  { duree: 60, postes: 3, patience: 27, inc: 11500, incT: [0, 23, 18, 14] },
+  { duree: 60, postes: 4, patience: 23, inc: 9500,  incT: [0, 20, 16, 12] }
 ];
 const j4 = {};
 const pts4 = () => Math.min(400, Math.max(0, Math.round(j4.pts || 0)));
@@ -1143,9 +1144,9 @@ function introManche(){
   stopTimers();
   const n = j4.manche, R = MANCHES4[n];
   const txt = [
-    'Les élèves arrivent aux postes. <strong>Touche un élève</strong>, choisis ses EPI dans l’armoire, puis touche <strong>« Au travail ! »</strong>. Des incidents vont aussi apparaître : touche-les et choisis le bon réflexe.',
-    'Ça s’accélère ! Les élèves sont moins patients et les incidents arrivent plus vite. <strong>Règle d’abord les incidents les plus graves</strong> (3 points d’exclamation).',
-    'Dernière manche : c’est le rush ! Garde ton calme : le plus grave d’abord, et jamais de gants près des pièces mobiles.'
+    'Deux postes sont ouverts. Les élèves arrivent. <strong>Touche un élève</strong>, choisis ses EPI dans l’armoire, puis touche <strong>« Au travail ! »</strong>. Des incidents vont aussi apparaître : touche-les et choisis le bon réflexe.',
+    'Un 3e poste ouvre ! Les élèves sont un peu moins patients et les incidents arrivent plus vite. <strong>Règle d’abord les incidents les plus graves</strong> (3 points d’exclamation).',
+    'Dernière manche : les 4 postes sont ouverts, c’est le rush ! Garde ton calme : le plus grave d’abord, et jamais de gants près des pièces mobiles.'
   ][n];
   main.innerHTML = `
     <div class="card">
@@ -1157,8 +1158,8 @@ function introManche(){
 }
 function lancerManche(){
   const R = MANCHES4[j4.manche];
-  Object.assign(j4, { temps: R.duree * 1000, incidents: [], selP: null, selI: null, msg: null, prochainInc: 3500, fin: false });
-  j4.postes.forEach((p, i) => { p.el = null; p.attente = 600 + i * 1400; });
+  Object.assign(j4, { temps: R.duree * 1000, incidents: [], selP: null, selI: null, msg: null, prochainInc: 6000, fin: false });
+  j4.postes.forEach((p, i) => { p.el = null; p.ferme = i >= R.postes; p.attente = 800 + i * 3000; });
   setPhase(j4.manche);
   dessinerRush();
   const t = setInterval(tickRush, TICK4); timers.push(t);
@@ -1187,6 +1188,7 @@ function tickRush(){
   let changer = false;
   j4.temps -= TICK4;
   j4.postes.forEach((p, i) => {
+    if (p.ferme) return;
     if (!p.el) { p.attente -= TICK4; if (p.attente <= 0) { nouvelEleve(p); changer = true; } return; }
     p.el.t -= TICK4;
     if (p.el.t <= 0) {
@@ -1221,6 +1223,7 @@ function majBarres(){
 function dessinerRush(){
   const vies = [0, 1, 2].map(i => COEUR(i < j4.vies)).join('');
   const postes = j4.postes.map((p, i) => {
+    if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i + 1}.</p></div>`;
     if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
     const T = p.el.T, sel = [...p.el.sel];
     return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''}" onclick="choisirPoste(${i})">
