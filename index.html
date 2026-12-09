@@ -185,6 +185,15 @@
     .act:hover, .act:focus-visible { border-color: var(--brun); }
     .act:active { background: var(--taupe-clair); }
     .act[hidden], .tp[hidden], .bloc-chantier[hidden], .en-ecriture[hidden] { display: none; }
+    /* « Visualiser » : petit bouton à côté de Rattraper, ouvre les pages du TP dans la visionneuse protégée (m/, pages chiffrées).
+       Pour un autre TP : copier ce lien a.voir-manuel juste après son bouton Rattraper (adresse donnée par Claude). Il suit le filtre de Rattraper. */
+    .voir-manuel { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 14px; text-decoration: none;
+      background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: var(--coin); color: var(--brun);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; -webkit-tap-highlight-color: transparent; }
+    .voir-manuel svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .voir-manuel:hover, .voir-manuel:focus-visible { border-color: var(--brun); }
+    .voir-manuel:active { background: var(--taupe-clair); }
+    .voir-manuel[hidden] { display: none; }
     .badge-act { width: 42px; height: 42px; flex-shrink: 0; border-radius: 0 12px 12px 12px; background: var(--brun); color: #fff;
       display: flex; align-items: center; justify-content: center; }
     .badge-act svg { width: 26px; height: 26px; }
@@ -221,7 +230,7 @@
     .vue.parcourir .chantier { padding: 10px 20px; margin: 1rem 0 8px; font-size: 17px; }
     .vue.parcourir .grille-tp { display: block; background: #fff; border-radius: var(--coin); padding: 2px 14px;
       box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 200px 200px 200px;
+    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 200px 200px 200px 128px;
       column-gap: 8px; align-items: center; padding: 8px 0; }
     .vue.parcourir .grille-tp > .tp:not([hidden]) ~ .tp:not([hidden]) { border-top: 1px solid var(--taupe-clair); }  /* trait entre deux lignes visibles */
     .vue.parcourir .tp > * { grid-row: 1; }
@@ -229,6 +238,7 @@
     .vue.parcourir .act[data-envie="autoeval"] { grid-column: 2; }
     .vue.parcourir .act[data-envie="jeu"] { grid-column: 3; }
     .vue.parcourir .act[data-envie="rattraper"] { grid-column: 4; }
+    .vue.parcourir .voir-manuel { grid-column: 5; }
     .vue.parcourir .act[data-envie="revision"]:nth-of-type(1) { grid-column: 3; }   /* Lexique : ses jeux dans les colonnes 3 et 4 */
     .vue.parcourir .act[data-envie="revision"]:nth-of-type(2) { grid-column: 4; }
     .vue.parcourir .act { min-height: 48px; padding: 4px 12px 4px 5px; gap: 10px; border-radius: 0 14px 14px 14px; }
@@ -248,12 +258,13 @@
       .vue.parcourir .tp { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
       .vue.parcourir .tp-titre { grid-column: 1 / -1; }
       .vue.parcourir .tp > .act { grid-row: 2; }
+      .vue.parcourir .voir-manuel { grid-row: 3; grid-column: 3; }
       .vue.parcourir .act[data-envie="autoeval"] { grid-column: 1; } .vue.parcourir .act[data-envie="jeu"] { grid-column: 2; } .vue.parcourir .act[data-envie="rattraper"] { grid-column: 3; }
       .vue.parcourir .act[data-envie="revision"]:nth-of-type(1) { grid-column: 1; } .vue.parcourir .act[data-envie="revision"]:nth-of-type(2) { grid-column: 2; }
     }
     @media (max-width: 560px) {
       .vue.parcourir .tp { grid-template-columns: 1fr; }
-      .vue.parcourir .tp > *, .vue.parcourir .tp > .act { grid-row: auto; grid-column: 1 !important; }
+      .vue.parcourir .tp > *, .vue.parcourir .tp > .act, .vue.parcourir .voir-manuel { grid-row: auto; grid-column: 1 !important; }
     }
 
     /* ── 6. Tableau des scores : l'écran de Jude (inchangé) ── */
@@ -438,6 +449,7 @@
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>3 mini-jeux</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.3" href="rattraper-tp2-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, danger ou pas, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
+            <a class="voir-manuel" href="m/#Jx02wDwZZzvE.1fvLz739rJw2k8ycbDe1Bg" title="Voir les pages du manuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg>Visualiser</a>
           </article>
         </div>
       </div>
@@ -589,6 +601,8 @@
       const ok = (envie === 'tout' || a.dataset.envie === envie) && (!annee || pourAnnee(a, annee));
       a.hidden = !ok; if (ok) n++;
     });
+    // « Visualiser » suit le bouton Rattraper de son TP
+    document.querySelectorAll('#atelier .voir-manuel').forEach(v => { const r = v.parentNode.querySelector('a.act[data-envie="rattraper"]'); v.hidden = !r || r.hidden; });
     // un TP sans bouton visible disparaît ; une bande de chantier sans TP visible aussi
     document.querySelectorAll('#atelier .tp').forEach(t => { t.hidden = !t.querySelector('a.act:not([hidden])'); });
     document.querySelectorAll('#atelier .bloc-chantier').forEach(c => { c.hidden = !c.querySelector('.tp:not([hidden])'); });

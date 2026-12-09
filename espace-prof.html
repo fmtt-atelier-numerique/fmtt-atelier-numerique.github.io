@@ -71,6 +71,15 @@
     .carte .actions .btn { min-height: 44px; font-size: 14px; padding: 8px 16px; }
     .carte .date { font-size: 13px; color: var(--encre-douce); margin-top: 10px; }
     .vide { color: var(--encre-douce); }
+    .groupe-tp { background: #fff; border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 16px 18px; }
+    .groupe-tp > .tp { display: inline-block; background: var(--brun); color: #fff; font: 700 14px 'Montserrat', sans-serif; border-radius: 0 14px 14px 14px; padding: 5px 14px; margin-bottom: 6px; }
+    .ligne-pdf { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--taupe-clair); }
+    .ligne-pdf:first-of-type { border-top: 0; }
+    .ligne-pdf .miniatures { display: flex; gap: 6px; }
+    .ligne-pdf .miniatures img { height: 84px; width: auto; border: 1px solid var(--taupe); border-radius: 3px; }
+    .ligne-pdf .infos { flex: 1; min-width: 220px; }
+    .ligne-pdf h3 { font: 700 17px/1.25 'Montserrat', sans-serif; }
+    .ligne-pdf .quoi { color: var(--encre-douce); font-size: 14px; }
 
     /* Installer le site comme une application */
     .installer { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; background: #fff; border: 2px solid var(--taupe-clair);
@@ -125,11 +134,15 @@
   <div id="contenu" hidden>
     <span class="bande-tp">Espace prof</span>
     <h1>Les outils du prof</h1>
-    <p class="chapeau">Cette page n’est visible qu’avec ton code. Les liens ci-dessous ne sont écrits nulle part ailleurs sur le site.</p>
+    <p class="chapeau">Cette page n’est visible qu’avec ton code. Les liens des QR codes ne sont écrits nulle part ailleurs sur le site.</p>
 
     <h2>QR codes du manuel</h2>
     <div class="cartes" id="cartes"><p class="vide">Chargement…</p></div>
     <p class="bientot">Pour ajouter une page du manuel : envoie l’image à Claude, il fabrique le QR code et l’ajoute ici.</p>
+
+    <h2>PDF du manuel sur le site</h2>
+    <p class="chapeau" style="margin-bottom:1rem">Les élèves les ouvrent avec le bouton « Visualiser », à côté de « Rattraper ». Pages en images, avec filigrane, sans téléchargement.</p>
+    <div class="cartes" id="pdfs"><p class="vide">Chargement…</p></div>
 
     <h2>Installer le site comme une application</h2>
     <div class="installer">
@@ -228,20 +241,45 @@
   }
 
   // Miniatures : on ouvre la page chiffrée avec sa clé, comme le fait la visionneuse
-  async function miniatures(p, boite) {
+  async function miniatures(p, boite, max) {
     try {
       const d = new Uint8Array(await (await fetch('m/d/' + p.id + '.bin', { cache: 'no-store' })).arrayBuffer());
       const cle = await crypto.subtle.importKey('raw', b64url(p.cle), 'AES-GCM', false, ['decrypt']);
       const c = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, cle, d.slice(12))));
-      c.images.forEach(im => {
+      c.images.slice(0, max || 99).forEach(im => {
         const f = document.createElement('figure');
         const img = document.createElement('img'); img.alt = im.nom || ''; img.src = 'data:image/jpeg;base64,' + im.data;
-        f.appendChild(img); f.appendChild(document.createTextNode(im.nom || '')); boite.appendChild(f);
+        f.appendChild(img); if (!max) f.appendChild(document.createTextNode(im.nom || '')); boite.appendChild(f);
       });
     } catch (e) { boite.textContent = 'Aperçu indisponible (page pas encore en ligne ?)'; }
   }
 
-  function afficherListe(liste) {
+  // PDF du site, classés par TP
+  function afficherPdfs(liste) {
+    const zone = $('pdfs'); zone.innerHTML = '';
+    if (!liste.length) { zone.innerHTML = '<p class="vide">Aucun PDF pour l’instant.</p>'; return; }
+    const parTp = {};
+    liste.forEach(p => { (parTp[p.tp] = parTp[p.tp] || []).push(p); });
+    Object.keys(parTp).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).forEach(tp => {
+      const g = document.createElement('section'); g.className = 'groupe-tp';
+      const t = document.createElement('span'); t.className = 'tp'; t.textContent = 'TP ' + tp; g.appendChild(t);
+      parTp[tp].forEach(p => {
+        const l = document.createElement('div'); l.className = 'ligne-pdf';
+        const mini = document.createElement('div'); mini.className = 'miniatures'; l.appendChild(mini); miniatures(p, mini, 3);
+        const inf = document.createElement('div'); inf.className = 'infos';
+        const h = document.createElement('h3'); h.textContent = p.titre; inf.appendChild(h);
+        const q = document.createElement('p'); q.className = 'quoi'; q.textContent = p.bande + ' · ' + p.contenu + ' · ajouté le ' + p.date.split('-').reverse().join('/'); inf.appendChild(q);
+        l.appendChild(inf);
+        const o = document.createElement('a'); o.className = 'btn'; o.href = 'm/#' + p.id + '.' + p.cle; o.target = '_blank'; o.textContent = 'Ouvrir'; l.appendChild(o);
+        g.appendChild(l);
+      });
+      zone.appendChild(g);
+    });
+  }
+
+  function afficherListe(tout) {
+    afficherPdfs(tout.filter(p => p.type === 'pdf'));
+    const liste = tout.filter(p => p.type !== 'pdf');
     const zone = $('cartes'); zone.innerHTML = '';
     if (!liste.length) { zone.innerHTML = '<p class="vide">Aucun QR code pour l’instant.</p>'; return; }
     liste.forEach(p => {
@@ -269,7 +307,7 @@
     $('verrou').hidden = true; $('contenu').hidden = false; $('sortir').hidden = false;
     $('qr-site').innerHTML = svgQR(SITE);
     try { afficherListe(await lireListe(code)); }
-    catch (e) { $('cartes').innerHTML = '<p class="vide">Impossible de lire la liste des QR codes.</p>'; }
+    catch (e) { $('cartes').innerHTML = $('pdfs').innerHTML = '<p class="vide">Impossible de lire la liste.</p>'; }
   }
 
   $('site-grand').onclick = () => enGrand(SITE, 'Installe le site sur ton iPad');
