@@ -563,15 +563,6 @@
     </div>
   </div>
 
-  <!-- ── QR CODE (partage) ── -->
-  <div class="modal-bg" id="qr" onclick="if(event.target===this)closeModal('qr')">
-    <div class="modal" style="text-align:center;">
-      <button class="close" onclick="closeModal('qr')" aria-label="Fermer">✕</button>
-      <h2 id="qrTitle">Partage ce TP</h2>
-      <p id="qrSub" style="margin-bottom:12px;"></p>
-      <div id="qrBox" style="display:flex;justify-content:center;"><p class="hint">Création du QR code…</p></div>
-      <p id="qrUrl" style="display:none;"></p>    </div>
-  </div>
 
   <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
   <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
@@ -614,9 +605,6 @@
       <div class="eyebrow">Dépassement TP 1.2</div>
       <h1>Respect des conventions</h1>
     </div>
-    <button class="help-btn" onclick="showQR()" aria-label="QR code pour partager" title="QR code pour partager">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-4px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
-    </button>
     <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
@@ -691,46 +679,15 @@ async function confirmClass(){
   $('#classname').textContent = pourQui();
   $('#classbar').style.display = 'flex';
   closeModal('welcome');
-  // Arrivé par un QR code d'un jeu précis (…#reglage) : on lance directement ce jeu
+  // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
   const direct = JEUX.find(j => '#' + j.id === location.hash);
   if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
   else showHub();
 }
 
-/* ════════════════ QR CODE ════════════════ */
-const ADRESSE_SITE = 'https://fmtt-atelier-numerique.github.io/';
+/* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
 function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
-function chargerLibQR(){
-  if (window.qrcode) return Promise.resolve();
-  return new Promise((ok, ko) => {
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
-    s.onload = ok; s.onerror = ko;
-    document.head.appendChild(s);
-  });
-}
-async function showQR(){
-  const page = location.pathname.split('/').pop() || 'index.html';
-  const jeu = JEUX.find(j => j.id === jeuCourant);
-  const url = ADRESSE_SITE + page + (jeu ? '#' + jeu.id : '');
-  $('#qrTitle').textContent = jeu ? jeu.nom : 'Dépassement TP 1.2';
-  $('#qrSub').textContent = jeu ? 'Ce QR code ouvre directement ce mini-jeu (après le choix de la classe).' : 'Ce QR code ouvre la page des 3 mini-jeux du TP 1.2.';
-  $('#qrUrl').textContent = url;
-  $('#qrBox').innerHTML = '<p class="hint">Création du QR code…</p>';
-  openModal('qr');
-  try {
-    await chargerLibQR();
-    const q = qrcode(0, 'M');
-    q.addData(url);
-    q.make();
-    $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
-    const svg = $('#qrBox svg');
-    svg.style.width = 'min(320px, 70vw)'; svg.style.height = 'auto';
-  } catch (e) {
-    $('#qrBox').innerHTML = '<p class="hint" style="word-break:break-all;">Impossible de créer le QR code (pas de connexion ?). Adresse à partager : ' + esc(url) + '</p>';
-  }
-}
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
