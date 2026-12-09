@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité</title>
+  <script src="fermeture.js?v=4"></script>
+  <meta name="description" content="Dépassement TP 2.4 : 3 mini-jeux sur les pictogrammes et les équipements de sécurité. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité" />
+  <meta property="og:description" content="Tu as terminé le TP 2.4 ? 3 mini-jeux sur les pictogrammes et les équipements de sécurité, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp2-4.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(1320px - 2.8rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+    /* ═════════ JEUX DU TP 2.4 ═════════ */
+    .ligne-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pts { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; background: var(--taupe-clair); padding: 6px 12px; border-radius: 99px; }
+    .picto-xl { width: 100%; max-width: 230px; height: auto; display: block; margin: 0 auto; }
+    .picto-l { width: 120px; height: 120px; display: block; }
+    .picto-m { width: 64px; height: 64px; display: block; flex-shrink: 0; }
+    .vert-fonce { color: var(--brun); }
+    /* Jeu 1 */
+    .duo-picto { display: grid; grid-template-columns: 260px 1fr; gap: 22px; align-items: center; margin-top: 8px; }
+    .picto-question { background: var(--taupe-clair); border-radius: 0 22px 22px 22px; padding: 16px; }
+    @media (max-width: 700px) { .duo-picto { grid-template-columns: 1fr; } }
+    .choix-pictos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+    .choix-picto { background: #fff; border: 3px solid var(--taupe); border-radius: 18px; padding: 14px; cursor: pointer; display: flex; justify-content: center; }
+    .choix-picto .picto-l { width: 100%; max-width: 150px; height: auto; }
+    .choix-picto.good { border-color: var(--green); background: var(--green-soft); }
+    .choix-picto.bad { border-color: var(--red); background: var(--red-soft); }
+    .choix-picto[disabled] { cursor: default; }
+    /* Jeu 2 */
+    .tache-duo { display: grid; grid-template-columns: 200px 1fr; gap: 26px; align-items: center; margin-bottom: 1.05rem; }
+    .tache-duo .jude { margin-bottom: 0; }
+    .tache-img { width: 200px; height: 112px; object-fit: cover; border-radius: 14px; border: 2.5px solid var(--ink); display: block; background: var(--taupe-clair); }
+    .epi-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .epi-btn { display: flex; align-items: center; gap: 12px; text-align: left; font: 600 15px 'Montserrat', sans-serif; color: var(--ink); background: #fff;
+      border: 3px solid var(--taupe-clair); border-radius: 16px; padding: 6px 10px; min-height: 74px; cursor: pointer; position: relative; }
+    .epi-btn.on { border-color: var(--brun); background: var(--taupe-clair); }
+    .epi-btn.on::after { content: '✓'; position: absolute; top: 6px; right: 10px; color: var(--brun); font-weight: 700; }
+    .epi-btn.good { border-color: var(--green); background: var(--green-soft); }
+    .epi-btn.bad { border-color: var(--red); background: var(--red-soft); }
+    .epi-btn.manque { border: 3px dashed var(--amber); background: var(--amber-soft); }
+    .epi-btn.accepte { border-color: var(--taupe); }
+    .epi-btn[disabled] { cursor: default; color: var(--ink); }
+    /* Jeu 3 : Rush à l'atelier */
+    .picto-s { width: 34px; height: 34px; display: block; flex-shrink: 0; }
+    .rush .ligne-haut { flex-wrap: nowrap; }
+    .card.rush { padding-top: 10px; padding-bottom: 12px; }
+    .rush .step-title { margin-right: auto; }
+    .vies { display: flex; gap: 4px; } .coeur { width: 24px; height: 22px; }
+    .combo { font: 700 14px 'Montserrat', sans-serif; color: #fff; background: var(--green); border-radius: 99px; padding: 5px 12px; }
+    .barre { height: 10px; background: var(--taupe-clair); border-radius: 99px; overflow: hidden; }
+    .barre i { display: block; height: 100%; width: 100%; background: var(--green); border-radius: 99px; transition: width .2s linear; }
+    .barre i.urgent { background: var(--red); }
+    .barre-temps { margin: 6px 0 8px; height: 8px; } .barre-temps i { background: var(--brun); }
+    .rush-jeu { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; align-items: start; user-select: none; -webkit-user-select: none; }
+    .postes4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .poste4 { display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--taupe-clair);
+      border-radius: 16px; padding: 6px 10px; min-height: 124px; cursor: pointer; touch-action: manipulation; }
+    .poste4.vide { background: transparent; border-style: dashed; cursor: default; }
+    .poste4.ferme { opacity: .55; }
+    .poste4.choisi { border-color: var(--brun); background: var(--taupe-clair); }
+    .poste4-nom { font: 700 13px 'Montserrat', sans-serif; color: var(--brun); text-transform: uppercase; letter-spacing: .03em; }
+    .poste4-att { font-size: 14px; color: var(--ink-soft); margin: auto 0; }
+    .poste4-corps { display: flex; gap: 10px; align-items: center; }
+    .poste4-img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: var(--taupe-clair); }
+    .poste4-tache { font: 600 15px 'Open Sans', sans-serif; line-height: 1.25; }
+    .poste4-epi { display: flex; flex-wrap: wrap; gap: 3px; min-height: 26px; align-items: center; } .poste4-epi .picto-s { width: 26px; height: 26px; }
+    .poste4-epi small { color: var(--ink-soft); }
+    .incs4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; min-height: 76px; }
+    .inc4 { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 4px 8px; text-align: left; font: 600 13px 'Open Sans', sans-serif; color: var(--ink);
+      background: #fff; border: 3px solid var(--amber); border-radius: 14px; padding: 6px 8px; cursor: pointer; touch-action: manipulation; }
+    .inc4.neuf { animation: arrive .3s ease-out; }
+    .inc4.g3 { border-color: var(--red); background: var(--red-soft); } .inc4.g1 { border-color: var(--taupe); }
+    .inc4.choisi { outline: 4px solid var(--brun); outline-offset: 1px; }
+    .inc4 .barre { grid-column: 1 / -1; height: 7px; }
+    .des-inc { width: 44px; height: 44px; }
+    .img-inc { width: 76px; height: 50px; object-fit: cover; border-radius: 6px; display: block; }
+    .grav { display: block; font: 800 15px 'Montserrat', sans-serif; color: var(--red); letter-spacing: 2px; }
+    .inc4-rien { grid-column: 1 / -1; color: var(--ink-soft); font-size: 14px; align-self: center; text-align: center; }
+    @keyframes arrive { from { transform: scale(.7); opacity: 0; } }
+    .armoire-titre { font-size: 15px; margin-bottom: 8px; }
+    .armoire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .epi4 { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 600 11px 'Montserrat', sans-serif; color: var(--ink); background: #fff;
+      border: 3px solid var(--taupe-clair); border-radius: 12px; padding: 5px 3px; cursor: pointer; touch-action: manipulation; line-height: 1.15; text-align: center; min-height: 70px; }
+    .epi4 .picto-s { width: 38px; height: 38px; }
+    .epi4.on { border-color: var(--brun); background: var(--taupe-clair); }
+    .insp-panel p { font-size: 15px; margin-bottom: 8px; }
+    .insp-panel .opt { font-size: 14px; }
+    .insp-panel .feedback { margin-top: 8px; font-size: 14px; }
+    @media (orientation: portrait) and (max-width: 900px) { .rush-jeu { grid-template-columns: 1fr; } }
+    .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      <h2 style="text-align:center;">Dépassement TP 2.4</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Les équipements et pictogrammes de sécurité</p>
+      <div class="jude" style="margin-bottom:0;">
+        <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur les pictogrammes et les équipements de sécurité. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+      </div>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
+      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
+      <div id="codebox" style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <div class="modal modal-classement card tablette">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="row-between" style="margin:0 48px 12px 0;">
+        <span class="section-label">Tableau des scores</span>
+        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
+      </div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- ── AIDE (?) ── -->
+  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
+    <div class="modal">
+      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
+      <h2>Les pictogrammes de sécurité</h2>
+      <h3>1. La forme et la couleur</h3>
+      <p><strong>Rond bleu</strong> = obligation (tu dois). <strong>Rond barré de rouge</strong> = interdiction. <strong>Vert</strong> = secours et évacuation.</p>
+      <h3>2. Les équipements de protection (EPI)</h3>
+      <p>Protection oculaire ou visière (éclats, étincelles), protection auditive (bruit), masque (poussières, vapeurs), gants (bords coupants, produits), chaussures de sécurité (objets lourds), casque (objets qui tombent), vêtement de protection (projections).</p>
+      <div class="tip">Pas de gants près de pièces mobiles (perceuse à colonne…) : le gant peut être attrapé et entraîner ta main.</div>
+      <h3>3. Les bons réflexes</h3>
+      <p>Éteins un appareil que tu n’utilises pas, range ce qui encombre le passage, rentre la lame du cutter, jette tes déchets, reste attentif. Les sorties de secours restent toujours libres.</p>
+      <h3>4. Plusieurs dangers en même temps ?</h3>
+      <p>Commence par le plus grave (<strong>!!!</strong>) : une sortie de secours bloquée, un appareil allumé sans personne, des gants près d’une pièce qui tourne.</p>
+      <div class="vers-fiche">
+        <b>Tu ne comprends toujours pas ?</b>
+        <p>La fiche du TP 2.4 t’explique tout, pas à pas.</p>
+        <a href="rattraper-tp2-4.html">Ouvrir la fiche ›</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
+    <div class="head-text">
+      <div class="eyebrow">Dépassement TP 2.4</div>
+      <h1>Les équipements et pictogrammes de sécurité</h1>
+    </div>
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+    </button>
+    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+  </header>
+  <div class="classbar" id="classbar" style="display:none;">
+    <span>Tu joues pour <strong id="classname"></strong></span>
+    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+  </div>
+
+  <div class="phases" id="phases" style="display:none;"></div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="classement.js?v=20"></script>
+<script src="test-entree.js?v=3"></script>
+<script src="signalement.js?v=1"></script>
+<script>
+const TP = '2.4';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = maClasse;
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
+  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ LANCER UN JEU ════════════════ */
+let jeuCourant = null;
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste ; leurs points restent comptés). Avant de jouer : le test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp2-4.html', main, banque: banqueTest24(), prof: () => maClasse === PROF.id });
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { pictos: 200, equipe: 300, rush: 400 };
+const MODE_TEST = false;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
+const JEUX = [
+  { id: 'pictos',      retire: true, nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
+  { id: 'equipe',      retire: true, nom: 'Équipe l’élève',                    tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont l'élève a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
+  { id: 'rush',        nom: 'Rush à l’atelier',                  tag: 'jeu',       diff: '★★★', desc: "Équipe les élèves qui arrivent aux postes et règle les incidents avant l'accident. Le plus grave d'abord !", start: () => startRush() }
+];
+function showHub(){
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));   // un seul jeu : pas de menu
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="games">
+        ${JEUX.map((j, i) => `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>`;
+}
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
+let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
+}
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  const prof = maClasse === PROF.id;
+  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
+     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
+  main.innerHTML = `
+    <div class="contrat">
+      <div class="contrat-titre">Bilan de partie</div>
+      <div class="contrat-jude">
+        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="bulle">${message}</div>
+      </div>
+      <div class="contrat-texte">
+        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
+        <p class="vert contrat-score">${points} points</p>
+        <p>Le détail de ma partie :</p>
+        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="apres-contrat">
+      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
+      </div>
+    </div>
+    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
+    <div class="card tablette">
+      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
+      <div id="board2"><p class="hint">Chargement…</p></div>
+    </div>`;
+  sendPoints();
+}
+async function sendPoints(){
+  const el = $('#send');
+  if (!envoi || envoi.fait) return;
+  if (MODE_TEST) {   // version de test : rien n'est envoyé
+    envoi.fait = true;
+    el.className = 'send';
+    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
+    loadBoard('board2', 8);
+    return;
+  }
+  if (envoi.points <= 0) {
+    envoi.fait = true;
+    el.className = 'send';
+    el.textContent = 'Pas de points cette fois. Réessaie !';
+    loadBoard('board2', 8);
+    return;
+  }
+  el.className = 'send';
+  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  try {
+    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
+    let general = null;
+    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
+    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
+    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
+    el.className = 'send ok';
+    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
+      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
+    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  } catch (e) {
+    el.className = 'send ko';
+    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
+    loadBoard('board2', 8);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTILS COMMUNS AUX JEUX DU TP 2.4 (les équipements et pictogrammes de sécurité)
+   Vérifié avec le manuel corrigé (p. 79-86), le référentiel et le découpage (9/12/2026) :
+   savoirs « Équipements de protection » et « Dangers et risques », savoir-faire « Gérer l'espace de travail »,
+   compétence « Exécuter une tâche en toute sécurité » (pour soi et pour les autres).
+   ══════════════════════════════════════════════════════════════ */
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+const Maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* Barre des phases (noms donnés au début du jeu) */
+let phase = -1, phasesNoms = [], ptsCourant = null;
+function setPhase(p, noms){
+  const bar = $('#phases');
+  if (noms) {
+    phasesNoms = noms;
+    bar.innerHTML = noms.map((n, i) => `<div class="phase" id="ph${i}">${i + 1}. ${n}</div>`).join('');
+    bar.style.gridTemplateColumns = `repeat(${noms.length}, 1fr)`;
+  }
+  phase = p;
+  const on = p >= 0 && p < phasesNoms.length;
+  bar.style.display = on ? 'grid' : 'none';
+  phasesNoms.forEach((_, i) => {
+    const el = document.getElementById('ph' + i);
+    if (!el) return;
+    el.classList.toggle('active', i === p);
+    el.classList.toggle('done', i < p);
+  });
+  const sb = $('#scorebar');
+  if (!on || !ptsCourant) sb.style.display = 'none';
+  else { sb.style.display = 'block'; sb.textContent = ptsCourant() + ' pts'; }
+  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════════════════ NOS PICTOGRAMMES (dessinés pour le site, comme sur la fiche Rattraper du TP 2.4) ════════════════ */
+const BL = '#1f5aa6', VE = '#1f8a3c', RO = '#c8102e', B = 'fill="#fff"';
+const rond = g => `<circle cx="50" cy="50" r="48" fill="${BL}"/>${g}`;
+const carre = (c, g) => `<rect x="2" y="2" width="96" height="96" rx="6" fill="${c}"/>${g}`;
+const GANT = c => `<g fill="${c}"><rect x="34" y="22" width="7" height="30" rx="3.5"/><rect x="42.5" y="18" width="7" height="34" rx="3.5"/><rect x="51" y="20" width="7" height="32" rx="3.5"/><rect x="59.5" y="26" width="7" height="26" rx="3.5"/><rect x="24" y="40" width="7" height="22" rx="3.5" transform="rotate(-35 27 51)"/><rect x="34" y="44" width="32.5" height="26" rx="6"/><rect x="32" y="68" width="36.5" height="12" rx="2"/></g>`;
+const FLAMME = c => `<path d="M50 24 c9 11 16 18 16 30 a16 16 0 0 1 -32 0 c0 -7 4 -12 7 -16 c2 7 4 10 7 10 c0 -9 -3 -16 2 -24z" fill="${c}"/>`;
+const PICTOS = {
+  lunettes: rond(`<path d="M14 40 h72 v7 c0 13 -7 19 -17 19 c-8 0 -12 -5 -14 -11 h-10 c-2 6 -6 11 -14 11 c-10 0 -17 -6 -17 -19z" ${B}/><path d="M22 46 h21 v2 c0 7 -3 11 -10 11 c-7 0 -11 -4 -11 -11z M57 46 h21 v2 c0 7 -4 11 -11 11 c-7 0 -10 -4 -10 -11z" fill="${BL}"/>`),
+  visiere: rond(`<path d="M20 92 q0 -22 30 -22 q30 0 30 22z" ${B}/><ellipse cx="50" cy="48" rx="18" ry="22" ${B}/><rect x="27" y="20" width="46" height="9" rx="4" ${B}/><path d="M24 30 h52 q2 18 -4 34 q-22 8 -44 0 q-6 -16 -4 -34z" fill="${BL}" fill-opacity=".55" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`),
+  casque: rond(`<path d="M20 63 c0 -23 13 -36 30 -36 s30 13 30 36z" ${B}/><rect x="13" y="61" width="74" height="10" rx="5" ${B}/><path d="M50 30 v30 M38 33 v27 M62 33 v27" stroke="${BL}" stroke-width="3"/>`),
+  oreilles: rond(`<path d="M25 56 c0 -34 50 -34 50 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="15" y="48" width="20" height="30" rx="9" ${B}/><rect x="65" y="48" width="20" height="30" rx="9" ${B}/>`),
+  masque: rond(`<path d="M18 38 l14 6 M82 38 l-14 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M30 40 q20 -12 40 0 l-4 26 q-16 10 -32 0z" ${B}/><circle cx="29" cy="66" r="10" ${B} stroke="${BL}" stroke-width="3"/><circle cx="71" cy="66" r="10" ${B} stroke="${BL}" stroke-width="3"/><path d="M42 56 h16" stroke="${BL}" stroke-width="3"/>`),
+  gants: rond(GANT('#fff')),
+  chaussures: rond(`<path d="M30 20 h24 v38 l18 5 q11 3 11 12 v5 h-53z" ${B}/><path d="M30 72 h53" stroke="${BL}" stroke-width="3"/><path d="M38 28 h10 M38 36 h10 M38 44 h10" stroke="${BL}" stroke-width="3"/>`),
+  vetement: rond(`<circle cx="50" cy="22" r="8" ${B}/><path d="M37 33 h26 l9 30 h-8 l-5 -15 v36 h-8 v-26 h-2 v26 h-8 v-36 l-5 15 h-8z" ${B}/>`),
+  manuel: rond(`<path d="M18 34 q16 -7 32 2 q16 -9 32 -2 v38 q-16 -7 -32 2 q-16 -9 -32 -2z" ${B}/><path d="M50 36 v38" stroke="${BL}" stroke-width="3"/><path d="M25 44 q9 -3 18 1 M25 52 q9 -3 18 1 M57 45 q9 -4 18 -1 M57 53 q9 -4 18 -1" stroke="${BL}" stroke-width="2.5" fill="none"/>`),
+  pasGants: `<circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(6 4) scale(.88)">${GANT('#1a1a1a')}</g><circle cx="50" cy="50" r="42" fill="none" stroke="${RO}" stroke-width="9"/><path d="M20 20 L80 80" stroke="${RO}" stroke-width="9"/>`,
+  attention: `<path d="M50 8 L94 88 H6Z" fill="#f2c230" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="4" fill="#1a1a1a"/><circle cx="50" cy="74" r="5.5" fill="#1a1a1a"/>`,
+  secours: carre(VE, `<path d="M40 18 h20 v22 h22 v20 h-22 v22 h-20 v-22 h-22 v-20 h22z" ${B}/>`),
+  sortie: carre(VE, `<rect x="60" y="18" width="26" height="64" fill="none" stroke="#fff" stroke-width="5"/><circle cx="38" cy="24" r="7" ${B}/><path d="M36 34 l-8 20 l14 6 l-6 20 M34 40 l14 10 h10 M30 46 l-12 2 M28 56 l-10 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+  rassemblement: carre(VE, `<g ${B}><circle cx="36" cy="44" r="5"/><circle cx="50" cy="40" r="5.5"/><circle cx="64" cy="44" r="5"/><rect x="31" y="51" width="10" height="20" rx="4"/><rect x="44.5" y="48" width="11" height="24" rx="4"/><rect x="59" y="51" width="10" height="20" rx="4"/></g><g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 12 l14 14 M26 16 v10 h-10"/><path d="M88 12 l-14 14 M74 16 v10 h10"/><path d="M12 88 l14 -14 M26 84 v-10 h-10"/><path d="M88 88 l-14 -14 M74 84 v-10 h10"/></g>`),
+  porte: carre(VE, `<rect x="28" y="16" width="44" height="60" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 34 v40 M38 62 l12 14 l12 -14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`),
+  fleche: carre(VE, `<path d="M26 26 L70 70 M70 40 V70 H40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`),
+  directionSecours: `<rect x="2" y="14" width="96" height="72" rx="6" fill="${VE}"/><circle cx="20" cy="30" r="6" ${B}/><path d="M19 38 l-6 16 l10 4 l-4 16 M18 42 l10 8 h6 M14 46 l-8 2 M13 54 l-6 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 50 h22 M54 40 l10 10 l-10 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="72" y="24" width="18" height="52" ${B}/>`,
+  extincteur: carre(RO, `<rect x="38" y="34" width="22" height="50" rx="8" ${B}/><rect x="44" y="24" width="10" height="11" ${B}/><path d="M54 27 h12 l8 6 M44 27 q-14 0 -16 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+  sghFlamme: `<path d="M50 5 L95 50 L50 95 L5 50Z" fill="#fff" stroke="${RO}" stroke-width="7" stroke-linejoin="round"/><g transform="translate(9 5) scale(.82)">${FLAMME('#1a1a1a')}</g><rect x="34" y="70" width="32" height="5" fill="#1a1a1a"/>`
+};
+const picto = (id, cl = 'picto') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${PICTOS[id]}</svg>`;
+const piG = (id, x, y, t) => `<g transform="translate(${x} ${y}) scale(${t / 100})">${PICTOS[id]}</g>`;
+
+/* Les 10 pictogrammes de la p. 79 et les 6 pictogrammes verts de la p. 84 (noms du corrigé) */
+const SENS = [
+  { id: 'lunettes',   f: 'o', nom: 'Protection oculaire obligatoire',    e: 'Rond bleu = obligation. Les lunettes protègent tes yeux des éclats et des étincelles.' },
+  { id: 'casque',     f: 'o', nom: 'Casque de protection obligatoire',   e: 'Rond bleu = obligation. Le casque protège ta tête des objets qui peuvent tomber.' },
+  { id: 'oreilles',   f: 'o', nom: 'Protection auditive obligatoire',    e: 'Rond bleu = obligation. Le casque antibruit protège tes oreilles du bruit des machines.' },
+  { id: 'masque',     f: 'o', nom: 'Protection des voies respiratoires obligatoire', e: 'Rond bleu = obligation. Le masque t’empêche de respirer les poussières et les vapeurs.' },
+  { id: 'chaussures', f: 'o', nom: 'Chaussures de sécurité obligatoires', e: 'Rond bleu = obligation. Les chaussures de sécurité protègent tes pieds des objets lourds.' },
+  { id: 'gants',      f: 'o', nom: 'Gants de protection obligatoires',   e: 'Rond bleu = obligation. Les gants protègent tes mains (bords coupants, produits, chaleur).' },
+  { id: 'manuel',     f: 'o', nom: 'Consulter le manuel obligatoirement', e: 'Rond bleu = obligation. Avant d’utiliser la machine, on lit sa notice.' },
+  { id: 'visiere',    f: 'o', nom: 'Visière de protection obligatoire',  e: 'Rond bleu = obligation. La visière protège tout le visage, pas seulement les yeux.' },
+  { id: 'vetement',   f: 'o', nom: 'Vêtement de protection obligatoire', e: 'Rond bleu = obligation. Le vêtement protège ton corps des projections et des salissures.' },
+  { id: 'pasGants',   f: 'i', nom: 'Interdiction de porter des gants',   e: 'Rond barré de rouge = interdiction. Près de pièces mobiles, un gant peut être attrapé.' },
+  { id: 'secours',    f: 'v', nom: 'Poste de premiers secours',          e: 'Vert = secours. La croix blanche montre où trouver de quoi soigner.' },
+  { id: 'rassemblement', f: 'v', nom: 'Point de rassemblement',          e: 'Vert = secours. Après une évacuation, tout le monde se retrouve ici.' },
+  { id: 'sortie',     f: 'v', nom: 'Sortie de secours',                  e: 'Vert = secours. Une personne qui court vers une porte : la sortie de secours.' },
+  { id: 'porte',      f: 'v', nom: 'Sortie',                             e: 'Vert = secours. Une porte avec une flèche : la sortie de tous les jours.' },
+  { id: 'fleche',     f: 'v', nom: 'Direction vers la sortie',           e: 'Vert = secours. La flèche montre le chemin vers la sortie.' },
+  { id: 'directionSecours', f: 'v', nom: 'Direction vers la sortie de secours', e: 'Vert = secours. Une personne, une flèche et une porte : le chemin vers la sortie de secours.' }
+];
+const EPI = ['lunettes', 'visiere', 'casque', 'oreilles', 'masque', 'gants', 'chaussures', 'vetement', 'manuel'];
+const NOM_EPI = { lunettes: 'Protection oculaire', visiere: 'Visière', casque: 'Casque', oreilles: 'Protection auditive', masque: 'Masque', gants: 'Gants',
+  chaussures: 'Chaussures de sécurité', vetement: 'Vêtement de protection', manuel: 'Consulter le manuel' };
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 1 : LE BON PICTOGRAMME (★ — 200 pts) : il vérifie seulement que l'élève reconnaît les pictogrammes du TP.
+   10 questions, 10 pictogrammes différents tirés parmi les 16 du manuel (p. 79 et p. 84).
+   Deux sortes de questions : pictogramme → sa signification, ou signification → le bon pictogramme.
+   Les pièges viennent de préférence de la même famille (bleu avec bleu, vert avec vert). 20 pts par bonne réponse.
+   ══════════════════════════════════════════════════════════════ */
+const j1 = { q: [], i: 0, bons: 0 };
+const pts1 = () => j1.bons * 20;
+function piegesDe(S, n){
+  const meme = shuffle(SENS.filter(x => x !== S && x.f === S.f)), autres = shuffle(SENS.filter(x => x !== S && x.f !== S.f));
+  return meme.concat(autres).slice(0, n);
+}
+function startPictos(){
+  ptsCourant = pts1;
+  const cibles = shuffle(SENS).slice(0, 10);
+  j1.q = cibles.map((S, k) => {
+    const sorte = k % 5 < 3 ? 'nom' : 'dessin';            // 6 questions « que veut dire ? », 4 questions « lequel ? »
+    const o = shuffle([S].concat(piegesDe(S, 3)));
+    return { S, sorte, o, a: o.indexOf(S) };
+  });
+  j1.q = shuffle(j1.q);
+  j1.i = 0; j1.bons = 0; j1.rep = null;
+  setPhase(0, ['10 pictogrammes']);
+  dessinerPictos();
+}
+function dessinerPictos(){
+  const Q = j1.q[j1.i], fini = j1.rep !== null;
+  const etat = k => !fini ? '' : k === Q.a ? 'good' : k === j1.rep ? 'bad' : '';
+  let corps;
+  if (Q.sorte === 'nom') {
+    corps = `<div class="duo-picto"><div class="picto-question">${picto(Q.S.id, 'picto-xl')}</div><div>
+      <div class="q-text">Que veut dire ce pictogramme ?</div>
+      <div class="options">${Q.o.map((S, k) => `<button class="opt ${etat(k)}" ${fini ? 'disabled' : ''} onclick="repondrePicto(${k})">${esc(S.nom)}</button>`).join('')}</div></div></div>`;
+  } else {
+    corps = `<div class="q-text">Touche le pictogramme : <span class="vert-fonce">« ${esc(Q.S.nom)} »</span></div>
+      <div class="choix-pictos">${Q.o.map((S, k) => `<button class="choix-picto ${etat(k)}" ${fini ? 'disabled' : ''} onclick="repondrePicto(${k})" aria-label="Pictogramme ${k + 1}">${picto(S.id, 'picto-l')}</button>`).join('')}</div>`;
+  }
+  const fb = fini ? `<div class="feedback show ${j1.rep === Q.a ? 'ok' : 'ko'}">${j1.rep === Q.a ? '<strong>Bravo !</strong> ' : `<strong>Pas tout à fait.</strong> C’était : « ${esc(Q.S.nom)} ». `}${esc(Q.S.e)}</div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="suitePicto()">${j1.i < 9 ? 'Question suivante →' : 'Voir mon score'}</button></div>` : '';
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">Le bon pictogramme</span><span class="pts">Question ${j1.i + 1} / 10 · ${pts1()} pts</span></div>
+      ${corps}${fb}
+    </div>`;
+}
+function repondrePicto(k){
+  if (j1.rep !== null) return;
+  j1.rep = k;
+  if (k === j1.q[j1.i].a) j1.bons++;
+  setPhase(0);
+  dessinerPictos();
+}
+function suitePicto(){
+  j1.i++; j1.rep = null;
+  if (j1.i < 10) return dessinerPictos();
+  const parFamille = f => j1.q.filter((Q, k) => Q.S.f === f).length;
+  finish(JEUX[0], pts1(), [['Bonnes réponses', j1.bons + ' / 10'], ['Pictogrammes bleus et rouges vus', parFamille('o') + parFamille('i')], ['Pictogrammes verts vus', parFamille('v')]],
+    j1.bons >= 9 ? 'Tu lis les pictogrammes comme un vrai responsable sécurité ! Je n’aurais pas dû me blesser avec toi à côté.'
+    : j1.bons >= 6 ? 'Bien joué ! Regarde toujours d’abord la forme et la couleur : rond bleu = obligation, barré de rouge = interdiction, vert = secours.'
+    : 'Les pictogrammes, ça s’apprend ! Relis l’aide (?) ou la fiche du TP 2.4, puis réessaie.');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 2 : ÉQUIPE JUDE (★★ — 300 pts) : plus complexe, toujours avec le contenu du TP.
+   Référentiel : « énoncer les équipements requis selon l'environnement, les consommables, outils, machines et techniques ».
+   5 tâches tirées parmi 11 : l'élève choisit TOUS les EPI nécessaires, et aucun de trop.
+   req : obligatoires (« yeux » = protection oculaire OU visière) ; ok : acceptés (jamais comptés faux) ;
+   interdit : erreur double (gants près de pièces mobiles, gros gants pour l'électronique : situations du corrigé).
+   Points : 60 par tâche × (bons − erreurs) / nombre d'obligatoires.
+   ══════════════════════════════════════════════════════════════ */
+/* Illustrations des tâches : images Canva « cartoon » (demande de Denis du 9/12), sans texte ni EPI visible */
+const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg`;
+const TACHES2 = [
+  { c: 'Tronçonner un tube de métal', t: 'Un élève tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
+    int: { gants: 'Pas de gants près de pièces mobiles : le disque qui tourne peut attraper le gant.' } },
+  { c: 'Percer une plaque', t: 'Un élève perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
+    int: { gants: 'Pas de gants près de pièces mobiles : la mèche qui tourne peut attraper le gant et entraîner la main.' } },
+  { c: 'Poncer une planche', t: 'Un élève ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'chaussures'],
+    int: { gants: 'Pas de gants près de pièces mobiles : la ponceuse peut attraper le gant.' } },
+  { c: 'Peindre à la bombe', t: 'Un élève peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
+  { c: 'Ramasser du verre cassé', t: 'Un élève ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
+  { c: 'Découper une tôle à la cisaille', t: 'Un élève découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
+  { c: 'Souder un circuit', t: 'Un élève soude un petit circuit électronique avec le fer à souder.', req: ['yeux'], ok: ['masque', 'vetement'],
+    int: { gants: 'De gros gants ne sont pas adaptés à l’électronique : on perd toute la précision des doigts.' } },
+  { c: 'Porter de lourdes planches', t: 'Un élève transporte de lourdes planches dans l’atelier.', req: ['chaussures', 'gants'], ok: ['vetement'], int: {} },
+  { c: 'Aider sur un chantier', t: 'Un élève aide sur un chantier : des outils peuvent tomber de l’échafaudage.', req: ['casque', 'chaussures'], ok: ['gants', 'vetement', 'yeux'], int: {} },
+  { c: 'Scie sauteuse (1re fois)', t: 'Un élève utilise la scie sauteuse pour la première fois. Elle est bruyante et projette des copeaux.', req: ['manuel', 'yeux', 'oreilles'], ok: ['vetement', 'chaussures'],
+    int: { gants: 'Pas de gants près de pièces mobiles : la lame qui bouge peut attraper le gant.' } },
+  { c: 'Scier à la main', t: 'Un élève scie une planche à la scie à main.', req: ['gants'], ok: ['yeux', 'vetement', 'chaussures'], int: {} }
+];
+const NOM_REQ = { yeux: 'protection oculaire ou visière', oreilles: 'protection auditive', vetement: 'vêtement de protection', masque: 'masque', gants: 'gants',
+  chaussures: 'chaussures de sécurité', casque: 'casque', manuel: 'consulter le manuel' };
+const j2 = { taches: [], n: 0, sel: new Set(), verifie: false, gains: [] };
+const pts2 = () => Math.round(j2.gains.reduce((s, x) => s + x, 0));
+function startEquipe(){
+  ptsCourant = pts2;
+  j2.taches = shuffle(TACHES2).slice(0, 5);
+  j2.n = 0; j2.gains = []; j2.sel = new Set(); j2.verifie = false;
+  setPhase(0, ['Tâche 1', 'Tâche 2', 'Tâche 3', 'Tâche 4', 'Tâche 5']);
+  dessinerEquipe();
+}
+const groupeDe = id => id === 'lunettes' || id === 'visiere' ? 'yeux' : id;
+function bilanEquipe(T){
+  const bons = new Set(), statut = {};
+  let erreurs = 0;
+  EPI.forEach(id => {
+    const g = groupeDe(id), choisi = j2.sel.has(id);
+    if (T.int[id]) { statut[id] = choisi ? 'interdit' : 'evite'; if (choisi) erreurs += 2; }
+    else if (T.req.includes(g)) { statut[id] = choisi ? 'bon' : 'manque'; if (choisi) bons.add(g); }
+    else if (T.ok.includes(g)) statut[id] = choisi ? 'accepte' : '';
+    else { statut[id] = choisi ? 'trop' : ''; if (choisi) erreurs++; }
+  });
+  // « yeux » : une seule des deux suffit, l'autre n'est pas « manquante »
+  if (bons.has('yeux')) ['lunettes', 'visiere'].forEach(id => { if (statut[id] === 'manque') statut[id] = ''; });
+  const gain = Math.max(0, 60 * (bons.size - erreurs) / T.req.length);
+  return { bons: bons.size, erreurs, statut, gain };
+}
+function dessinerEquipe(){
+  const T = j2.taches[j2.n], R = j2.verifie ? bilanEquipe(T) : null;
+  const marque = { bon: 'good', interdit: 'bad', trop: 'bad', manque: 'manque', accepte: 'accepte', evite: '' };
+  const grille = EPI.map(id => `<button class="epi-btn ${j2.sel.has(id) ? 'on' : ''} ${R ? marque[R.statut[id]] || '' : ''}" ${R ? 'disabled' : ''} onclick="choisirEpi('${id}')">${picto(id, 'picto-m')}<span>${NOM_EPI[id]}</span></button>`).join('');
+  let panneau;
+  if (!R) panneau = `<div class="btn-row"><button class="btn btn-accent" onclick="validerEquipe()" ${j2.sel.size ? '' : 'disabled'}>Équiper l’élève</button></div>`;
+  else {
+    const notes = [];
+    notes.push(`Il fallait : <strong>${T.req.map(r => NOM_REQ[r]).join(', ')}</strong>.`);
+    Object.entries(T.int).forEach(([id, raison]) => notes.push(`<strong>${j2.sel.has(id) ? 'Attention' : 'Bien vu'} :</strong> ${esc(raison)}`));
+    if (Object.values(R.statut).includes('trop')) notes.push('Les cases rouges ne servent pas à cette tâche.');
+    panneau = `<div class="feedback show ${R.erreurs === 0 && R.bons === T.req.length ? 'ok' : 'ko'}">${notes.join('<br>')} <br><strong>+${Math.round(R.gain)} pts</strong></div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="suiteEquipe()">${j2.n < 4 ? 'Tâche suivante →' : 'Voir mon score'}</button></div>`;
+  }
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">Équipe l’élève</span><span class="pts">${pts2()} pts</span></div>
+      <div class="tache-duo"><img class="tache-img" src="${imgTache(TACHES2.indexOf(T))}" alt=""><div class="jude"><span>${esc(T.t)} <strong>Choisis tous les équipements dont il a besoin</strong>, et aucun de trop !</span></div></div>
+      <div class="epi-grille">${grille}</div>
+      ${panneau}
+    </div>`;
+}
+function choisirEpi(id){ if (j2.verifie) return; j2.sel.has(id) ? j2.sel.delete(id) : j2.sel.add(id); dessinerEquipe(); }
+function validerEquipe(){
+  j2.verifie = true;
+  j2.gains[j2.n] = bilanEquipe(j2.taches[j2.n]).gain;
+  setPhase(j2.n);
+  dessinerEquipe();
+}
+function suiteEquipe(){
+  j2.n++; j2.sel = new Set(); j2.verifie = false;
+  if (j2.n < 5) { setPhase(j2.n); return dessinerEquipe(); }
+  const parfaites = j2.gains.filter(g => g >= 59.5).length;
+  finish(JEUX[1], pts2(), j2.taches.map((T, i) => ['Tâche ' + (i + 1), Math.round(j2.gains[i]) + ' / 60 pts']),
+    parfaites === 5 ? 'Parfait ! Avec toi, les élèves sont toujours bien protégés, et jamais trop chargés.'
+    : parfaites >= 3 ? 'Bien joué ! Demande-toi toujours : qu’est-ce qui peut me blesser ici ? Les yeux, les oreilles, les mains, la respiration ?'
+    : 'Pour chaque tâche, cherche ce qui peut blesser (éclats, bruit, poussière, bords coupants…) et l’EPI qui protège de ça. Relis l’aide (?) et réessaie !');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   JEU 3 : RUSH À L'ATELIER (★★★ — 400 pts), jeu en temps réel (idée A choisie par Denis le 9/12).
+   Des élèves arrivent aux postes avec une tâche et une barre de patience : on les équipe avec l'armoire à EPI
+   (gants interdits près des pièces mobiles, comme au jeu 2). En même temps, des incidents (situations du corrigé p. 83)
+   apparaissent avec une gravité et un minuteur : on les touche et on choisit le bon réflexe.
+   NOUVEAU (dépassement) : gérer plusieurs dangers en même temps et traiter le plus grave d'abord.
+   3 manches de plus en plus rapides, 3 vies (un accident = une vie), série de bonnes réponses = bonus.
+   ══════════════════════════════════════════════════════════════ */
+const PRATIQUES = {
+  eteindre: 'Éteindre l’appareil qu’on n’utilise pas',
+  passage:  'Ranger les objets hors des lieux de passage',
+  lame:     'Rentrer la lame du cutter',
+  issue:    'Libérer la sortie de secours',
+  dechets:  'Trier et jeter les déchets',
+  epi:      'Mettre des gants avant de ramasser',
+  epiBien:  'Bien fermer son vêtement de protection',
+  attentif: 'Ranger le téléphone et rester attentif',
+  pasGants: 'Enlever ses gants près des pièces mobiles'
+};
+/* Incidents (situations du corrigé p. 83). gravité 3 = danger immédiat, 1 = gênant */
+const INCIDENTS = [
+  { id: 'cartons',   g: 3, pr: 'issue',    nom: 'Des cartons bloquent la sortie de secours' },
+  { id: 'pistolet',  g: 3, pr: 'eteindre', nom: 'Un pistolet à colle allumé, sans personne' },
+  { id: 'gantsPerc', g: 3, pr: 'pasGants', nom: 'Un élève met des gants à la perceuse' },
+  { id: 'telephone', g: 2, pr: 'attentif', nom: 'Un élève joue sur son téléphone près d’une machine' },
+  { id: 'cutterS',   g: 2, pr: 'lame',     nom: 'Un cutter traîne avec la lame sortie' },
+  { id: 'cable',     g: 2, pr: 'passage',  nom: 'Un câble traverse le passage' },
+  { id: 'verre',     g: 2, pr: 'epi',      nom: 'Du verre cassé par terre' },
+  { id: 'plaques',   g: 1, pr: 'passage',  nom: 'Des plaques au milieu du passage' },
+  { id: 'papier',    g: 1, pr: 'dechets',  nom: 'Des déchets par terre' },
+  { id: 'tache',     g: 1, pr: 'epiBien',  nom: 'Un élève porte son tablier ouvert' }
+];
+/* Nos dessins (boîte 100 × 100) */
+const T3 = 'stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const ELEVE = (bras = '') => `<circle cx="50" cy="22" r="12" fill="#f1c9a5" ${T3}/><path d="M32 44 q0 -10 18 -10 q18 0 18 10 v30 h-36z" fill="#4a90c2" ${T3}/><rect x="36" y="74" width="11" height="20" fill="#3b3b4f" ${T3}/><rect x="53" y="74" width="11" height="20" fill="#3b3b4f" ${T3}/>${bras}`;
+const DES3 = {
+  pistolet: `<path d="M14 40 h50 a10 10 0 0 1 10 10 v4 h-60z" fill="#4a7fd1" ${T3}/><path d="M64 46 h20 l6 4 -6 4 h-20" fill="#c9ced3" ${T3}/><path d="M26 54 h16 l-6 30 h-14z" fill="#4a7fd1" ${T3}/><path d="M78 30 q-6 -8 0 -16 M88 32 q-6 -8 0 -16" stroke="#d9442b" stroke-width="3" fill="none"/><path d="M14 46 q-10 0 -10 14 v26" stroke="#2b2b2b" stroke-width="3" fill="none"/>`,
+  plaques:  `<g transform="rotate(-12 50 50)"><rect x="8" y="30" width="70" height="40" rx="2" fill="#c89b62" ${T3}/></g><g transform="rotate(10 50 50)"><rect x="22" y="40" width="70" height="40" rx="2" fill="#d5dade" ${T3}/></g>`,
+  cable:    `<path d="M2 60 q16 -30 30 -6 t30 -4 t36 -10" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/><rect x="84" y="30" width="14" height="18" rx="3" fill="#f6f6f6" ${T3}/>`,
+  cutterS:  `<g transform="rotate(-25 50 50)"><path d="M78 44 L98 44 L90 56 L78 56 Z" fill="#dfe4e8" ${T3}/><rect x="4" y="40" width="74" height="20" rx="6" fill="#f2c230" ${T3}/><rect x="58" y="36" width="12" height="6" rx="2" fill="#555" ${T3}/></g>`,
+  cartons:  `<rect x="8" y="46" width="48" height="44" fill="#c89b62" ${T3}/><rect x="44" y="52" width="48" height="38" fill="#b98a52" ${T3}/><rect x="22" y="10" width="46" height="38" fill="#d2a873" ${T3}/><path d="M8 58 h48 M44 64 h48 M22 22 h46" stroke="#8a6233" stroke-width="2"/>`,
+  papier:   `<path d="M10 52 L24 40 L40 46 L46 60 L36 74 L16 72 Z" fill="#fff" ${T3}/><path d="M54 30 L72 24 L88 36 L84 54 L66 58 L56 46 Z" fill="#fff" ${T3}/><path d="M56 72 h30 l-4 16 h-22 z" fill="#f2c230" ${T3}/>`,
+  verre:    `<path d="M14 70 L30 40 L40 66 Z M44 76 L58 30 L66 72 Z M70 66 L84 46 L90 74 Z M30 82 L46 80 L36 90 Z" fill="#d8eef7" ${T3}/>`,
+  telephone:ELEVE(`<rect x="58" y="40" width="16" height="26" rx="3" fill="#1a1a1a" ${T3}/><rect x="61" y="44" width="10" height="16" fill="#7fd1ff"/><path d="M66 6 l4 -4 M74 10 l6 -2" stroke="#d9442b" stroke-width="3"/>`),
+  gantsPerc:ELEVE(`<rect x="14" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/><rect x="64" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/>`),
+  tache:    ELEVE(`<path d="M50 34 L40 74 M50 34 L60 74" stroke="#f8f4f2" stroke-width="5"/><circle cx="40" cy="52" r="6" fill="#4ea62e"/><circle cx="58" cy="62" r="5" fill="#d9442b"/>`)
+};
+/* Images cartoon des incidents (Canva, style A choisi par Denis le 9/12) ; sinon notre petit dessin */
+const INC_IMG = new Set(['cartons', 'pistolet', 'gantsPerc', 'telephone', 'cutterS', 'cable']);
+const imgInc = id => INC_IMG.has(id) ? `<img class="img-inc" src="img/tp2-4/inc-${id}.jpg" alt="">` : des(id);
+const des = (id, cl = 'des-inc') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${DES3[id]}</svg>`;
+const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21z" fill="${on ? '#c8102e' : 'none'}" stroke="#c8102e" stroke-width="2"/></svg>`;
+
+/* Les tâches viennent de TACHES2 (mêmes réponses que le jeu 2). Chaque poste reçoit une tâche tirée au hasard dans les 11 :
+   jamais une tâche déjà affichée à un autre poste, ni une des 5 dernières (demande de Denis du 9/12 : « 3 fois d'affilée la même »). */
+const LIEU4 = ['Tronçonneuse', 'Perceuse à colonne', 'Ponceuse', 'Poste de peinture', 'Atelier', 'Établi', 'Électronique', 'Atelier', 'Chantier', 'Établi', 'Établi'];
+/* Réglages des 3 manches : durée, patience des élèves, délai entre incidents, durée des incidents (× gravité) */
+const MANCHES4 = [   // ralenti le 9/12 à la demande de Denis (« ça va trop vite ») ; postes ouverts : 2, puis 3, puis 4
+  { duree: 60, postes: 2, patience: 32, inc: 14000, incT: [0, 26, 21, 17] },
+  { duree: 60, postes: 3, patience: 27, inc: 11500, incT: [0, 23, 18, 14] },
+  { duree: 60, postes: 4, patience: 23, inc: 9500,  incT: [0, 20, 16, 12] }
+];
+const j4 = {};
+const pts4 = () => Math.min(400, Math.max(0, Math.round(j4.pts || 0)));
+const TICK4 = 200;
+function startRush(){
+  ptsCourant = pts4;
+  Object.assign(j4, { manche: 0, vies: 3, pts: 0, combo: 0, uid: 0, stats: { servis: 0, partis: 0, accidents: 0, inc: 0 },
+    postes: [1, 2, 3, 4].map(n => ({ n, el: null, attente: 0 })), dernieres: [] });
+  setPhase(0, ['Manche 1', 'Manche 2', 'Manche 3']);
+  introManche();
+}
+function introManche(){
+  stopTimers();
+  const n = j4.manche, R = MANCHES4[n];
+  const txt = [
+    'Deux postes sont ouverts. Les élèves arrivent. <strong>Touche un élève</strong>, choisis ses EPI dans l’armoire, puis touche <strong>« Au travail ! »</strong>. Des incidents vont aussi apparaître : touche-les et choisis le bon réflexe.',
+    'Un 3e poste ouvre ! Les élèves sont un peu moins patients et les incidents arrivent plus vite. <strong>Règle d’abord les incidents les plus graves</strong> (3 points d’exclamation).',
+    'Dernière manche : les 4 postes sont ouverts, c’est le rush ! Garde ton calme : le plus grave d’abord, et jamais de gants près des pièces mobiles.'
+  ][n];
+  main.innerHTML = `
+    <div class="card">
+      <div class="ligne-haut"><span class="step-title">Rush à l’atelier · Manche ${n + 1} / 3</span><span class="pts">${pts4()} pts</span></div>
+      <div class="jude"><span>${txt}</span></div>
+      <p class="hint">Durée : ${R.duree} secondes · Vies : ${j4.vies} · Un élève mal équipé ou un incident oublié = un accident = une vie en moins.</p>
+      <div class="btn-row"><button class="btn btn-accent" onclick="lancerManche()">C’est parti !</button></div>
+    </div>`;
+}
+function lancerManche(){
+  const R = MANCHES4[j4.manche];
+  Object.assign(j4, { temps: R.duree * 1000, incidents: [], selP: null, selI: null, msg: null, prochainInc: 6000, fin: false });
+  j4.postes.forEach((p, i) => { p.el = null; p.ferme = i >= R.postes; p.attente = 800 + i * 3000; });
+  setPhase(j4.manche);
+  dessinerRush();
+  const t = setInterval(tickRush, TICK4); timers.push(t);
+}
+function nouvelEleve(p){
+  const R = MANCHES4[j4.manche];
+  const occupees = j4.postes.filter(q => q.el).map(q => q.el.k);
+  let choix = TACHES2.map((_, k) => k).filter(k => !occupees.includes(k) && !j4.dernieres.includes(k));
+  if (!choix.length) choix = TACHES2.map((_, k) => k).filter(k => !occupees.includes(k));
+  const k = tirer(choix);
+  j4.dernieres = j4.dernieres.concat(k).slice(-5);
+  p.el = { k, T: TACHES2[k], sel: new Set(), t: R.patience * 1000, tMax: R.patience * 1000 };
+}
+function nouvelIncident(){
+  const R = MANCHES4[j4.manche];
+  if (j4.incidents.length >= 3) return;
+  const libres = INCIDENTS.filter(I => !j4.incidents.some(x => x.I.id === I.id));
+  /* plus de chances d'avoir un incident grave dans les dernières manches */
+  const poids = libres.map(I => I.g === 3 ? 1 + j4.manche : I.g === 2 ? 2 : 2 - j4.manche * 0.5);
+  let r = Math.random() * poids.reduce((s, x) => s + x, 0), I = libres[0];
+  for (let i = 0; i < libres.length; i++) { r -= poids[i]; if (r <= 0) { I = libres[i]; break; } }
+  const d = R.incT[I.g] * 1000;
+  j4.incidents.push({ uid: ++j4.uid, I, t: d, tMax: d, faux: [] });
+}
+function tickRush(){
+  if (j4.fin) return;
+  let changer = false;
+  j4.temps -= TICK4;
+  j4.postes.forEach((p, i) => {
+    if (p.ferme) return;
+    if (!p.el) { p.attente -= TICK4; if (p.attente <= 0) { nouvelEleve(p); changer = true; } return; }
+    p.el.t -= TICK4;
+    if (p.el.t <= 0) {
+      j4.stats.partis++; j4.combo = 0;
+      j4.msg = ['ko', `<strong>Trop long !</strong> L’élève du poste ${p.n} (${esc(p.el.T.c.toLowerCase())}) est reparti sans travailler.`];
+      if (j4.selP === i) j4.selP = null;
+      p.el = null; p.attente = rnd(1200, 2600); changer = true;
+    }
+  });
+  j4.prochainInc -= TICK4;
+  if (j4.prochainInc <= 0) { nouvelIncident(); j4.prochainInc = MANCHES4[j4.manche].inc * (0.8 + Math.random() * 0.4); changer = true; }
+  for (const x of j4.incidents.slice()) {
+    x.t -= TICK4;
+    if (x.t <= 0) {
+      j4.incidents = j4.incidents.filter(y => y !== x);
+      if (j4.selI === x.uid) j4.selI = null;
+      j4.combo = 0;
+      if (x.I.g >= 2) { j4.vies--; j4.stats.accidents++; j4.msg = ['ko', `<strong>Accident !</strong> ${esc(x.I.nom)} : personne n’a réagi à temps. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`]; }
+      else { j4.pts -= 10; j4.msg = ['ko', `<strong>Oublié (−10).</strong> ${esc(x.I.nom)}. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`]; }
+      changer = true;
+    }
+  }
+  if (j4.vies <= 0 || j4.temps <= 0) return finManche();
+  if (changer) dessinerRush(); else majBarres();
+}
+function majBarres(){
+  const lar = (id, f) => { const e = document.getElementById(id); if (e) { e.style.width = Math.max(0, f * 100) + '%'; e.classList.toggle('urgent', f < 0.3); } };
+  lar('rush-temps', j4.temps / (MANCHES4[j4.manche].duree * 1000));
+  j4.postes.forEach((p, i) => p.el && lar('pat' + i, p.el.t / p.el.tMax));
+  j4.incidents.forEach(x => lar('inc' + x.uid, x.t / x.tMax));
+}
+function dessinerRush(){
+  const vies = [0, 1, 2].map(i => COEUR(i < j4.vies)).join('');
+  const postes = j4.postes.map((p, i) => {
+    if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">Poste ${p.n}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i}.</p></div>`;
+    if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">Poste ${p.n}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
+    const T = p.el.T, sel = [...p.el.sel];
+    return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''}" onclick="choisirPoste(${i})">
+      <div class="poste4-nom">Poste ${p.n} · ${esc(LIEU4[p.el.k])}</div>
+      <div class="poste4-corps">${illus(p.el.k)}<span class="poste4-tache">${esc(T.c)}</span></div>
+      <div class="poste4-epi">${sel.length ? sel.map(id => picto(id, 'picto-s')).join('') : '<small>Aucun EPI</small>'}</div>
+      <div class="barre"><i id="pat${i}"></i></div>
+    </button>`;
+  }).join('');
+  const incs = j4.incidents.map(x => `<button class="inc4 g${x.I.g} ${j4.selI === x.uid ? 'choisi' : ''} ${x.vu ? '' : 'neuf'}" onclick="choisirIncident(${x.uid})">
+      ${imgInc(x.I.id)}<span class="inc4-txt"><b class="grav">${'!'.repeat(x.I.g)}</b>${esc(x.I.nom)}</span>
+      <div class="barre"><i id="inc${x.uid}"></i></div></button>`).join('') || '<p class="inc4-rien">Aucun incident. Ouvre l’œil !</p>';
+  let panneau;
+  const x = j4.incidents.find(y => y.uid === j4.selI);
+  if (j4.selP !== null && j4.postes[j4.selP].el) {
+    const el = j4.postes[j4.selP].el;
+    panneau = `<p class="armoire-titre">Armoire à EPI · <strong>${esc(el.T.c)}</strong></p>
+      <div class="armoire">${EPI.map(id => `<button class="epi4 ${el.sel.has(id) ? 'on' : ''}" onclick="epiRush('${id}')">${picto(id, 'picto-s')}<span>${NOM_EPI[id]}</span></button>`).join('')}</div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="envoyerRush()" ${el.sel.size ? '' : 'disabled'}>Au travail !</button></div>`;
+  } else if (x) {
+    if (!x.opts) x.opts = shuffle([x.I.pr].concat(shuffle(Object.keys(PRATIQUES).filter(p => p !== x.I.pr)).slice(0, 2)));
+    panneau = `<p class="armoire-titre"><strong>${esc(x.I.nom)}</strong>. Quel est le bon réflexe ?</p>
+      <div class="options">${x.opts.map(p => `<button class="opt ${x.faux.includes(p) ? 'bad' : ''}" ${x.faux.includes(p) ? 'disabled' : ''} onclick="reflexe('${p}')">${esc(PRATIQUES[p])}</button>`).join('')}</div>`;
+  } else panneau = `<p class="armoire-titre">Touche un <strong>élève</strong> pour l’équiper, ou un <strong>incident</strong> pour le régler.</p>`;
+  if (j4.msg) panneau += `<div class="feedback show ${j4.msg[0]}">${j4.msg[1]}</div>`;
+  main.innerHTML = `
+    <div class="card rush">
+      <div class="ligne-haut"><span class="step-title">Manche ${j4.manche + 1}</span><span class="vies">${vies}</span>
+        ${j4.combo >= 2 ? `<span class="combo">Série × ${j4.combo}</span>` : ''}<span class="pts">${pts4()} pts</span></div>
+      <div class="barre barre-temps"><i id="rush-temps"></i></div>
+      <div class="rush-jeu">
+        <div><div class="postes4">${postes}</div><div class="incs4">${incs}</div></div>
+        <div class="insp-panel">${panneau}</div>
+      </div>
+    </div>`;
+  j4.incidents.forEach(x => { x.vu = true; });
+  majBarres();
+}
+/* Illustration de la tâche (mêmes images que le jeu 2) */
+const illus = k => `<img class="poste4-img" src="${imgTache(k)}" alt="">`;
+function choisirPoste(i){ if (j4.fin || !j4.postes[i].el) return; j4.selP = j4.selP === i ? null : i; j4.selI = null; j4.msg = null; dessinerRush(); }
+function choisirIncident(u){ if (j4.fin) return; j4.selI = j4.selI === u ? null : u; j4.selP = null; j4.msg = null; dessinerRush(); }
+function epiRush(id){
+  const p = j4.postes[j4.selP]; if (!p || !p.el) return;
+  p.el.sel.has(id) ? p.el.sel.delete(id) : p.el.sel.add(id);
+  dessinerRush();
+}
+function envoyerRush(){
+  const p = j4.postes[j4.selP]; if (!p || !p.el) return;
+  const T = p.el.T, sel = p.el.sel;
+  const manque = T.req.filter(r => !EPI.some(id => sel.has(id) && groupeDe(id) === r));
+  const interdit = [...sel].filter(id => T.int[id]);
+  const trop = [...sel].filter(id => !T.req.includes(groupeDe(id)) && !T.ok.includes(groupeDe(id)) && !T.int[id]);
+  if (interdit.length || manque.length) {
+    j4.vies--; j4.stats.accidents++; j4.combo = 0;
+    const pourquoi = interdit.length ? T.int[interdit[0]] : `Il manquait : ${manque.map(r => NOM_REQ[r]).join(', ')}.`;
+    j4.msg = ['ko', `<strong>Accident !</strong> ${esc(pourquoi)}`];
+  } else if (trop.length) {
+    j4.pts += 5; j4.stats.servis++; j4.combo = 0;
+    j4.msg = ['ko', `<strong>Bien protégé, mais trop chargé (+5).</strong> Inutile ici : ${trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`];
+  } else {
+    j4.combo++; j4.stats.servis++;
+    const gain = 15 + 5 * Math.min(j4.combo - 1, 3);
+    j4.pts += gain;
+    j4.msg = ['ok', `<strong>Parfait (+${gain}) !</strong> L’élève se met au travail.`];
+  }
+  p.el = null; p.attente = rnd(1500, 3000); j4.selP = null;
+  if (j4.vies <= 0) return finManche();
+  dessinerRush();
+}
+function reflexe(pr){
+  const x = j4.incidents.find(y => y.uid === j4.selI); if (!x) return;
+  if (pr === x.I.pr) {
+    j4.combo++; j4.stats.inc++;
+    const gain = 10 * x.I.g + 5 * Math.min(j4.combo - 1, 3);
+    j4.pts += gain;
+    j4.incidents = j4.incidents.filter(y => y !== x); j4.selI = null;
+    j4.msg = ['ok', `<strong>Réglé (+${gain}) !</strong> ${esc(PRATIQUES[pr])}.`];
+  } else {
+    x.faux.push(pr); j4.pts -= 5; j4.combo = 0;
+    j4.msg = ['ko', '<strong>Ce n’est pas le bon réflexe (−5).</strong> Essaie encore, vite !'];
+  }
+  dessinerRush();
+}
+function finManche(){
+  j4.fin = true; stopTimers();
+  if (j4.vies > 0 && j4.manche < 2) {
+    j4.manche++;
+    j4.postes.forEach(p => { p.el = null; });
+    return introManche();
+  }
+  setPhase(3);
+  const t = pts4(), s = j4.stats;
+  finish(JEUX[2], t, [['Élèves bien équipés', s.servis + ''], ['Incidents réglés', s.inc + ''], ['Accidents', s.accidents + ''], ['Élèves repartis', s.partis + '']],
+    j4.vies <= 0 ? 'Trois accidents… Pense d’abord aux pièces mobiles (pas de gants !) et règle les incidents graves en premier. Relis l’aide (?) et réessaie !'
+    : t >= 320 ? 'Incroyable ! Tu gères tout l’atelier sans un seul faux pas. Tu es un vrai responsable sécurité !'
+    : t >= 200 ? 'Bien joué ! Pour aller plus vite, repère d’un coup d’œil les incidents à 3 points d’exclamation.'
+    : 'L’atelier, c’est beaucoup de choses à surveiller ! Entraîne-toi au jeu 2, puis reviens.');
+}
+
+/* Version de test : petit bandeau sous l'en-tête */
+if (MODE_TEST) document.querySelector('header').insertAdjacentHTML('afterend', '<div class="bandeau-test">Version de test : les points ne sont pas envoyés au classement.</div>');
+/* ══════════════════════════════════════════════════════════════
+   TEST D'ENTRÉE DU TP 2.4 (un seul jeu par TP, décision de Denis du 9/12) : les anciens jeux 1 (pictogrammes) et 2 (EPI)
+   deviennent la banque. Bonne réponse toujours en premier. Contenu vérifié avec le manuel corrigé p. 79-86.
+   ══════════════════════════════════════════════════════════════ */
+const FAMILLES24 = { o: 'Un rond bleu : une obligation', i: 'Un rond barré de rouge : une interdiction', v: 'Un rectangle vert : secours ou évacuation', a: 'Un triangle jaune : un avertissement' };
+const GROUPES24 = ['yeux', 'oreilles', 'vetement', 'masque', 'gants', 'chaussures', 'casque', 'manuel'];
+const banqueTest24 = () => [
+  () => { const S = tirer(SENS);
+    return { q: `Le pictogramme « ${S.nom} » : à quoi ressemble-t-il ?`, o: [FAMILLES24[S.f]].concat(shuffle(Object.keys(FAMILLES24).filter(f => f !== S.f)).slice(0, 3).map(f => FAMILLES24[f])), e: S.e }; },
+  () => { const S = tirer(SENS.filter(s => s.f === 'o'));
+    return { q: `Tu vois un rond bleu avec ce dessin : « ${S.nom.replace(/ obligatoires?$/, '').replace(/obligatoirement$/, '').trim()} ». Qu’est-ce qu’il veut dire ?`,
+      o: ['Tu dois le faire ou le porter', 'C’est interdit', 'Attention, danger', 'C’est la sortie'], e: S.e }; },
+  () => { const T = tirer(TACHES2), r = tirer(T.req);
+    const faux = shuffle(GROUPES24.filter(g => !T.req.includes(g) && !T.ok.includes(g) && !T.int[g])).slice(0, 3);
+    while (faux.length < 3) faux.push(['Des écouteurs de musique', 'Une écharpe', 'Des bijoux'][faux.length]);
+    return { q: `${T.t} Quel équipement est indispensable ?`, o: [Maj(NOM_REQ[r])].concat(faux.map(g => NOM_REQ[g] ? Maj(NOM_REQ[g]) : g)),
+      e: `Il fallait : ${T.req.map(x => NOM_REQ[x]).join(', ')}.` }; },
+  () => { const T = tirer(TACHES2.filter(t => t.int.gants));
+    return { q: `${T.t} Peut-il porter des gants ?`, o: ['Non : une pièce qui tourne peut attraper le gant', 'Oui, toujours', 'Oui, s’ils sont épais', 'Oui, mais un seul'], e: T.int.gants }; },
+  { q: 'Que veut dire « EPI » ?', o: ['Équipement de protection individuelle', 'Engin pour l’industrie', 'Étape de préparation intérieure', 'Espace de premiers soins'], e: 'Un EPI protège la personne qui le porte : lunettes, gants, casque…' },
+  { q: 'Quelle est la différence entre « Sortie » et « Sortie de secours » ?', o: ['La sortie de secours sert en cas de danger (évacuation)', 'Aucune différence', 'La sortie de secours est réservée au professeur', 'La sortie est toujours fermée à clé'], e: 'La sortie, c’est tous les jours. La sortie de secours sert à évacuer en cas de danger : elle reste toujours libre.' },
+  { q: 'Après une évacuation, où vas-tu ?', o: ['Au point de rassemblement', 'Je rentre chez moi', 'Je retourne chercher mon sac', 'Dans le couloir'], e: 'Au point de rassemblement, on compte les élèves pour vérifier que personne ne manque.' },
+  { q: 'Des cartons sont posés devant la sortie de secours. Que fais-tu ?', o: ['Je les déplace : une sortie de secours doit rester libre', 'Rien, ce n’est pas grave', 'J’en ajoute d’autres', 'Je ferme la porte à clé'], e: 'En cas d’alarme, tout le monde doit pouvoir sortir vite.' },
+  { q: 'Un pistolet à colle est allumé et personne ne s’en sert. Que fais-tu ?', o: ['Je l’éteins (ou je préviens)', 'Je le laisse chauffer', 'Je le range allumé dans l’armoire', 'Je le touche pour voir s’il est chaud'], e: 'On éteint un appareil qu’on n’utilise pas.' },
+  { q: 'Que fais-tu avec ton cutter après l’avoir utilisé ?', o: ['Je rentre la lame', 'Je le laisse ouvert sur la table', 'Je le mets dans ma poche ouvert', 'Je le donne lame sortie'], e: 'On rentre la lame du cutter après chaque utilisation.' },
+  { q: 'Pourquoi porter un casque antibruit près des machines ?', o: ['Pour protéger mes oreilles du bruit', 'Pour avoir chaud', 'Pour écouter de la musique', 'Pour protéger mes yeux'], e: 'La protection auditive protège tes oreilles du bruit des machines.' },
+  { q: 'Pourquoi porter un masque quand on ponce ?', o: ['Pour ne pas respirer la poussière', 'Pour ne pas être reconnu', 'Pour protéger ses yeux', 'Pour avoir moins de bruit'], e: 'Le masque protège les voies respiratoires (poussière, vapeurs).' },
+  { q: 'Un câble traverse l’allée de l’atelier. Quel est le risque ?', o: ['Quelqu’un peut trébucher', 'Il n’y a aucun risque', 'Le câble va s’user', 'Il fait trop de bruit'], e: 'On range les objets et les câbles hors des lieux de passage.' },
+  { q: 'Ton vêtement de protection est ouvert et pend. Que fais-tu ?', o: ['Je le ferme correctement', 'Je le laisse comme ça', 'Je l’enlève et je travaille sans', 'Je le mets à l’envers'], e: 'Un EPI ne protège que s’il est bien porté.' },
+  { q: 'Que montre un rectangle vert avec une croix blanche ?', o: ['Le poste de premiers secours', 'Une interdiction', 'Une obligation', 'Un danger électrique'], e: 'Vert = secours. La croix blanche montre où trouver de quoi soigner.' }
+];
+
+/* ════════════════ DÉMARRAGE ════════════════ */
+/* ════════════════ TOUT DOIT TENIR DANS L'ÉCRAN, EN GRAND (iPad) ════════════════
+   Demande de Denis (déc. 2026) : un jeu ne doit jamais obliger à faire défiler la page,
+   ET ce que l'élève manipule doit être le plus grand possible.
+   La zone de jeu principale (le plus grand dessin SVG, le canvas ou le ciel de la pluie de mots)
+   prend toute la hauteur libre de l'écran : elle grandit s'il reste de la place, rétrécit si ça déborde.
+   Elle garde ses proportions : sa largeur ne dépasse jamais celle de sa colonne. */
+const AJUST = { min: 150 };                       // hauteur minimale d'une zone de jeu (px)
+function zonesSouples(){
+  return [...main.querySelectorAll('svg, canvas, .ciel, [data-souple]')].filter(e => {
+    if (!e.getClientRects().length) return false;                                   // caché
+    if (e.tagName.toLowerCase() === 'svg' && e.parentElement && e.parentElement.closest('svg')) return false;
+    if (e.closest('.ciel') && !e.classList.contains('ciel')) return false;          // les mots qui tombent
+    if (e.closest('.modal-bg, .choix-picto, .epi-btn, .signe-a-placer, .rush')) return false;
+    return e.getBoundingClientRect().height >= 100 || e.dataset.souple === '1';
+  });
+}
+function proportion(e){                           // largeur / hauteur du dessin (0 = pas de limite)
+  const t = e.tagName.toLowerCase();
+  if (t === 'svg') { const vb = e.viewBox && e.viewBox.baseVal; if (vb && vb.width && vb.height) return vb.width / vb.height; }
+  if (t === 'canvas' && e.height) return e.width / e.height;
+  return 0;
+}
+function largeurDispo(e){                         // largeur intérieure du parent
+  const p = e.parentElement, cs = getComputedStyle(p);
+  return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+}
+function reglerZone(e, h){
+  e.style.height = Math.round(h) + 'px';
+  e.dataset.souple = '1';
+  if (e.classList.contains('ciel')) return;
+  e.style.width = 'auto';                         // la largeur suit la hauteur : pas de bandes vides, les clics restent justes
+  e.style.maxWidth = '100%';
+  if (getComputedStyle(e).display === 'inline') e.style.display = 'block';
+  e.style.marginLeft = e.style.marginRight = 'auto';
+}
+/* Écrans de jeu SANS dessin (questions, cases à placer…) : on agrandit tout l'écran (texte, cases, boutons)
+   jusqu'à remplir la hauteur libre, au plus 1,5 fois. Pas sur la liste des jeux. */
+const ZOOM_MAX = 1.5;
+function zoomerEcran(){
+  main.style.zoom = '';
+  if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  const haut = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.getBoundingClientRect().height;
+  if (!h) return;
+  let z = Math.min(ZOOM_MAX, (window.innerHeight - haut - 2) / h);
+  if (z <= 1.03) return;
+  main.style.zoom = z.toFixed(3);
+  // sécurité : si ça déborde quand même (texte qui passe à la ligne), on réduit un peu
+  for (let i = 0; i < 6 && main.getBoundingClientRect().bottom + window.scrollY > window.innerHeight + 1 && z > 1; i++) {
+    z = Math.max(1, z - 0.05); main.style.zoom = z.toFixed(3);
+  }
+}
+let ajustEnCours = false;
+function ajusterHauteur(){
+  if (ajustEnCours) return;
+  ajustEnCours = true;
+  try {
+    if (!zonesSouples().length) { zoomerEcran(); return; }   // écran sans dessin (quiz, étapes…) : on agrandit tout l'écran
+    main.style.zoom = '';
+    for (let essai = 0; essai < 4; essai++) {
+      const zones = zonesSouples();
+      if (!zones.length) break;
+      // bas réel du contenu (la page fait toujours au moins la hauteur de l'écran : on ne peut pas se fier à scrollHeight)
+      const bas = main.getBoundingClientRect().bottom + window.scrollY;
+      const ecart = window.innerHeight - 4 - bas; // > 0 : place libre ; < 0 : ça déborde (4 px de marge de sécurité)
+      if (Math.abs(ecart) < 2) break;
+      const z = zones.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+      const h = z.getBoundingClientRect().height;
+      const r = proportion(z);
+      const hMaxLargeur = r ? largeurDispo(z) / r : Infinity;                       // plus haut, il serait trop large
+      const hMaxEcran = window.innerHeight * 0.75;                                  // jamais tout l'écran pour une seule zone
+      const cible = Math.max(AJUST.min, Math.min(h + ecart, hMaxLargeur, hMaxEcran));
+      if (Math.abs(cible - h) < 2) break;
+      reglerZone(z, cible);
+    }
+  } finally { ajustEnCours = false; }
+}
+new MutationObserver(muts => {
+  if (muts.every(m => m.target.closest && (m.target.closest('.ciel') || m.target.closest('svg')))) return;   // ce qui bouge DANS un dessin ne compte pas
+  ajusterHauteur();
+}).observe(main, { childList: true, subtree: true });
+window.addEventListener('resize', ajusterHauteur);
+window.addEventListener('orientationchange', () => setTimeout(ajusterHauteur, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterHauteur);   // les polices changent la hauteur des textes
+window.addEventListener('load', ajusterHauteur);
+
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+</script>
+</body>
+</html>
+
