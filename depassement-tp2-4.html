@@ -536,13 +536,14 @@
     .poste4-epi { display: flex; flex-wrap: wrap; gap: 3px; min-height: 26px; align-items: center; } .poste4-epi .picto-s { width: 26px; height: 26px; }
     .poste4-epi small { color: var(--ink-soft); }
     .incs4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; min-height: 76px; }
-    .inc4 { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: 1fr auto; gap: 4px 8px; text-align: left; font: 600 13px 'Open Sans', sans-serif; color: var(--ink);
+    .inc4 { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 4px 8px; text-align: left; font: 600 13px 'Open Sans', sans-serif; color: var(--ink);
       background: #fff; border: 3px solid var(--amber); border-radius: 14px; padding: 6px 8px; cursor: pointer; touch-action: manipulation; }
     .inc4.neuf { animation: arrive .3s ease-out; }
     .inc4.g3 { border-color: var(--red); background: var(--red-soft); } .inc4.g1 { border-color: var(--taupe); }
     .inc4.choisi { outline: 4px solid var(--brun); outline-offset: 1px; }
     .inc4 .barre { grid-column: 1 / -1; height: 7px; }
     .des-inc { width: 44px; height: 44px; }
+    .img-inc { width: 76px; height: 50px; object-fit: cover; border-radius: 6px; display: block; }
     .grav { display: block; font: 800 15px 'Montserrat', sans-serif; color: var(--red); letter-spacing: 2px; }
     .inc4-rien { grid-column: 1 / -1; color: var(--ink-soft); font-size: 14px; align-self: center; text-align: center; }
     @keyframes arrive { from { transform: scale(.7); opacity: 0; } }
@@ -1112,6 +1113,9 @@ const DES3 = {
   gantsPerc:ELEVE(`<rect x="14" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/><rect x="64" y="46" width="22" height="22" rx="8" fill="#e58a2b" ${T3}/>`),
   tache:    ELEVE(`<path d="M50 34 L40 74 M50 34 L60 74" stroke="#f8f4f2" stroke-width="5"/><circle cx="40" cy="52" r="6" fill="#4ea62e"/><circle cx="58" cy="62" r="5" fill="#d9442b"/>`)
 };
+/* Images cartoon des incidents (Canva, style A choisi par Denis le 9/12) ; sinon notre petit dessin */
+const INC_IMG = new Set(['cartons', 'pistolet', 'gantsPerc', 'telephone', 'cutterS', 'cable']);
+const imgInc = id => INC_IMG.has(id) ? `<img class="img-inc" src="img/tp2-4/inc-${id}.jpg" alt="">` : des(id);
 const des = (id, cl = 'des-inc') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${DES3[id]}</svg>`;
 const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21z" fill="${on ? '#c8102e' : 'none'}" stroke="#c8102e" stroke-width="2"/></svg>`;
 
@@ -1229,7 +1233,7 @@ function dessinerRush(){
     </button>`;
   }).join('');
   const incs = j4.incidents.map(x => `<button class="inc4 g${x.I.g} ${j4.selI === x.uid ? 'choisi' : ''} ${x.vu ? '' : 'neuf'}" onclick="choisirIncident(${x.uid})">
-      ${des(x.I.id)}<span class="inc4-txt"><b class="grav">${'!'.repeat(x.I.g)}</b>${esc(x.I.nom)}</span>
+      ${imgInc(x.I.id)}<span class="inc4-txt"><b class="grav">${'!'.repeat(x.I.g)}</b>${esc(x.I.nom)}</span>
       <div class="barre"><i id="inc${x.uid}"></i></div></button>`).join('') || '<p class="inc4-rien">Aucun incident. Ouvre l’œil !</p>';
   let panneau;
   const x = j4.incidents.find(y => y.uid === j4.selI);
