@@ -53,6 +53,14 @@
     .astuce { text-align: center; font-size: 14px; color: var(--encre-douce); padding-bottom: 6px; }
     footer { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); padding: 6px 0 12px; }
 
+    /* Mode « pages » : les pages entières du manuel, les unes sous les autres (on fait défiler) */
+    html.document, html.document body { height: auto; }
+    html.document body { display: block; }
+    html.document .page { display: block; }
+    .pages { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px 0 24px; }
+    .pages canvas { display: block; width: min(100%, 900px); height: auto; background: #fff; border-radius: 4px;
+      box-shadow: 0 1px 0 var(--taupe), 0 6px 18px rgba(107,79,59,.10); pointer-events: none; }
+
     /* Message (pas de QR code, erreur, chargement) */
     .message { margin: auto; max-width: 560px; text-align: center; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin);
       padding: 28px 30px; }
@@ -73,7 +81,7 @@
       font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; }
 
     /* Quand on quitte l'onglet ou l'app : on floute (l'aperçu des apps ouvertes ne montre rien de lisible) */
-    body.cache .images, body.cache .grand canvas { filter: blur(24px); }
+    body.cache .images, body.cache .pages, body.cache .grand canvas { filter: blur(24px); }
     /* Impression : rien */
     @media print { body * { display: none !important; } body::after { content: 'Impression impossible.'; display: block; } }
   </style>
@@ -169,6 +177,18 @@
     document.getElementById('bande').textContent = c.bande || '';
     const images = await Promise.all(c.images.map(i => chargerImage(i.data)));
     page.innerHTML = '';
+    if (c.mode === 'pages') {   // pages entières (version « Visualiser » du TP)
+      document.documentElement.classList.add('document');
+      const h1 = document.createElement('h1'); h1.textContent = c.titre || ''; page.appendChild(h1);
+      const aide = document.createElement('p'); aide.className = 'consigne'; aide.textContent = c.consigne || 'Fais défiler les pages. Écarte deux doigts pour zoomer.'; page.appendChild(aide);
+      const pile = document.createElement('div'); pile.className = 'pages'; page.appendChild(pile);
+      images.forEach((img, i) => {
+        const cv = document.createElement('canvas'); dessiner(cv, img);
+        cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', c.images[i].nom || ('Page ' + (i + 1)));
+        pile.appendChild(cv);
+      });
+      return;
+    }
     const h = document.createElement('h1'); h.textContent = c.titre || ''; page.appendChild(h);
     const p = document.createElement('p'); p.className = 'consigne'; p.textContent = c.consigne || ''; page.appendChild(p);
     const zone = document.createElement('div'); zone.className = 'images'; page.appendChild(zone);
