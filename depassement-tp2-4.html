@@ -709,7 +709,7 @@ const BAREME = { pictos: 200, equipe: 300, rush: 400 };
 const MODE_TEST = true;  // ► true pendant les tests de Denis : aucun point envoyé. Remettre à false avant de publier.
 const JEUX = [
   { id: 'pictos',      nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
-  { id: 'equipe',      nom: 'Équipe Jude',                       tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont Jude a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
+  { id: 'equipe',      nom: 'Équipe l’élève',                    tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont l'élève a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
   { id: 'rush',        nom: 'Rush à l’atelier',                  tag: 'jeu',       diff: '★★★', desc: "Équipe les élèves qui arrivent aux postes et règle les incidents avant l'accident. Le plus grave d'abord !", start: () => startRush() }
 ];
 function showHub(){
@@ -981,22 +981,22 @@ function suitePicto(){
 /* Illustrations des tâches : images Canva « cartoon » (demande de Denis du 9/12), sans texte ni EPI visible */
 const imgTache = k => `img/tp2-4/tache-${String(k + 1).padStart(2, '0')}.jpg`;
 const TACHES2 = [
-  { c: 'Tronçonner un tube de métal', t: 'Jude tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
+  { c: 'Tronçonner un tube de métal', t: 'Un élève tronçonne un tube de métal. Le disque fait des étincelles et beaucoup de bruit.', req: ['yeux', 'oreilles', 'vetement'], ok: ['chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : le disque qui tourne peut attraper le gant.' } },
-  { c: 'Percer une plaque', t: 'Jude perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
+  { c: 'Percer une plaque', t: 'Un élève perce une plaque à la perceuse à colonne.', req: ['yeux'], ok: ['vetement', 'chaussures', 'manuel'],
     int: { gants: 'Pas de gants près de pièces mobiles : la mèche qui tourne peut attraper le gant et entraîner la main.' } },
-  { c: 'Poncer une planche', t: 'Jude ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'chaussures'],
+  { c: 'Poncer une planche', t: 'Un élève ponce une planche à la ponceuse électrique. Il y a beaucoup de poussière et de bruit.', req: ['yeux', 'masque', 'oreilles'], ok: ['vetement', 'chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : la ponceuse peut attraper le gant.' } },
-  { c: 'Peindre à la bombe', t: 'Jude peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
-  { c: 'Ramasser du verre cassé', t: 'Jude ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
-  { c: 'Découper une tôle à la cisaille', t: 'Jude découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
-  { c: 'Souder un circuit', t: 'Jude soude un petit circuit électronique avec le fer à souder.', req: ['yeux'], ok: ['masque', 'vetement'],
+  { c: 'Peindre à la bombe', t: 'Un élève peint une pièce avec une bombe de peinture.', req: ['masque', 'vetement', 'gants'], ok: ['yeux'], int: {} },
+  { c: 'Ramasser du verre cassé', t: 'Un élève ramasse des morceaux de verre cassé.', req: ['gants'], ok: ['yeux', 'chaussures'], int: {} },
+  { c: 'Découper une tôle à la cisaille', t: 'Un élève découpe une tôle à la cisaille : les bords sont coupants et de petits éclats peuvent sauter.', req: ['gants', 'yeux'], ok: ['vetement', 'chaussures'], int: {} },
+  { c: 'Souder un circuit', t: 'Un élève soude un petit circuit électronique avec le fer à souder.', req: ['yeux'], ok: ['masque', 'vetement'],
     int: { gants: 'De gros gants ne sont pas adaptés à l’électronique : on perd toute la précision des doigts.' } },
-  { c: 'Porter de lourdes planches', t: 'Jude transporte de lourdes planches dans l’atelier.', req: ['chaussures', 'gants'], ok: ['vetement'], int: {} },
-  { c: 'Aider sur un chantier', t: 'Jude aide sur un chantier : des outils peuvent tomber de l’échafaudage.', req: ['casque', 'chaussures'], ok: ['gants', 'vetement', 'yeux'], int: {} },
-  { c: 'Scie sauteuse (1re fois)', t: 'Jude utilise la scie sauteuse pour la première fois. Elle est bruyante et projette des copeaux.', req: ['manuel', 'yeux', 'oreilles'], ok: ['vetement', 'chaussures'],
+  { c: 'Porter de lourdes planches', t: 'Un élève transporte de lourdes planches dans l’atelier.', req: ['chaussures', 'gants'], ok: ['vetement'], int: {} },
+  { c: 'Aider sur un chantier', t: 'Un élève aide sur un chantier : des outils peuvent tomber de l’échafaudage.', req: ['casque', 'chaussures'], ok: ['gants', 'vetement', 'yeux'], int: {} },
+  { c: 'Scie sauteuse (1re fois)', t: 'Un élève utilise la scie sauteuse pour la première fois. Elle est bruyante et projette des copeaux.', req: ['manuel', 'yeux', 'oreilles'], ok: ['vetement', 'chaussures'],
     int: { gants: 'Pas de gants près de pièces mobiles : la lame qui bouge peut attraper le gant.' } },
-  { c: 'Scier à la main', t: 'Jude scie une planche à la scie à main.', req: ['gants'], ok: ['yeux', 'vetement', 'chaussures'], int: {} }
+  { c: 'Scier à la main', t: 'Un élève scie une planche à la scie à main.', req: ['gants'], ok: ['yeux', 'vetement', 'chaussures'], int: {} }
 ];
 const NOM_REQ = { yeux: 'protection oculaire ou visière', oreilles: 'protection auditive', vetement: 'vêtement de protection', masque: 'masque', gants: 'gants',
   chaussures: 'chaussures de sécurité', casque: 'casque', manuel: 'consulter le manuel' };
@@ -1030,7 +1030,7 @@ function dessinerEquipe(){
   const marque = { bon: 'good', interdit: 'bad', trop: 'bad', manque: 'manque', accepte: 'accepte', evite: '' };
   const grille = EPI.map(id => `<button class="epi-btn ${j2.sel.has(id) ? 'on' : ''} ${R ? marque[R.statut[id]] || '' : ''}" ${R ? 'disabled' : ''} onclick="choisirEpi('${id}')">${picto(id, 'picto-m')}<span>${NOM_EPI[id]}</span></button>`).join('');
   let panneau;
-  if (!R) panneau = `<div class="btn-row"><button class="btn btn-accent" onclick="validerEquipe()" ${j2.sel.size ? '' : 'disabled'}>Équiper Jude</button></div>`;
+  if (!R) panneau = `<div class="btn-row"><button class="btn btn-accent" onclick="validerEquipe()" ${j2.sel.size ? '' : 'disabled'}>Équiper l’élève</button></div>`;
   else {
     const notes = [];
     notes.push(`Il fallait : <strong>${T.req.map(r => NOM_REQ[r]).join(', ')}</strong>.`);
@@ -1041,7 +1041,7 @@ function dessinerEquipe(){
   }
   main.innerHTML = `
     <div class="card">
-      <div class="ligne-haut"><span class="step-title">Équipe Jude</span><span class="pts">${pts2()} pts</span></div>
+      <div class="ligne-haut"><span class="step-title">Équipe l’élève</span><span class="pts">${pts2()} pts</span></div>
       <div class="tache-duo"><img class="tache-img" src="${imgTache(TACHES2.indexOf(T))}" alt=""><div class="jude"><span>${esc(T.t)} <strong>Choisis tous les équipements dont il a besoin</strong>, et aucun de trop !</span></div></div>
       <div class="epi-grille">${grille}</div>
       ${panneau}
@@ -1059,7 +1059,7 @@ function suiteEquipe(){
   if (j2.n < 5) { setPhase(j2.n); return dessinerEquipe(); }
   const parfaites = j2.gains.filter(g => g >= 59.5).length;
   finish(JEUX[1], pts2(), j2.taches.map((T, i) => ['Tâche ' + (i + 1), Math.round(j2.gains[i]) + ' / 60 pts']),
-    parfaites === 5 ? 'Parfait ! Avec toi, je suis toujours bien protégé, et jamais trop chargé.'
+    parfaites === 5 ? 'Parfait ! Avec toi, les élèves sont toujours bien protégés, et jamais trop chargés.'
     : parfaites >= 3 ? 'Bien joué ! Demande-toi toujours : qu’est-ce qui peut me blesser ici ? Les yeux, les oreilles, les mains, la respiration ?'
     : 'Pour chaque tâche, cherche ce qui peut blesser (éclats, bruit, poussière, bords coupants…) et l’EPI qui protège de ça. Relis l’aide (?) et réessaie !');
 }
