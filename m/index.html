@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuel - FMTT</title>
+  <script src="../fermeture.js?v=3"></script>
+  <!-- Visionneuse du manuel (pages ouvertes par QR code).
+       Cette page n'est reliée nulle part sur le site et ne contient aucun contenu du manuel.
+       Chaque page du manuel est dans m/d/<id>.bin, CHIFFRÉE (AES-GCM). La clé n'est que dans le QR code,
+       après le # de l'adresse : https://fmtt-atelier-numerique.github.io/m/#<id>.<clé>
+       (la partie après # n'est jamais envoyée au serveur). Sans le QR code, le fichier est illisible.
+       Pour ajouter une page : outil chiffrer-page.py (dossier privé de Denis, pas dans le dépôt). -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="../icone-180.png" />
+  <link rel="icon" type="image/png" href="../icone-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --coin: 0 22px 22px 22px; }
+    html, body { height: 100%; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; display: flex; flex-direction: column;
+      /* pas de sélection, pas de menu « Enregistrer l'image » à l'appui long */
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .barre { background: var(--papier); border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; gap: 1rem; min-height: 60px; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .bande-tp { margin-left: auto; background: var(--taupe); border-radius: 0 22px 22px 22px; padding: 8px 18px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .02em; }
+    .bande-tp:empty { display: none; }
+
+    .page { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 1rem 1.4rem 0; display: flex; flex-direction: column; min-height: 0; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; }
+    .consigne { font-family: 'Andika', sans-serif; font-size: 18px; margin-top: .3rem; color: var(--encre-douce); }
+    .consigne:empty { display: none; }
+
+    /* Les images : côte à côte, à la plus grande taille possible sans faire défiler */
+    .images { flex: 1; min-height: 0; display: flex; gap: 18px; align-items: center; justify-content: center; padding: 14px 0 6px; }
+    .image { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: none; border: 0; cursor: zoom-in; -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; }
+    .image .nom { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 8px; }
+    .image canvas { display: block; max-width: 100%; max-height: calc(100% - 34px); width: auto; height: auto; border-radius: 0 16px 16px 16px;
+      box-shadow: 0 2px 0 var(--taupe); background: #fff; pointer-events: none; }
+    .astuce { text-align: center; font-size: 14px; color: var(--encre-douce); padding-bottom: 6px; }
+    footer { text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); padding: 6px 0 12px; }
+
+    /* Message (pas de QR code, erreur, chargement) */
+    .message { margin: auto; max-width: 560px; text-align: center; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin);
+      padding: 28px 30px; }
+    .message h1 { font-size: 22px; margin-bottom: .5rem; }
+    .message p { color: var(--encre-douce); }
+    .message a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.1rem; padding: 10px 22px; border-radius: var(--coin);
+      background: var(--brun); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; }
+
+    /* Grand format : une image en plein écran */
+    .grand { position: fixed; inset: 0; z-index: 80; background: rgba(30,22,16,.92); display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 16px; }
+    .grand[hidden] { display: none; }
+    .grand canvas { display: block; max-width: 100%; max-height: calc(100% - 70px); width: auto; height: auto; border-radius: 0 16px 16px 16px;
+      pointer-events: none; }
+    .grand .nom { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: #fff; text-transform: uppercase;
+      letter-spacing: .06em; margin-bottom: 10px; }
+    .grand button { margin-top: 12px; min-height: 48px; padding: 10px 30px; border-radius: var(--coin); border: 0; background: #fff; color: var(--brun);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; }
+
+    /* Quand on quitte l'onglet ou l'app : on floute (l'aperçu des apps ouvertes ne montre rien de lisible) */
+    body.cache .images, body.cache .grand canvas { filter: blur(24px); }
+    /* Impression : rien */
+    @media print { body * { display: none !important; } body::after { content: 'Impression impossible.'; display: block; } }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="../index.html">‹ Retour à l’atelier</a>
+    <span class="bande-tp" id="bande"></span>
+  </div>
+</header>
+
+<main class="page" id="page">
+  <div class="message" id="message">
+    <h1>Ouverture de la page…</h1>
+  </div>
+</main>
+
+<div class="grand" id="grand" hidden role="dialog" aria-modal="true">
+  <span class="nom" id="grand-nom"></span>
+  <canvas id="grand-canvas"></canvas>
+  <button type="button" id="grand-fermer">Fermer</button>
+</div>
+
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script>
+(function () {
+  'use strict';
+  const page = document.getElementById('page');
+
+  function message(titre, texte, lienScanner) {
+    page.innerHTML = '';
+    const m = document.createElement('div'); m.className = 'message';
+    const h = document.createElement('h1'); h.textContent = titre; m.appendChild(h);
+    const p = document.createElement('p'); p.textContent = texte; m.appendChild(p);
+    if (lienScanner) { const a = document.createElement('a'); a.href = '../scanner.html'; a.textContent = 'Scanner un QR code ›'; m.appendChild(a); }
+    page.appendChild(m);
+  }
+
+  function b64url(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    const bin = atob(s), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  // Dessine l'image dans un canvas (pas de balise <img> à enregistrer)
+  function dessiner(canvas, img) {
+    const echelle = 2;
+    canvas.width = img.naturalWidth * echelle; canvas.height = img.naturalHeight * echelle;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  }
+
+  function chargerImage(base64) {
+    return new Promise((ok, ko) => {
+      const bin = b64url(base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
+      const url = URL.createObjectURL(new Blob([bin], { type: 'image/jpeg' }));
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  async function ouvrir() {
+    const morceaux = location.hash.slice(1).split('.');
+    if (morceaux.length !== 2 || !/^[\w-]{6,40}$/.test(morceaux[0]) || !/^[\w-]{20,60}$/.test(morceaux[1])) {
+      message('Scanne le QR code de ton manuel', 'Cette page s’ouvre seulement avec un QR code imprimé dans ton manuel.', true);
+      return;
+    }
+    if (!window.crypto || !crypto.subtle) {
+      message('Page impossible à ouvrir', 'Ouvre le lien dans Safari, avec l’adresse qui commence par https.', false);
+      return;
+    }
+    try {
+      const rep = await fetch('d/' + morceaux[0] + '.bin', { cache: 'no-store' });
+      if (!rep.ok) throw new Error('absent');
+      const donnees = new Uint8Array(await rep.arrayBuffer());
+      const cle = await crypto.subtle.importKey('raw', b64url(morceaux[1]), 'AES-GCM', false, ['decrypt']);
+      const clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: donnees.slice(0, 12) }, cle, donnees.slice(12));
+      const contenu = JSON.parse(new TextDecoder().decode(clair));
+      await afficher(contenu);
+    } catch (e) {
+      message('Cette page n’existe pas ou plus', 'Vérifie que tu as bien scanné le QR code de ton manuel. Sinon, demande à ton professeur.', true);
+    }
+  }
+
+  async function afficher(c) {
+    if (c.titre) document.title = c.titre + ' - FMTT';
+    document.getElementById('bande').textContent = c.bande || '';
+    const images = await Promise.all(c.images.map(i => chargerImage(i.data)));
+    page.innerHTML = '';
+    const h = document.createElement('h1'); h.textContent = c.titre || ''; page.appendChild(h);
+    const p = document.createElement('p'); p.className = 'consigne'; p.textContent = c.consigne || ''; page.appendChild(p);
+    const zone = document.createElement('div'); zone.className = 'images'; page.appendChild(zone);
+    images.forEach((img, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'image';
+      b.style.flexGrow = img.naturalWidth / img.naturalHeight;   // même hauteur pour toutes les images
+      b.setAttribute('aria-label', 'Agrandir : ' + (c.images[i].nom || 'image'));
+      if (c.images[i].nom) { const n = document.createElement('span'); n.className = 'nom'; n.textContent = c.images[i].nom; b.appendChild(n); }
+      const cv = document.createElement('canvas'); dessiner(cv, img); b.appendChild(cv);
+      b.addEventListener('click', () => agrandir(img, c.images[i].nom || ''));
+      zone.appendChild(b);
+    });
+    const a = document.createElement('p'); a.className = 'astuce'; a.textContent = 'Touche une image pour l’agrandir.'; page.appendChild(a);
+  }
+
+  const grand = document.getElementById('grand');
+  function agrandir(img, nom) {
+    document.getElementById('grand-nom').textContent = nom;
+    dessiner(document.getElementById('grand-canvas'), img);
+    grand.hidden = false;
+  }
+  const fermer = () => { grand.hidden = true; };
+  document.getElementById('grand-fermer').addEventListener('click', fermer);
+  grand.addEventListener('click', e => { if (e.target === grand) fermer(); });
+
+  // Protections (elles découragent, elles n'empêchent pas une photo de l'écran)
+  ['contextmenu', 'dragstart', 'selectstart', 'copy'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fermer();
+    if ((e.ctrlKey || e.metaKey) && /^[spc]$/i.test(e.key)) e.preventDefault();
+  });
+  window.addEventListener('beforeprint', () => document.body.classList.add('cache'));
+  window.addEventListener('afterprint', () => document.body.classList.remove('cache'));
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('cache', document.hidden));
+  window.addEventListener('hashchange', ouvrir);
+
+  ouvrir();
+})();
+</script>
+</body>
+</html>
