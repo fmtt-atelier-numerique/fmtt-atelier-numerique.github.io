@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace prof - FMTT</title>
+  <script src="fermeture.js?v=3"></script>
+  <!-- Espace prof : lien discret « Accès prof » en bas de l'accueil.
+       Code prof vérifié par son empreinte SHA-256 (jamais écrit en clair).
+       La liste des QR codes du manuel est dans prof/qr-manuel.bin, CHIFFRÉE avec le code prof (PBKDF2 + AES-GCM) :
+       elle contient les clés des pages du manuel (m/d/*.bin). Pour la mettre à jour : outil liste-prof.py (dossier privé). -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a, input { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .sortir { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; color: var(--brun); background: none; border: 2px solid var(--brun);
+      border-radius: 99px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+    .sortir[hidden] { display: none; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.6rem 1.4rem 3rem; }
+    .bande-tp { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 10px 26px 10px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.15; margin: .8rem 0 .3rem; }
+    .chapeau { color: var(--encre-douce); }
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.2rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+
+    /* Code prof */
+    .verrou { max-width: 460px; margin: 3rem auto 0; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin); padding: 26px 28px; text-align: center; }
+    .verrou h1 { font-size: 24px; margin-top: 0; }
+    .verrou form { display: flex; gap: 10px; margin-top: 1rem; }
+    .verrou input { flex: 1; min-width: 0; font: 600 20px 'Montserrat', sans-serif; letter-spacing: .2em; text-align: center; padding: 10px 14px;
+      border: 2px solid var(--taupe); border-radius: 14px; background: var(--papier); }
+    .verrou input:focus { outline: none; border-color: var(--brun); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: var(--coin);
+      border: 2px solid var(--brun); background: var(--brun); color: #fff; font: 700 15px 'Montserrat', sans-serif; cursor: pointer; text-decoration: none;
+      -webkit-tap-highlight-color: transparent; }
+    .btn.clair { background: #fff; color: var(--brun); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .erreur { color: var(--rouge); font-weight: 600; min-height: 1.5em; margin-top: .6rem; font-size: 15px; }
+
+    /* Cartes des QR codes du manuel */
+    .cartes { display: grid; gap: 18px; }
+    .carte { display: grid; grid-template-columns: 190px 1fr; gap: 22px; background: #fff; border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 18px; }
+    .carte .qr { width: 190px; height: 190px; border: 2px solid var(--taupe); border-radius: 12px; padding: 6px; background: #fff; }
+    .carte .qr svg { display: block; width: 100%; height: 100%; }
+    .carte .tp { display: inline-block; background: var(--taupe); color: #fff; font: 700 13px 'Montserrat', sans-serif; border-radius: 0 14px 14px 14px; padding: 4px 12px; }
+    .carte h3 { font: 700 20px/1.25 'Montserrat', sans-serif; margin: .5rem 0 .2rem; }
+    .carte .quoi { color: var(--encre-douce); font-size: 15px; }
+    .carte .miniatures { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+    .carte .miniatures figure { text-align: center; font: 600 12px 'Montserrat', sans-serif; color: var(--encre-douce); text-transform: uppercase; letter-spacing: .05em; }
+    .carte .miniatures img { display: block; height: 96px; width: auto; border-radius: 0 10px 10px 10px; margin-bottom: 4px; }
+    .carte .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .carte .actions .btn { min-height: 44px; font-size: 14px; padding: 8px 16px; }
+    .carte .date { font-size: 13px; color: var(--encre-douce); margin-top: 10px; }
+    .vide { color: var(--encre-douce); }
+
+    /* Installer le site comme une application */
+    .installer { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; background: #fff; border: 2px solid var(--taupe-clair);
+      border-radius: var(--coin); padding: 20px; }
+    .installer .qr { width: 260px; height: 260px; border: 2px solid var(--taupe); border-radius: 12px; padding: 8px; }
+    .installer .qr svg { display: block; width: 100%; height: 100%; }
+    .installer .adresse { font: 600 14px 'Montserrat', sans-serif; text-align: center; margin-top: 8px; word-break: break-all; }
+    .etapes { background: var(--taupe-clair); border-radius: 0 18px 18px 18px; padding: 16px 18px; }
+    .etapes h3 { font: 700 18px 'Montserrat', sans-serif; color: var(--brun); margin-bottom: 4px; }
+    .etapes > p { font-size: 14px; color: var(--encre-douce); margin-bottom: 10px; }
+    .etapes ol { list-style: none; counter-reset: etape; }
+    .etapes li { counter-increment: etape; position: relative; padding: 0 0 12px 40px; font-size: 15px; line-height: 1.45; }
+    .etapes li::before { content: counter(etape); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brun); color: #fff; font: 700 14px/28px 'Montserrat', sans-serif; text-align: center; }
+    .etapes .ico { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; color: #1a73e8; }
+    .installer .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+    /* QR code en grand (à projeter en classe) */
+    .grand { position: fixed; inset: 0; z-index: 90; background: var(--papier); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    .grand[hidden] { display: none; }
+    .grand .qr { width: min(86vw, 74vh); aspect-ratio: 1; background: #fff; border-radius: 16px; padding: 12px; border: 2px solid var(--taupe); }
+    .grand .qr svg { display: block; width: 100%; height: 100%; }
+    .grand p { font: 700 22px 'Montserrat', sans-serif; margin-top: 14px; text-align: center; }
+    .grand .btn { margin-top: 14px; }
+
+    .bientot { color: var(--encre-douce); font-size: 15px; margin-top: .8rem; }
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+    @media (max-width: 760px) { .carte, .installer { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+    <button class="sortir" type="button" id="sortir" hidden>Fermer l’espace prof</button>
+  </div>
+</header>
+
+<main class="page">
+  <!-- 1. Code prof -->
+  <div class="verrou" id="verrou">
+    <h1>Espace prof</h1>
+    <p class="chapeau">Tape ton code professeur.</p>
+    <form id="form-code" autocomplete="off">
+      <input type="password" id="code" inputmode="numeric" placeholder="Code" aria-label="Code professeur" autocomplete="off">
+      <button class="btn" type="submit" id="btn-code">Ouvrir</button>
+    </form>
+    <p class="erreur" id="erreur" aria-live="polite"></p>
+  </div>
+
+  <!-- 2. Contenu, visible après le code -->
+  <div id="contenu" hidden>
+    <span class="bande-tp">Espace prof</span>
+    <h1>Les outils du prof</h1>
+    <p class="chapeau">Cette page n’est visible qu’avec ton code. Les liens ci-dessous ne sont écrits nulle part ailleurs sur le site.</p>
+
+    <h2>QR codes du manuel</h2>
+    <div class="cartes" id="cartes"><p class="vide">Chargement…</p></div>
+    <p class="bientot">Pour ajouter une page du manuel : envoie l’image à Claude, il fabrique le QR code et l’ajoute ici.</p>
+
+    <h2>Installer le site comme une application</h2>
+    <div class="installer">
+      <div>
+        <div class="qr" id="qr-site"></div>
+        <p class="adresse">fmtt-atelier-numerique.github.io</p>
+      </div>
+      <div>
+        <div class="etapes">
+          <h3>Installe le site sur ton iPad</h3>
+          <p>Il s’ouvrira comme une application, avec l’icône de Jude.</p>
+          <ol>
+            <li><b>Ouvre</b> le site dans <b>Safari</b>.</li>
+            <li><b>Touche</b> le bouton Partager
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="(carré avec une flèche vers le haut)"><path d="M8 9H6v12h12V9h-2"/><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/></svg>
+              en haut à droite de l’écran.</li>
+            <li><b>Touche</b> la flèche « En voir plus ».</li>
+            <li><b>Choisis</b> « Sur l’écran d’accueil ».</li>
+            <li><b>Touche</b> « Ajouter », en haut à droite.</li>
+          </ol>
+          <p style="margin:2px 0 0">L’icône <b>FMTT</b> apparaît sur ton écran d’accueil.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="site-grand">Afficher en grand (pour projeter)</button>
+          <button class="btn clair" type="button" id="site-png">Télécharger le QR code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="grand" id="grand" hidden role="dialog" aria-modal="true">
+  <div class="qr" id="grand-qr"></div>
+  <p id="grand-texte"></p>
+  <button class="btn" type="button" id="grand-fermer">Fermer</button>
+</div>
+
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  'use strict';
+  const EMPREINTE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044';   // même code que fermeture.js
+  const SITE = 'https://fmtt-atelier-numerique.github.io/';
+  const MEMO = 'fmtt-espace-prof';   // sessionStorage : le code reste en mémoire jusqu'à la fermeture de l'onglet
+  const $ = id => document.getElementById(id);
+
+  function b64url(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    const bin = atob(s), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function svgQR(texte) {
+    const qr = qrcode(0, 'M'); qr.addData(texte); qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
+  }
+  // QR code imprimable : PNG avec « Scanne-moi » et le nom de la page
+  function pngQR(texte, legende, nomFichier) {
+    const qr = qrcode(0, 'M'); qr.addData(texte); qr.make();
+    const n = qr.getModuleCount(), case_ = 20, marge = 4 * case_, cote = n * case_ + 2 * marge, bas = legende ? 170 : 0;
+    const cv = document.createElement('canvas'); cv.width = cote; cv.height = cote + bas;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect(marge + k * case_, marge + r * case_, case_, case_);
+    if (legende) {
+      c.textAlign = 'center';
+      c.fillStyle = '#6b4f3b'; c.font = '700 60px Montserrat, sans-serif'; c.fillText('Scanne-moi', cote / 2, cote + 40);
+      c.fillStyle = '#000'; c.font = '500 32px Montserrat, sans-serif'; c.fillText(legende, cote / 2, cote + 110);
+    }
+    const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = nomFichier + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function enGrand(texte, legende) {
+    $('grand-qr').innerHTML = svgQR(texte); $('grand-texte').textContent = legende; $('grand').hidden = false;
+  }
+  $('grand-fermer').onclick = () => { $('grand').hidden = true; };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('grand').hidden = true; });
+
+  async function empreinte(code) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+    return Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+
+  // Liste chiffrée : sel (16) + iv (12) + données, clé = PBKDF2-SHA256(code, sel, 600 000 tours)
+  async function lireListe(code) {
+    const rep = await fetch('prof/qr-manuel.bin', { cache: 'no-store' });
+    if (!rep.ok) return [];
+    const d = new Uint8Array(await rep.arrayBuffer());
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+    const cle = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: d.slice(0, 16), iterations: 600000 },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(16, 28) }, cle, d.slice(28));
+    return JSON.parse(new TextDecoder().decode(clair));
+  }
+
+  // Miniatures : on ouvre la page chiffrée avec sa clé, comme le fait la visionneuse
+  async function miniatures(p, boite) {
+    try {
+      const d = new Uint8Array(await (await fetch('m/d/' + p.id + '.bin', { cache: 'no-store' })).arrayBuffer());
+      const cle = await crypto.subtle.importKey('raw', b64url(p.cle), 'AES-GCM', false, ['decrypt']);
+      const c = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, cle, d.slice(12))));
+      c.images.forEach(im => {
+        const f = document.createElement('figure');
+        const img = document.createElement('img'); img.alt = im.nom || ''; img.src = 'data:image/jpeg;base64,' + im.data;
+        f.appendChild(img); f.appendChild(document.createTextNode(im.nom || '')); boite.appendChild(f);
+      });
+    } catch (e) { boite.textContent = 'Aperçu indisponible (page pas encore en ligne ?)'; }
+  }
+
+  function afficherListe(liste) {
+    const zone = $('cartes'); zone.innerHTML = '';
+    if (!liste.length) { zone.innerHTML = '<p class="vide">Aucun QR code pour l’instant.</p>'; return; }
+    liste.forEach(p => {
+      const url = SITE + 'm/#' + p.id + '.' + p.cle;
+      const carte = document.createElement('article'); carte.className = 'carte';
+      const qr = document.createElement('div'); qr.className = 'qr'; qr.innerHTML = svgQR(url); carte.appendChild(qr);
+      const txt = document.createElement('div');
+      const tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = p.bande; txt.appendChild(tp);
+      const h = document.createElement('h3'); h.textContent = p.titre; txt.appendChild(h);
+      const q = document.createElement('p'); q.className = 'quoi'; q.textContent = p.contenu; txt.appendChild(q);
+      const mini = document.createElement('div'); mini.className = 'miniatures'; txt.appendChild(mini); miniatures(p, mini);
+      const act = document.createElement('div'); act.className = 'actions';
+      const ouvrir = document.createElement('a'); ouvrir.className = 'btn'; ouvrir.href = 'm/#' + p.id + '.' + p.cle; ouvrir.target = '_blank'; ouvrir.textContent = 'Ouvrir la page';
+      const telecharger = document.createElement('button'); telecharger.type = 'button'; telecharger.className = 'btn clair'; telecharger.textContent = 'Télécharger le QR code';
+      telecharger.onclick = () => pngQR(url, p.bande.split('·')[0].trim() + ' · ' + p.titre.slice(0, 34), 'qr-' + p.nom);
+      const grand = document.createElement('button'); grand.type = 'button'; grand.className = 'btn clair'; grand.textContent = 'Afficher en grand';
+      grand.onclick = () => enGrand(url, p.bande + ' · ' + p.titre);
+      act.append(ouvrir, telecharger, grand); txt.appendChild(act);
+      const date = document.createElement('p'); date.className = 'date'; date.textContent = 'Ajouté le ' + p.date.split('-').reverse().join('/'); txt.appendChild(date);
+      carte.appendChild(txt); zone.appendChild(carte);
+    });
+  }
+
+  async function ouvrirEspace(code) {
+    $('verrou').hidden = true; $('contenu').hidden = false; $('sortir').hidden = false;
+    $('qr-site').innerHTML = svgQR(SITE);
+    try { afficherListe(await lireListe(code)); }
+    catch (e) { $('cartes').innerHTML = '<p class="vide">Impossible de lire la liste des QR codes.</p>'; }
+  }
+
+  $('site-grand').onclick = () => enGrand(SITE, 'Installe le site sur ton iPad');
+  $('site-png').onclick = () => pngQR(SITE, 'L’atelier numérique', 'qr-site-fmtt');
+  $('sortir').onclick = () => { try { sessionStorage.removeItem(MEMO); } catch (e) {} location.href = 'index.html'; };
+
+  $('form-code').onsubmit = async e => {
+    e.preventDefault();
+    const code = $('code').value.trim(), btn = $('btn-code');
+    if (!window.crypto || !crypto.subtle) { $('erreur').textContent = 'Ouvre la page en https pour utiliser l’espace prof.'; return; }
+    btn.disabled = true;
+    if (await empreinte(code) === EMPREINTE_PROF) {
+      try { sessionStorage.setItem(MEMO, code); } catch (e2) {}
+      await ouvrirEspace(code);
+    } else { $('erreur').textContent = 'Ce code ne marche pas.'; $('code').select(); }
+    btn.disabled = false;
+  };
+
+  let memo = null; try { memo = sessionStorage.getItem(MEMO); } catch (e) {}
+  if (memo) empreinte(memo).then(h => { if (h === EMPREINTE_PROF) ouvrirEspace(memo); });
+  else $('code').focus();
+})();
+</script>
+</body>
+</html>
