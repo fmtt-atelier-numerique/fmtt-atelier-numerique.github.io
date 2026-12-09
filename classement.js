@@ -145,12 +145,8 @@ const Classement = (() => {
       .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
       .cl-pts { font-weight: 700; color: #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .cl-pts small { font-weight: 500; color: #8e8e93; font-size: 11px; }
-      .cl-list.avec-jour .cl-row { grid-template-columns: 34px 104px 1fr auto 92px; }
-      .cl-jour { font-size: 12px; color: #6f625a; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-      .cl-jour b { color: #000; font-size: 14px; }
-      .cl-jour.zero { opacity: .5; }
-      .cl-entete { text-align: right; padding: 0 12px 4px; font-size: 13px; color: #6f625a; }
-      .cl-entete b { color: #000; }
+      .cl-titre .cl-jour-total { color: #6f625a; font-weight: 500; }
+      .cl-titre .cl-jour-total b { color: #000; }
       .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
         border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
       .cl-note { font-size: 12px; color: #8e8e93; margin-top: 8px; }
@@ -205,15 +201,15 @@ const Classement = (() => {
       }
       const avecJour = montrees.some(([, v]) => v.aujourdhui !== undefined);
       const totalJour = lignes.reduce((s, [, v]) => s + (v.aujourdhui || 0), 0);
-      out = (avecJour ? `<div class="cl-entete">Aujourd’hui : <b>${totalJour}</b> partie${totalJour > 1 ? 's' : ''} jouée${totalJour > 1 ? 's' : ''}</div>` : '')
-        + `<div class="cl-list ${avecJour ? 'avec-jour' : ''}">` + montrees.map(([c, v]) => {
+      // Seulement le total du jour, dans le titre du bloc, à la place de « Classement par TP » (demande de Denis 9/12 : pas par classe)
+      if (avecJour) html.totalJour = totalJour;
+      out = '<div class="cl-list">' + montrees.map(([c, v]) => {
         const rang = lignes.findIndex(([x]) => x === c);
         return `<div class="cl-row ${c === maClasse ? 'moi' : ''}">
           <span class="cl-rang">${medailles[rang] || (rang + 1)}</span>
           <span class="cl-classe">${nomClasse(c)}</span>
           <span class="cl-barre"><span style="width:${Math.max(4, Math.round(v.points / max * 100))}%"></span></span>
           <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small></span>
-          ${avecJour ? `<span class="cl-jour ${v.aujourdhui ? '' : 'zero'}"><b>${v.aujourdhui || 0}</b> auj.</span>` : ''}
         </div>`;
       }).join('') + '</div>';
       if (maClasse && maClasse !== PROF.id && !lignes.some(([c]) => c === maClasse)) {
@@ -230,19 +226,21 @@ const Classement = (() => {
   function bloc(el, maClasse, o = {}) {
     styles();
     const limite = o.limite || 10;
-    const carnet = 'ma-classe.html' + (maClasse && maClasse !== PROF.id ? '#' + maClasse : '');
     async function afficher() {
       el.innerHTML = `
         <div class="cl-titre">
           <span>Top ${limite} · total des points de tous les jeux</span>
-          <a href="${carnet}">Classement par TP ›</a>
+          <span class="cl-jour-total"></span>
         </div>
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       const zone = el.querySelector('.cl-tableau');
       // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
       // ne sert que s'il n'y a pas de connexion.
       try {
+        html.totalJour = null;
         zone.innerHTML = html(await lireGeneral(), maClasse, limite);
+        const t = html.totalJour;
+        if (t !== null) el.querySelector('.cl-jour-total').innerHTML = `Aujourd’hui : <b>${t}</b> partie${t > 1 ? 's' : ''} jouée${t > 1 ? 's' : ''}`;
       } catch (e) {
         let dernier = null;
         try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e2) {}
