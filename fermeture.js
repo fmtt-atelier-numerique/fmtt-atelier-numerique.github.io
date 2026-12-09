@@ -4,10 +4,11 @@
    fermé le week-end et pendant les congés scolaires FWB (liste CONGES ci-dessous,
    à compléter chaque année).
    À charger dans le <head> de chaque page, le plus haut possible :
-     <script src="fermeture.js?v=3"></script>
+     <script src="fermeture.js?v=4"></script>
    Accès prof : lien « Accès prof » sur l'écran fermé → code professeur
    (vérifié par son empreinte SHA-256, jamais écrit en clair) → l'appareil
-   reste ouvert ensuite.
+   reste ouvert jusqu'à la prochaine ouverture de l'atelier, pas plus
+   (demande de Denis 9/12/2026 : le soir suivant, il faut retaper le code).
    Aperçu : ajouter ?ferme à l'adresse, avec en option &jour=AAAA-MM-JJ et &heure=
    (ex. index.html?ferme&jour=2026-12-12&heure=10 = un samedi à 10 h).
    ═══════════════════════════════════════════════════════════════ */
@@ -64,8 +65,14 @@
     return null;
   }
   function estFerme(d) { return raison(d) !== null; }
+  // Accès prof = { e: empreinte, jusqua: heure de la prochaine ouverture } : il expire tout seul
   function accesProf() {
-    try { return localStorage.getItem(CLE) === EMPREINTE_PROF; } catch (e) { return false; }
+    try {
+      const a = JSON.parse(localStorage.getItem(CLE));
+      if (a && a.e === EMPREINTE_PROF && maintenant().getTime() < a.jusqua) return true;
+      localStorage.removeItem(CLE);
+    } catch (e) { try { localStorage.removeItem(CLE); } catch (e2) {} }
+    return false;
   }
   // Prochaine ouverture : on avance par quarts d'heure 
   function ouverture(d) {
@@ -241,7 +248,8 @@
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(document.getElementById('f-code').value.trim()));
         const hex = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
         if (hex === EMPREINTE_PROF) {
-          try { localStorage.setItem(CLE, EMPREINTE_PROF); } catch (e2) {}
+          const fin = ouverture(maintenant());
+          try { localStorage.setItem(CLE, JSON.stringify({ e: EMPREINTE_PROF, jusqua: fin ? fin.getTime() : 0 })); } catch (e2) {}
           location.href = location.pathname + location.hash;   // recharge sans ?ferme
         } else { err.textContent = 'Ce code ne marche pas.'; }
       } catch (e3) { err.textContent = 'Impossible de vérifier le code sur cet appareil.'; }
