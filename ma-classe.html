@@ -189,24 +189,29 @@
    ► Aperçu avec des chiffres inventés : ajouter ?demo à l'adresse.
    ► Lien direct : ma-classe.html#tout (tout l'atelier) ou ma-classe.html#2B (une classe).
    ═══════════════════════════════════════════════════════════════ */
+/* Jeux retirés du site (« un seul jeu par TP », décision de Denis du 9/12/2026) : ajouter « cache: true ».
+   Ils disparaissent des listes de jeux du carnet, mais leurs points restent comptés
+   dans les totaux, les TP et le classement (ceux-ci additionnent toutes les parties d'un TP). */
 const NOMS_JEUX = {
-  'TP 1.2|plan':       { nom: 'Le plan de Jude', max: 200 },
-  'TP 1.2|inspecteur': { nom: "L'inspecteur de chantier", max: 300 },
-  'TP 1.2|montagnes':  { nom: 'Les montagnes russes de Funland', max: 400 },
-  'TP 1.3|morceaux':   { nom: 'Le rapport en morceaux', max: 200 },
-  'TP 1.3|jude':       { nom: 'Les rapports de Jude', max: 300 },
+  'TP 1.1|montagnes':  { nom: 'Les montagnes russes de Funland', max: 400 },
+  'TP 1.2|plan':       { nom: 'Le plan de Jude', max: 200, cache: true },
+  'TP 1.2|inspecteur': { nom: "L'inspecteur de chantier", max: 400 },   // 300 avant le 9/12/2026
+  'TP 1.2|montagnes':  { nom: 'Les montagnes russes de Funland', max: 400, cache: true },   // déplacé au TP 1.1
+  'TP 1.3|morceaux':   { nom: 'Le rapport en morceaux', max: 200, cache: true },
+  'TP 1.3|jude':       { nom: 'Les rapports de Jude', max: 300, cache: true },
   'TP 1.3|robot':      { nom: 'Le robot de Funland', max: 400 },
-  'TP 1.6|parcours':   { nom: 'Le parcours', max: 400 },          // niveau 1 = 200 pts max, niveau 2 = 400
-  'TP 1.6|reglage':    { nom: 'Le bon réglage', max: 400 },
-  'TP 1.6|express':    { nom: 'Lecture express', max: 300 },
-  'TP 1.6|reparation': { nom: 'Mission réparation', max: 300 },
-  'TP 2.3|avantapres': { nom: 'Avant / après', max: 200 },
-  'TP 2.3|inspecteur': { nom: "L'inspecteur de l'établi", max: 300 },
-  'TP 2.3|rangement':  { nom: 'Le grand rangement de Jude', max: 400 },
+  'TP 1.6|parcours':   { nom: 'Le parcours', max: 400, cache: true },          // niveau 1 = 200 pts max, niveau 2 = 400
+  'TP 1.6|reglage':    { nom: 'Le bon réglage', max: 400, cache: true },
+  'TP 1.6|express':    { nom: 'Lecture express', max: 300, cache: true },
+  'TP 1.6|reparation': { nom: 'Mission réparation', max: 400 },   // 300 avant le 9/12/2026
+  'TP 2.3|avantapres': { nom: 'Avant / après', max: 200, cache: true },
+  'TP 2.3|inspecteur': { nom: "L'inspecteur de l'établi", max: 300, cache: true },
+  'TP 2.3|rangement':  { nom: 'Le grand rangement', max: 400 },
   'TP 2.4|rush':       { nom: 'Rush à l’atelier', max: 400 },
   'TP 0.1|paires':     { nom: 'Le chrono des paires', max: 300 },
   'TP 0.1|pluie':      { nom: 'La pluie de mots', max: 400 }
 };
+const jeuVisible = cle => !(NOMS_JEUX[cle] && NOMS_JEUX[cle].cache);
 const nomJeu = cle => NOMS_JEUX[cle] ? NOMS_JEUX[cle].nom : cle.split('|')[1];
 const lienJeu = cle => { const [tp, id] = cle.split('|'); const t = TP_JEUX.find(x => 'TP ' + x.tp === tp); return t ? t.lien + '#' + id : null; };
 const NB_SEMAINES = 10;
@@ -246,7 +251,7 @@ async function chargerStats() {
 function demo() {
   let graine = 7;
   const hasard = () => (graine = (graine * 9301 + 49297) % 233280) / 233280;
-  const tousJeux = Object.keys(NOMS_JEUX);
+  const tousJeux = Object.keys(NOMS_JEUX).filter(jeuVisible);
   const res = {};
   TOUTES.forEach(c => {
     if (hasard() < 0.15) return;                       // quelques classes n'ont pas encore joué
@@ -349,7 +354,7 @@ function blocSemaines(s, qui) {
 }
 
 function blocJeux(s, titre) {
-  const jeux = Object.entries(s.jeux).sort((a, b) => b[1].parties - a[1].parties);
+  const jeux = Object.entries(s.jeux).filter(([cle]) => jeuVisible(cle)).sort((a, b) => b[1].parties - a[1].parties);
   const max = jeux.length ? jeux[0][1].parties : 1;
   return `<h2>${titre}</h2>
     <div class="carte"><div class="liste">
@@ -374,7 +379,7 @@ function blocTP(s) {
 
 /* Jeux pas encore essayés par une classe (seulement les jeux connus de NOMS_JEUX et d'un TP de TP_JEUX) */
 function blocAEssayer(c, s) {
-  const manquants = Object.keys(NOMS_JEUX).filter(cle => !(s.jeux[cle] && s.jeux[cle].parties) && lienJeu(cle));
+  const manquants = Object.keys(NOMS_JEUX).filter(cle => jeuVisible(cle) && !(s.jeux[cle] && s.jeux[cle].parties) && lienJeu(cle));
   return `<h2>Les jeux pas encore essayés</h2>` + (manquants.length
     ? `<div class="cartes">${manquants.map(cle => `<a class="mini" href="${lienJeu(cle)}">
         <span class="lib">${echapper(nomTPlong(cle.split('|')[0]))}</span>
@@ -439,7 +444,7 @@ function blocClassementsTP(c) {
 const MIN_PARTIES_DIFFICULTE = 5;
 function blocDifficulte(t) {
   const jeux = Object.entries(t.jeux)
-    .filter(([cle, j]) => NOMS_JEUX[cle] && j.parties >= MIN_PARTIES_DIFFICULTE)
+    .filter(([cle, j]) => NOMS_JEUX[cle] && jeuVisible(cle) && j.parties >= MIN_PARTIES_DIFFICULTE)
     .map(([cle, j]) => [cle, Math.min(100, Math.round(j.points / j.parties / NOMS_JEUX[cle].max * 100)), j.parties])
     .sort((a, b) => a[1] - b[1]);
   if (jeux.length < 2) return '';

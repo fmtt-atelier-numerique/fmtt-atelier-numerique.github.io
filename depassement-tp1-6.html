@@ -6,9 +6,9 @@
   <title>Dépassement TP 1.6 : Utilisation du pied à coulisse</title>
   <script src="fermeture.js?v=5"></script>
   <script src="retour.js?v=1"></script>
-  <meta name="description" content="Dépassement TP 1.6 : 4 mini-jeux sur le pied à coulisse. Chaque partie rapporte des points à ta classe." />
+  <meta name="description" content="Dépassement TP 1.6 : un jeu sur le pied à coulisse. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Dépassement TP 1.6 : Utilisation du pied à coulisse" />
-  <meta property="og:description" content="Tu as terminé le TP 1.6 ? 4 mini-jeux sur le pied à coulisse, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:description" content="Tu as terminé le TP 1.6 ? Un jeu sur le pied à coulisse, et chaque partie rapporte des points à ta classe !" />
   <meta property="og:site_name" content="FMTT" />
   <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
   <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
@@ -491,7 +491,7 @@
       <h2 style="text-align:center;">Dépassement TP 1.6</h2>
       <p style="text-align:center;margin-bottom:1rem;">Utilisation du pied à coulisse</p>
       <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>4 mini-jeux</strong> sur le pied à coulisse. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> sur le pied à coulisse. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
@@ -577,6 +577,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
+<script src="test-entree.js?v=3"></script>
 <script>
 const TP = '1.6';
 
@@ -632,14 +633,89 @@ async function confirmClass(){
   $('#classbar').style.display = 'flex';
   closeModal('welcome');
   // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
-  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
   if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
   else showHub();
 }
 
+/* ════════════════ BANQUE DU TEST D'ENTRÉE (niveau 1-2) ════════════════
+   Vérifié avec le manuel corrigé (9/12/2026) : parties du pied à coulisse, calibrer, becs extérieurs / intérieurs (alésage),
+   vis de blocage, conversions mm / cm. Le manuel lit au millimètre : PAS de lecture au 1/10 mm dans ce test
+   (le vernier au 1/10 mm reste un dépassement, dans le jeu). Bonne réponse = « a » ou la première. */
+const tirer = l => l[Math.floor(Math.random() * l.length)];
+function opts4(bonne, fausses){ const o = [bonne]; shuffle(fausses).forEach(f => { if (o.length < 4 && !o.includes(f)) o.push(f); }); return o; }
+const banqueTest = () => QUIZ[1].slice(1).concat([QUIZ[2][0], QUIZ[2][1], QUIZ[2][4]], [
+  { q: "À quoi sert un pied à coulisse ?",
+    o: ["À mesurer une pièce très précisément", "À tracer un angle droit sur du métal", "À vérifier qu'une pièce est bien plane", "À couper une tige de métal bien droite"],
+    e: "Le pied à coulisse est un instrument de mesure : il est plus précis qu'une latte." },
+  { q: "Quelle partie du pied à coulisse pousse-t-on avec le pouce pour faire glisser la coulisse ?",
+    o: ["Le poussoir", "La vis de blocage", "Le bec fixe", "La jauge de profondeur"],
+    e: "Le poussoir sert à faire glisser la partie mobile en douceur." },
+  { q: "Quelle partie du pied à coulisse ne bouge jamais ?",
+    o: ["Le bec fixe", "Le bec mobile", "Le vernier", "La jauge de profondeur"],
+    e: "Le bec fixe fait partie de la règle : c'est le bec mobile qui vient serrer l'objet." },
+  { q: "Quelle est la première étape avant de mesurer ?",
+    o: ["Calibrer : vérifier le 0, becs fermés", "Serrer la vis de blocage", "Lire la mesure sur la règle", "Ouvrir les becs au maximum"],
+    e: "On commence toujours par la mise à zéro : sinon toutes les mesures seront fausses." },
+  { q: "J'ai coincé l'objet entre les becs. Avant de lire la mesure, je…",
+    o: ["serre la vis de blocage", "calibre à nouveau l'outil", "ouvre un peu les becs", "sors la jauge de profondeur"],
+    e: "La vis de blocage empêche la coulisse de bouger pendant que je lis." },
+  { q: "Où lit-on les millimètres entiers ?",
+    o: ["Sur la règle fixe, juste avant le 0 du vernier", "Sur le vernier, au trait aligné", "Sur la vis de blocage", "Au bout de la jauge de profondeur"],
+    e: "Le 0 du vernier montre la mesure sur la règle : on lit le millimètre juste avant lui." },
+  { q: "« Calibrer » le pied à coulisse, c'est faire…",
+    o: ["la mise à zéro", "la mesure de l'objet", "le blocage de la vis", "le nettoyage des becs"],
+    e: "Calibrer = mise à zéro : becs fermés, l'outil doit indiquer 0." },
+  { q: "Combien y a-t-il de millimètres dans 1 cm ?",
+    o: ["10", "100", "1 000", "1"],
+    e: "1 cm = 10 mm." },
+  { q: "Quel instrument est le plus précis ?",
+    o: ["Le pied à coulisse", "La latte", "Le mètre ruban", "L'équerre"],
+    e: "Le pied à coulisse mesure bien plus finement qu'une latte." },
+  { q: "Le pied à coulisse est un outil de…",
+    o: ["mesure et de contrôle", "traçage", "coupe", "fixation"],
+    e: "Il sert à mesurer et à vérifier (contrôler) une dimension." },
+  { q: "Pour une rondelle, l'alésage est toujours… que le diamètre extérieur.",
+    o: ["plus petit", "plus grand", "égal", "deux fois plus grand"],
+    e: "L'alésage, c'est le trou : il est forcément plus petit que la rondelle." },
+  { q: "Sur quelle partie lit-on la mesure ?",
+    o: ["Sur la règle, au 0 du vernier", "Sur la vis de blocage", "Sur le poussoir", "Sur le bout des becs"],
+    e: "Le 0 du vernier montre la mesure sur la règle fixe." },
+  { q: "Comment tenir l'objet entre les becs ?",
+    o: ["Bien droit, sans trop serrer", "Penché, pour qu'il tienne mieux", "En serrant le plus fort possible", "Juste au bout des becs"],
+    e: "Un objet penché ou écrasé donne une fausse mesure." },
+  () => {   // mm → cm
+    const t = rnd(5, 120);
+    return { q: `Une pièce mesure ${t} mm. En centimètres, cela fait…`,
+      o: opts4(fmt(t / 10) + ' cm', [fmt(t) + ' cm', fmt(t / 100) + ' cm', fmt(t * 10) + ' cm', fmt(t / 1000) + ' cm']),
+      e: `1 cm = 10 mm : je divise par 10. ${t} mm = ${fmt(t / 10)} cm.` };
+  },
+  () => {   // cm → mm
+    const t = rnd(5, 90);
+    return { q: `Une rondelle mesure ${fmt(t / 10)} cm. En millimètres, cela fait…`,
+      o: opts4(t + ' mm', [fmt(t / 10) + ' mm', t * 10 + ' mm', fmt(t / 100) + ' mm']),
+      e: `1 cm = 10 mm : je multiplie par 10. ${fmt(t / 10)} cm = ${t} mm.` };
+  },
+  () => {   // quels becs pour cet objet ?
+    const ext = [['le diamètre extérieur d\'un tuyau', 'ext'], ['l\'épaisseur d\'une planche', 'ext'], ['le diamètre d\'une bille', 'ext'], ['le diamètre d\'un crayon', 'ext'],
+                 ['le trou d\'une rondelle', 'int'], ['l\'intérieur d\'un tube', 'int'], ['l\'alésage d\'un écrou', 'int'], ['le trou d\'un bouchon', 'int']];
+    const [quoi, t] = tirer(ext);
+    return { q: `Pour mesurer ${quoi}, j'utilise…`,
+      o: t === 'ext' ? ["le bec fixe et le bec mobile", "les becs d'intérieur", "la jauge de profondeur", "la vis de blocage"]
+                     : ["les becs d'intérieur", "le bec fixe et le bec mobile", "la jauge de profondeur", "la vis de blocage"],
+      e: t === 'ext' ? "Pour l'extérieur d'un objet, on le coince entre le bec fixe et le bec mobile." : "Pour l'intérieur d'un trou (l'alésage), on écarte les becs d'intérieur." };
+  }
+]);
+
 /* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
-function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
+   Avant de jouer : test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp1-6.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id });
+}
 
 /* ════════════════ DESSIN DU VERNIER ════════════════ */
 const PX = 13;                                   // pixels par mm dans le dessin
@@ -684,25 +760,28 @@ function explication(t){
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
    (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
-const BAREME = { parcours1: 200, parcours2: 400, express: 300, reparation: 300, reglage: 400 };
+const BAREME = { parcours1: 200, parcours2: 400, express: 300, reparation: 400, reglage: 400 };   // (09/12/2026) réparation 300 → 400 : seul jeu du TP
 const JEUX = [
-  { id: 'parcours',   emoji: '📝', nom: 'Le parcours',        tag: 'classique', diff: '★ à ★★★', max: 'jusqu\'à 400 pts', desc: 'Quiz, légende, étapes de la mesure et lecture du vernier, en 2 niveaux.', start: () => showLevels() },
-  { id: 'reglage',    emoji: '🎯', nom: 'Le bon réglage',     tag: 'jeu', diff: '★★★', max: 'jusqu\'à ' + BAREME.reglage + ' pts', desc: 'Règle le pied à coulisse sur la mesure demandée.', start: () => startReglage() },
-  { id: 'express',    emoji: '⏱️', nom: 'Lecture express',    tag: 'jeu', diff: '★★', max: 'jusqu\'à ' + BAREME.express + ' pts', desc: '60 secondes pour lire un maximum de mesures.',     start: () => startExpress() },
-  { id: 'reparation', emoji: '🚀', nom: 'Mission réparation', tag: 'jeu', diff: '★★', max: 'jusqu\'à ' + BAREME.reparation + ' pts', desc: 'Choisis les bons becs et mesure les pièces du vaisseau.', start: () => startReparation() }
+  { id: 'parcours', retire: true,   emoji: '📝', nom: 'Le parcours',        tag: 'classique', diff: '★ à ★★★', max: 'jusqu\'à 400 pts', desc: 'Quiz, légende, étapes de la mesure et lecture du vernier, en 2 niveaux.', start: () => showLevels() },
+  { id: 'reglage', retire: true,    emoji: '🎯', nom: 'Le bon réglage',     tag: 'jeu', diff: '★★★', max: 'jusqu\'à ' + BAREME.reglage + ' pts', desc: 'Règle le pied à coulisse sur la mesure demandée.', start: () => startReglage() },
+  { id: 'express', retire: true,    emoji: '⏱️', nom: 'Lecture express',    tag: 'jeu', diff: '★★', max: 'jusqu\'à ' + BAREME.express + ' pts', desc: '60 secondes pour lire un maximum de mesures.',     start: () => startExpress() },
+  { id: 'reparation', emoji: '🚀', nom: 'Mission réparation', tag: 'jeu', diff: '★★★', max: 'jusqu\'à ' + BAREME.reparation + ' pts', desc: 'Choisis les bons becs et mesure les pièces du vaisseau.', start: () => startReparation() }
 ];
 function showHub(){
+  // Un seul jeu par TP : pas de menu, on va droit à l'écran d'arrivée (test d'entrée) puis au jeu
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));
   stopTimers();
   setPhase(-1);
   jeuCourant = null;
   window.scrollTo({ top: 0 });
   main.innerHTML = `
     <div class="card">
-      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="section-label" style="margin-bottom:10px;">Le jeu du TP</div>
       <div class="games">
-        ${JEUX.map((j, i) => `
+        ${JEUX.map((j, i) => j.retire ? '' : `
           <button class="game" onclick="lancer(${i})">
-            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span class="g-emoji">Le jeu</span>
             <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
             <span class="g-go">Jouer ›</span>
           </button>`).join('')}
@@ -752,7 +831,6 @@ function finish(jeu, points, lignes, message){
     <div class="apres-contrat">
       <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
       <div class="btn-row">
-        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>

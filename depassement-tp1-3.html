@@ -6,9 +6,9 @@
   <title>Dépassement TP 1.3 : Mon premier rapport de manipulation</title>
   <script src="fermeture.js?v=5"></script>
   <script src="retour.js?v=1"></script>
-  <meta name="description" content="Dépassement TP 1.3 : 3 mini-jeux sur le rapport de manipulation. Chaque partie rapporte des points à ta classe." />
+  <meta name="description" content="Dépassement TP 1.3 : un jeu sur le rapport de manipulation. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Dépassement TP 1.3 : Mon premier rapport de manipulation" />
-  <meta property="og:description" content="Tu as terminé le TP 1.3 ? 3 mini-jeux sur le rapport de manipulation, et chaque partie rapporte des points à ta classe !" />
+  <meta property="og:description" content="Tu as terminé le TP 1.3 ? Un jeu sur le rapport de manipulation, et chaque partie rapporte des points à ta classe !" />
   <meta property="og:site_name" content="FMTT" />
   <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
   <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
@@ -627,7 +627,7 @@
       <h2 style="text-align:center;">Dépassement TP 1.3</h2>
       <p style="text-align:center;margin-bottom:1rem;">Mon premier rapport de manipulation</p>
       <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>3 mini-jeux</strong> sur le rapport de manipulation. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> sur le rapport de manipulation. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
@@ -706,6 +706,7 @@
 
 <script src="classement.js?v=20"></script>
 <script src="signalement.js?v=1"></script>
+<script src="test-entree.js?v=3"></script>
 <script>
 const TP = '1.3';
 
@@ -758,14 +759,25 @@ async function confirmClass(){
   $('#classbar').style.display = 'flex';
   closeModal('welcome');
   // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
-  const direct = JEUX.find(j => '#' + j.id === location.hash);
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
   if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
   else showHub();
 }
 
+/* ════════════════ BANQUE DU TEST D'ENTRÉE (niveau 1-2) ════════════════
+   Le quiz de l'ancien jeu 1 (20 questions) + ses 4 questions fabriquées au hasard.
+   Vérifié avec le manuel corrigé (parties du rapport : objectif, outils, consommables, étapes, schéma pas toujours obligatoire). */
+const banqueTest = () => QUIZ13.concat(GENERATEURS13);
+
 /* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
-function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
+   Avant de jouer : test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp1-3.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id });
+}
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
@@ -773,22 +785,25 @@ function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
 const BAREME = { morceaux: 200, jude: 300, robot: 400 };
 const MODE_TEST = false;  // ► true pendant les tests (variable $modeTest de assembler-tp13.ps1) : aucun point envoyé
 const JEUX = [
-  { id: 'morceaux', nom: 'Le rapport en morceaux', tag: 'classique', diff: '★',   desc: "Range chaque morceau dans la bonne partie du rapport, remets les étapes dans l'ordre, puis réponds au quiz.", start: () => startMorceaux() },
-  { id: 'jude',     nom: 'Les rapports de Jude',      tag: 'jeu',       diff: '★★',  desc: "Jude a fait une erreur dans chacun de ses 4 rapports : trouve-la, puis corrige-la.", start: () => startRog() },
+  { id: 'morceaux', retire: true, nom: 'Le rapport en morceaux', tag: 'classique', diff: '★',   desc: "Range chaque morceau dans la bonne partie du rapport, remets les étapes dans l'ordre, puis réponds au quiz.", start: () => startMorceaux() },
+  { id: 'jude', retire: true,     nom: 'Les rapports de Jude',      tag: 'jeu',       diff: '★★',  desc: "Jude a fait une erreur dans chacun de ses 4 rapports : trouve-la, puis corrige-la.", start: () => startRog() },
   { id: 'robot',    nom: 'Le robot de Funland',    tag: 'jeu',       diff: '★★★', desc: "Le robot fabrique une commande pour Funland en suivant ton rapport à la lettre… Gare aux catastrophes !", start: () => startRobot() }
 ];
 function showHub(){
+  // Un seul jeu par TP : pas de menu, on va droit à l'écran d'arrivée (test d'entrée) puis au jeu
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));
   stopTimers();
   setPhase(-1);
   jeuCourant = null;
   window.scrollTo({ top: 0 });
   main.innerHTML = `
     <div class="card">
-      <div class="section-label" style="margin-bottom:10px;">Choisis un mini-jeu</div>
+      <div class="section-label" style="margin-bottom:10px;">Le jeu du TP</div>
       <div class="games">
-        ${JEUX.map((j, i) => `
+        ${JEUX.map((j, i) => j.retire ? '' : `
           <button class="game" onclick="lancer(${i})">
-            <span class="g-emoji">Jeu ${i + 1}</span>
+            <span class="g-emoji">Le jeu</span>
             <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
             <span class="g-go">Jouer ›</span>
           </button>`).join('')}
@@ -838,7 +853,6 @@ function finish(jeu, points, lignes, message){
     <div class="apres-contrat">
       <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
       <div class="btn-row">
-        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
