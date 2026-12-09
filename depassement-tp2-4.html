@@ -1115,15 +1115,9 @@ const DES3 = {
 const des = (id, cl = 'des-inc') => `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${DES3[id]}</svg>`;
 const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21z" fill="${on ? '#c8102e' : 'none'}" stroke="#c8102e" stroke-width="2"/></svg>`;
 
-/* Les postes de l'atelier et leurs tâches (indices dans TACHES2, mêmes réponses que le jeu 2) */
-const POSTES4 = [
-  { id: 'perceuse',     nom: 'Perceuse à colonne', t: [1] },
-  { id: 'tronconneuse', nom: 'Tronçonneuse',       t: [0] },
-  { id: 'ponceuse',     nom: 'Ponceuse',           t: [2] },
-  { id: 'peinture',     nom: 'Poste de peinture',  t: [3] },
-  { id: 'soudure',      nom: 'Électronique',       t: [6] },
-  { id: 'etabli',       nom: 'Établi',             t: [5, 9, 10] }
-];
+/* Les tâches viennent de TACHES2 (mêmes réponses que le jeu 2). Chaque poste reçoit une tâche tirée au hasard dans les 11 :
+   jamais une tâche déjà affichée à un autre poste, ni une des 5 dernières (demande de Denis du 9/12 : « 3 fois d'affilée la même »). */
+const LIEU4 = ['Tronçonneuse', 'Perceuse à colonne', 'Ponceuse', 'Poste de peinture', 'Atelier', 'Établi', 'Électronique', 'Atelier', 'Chantier', 'Établi', 'Établi'];
 /* Réglages des 3 manches : durée, patience des élèves, délai entre incidents, durée des incidents (× gravité) */
 const MANCHES4 = [   // ralenti le 9/12 à la demande de Denis (« ça va trop vite ») ; postes ouverts : 2, puis 3, puis 4
   { duree: 60, postes: 2, patience: 32, inc: 14000, incT: [0, 26, 21, 17] },
@@ -1136,7 +1130,7 @@ const TICK4 = 200;
 function startRush(){
   ptsCourant = pts4;
   Object.assign(j4, { manche: 0, vies: 3, pts: 0, combo: 0, uid: 0, stats: { servis: 0, partis: 0, accidents: 0, inc: 0 },
-    postes: shuffle(POSTES4).slice(0, 4).map(P => ({ P, el: null, attente: 0 })), dernieres: [] });
+    postes: [1, 2, 3, 4].map(n => ({ n, el: null, attente: 0 })), dernieres: [] });
   setPhase(0, ['Manche 1', 'Manche 2', 'Manche 3']);
   introManche();
 }
@@ -1166,10 +1160,11 @@ function lancerManche(){
 }
 function nouvelEleve(p){
   const R = MANCHES4[j4.manche];
-  let choix = p.P.t.filter(k => !j4.dernieres.includes(k));
-  if (!choix.length) choix = p.P.t;
+  const occupees = j4.postes.filter(q => q.el).map(q => q.el.k);
+  let choix = TACHES2.map((_, k) => k).filter(k => !occupees.includes(k) && !j4.dernieres.includes(k));
+  if (!choix.length) choix = TACHES2.map((_, k) => k).filter(k => !occupees.includes(k));
   const k = tirer(choix);
-  j4.dernieres = j4.dernieres.concat(k).slice(-3);
+  j4.dernieres = j4.dernieres.concat(k).slice(-5);
   p.el = { k, T: TACHES2[k], sel: new Set(), t: R.patience * 1000, tMax: R.patience * 1000 };
 }
 function nouvelIncident(){
@@ -1193,7 +1188,7 @@ function tickRush(){
     p.el.t -= TICK4;
     if (p.el.t <= 0) {
       j4.stats.partis++; j4.combo = 0;
-      j4.msg = ['ko', `<strong>Trop long !</strong> L’élève de la ${esc(p.P.nom.toLowerCase())} est reparti sans travailler.`];
+      j4.msg = ['ko', `<strong>Trop long !</strong> L’élève du poste ${p.n} (${esc(p.el.T.c.toLowerCase())}) est reparti sans travailler.`];
       if (j4.selP === i) j4.selP = null;
       p.el = null; p.attente = rnd(1200, 2600); changer = true;
     }
@@ -1223,11 +1218,11 @@ function majBarres(){
 function dessinerRush(){
   const vies = [0, 1, 2].map(i => COEUR(i < j4.vies)).join('');
   const postes = j4.postes.map((p, i) => {
-    if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i}.</p></div>`;
-    if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">${esc(p.P.nom)}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
+    if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">Poste ${p.n}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i}.</p></div>`;
+    if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">Poste ${p.n}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
     const T = p.el.T, sel = [...p.el.sel];
     return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''}" onclick="choisirPoste(${i})">
-      <div class="poste4-nom">${esc(p.P.nom)}</div>
+      <div class="poste4-nom">Poste ${p.n} · ${esc(LIEU4[p.el.k])}</div>
       <div class="poste4-corps">${illus(p.el.k)}<span class="poste4-tache">${esc(T.c)}</span></div>
       <div class="poste4-epi">${sel.length ? sel.map(id => picto(id, 'picto-s')).join('') : '<small>Aucun EPI</small>'}</div>
       <div class="barre"><i id="pat${i}"></i></div>
