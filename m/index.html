@@ -123,7 +123,7 @@
 
   // Dessine l'image dans un canvas (pas de balise <img> à enregistrer)
   function dessiner(canvas, img) {
-    const echelle = 2;
+    const echelle = img.naturalWidth < 1000 ? 2 : 1;
     canvas.width = img.naturalWidth * echelle; canvas.height = img.naturalHeight * echelle;
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingQuality = 'high';
