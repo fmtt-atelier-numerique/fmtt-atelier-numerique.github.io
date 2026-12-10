@@ -92,11 +92,20 @@
     @media (max-width: 700px) { .barre nav { display: none; } .logo span span { display: none; } }
 
     /* ── 2. Ouverture ── */
-    /* Bandeau d’accueil : image sur toute la largeur de l’écran, sur tous les appareils */
+    /* Bandeau d’accueil (2026-12-10) : l’élève agit dans une situation du manuel, Jude vérifie.
+       Les scènes défilent toutes seules (fondu) ; la première est tirée au hasard. Liste : SCENES dans le script en bas. */
     .bandeau { width: 100%; margin: 0; }
-    .bandeau img { display: block; width: 100%; height: auto;
-      /* léger fondu en bas : le fond clair de l’image se fond dans le papier du site, sans ligne de séparation */
-      -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+    .scenes { position: relative; width: 100%; height: clamp(220px, 36vw, 440px); overflow: hidden; background: var(--taupe-clair);
+      -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+    .scenes img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
+      opacity: 0; transition: opacity 1.2s ease; }
+    .scenes img.visible { opacity: 1; }
+    .scene-tp { position: absolute; left: 1.4rem; bottom: 2.2rem; z-index: 2; background: rgba(248,244,242,.94); color: var(--brun);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 0 14px 14px 14px;
+      transition: opacity .6s ease; }
+    @media (prefers-reduced-motion: reduce) { .scenes img, .scene-tp { transition: none; } }
+    .bandeau .consigne-jude { max-width: 1320px; margin: -1.4rem auto 0; padding: 0 1.4rem; position: relative; z-index: 3; }
+    .bandeau .consigne-jude p { box-shadow: 0 2px 0 rgba(107,79,59,.12); }
     .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .surtitre { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase; color: var(--brun); margin-bottom: .5rem; }
@@ -297,10 +306,18 @@
   </div>
 </header>
 
-<!-- 2. Ouverture : bandeau illustré, sur toute la largeur de l’écran (image fournie par Denis). Le titre reste dans la page pour les lecteurs d’écran. -->
+<!-- 2. Ouverture (2026-12-10, idée de Denis) : l’élève travaille dans une situation du manuel, Jude vérifie.
+     Les images sont dans img/accueil/ ; pour ajouter une scène : une image 1600 px de large + une ligne dans SCENES (script en bas). -->
 <section class="bandeau" id="haut">
   <h1 class="invisible">L’atelier numérique</h1>
-  <img src="bandeau-accueil-1600.jpg?v=3" srcset="bandeau-accueil-1600.jpg?v=3 1600w, bandeau-accueil.jpg?v=3 3200w" sizes="100vw" width="3200" height="1031" alt="Des outils de l’atelier (équerre, pied à coulisse, plan, lunettes, circuit, perceuse, fer à souder). Jude explique : des auto-évaluations pour tester tes acquis, des mini-jeux pour aller plus loin, de quoi réviser les mots de l’atelier et des fiches pour rattraper un TP.">
+  <div class="scenes" id="scenes" aria-hidden="true">
+    <img class="visible" src="img/accueil/scene-equerre.jpg?v=1" alt="">
+    <span class="scene-tp" id="scene-tp">TPB 1.1 · Dessiner à l’équerre</span>
+  </div>
+  <div class="consigne-jude">
+    <div class="rond-jude" role="img" aria-label="Jude"></div>
+    <p>À l’atelier, <b>c’est toi qui travailles</b> et moi, je vérifie ! Ici, tu trouves des <b>auto-évaluations</b> pour tester tes acquis, des <b>mini-jeux</b> pour aller plus loin, de quoi <b>réviser</b> les mots de l’atelier et des fiches pour <b>rattraper</b> un TP.</p>
+  </div>
 </section>
 
 <div class="page">
@@ -526,6 +543,33 @@
       if (Math.abs(ecart) > 8 || y < 80) dernierY = y;
     }
     window.addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(verifier); } }, { passive: true });
+  })();
+</script>
+<script>
+  // ── Bandeau : scènes « l'élève agit, Jude vérifie » (2026-12-10) ──
+  (function () {
+    const SCENES = [
+      { img: 'scene-equerre',   tp: 'TPB 1.1 · Dessiner à l’équerre' },
+      { img: 'scene-plan',      tp: 'TP 1.2 · Dessiner le plan de la classe' },
+      { img: 'scene-pied',      tp: 'TP 1.6 · Mesurer au pied à coulisse' },
+      { img: 'scene-rangement', tp: 'TP 2.3 · Ranger son poste de travail' },
+      { img: 'scene-epi',       tp: 'TP 2.4 · Se protéger avant de travailler' }
+    ];
+    const boite = document.getElementById('scenes'), etiquette = document.getElementById('scene-tp');
+    boite.querySelector('img').remove();
+    const imgs = SCENES.map(sc => {
+      const im = document.createElement('img');
+      im.alt = ''; im.decoding = 'async'; im.src = 'img/accueil/' + sc.img + '.jpg?v=1';
+      boite.insertBefore(im, etiquette); return im;
+    });
+    let n = Math.floor(Math.random() * SCENES.length);
+    function montrer(i) {
+      imgs.forEach((im, k) => im.classList.toggle('visible', k === i));
+      etiquette.textContent = SCENES[i].tp;
+    }
+    montrer(n);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      setInterval(() => { if (!document.hidden) { n = (n + 1) % SCENES.length; montrer(n); } }, 6000);
   })();
 </script>
 </body>
