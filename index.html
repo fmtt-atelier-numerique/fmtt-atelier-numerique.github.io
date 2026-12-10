@@ -92,11 +92,10 @@
     @media (max-width: 700px) { .barre nav { display: none; } .logo span span { display: none; } }
 
     /* ── 2. Ouverture ── */
-    /* Bandeau d’accueil : image sur toute la largeur de l’écran, sur tous les appareils */
+    /* Bandeau d’accueil (2026-12-10, idée de Denis) : une seule image : l’élève mesure au pied à coulisse, Jude vérifie sur la tablette */
     .bandeau { width: 100%; margin: 0; }
-    .bandeau img { display: block; width: 100%; height: auto;
-      /* léger fondu en bas : le fond clair de l’image se fond dans le papier du site, sans ligne de séparation */
-      -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+    .bandeau img { display: block; width: 100%; height: clamp(220px, 38vw, 470px); object-fit: cover; object-position: 50% 40%;
+      -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
     .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .surtitre { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase; color: var(--brun); margin-bottom: .5rem; }
@@ -297,10 +296,11 @@
   </div>
 </header>
 
-<!-- 2. Ouverture : bandeau illustré, sur toute la largeur de l’écran (image fournie par Denis). Le titre reste dans la page pour les lecteurs d’écran. -->
+<!-- 2. Ouverture (2026-12-10, idée de Denis) : l’élève travaille dans une situation du manuel, Jude vérifie.
+     Image : img/accueil/atelier-jude(-1024).jpg (faite par Denis dans ChatGPT, style de la planche). -->
 <section class="bandeau" id="haut">
   <h1 class="invisible">L’atelier numérique</h1>
-  <img src="bandeau-accueil-1600.jpg?v=3" srcset="bandeau-accueil-1600.jpg?v=3 1600w, bandeau-accueil.jpg?v=3 3200w" sizes="100vw" width="3200" height="1031" alt="Des outils de l’atelier (équerre, pied à coulisse, plan, lunettes, circuit, perceuse, fer à souder). Jude explique : des auto-évaluations pour tester tes acquis, des mini-jeux pour aller plus loin, de quoi réviser les mots de l’atelier et des fiches pour rattraper un TP.">
+  <img src="img/accueil/atelier-jude.jpg?v=1" srcset="img/accueil/atelier-jude-1024.jpg?v=1 1024w, img/accueil/atelier-jude.jpg?v=1 1536w" width="1536" height="1024" sizes="100vw" alt="Dans l’atelier, un élève mesure un bloc de bois au pied à coulisse. À côté de lui, Jude vérifie la mesure sur une tablette.">
 </section>
 
 <div class="page">
