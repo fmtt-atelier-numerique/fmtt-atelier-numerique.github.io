@@ -92,9 +92,9 @@
     @media (max-width: 700px) { .barre nav { display: none; } .logo span span { display: none; } }
 
     /* ── 2. Ouverture ── */
-    /* Bandeau d’accueil (2026-12-10, idée de Denis) : une seule image d’atelier, l’élève à plusieurs postes, Jude vérifie à chacun */
+    /* Bandeau d’accueil (2026-12-10, idée de Denis) : une seule image : l’élève mesure au pied à coulisse, Jude vérifie sur la tablette */
     .bandeau { width: 100%; margin: 0; }
-    .bandeau img { display: block; width: 100%; height: clamp(220px, 38vw, 470px); object-fit: cover; object-position: 50% 45%;
+    .bandeau img { display: block; width: 100%; height: clamp(220px, 38vw, 470px); object-fit: cover; object-position: 50% 40%;
       -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
     .bandeau .consigne-jude { max-width: 1320px; margin: -1.4rem auto 0; padding: 0 1.4rem; position: relative; z-index: 3; }
     .bandeau .consigne-jude p { box-shadow: 0 2px 0 rgba(107,79,59,.12); }
@@ -299,10 +299,10 @@
 </header>
 
 <!-- 2. Ouverture (2026-12-10, idée de Denis) : l’élève travaille dans une situation du manuel, Jude vérifie.
-     Image : img/accueil/atelier-jude(-1600).jpg (Canva, style cartoon chaud). -->
+     Image : img/accueil/atelier-jude(-1024).jpg (faite par Denis dans ChatGPT, style de la planche). -->
 <section class="bandeau" id="haut">
   <h1 class="invisible">L’atelier numérique</h1>
-  <img src="img/accueil/atelier-jude-1600.jpg?v=1" srcset="img/accueil/atelier-jude-1600.jpg?v=1 1600w, img/accueil/atelier-jude.jpg?v=1 2400w" sizes="100vw" alt="Dans l’atelier, un élève travaille à plusieurs postes : il trace à l’équerre, dessine un plan, mesure au pied à coulisse, range son établi et met ses lunettes de protection. À chaque poste, Jude vérifie son travail.">
+  <img src="img/accueil/atelier-jude.jpg?v=1" srcset="img/accueil/atelier-jude-1024.jpg?v=1 1024w, img/accueil/atelier-jude.jpg?v=1 1536w" width="1536" height="1024" sizes="100vw" alt="Dans l’atelier, un élève mesure un bloc de bois au pied à coulisse. À côté de lui, Jude vérifie la mesure sur une tablette.">
   <div class="consigne-jude">
     <div class="rond-jude" role="img" aria-label="Jude"></div>
     <p>À l’atelier, <b>c’est toi qui travailles</b> et moi, je vérifie ! Ici, tu trouves des <b>auto-évaluations</b> pour tester tes acquis, des <b>mini-jeux</b> pour aller plus loin, de quoi <b>réviser</b> les mots de l’atelier et des fiches pour <b>rattraper</b> un TP.</p>
