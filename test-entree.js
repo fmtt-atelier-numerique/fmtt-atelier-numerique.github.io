@@ -48,7 +48,7 @@ const TestEntree = (function () {
     .te-pop-jude { width: 132px; height: 132px; flex-shrink: 0; border-radius: 50%; border: 8px solid #cfc1b9;
       background: #fff url(jude-bilan.png) center / cover no-repeat; }
     .te-pop h2 { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: #6b4f3b; margin: 0 0 6px; }
-    .te-pop p { font-family: 'Andika', 'Open Sans', sans-serif; font-size: 17px; line-height: 1.4; margin: 0 0 12px; color: #000; }
+    .te-pop p { font-family: 'Andika', 'Open Sans', sans-serif; font-size: 18px; line-height: 1.45; margin: 0 0 18px; color: #000; }
     .te-pastilles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .te-pastilles span { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; background: #fff; border: 2px solid #cfc1b9;
       border-radius: 999px; padding: 5px 12px; color: #6b4f3b; }
@@ -127,8 +127,7 @@ const TestEntree = (function () {
         <div class="te-pop-jude" role="img" aria-label="Jude"></div>
         <div>
           <h2 id="te-pop-titre">Test d'entrée</h2>
-          <p>Avant de jouer, montre-moi que tu as compris le TP !</p>
-          <div class="te-pastilles"><span>${NB} questions</span><span>${MAX_ERREURS} erreurs permises</span><span>puis le jeu</span></div>
+          <p>Avant de jouer, tu dois réaliser ce test : <b>${NB} questions</b> sur le TP. Tu as droit à <b>${MAX_ERREURS} erreurs</b> maximum. Ensuite, place au jeu !</p>
           <button type="button" class="te-go">Commencer le test ›</button>
         </div>
       </div>`;
