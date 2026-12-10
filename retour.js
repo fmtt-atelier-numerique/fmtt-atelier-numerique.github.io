@@ -68,9 +68,24 @@
       if (/Retour à l’atelier/.test(a.textContent)) a.textContent = '‹ Retour';
     });
   });
+  // L'accueil (<body data-accueil>) retient son adresse : les jeux y reviennent au bon endroit
+  window.addEventListener('pagehide', function () { if (document.body && document.body.hasAttribute('data-accueil')) ecrire('fmtt-accueil', location.href); });
+  function estAccueil(u) { return !!u && (u.href === lire('fmtt-accueil') || u.pathname === '/' || u.pathname === '/index.html'); }
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.retour, a.back');
-    if (!a || !pageDAvant()) return;
+    if (!a) return;
+    var avant = pageDAvant();
+    // Flèche d'un jeu (a.back) : toujours vers l'accueil, au bon endroit, même si on vient d'ailleurs
+    // (une fiche, un autre jeu…) — demande de Denis, 10/12 : jamais revenir sur un test d'entrée.
+    if (a.classList.contains('back') && !estAccueil(avant)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      ecrire(DRAPEAU, '1');
+      location.href = lire('fmtt-accueil') || a.href;
+      return;
+    }
+    if (!avant) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     ecrire(DRAPEAU, '1');
