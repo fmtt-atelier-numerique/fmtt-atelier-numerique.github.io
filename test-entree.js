@@ -13,6 +13,8 @@
    ► Dans la banque, la BONNE réponse est la première de « o » (le test mélange), sauf si « a » donne sa place.
      Une fonction = question fabriquée au hasard (nombres, objets…) : impossible à apprendre par cœur.
    ► Prévoir au moins 15 éléments : 2 essais ratés de suite reçoivent 10 questions différentes.
+   ► Image en haut du test (demande de Denis, 10/12) : img/tests/tpX-Y.jpg (1200 px de large, scène du TP, style de la planche),
+     puis ajouter le TP à IMAGES ci-dessous. Sans image, le test s'affiche comme avant.
    ► La page doit avoir les classes habituelles : .card .step-title .q-text .options .opt
      .feedback .btn-row .btn .btn-accent .btn-ghost .jude.
    ═══════════════════════════════════════════════════════════════ */
@@ -20,6 +22,8 @@ const TestEntree = (function () {
   const NB = 5, MAX_ERREURS = 2;
   /* Quand le test revient-il ? 'page' = à chaque ouverture de la page (pas pour un « Rejouer ») */
   const MODE = 'page';
+  /* TP qui ont une image dans img/tests/ (tp1-1.jpg…) */
+  const IMAGES = new Set(['1.1']);
   const reussis = {};          // TP réussis depuis l'ouverture de la page
   const vues = {};             // questions déjà posées (par TP), pour donner de nouvelles questions
   let T = null;
@@ -27,7 +31,12 @@ const TestEntree = (function () {
   css.textContent = `.te-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .te-passer { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #fff; background: #c62828; border: 0;
       border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
-    .te-passer:hover, .te-passer:focus-visible { background: #a31f1f; }`;
+    .te-passer:hover, .te-passer:focus-visible { background: #a31f1f; }
+    .te-intro { display: flex; gap: 18px; align-items: center; margin: 6px 0 14px; }
+    .te-intro .jude { flex: 1; margin: 0 18px 0 0; }
+    .te-image { display: block; width: 42%; max-width: 420px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px;
+      background: #f0eae6; flex-shrink: 0; }
+    @media (max-width: 700px) { .te-intro { flex-direction: column; align-items: stretch; } .te-image { width: 100%; max-width: none; } }`;
   document.head.appendChild(css);
 
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -78,7 +87,7 @@ const TestEntree = (function () {
     T.opt.main.innerHTML = `
       <div class="card">
         <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
-        ${T.i === 0 ? `<div class="jude"><span>Avant de jouer, montre-moi que tu as compris le TP : <strong>${NB} questions</strong>, <strong>${MAX_ERREURS} erreurs</strong> permises. Les points, c'est dans le jeu !</span></div>` : ''}
+        ${T.i === 0 ? `<div class="te-intro">${IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=1" alt="">` : ''}<div class="jude"><span>Avant de jouer, montre-moi que tu as compris le TP : <strong>${NB} questions</strong>, <strong>${MAX_ERREURS} erreurs</strong> permises. Les points, c'est dans le jeu !</span></div></div>` : ''}
         <div class="q-count">Question ${T.i + 1} / ${NB}</div>
         <div class="q-text">${esc(it.q)}</div>
         <div class="options">${it.o.map((t, k) => `<button class="opt" onclick="TestEntree._repondre(${k})">${esc(t)}</button>`).join('')}</div>
