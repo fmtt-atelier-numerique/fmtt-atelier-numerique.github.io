@@ -32,11 +32,17 @@ const TestEntree = (function () {
     .te-passer { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #fff; background: #c62828; border: 0;
       border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
     .te-passer:hover, .te-passer:focus-visible { background: #a31f1f; }
-    .te-intro { display: flex; gap: 18px; align-items: center; margin: 6px 0 14px; }
-    .te-intro .jude { flex: 1; margin: 0 18px 0 0; }
-    .te-image { display: block; width: 42%; max-width: 420px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px;
+    .te-intro { display: flex; gap: 20px; align-items: stretch; margin-bottom: 10px; }
+    .te-image { display: block; width: 50%; max-width: 560px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px;
       background: #f0eae6; flex-shrink: 0; }
-    @media (max-width: 700px) { .te-intro { flex-direction: column; align-items: stretch; } .te-image { width: 100%; max-width: none; } }`;
+    .te-cote { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .te-jude { display: flex; align-items: center; margin: 8px 0; }
+    .te-rond { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; border: 5px solid #cfc1b9;
+      background: #fff url(jude-rond.png) center / cover no-repeat; position: relative; z-index: 1; }
+    .te-jude p { flex: 1; margin: 0 0 0 -22px; background: #cfc1b9; border-radius: 0 18px 18px 0; padding: 9px 14px 9px 30px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; line-height: 1.4; color: #000; }
+    .te-cote .q-count { margin: 0; }
+    @media (max-width: 700px) { .te-intro { flex-direction: column; } .te-image { width: 100%; max-width: none; } }`;
   document.head.appendChild(css);
 
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -81,14 +87,23 @@ const TestEntree = (function () {
     question();
   }
 
+  /* En-tête d'une question. À la 1re question : l'image du TP (si elle existe) à gauche,
+     à droite le titre, la consigne de Jude (petit rond + bulle) et le numéro de la question. */
+  function entete() {
+    const haut = `<div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>`;
+    const compte = `<div class="q-count">Question ${T.i + 1} / ${NB}</div>`;
+    if (T.i !== 0) return haut + compte;
+    const jude = `<div class="te-jude"><span class="te-rond" role="img" aria-label="Jude"></span><p>Avant de jouer, montre-moi que tu as compris le TP : <strong>${NB} questions</strong>, <strong>${MAX_ERREURS} erreurs</strong> permises. Les points, c'est dans le jeu !</p></div>`;
+    if (!IMAGES.has(T.opt.tp)) return haut + jude + compte;
+    return `<div class="te-intro"><img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=1" alt=""><div class="te-cote">${haut}${jude}${compte}</div></div>`;
+  }
+
   function question() {
     const it = T.questions[T.i];
     window.scrollTo({ top: 0 });
     T.opt.main.innerHTML = `
       <div class="card">
-        <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
-        ${T.i === 0 ? `<div class="te-intro">${IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=1" alt="">` : ''}<div class="jude"><span>Avant de jouer, montre-moi que tu as compris le TP : <strong>${NB} questions</strong>, <strong>${MAX_ERREURS} erreurs</strong> permises. Les points, c'est dans le jeu !</span></div></div>` : ''}
-        <div class="q-count">Question ${T.i + 1} / ${NB}</div>
+        ${entete(it)}
         <div class="q-text">${esc(it.q)}</div>
         <div class="options">${it.o.map((t, k) => `<button class="opt" onclick="TestEntree._repondre(${k})">${esc(t)}</button>`).join('')}</div>
         <div class="feedback" id="te-fb"></div>
