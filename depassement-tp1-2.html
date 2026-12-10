@@ -1513,7 +1513,7 @@ function dessinerInspecteur(){
       <div class="plan" style="margin-top:4px">${planMaisonSVG()}<div class="echelle">Échelle ${m.e.txt}</div></div>
       </div><div class="duo-d">
       <div class="jude"><span>L'entrepreneur affirme : « ${a.texte} » ${consigne}… puis tamponne !</span></div>
-      <div class="btn-row" style="margin-top:10px"><button class="btn btn-ghost" onclick="tournerLatte()">Tourner la latte</button><button class="btn btn-ghost" onclick="Calc.ouvrir()">Calculatrice</button></div>
+      <div class="btn-row" style="margin-top:10px"><button class="btn btn-ghost" onclick="tournerLatte()">Tourner la latte</button><button class="btn btn-ghost" onclick="remettreLatte()">Remettre la latte</button><button class="btn btn-ghost" onclick="Calc.ouvrir()">Calculatrice</button></div>
       <div id="zone-tampon">
         <div class="answer-row">
           <span style="font-weight:600">Ta réponse :</span>
@@ -1531,16 +1531,18 @@ function dessinerInspecteur(){
   brancherLatte();
 }
 function tournerLatte(){ ins.latte.rot = ins.latte.rot ? 0 : 90; majLatte(); }
-// la latte reste toujours dans le cadre du plan (sinon elle disparaît et l'élève ne peut plus la récupérer)
+// la latte bouge librement et peut dépasser du plan (pour mesurer de bout en bout),
+// mais un morceau reste toujours visible pour qu'on puisse la reprendre ; sinon : « Remettre la latte »
 function bornerLatte(){
   const svg = $('#svgmaison'); if (!svg) return;
-  const l = ins.latte, vb = svg.viewBox.baseVal, LL = 15 * PX + 16;
+  const l = ins.latte, vb = svg.viewBox.baseVal, LL = 15 * PX + 16, RESTE = 50;
   // bords de la latte par rapport à son point (l.x, l.y), couchée ou tournée
   const [x0, x1, y0, y1] = l.rot ? [-38, 0, -8, LL - 8] : [-8, LL - 8, 0, 38];
-  const borne = (v, a0, a1, max) => (max - a1 >= -a0) ? Math.min(Math.max(v, -a0), max - a1)
-    : Math.min(Math.max(v, max - a1), -a0);   // plus longue que le cadre : elle le couvre toujours d'un bord à l'autre
+  const borne = (v, a0, a1, max) => Math.min(Math.max(v, RESTE - a1), max - RESTE - a0);
   l.x = borne(l.x, x0, x1, vb.width); l.y = borne(l.y, y0, y1, vb.height);
 }
+function latteDepart(){ return { x: OX, y: OY + planCourant().H * PX + 30, rot: 0 }; }
+function remettreLatte(){ ins.latte = latteDepart(); majLatte(); }
 function majLatte(){ bornerLatte(); const l = ins.latte; $('#latte').setAttribute('transform', `translate(${l.x - 8} ${l.y}) rotate(${l.rot} 8 0)`); }
 function brancherLatte(){
   const svg = $('#svgmaison'), latte = $('#latte');
@@ -1580,7 +1582,7 @@ function suiteInspecteur(){
   Calc.fermer();
   ins.i++;
   if (ins.i < ins.annonces.length) {
-    if (ins.annonces[ins.i].plan !== ins.annonces[ins.i - 1].plan) ins.latte = { x: OX, y: 0, rot: 0 };   // nouveau bâtiment : on replace la latte
+    if (ins.annonces[ins.i].plan !== ins.annonces[ins.i - 1].plan) ins.latte = latteDepart();   // nouveau bâtiment : on replace la latte
     return dessinerInspecteur();
   }
   const n = ins.annonces.length, bons = ins.annonces.filter(a => a.part === 1).length;
