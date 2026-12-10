@@ -57,6 +57,11 @@
     .etat-revise { display: inline-block; margin-top: .8rem; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
       background: #e6f2e0; color: #2f6b1a; border-radius: 99px; padding: 5px 12px; }
     .etat-revise[hidden] { display: none; }
+    /* Image du TP à droite du titre (demande de Denis, 10/12 : la même que le test d'entrée). Hauteur limitée : la carte mentale reste dans le 1er écran iPad. */
+    .fiche-tete { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .fiche-tete > div { min-width: 0; }
+    .fiche-image { height: 150px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; flex-shrink: 0; background: var(--taupe); }
+    @media (max-width: 760px) { .fiche-image { display: none; } }
 
     h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 1rem; }
     h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
@@ -188,10 +193,15 @@
 </header>
 
 <main class="page">
-  <span class="bande-tp">Rattraper · Chantier II · TP 2.3</span>
-  <h1>La gestion de l’établi et du poste de travail</h1>
-  <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Suis</b> la carte de l’essentiel, <b>compare</b> l’établi avant et après, <b>repère</b> les dangers, puis <b>teste-toi</b>.</p>
-  <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+  <div class="fiche-tete">
+    <div>
+    <span class="bande-tp">Rattraper · Chantier II · TP 2.3</span>
+    <h1>La gestion de l’établi et du poste de travail</h1>
+    <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Suis</b> la carte de l’essentiel, <b>compare</b> l’établi avant et après, <b>repère</b> les dangers, puis <b>teste-toi</b>.</p>
+    <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+    </div>
+    <img class="fiche-image" src="img/tests/tp2-3.jpg?v=1" alt="">
+  </div>
 
   <h2><span class="n">1</span>L’essentiel</h2>
   <p class="consigne cm-aide">Pars du <b>centre</b>, puis suis chaque branche.</p>

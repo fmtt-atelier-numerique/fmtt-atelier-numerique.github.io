@@ -23,7 +23,7 @@ const TestEntree = (function () {
   /* Quand le test revient-il ? 'page' = à chaque ouverture de la page (pas pour un « Rejouer ») */
   const MODE = 'page';
   /* TP qui ont une image dans img/tests/ (tp1-1.jpg…) */
-  const IMAGES = new Set(['1.1', '1.2', '1.3', '1.6']);
+  const IMAGES = new Set(['1.1', '1.2', '1.3', '1.6', '2.3']);
   const reussis = {};          // TP réussis depuis l'ouverture de la page
   const vues = {};             // questions déjà posées (par TP), pour donner de nouvelles questions
   let T = null;
