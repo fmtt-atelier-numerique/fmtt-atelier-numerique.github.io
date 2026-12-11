@@ -262,7 +262,7 @@ const Classement = (() => {
     return { actualiser: rafraichir };
   }
 
-  /* Petit « ? » à placer à côté du titre du classement : explique le système d'étoiles */
+  /* Petit « ? » à placer à côté du titre du classement : explique comment gagner des points (plus d'étoiles depuis « un seul jeu par TP », 11/12) */
   function boutonAide() {
     styles();
     return `<button class="cl-aide-btn" onclick="Classement.aide()" aria-label="Comment gagner des points ?">?</button>`;
@@ -274,12 +274,9 @@ const Classement = (() => {
     bg.innerHTML = `
       <div class="cl-aide" role="dialog" aria-label="Comment gagner des points ?">
         <button class="cl-aide-close" aria-label="Fermer">✕</button>
-        <h2>Les étoiles</h2>
-        <div>Chaque mini-jeu a des étoiles : elles montrent sa <strong>difficulté</strong>.</div>
-        <div class="cl-aide-ligne"><span class="stars">★</span><span>Facile : rapporte un peu de points.</span></div>
-        <div class="cl-aide-ligne"><span class="stars">★★</span><span>Moyen : rapporte plus de points.</span></div>
-        <div class="cl-aide-ligne"><span class="stars">★★★</span><span>Difficile : rapporte le plus de points.</span></div>
-        <p>Plus tu réussis la partie, plus tu gagnes de points. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
+        <h2>Gagner des points</h2>
+        <div>Chaque TP a <strong>un jeu</strong>. Avant de jouer, tu réussis un petit test de 5 questions.</div>
+        <p>Plus tu réussis la partie, plus tu gagnes de points : jusqu'à <strong>400 points</strong> par partie. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
         <p>Le classement additionne les points de <strong>tous les TP</strong>. Le classement de chaque TP est dans les <strong>carnets de l'atelier</strong>.</p>
       </div>`;
     const fermer = () => bg.remove();
