@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affiche des étapes du TP - FMTT</title>
+  <script src="retour.js?v=2"></script>
+  <!-- Outil prof (demande de Denis, 11/12/2026) : affiche à projeter au TBI pendant un TP.
+       On choisit le TP et les étapes, puis « Afficher au tableau » (plein écran 16:9).
+       La liste des TP est lue dans l'accueil (index.html, article.tp) : un TP ajouté à l'accueil apparaît ici tout seul.
+       Auto-évaluation proposée « sur l'app » si le TP a un bouton data-envie="autoeval", jeu si data-envie="jeu".
+       Pas de fermeture.js : comme l'espace prof, accessible le soir. Réservé au mode prof (mode-prof.js). -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a, input, select, label { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --vert-fonce: #3b8222; --coin: 0 22px 22px 22px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; min-height: 60px; }
+    .retour { font: 700 15px 'Montserrat', sans-serif; color: var(--brun); text-decoration: none; padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.2rem 1.4rem 3rem; }
+    h1 { font: 700 30px/1.15 'Montserrat', sans-serif; margin: .2rem 0 1rem; }
+
+    .outil { display: grid; grid-template-columns: 330px 1fr; gap: 22px; align-items: start; }
+    .reglages { background: #fff; border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 18px; display: grid; gap: 16px; }
+    .reglages h2 { font: 700 15px 'Montserrat', sans-serif; color: var(--brun); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+    select, input[type=text] { width: 100%; font: 600 16px 'Montserrat', sans-serif; padding: 10px 12px; min-height: 48px; border: 2px solid var(--taupe);
+      border-radius: 14px; background: var(--papier); color: var(--encre); }
+    select:focus, input:focus { outline: none; border-color: var(--brun); }
+    .etape-opt { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 0; border-top: 1px solid var(--taupe-clair); font-weight: 600; font-size: 16px; }
+    .etape-opt:first-of-type { border-top: 0; }
+    .etape-opt input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--brun); flex: none; }
+    .etape-opt label { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+    .etape-opt select { width: auto; min-height: 40px; padding: 6px 10px; font-size: 14px; }
+    .note { font-size: 13px; color: var(--encre-douce); line-height: 1.4; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 22px; border-radius: var(--coin);
+      border: 2px solid var(--brun); background: var(--brun); color: #fff; font: 700 17px 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; width: 100%; }
+    .btn svg { width: 22px; height: 22px; }
+
+    .apercu-zone h2 { font: 700 15px 'Montserrat', sans-serif; color: var(--brun); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+    .cadre { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 2px solid var(--taupe);
+      box-shadow: 0 10px 26px rgba(107,79,59,.12); cursor: zoom-in; background: var(--papier); }
+    .cadre .affiche { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+    /* ── L'affiche : dessinée en 1920 × 1080, mise à l'échelle ── */
+    .affiche { width: 1920px; height: 1080px; overflow: hidden; background: var(--papier); padding: 56px 72px 40px; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; }
+    .affiche .tete { display: flex; align-items: center; gap: 28px; }
+    .affiche .num-tp { background: var(--brun); color: #fff; font: 800 44px 'Montserrat', sans-serif; padding: 12px 34px; border-radius: 0 36px 36px 36px; white-space: nowrap; }
+    .affiche .titre-tp { font: 600 36px/1.2 'Montserrat', sans-serif; color: var(--encre-douce); }
+    .affiche h3 { font: 800 80px/1.05 'Montserrat', sans-serif; color: var(--brun); margin: 22px 0 0; letter-spacing: .01em; }
+    .affiche .etapes { flex: 1; min-height: 0; display: grid; gap: 28px; margin-top: 34px; }
+    .affiche .etape { background: #fff; border: 4px solid var(--taupe-clair); border-radius: 0 44px 44px 44px; padding: 28px 22px 24px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+    .affiche .etape.app { border-color: var(--vert); }
+    .affiche .numero { font: 800 84px/1 'Montserrat', sans-serif; color: var(--vert); }
+    .affiche .nom { font: 800 36px/1.1 'Montserrat', sans-serif; color: #2f2a26; text-transform: uppercase; margin-top: 10px; min-height: 120px;
+      display: flex; align-items: center; justify-content: center; }
+    .affiche .icone { width: 160px; height: 160px; border-radius: 50%; background: var(--taupe-clair); display: flex; align-items: center; justify-content: center;
+      margin: 14px 0 0; color: var(--brun); }
+    .affiche .etape.app .icone { background: #e6f3df; color: var(--vert-fonce); }
+    .affiche .icone svg { width: 100px; height: 100px; }
+    .affiche .phrase { font: 400 27px/1.3 'Andika', sans-serif; color: #2f2a26; margin-top: 18px; }
+    .affiche .ipad { margin-top: auto; padding-top: 18px; }
+    .affiche .ipad span { display: inline-flex; align-items: center; gap: 12px; background: var(--vert); color: #fff; font: 700 25px/1.2 'Montserrat', sans-serif;
+      border-radius: 99px; padding: 12px 24px 12px 18px; }
+    .affiche .ipad span.papier { background: var(--taupe); color: #2f2a26; }
+    .affiche .ipad svg { width: 32px; height: 32px; flex: none; }
+    .affiche .chemin { font: 700 24px/1.3 'Montserrat', sans-serif; color: var(--vert-fonce); margin-top: 10px; white-space: nowrap; }
+    .affiche .pied { text-align: right; font: 600 20px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 16px; }
+
+    /* Plein écran (TBI) */
+    .tableau { position: fixed; inset: 0; z-index: 100; background: var(--papier); overflow: hidden; cursor: zoom-out; }
+    .tableau[hidden] { display: none; }
+    .tableau .affiche { position: absolute; transform-origin: 0 0; }
+    .tableau .fermer { position: absolute; top: 14px; right: 14px; z-index: 2; font: 700 15px 'Montserrat', sans-serif; color: var(--brun); background: rgba(255,255,255,.85);
+      border: 2px solid var(--taupe); border-radius: 99px; padding: 8px 16px; min-height: 44px; cursor: pointer; opacity: .55; }
+    .tableau .fermer:hover { opacity: 1; }
+
+    .refus { max-width: 520px; margin: 3rem auto; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin); padding: 26px; text-align: center; }
+    .refus .btn { margin-top: 1rem; width: auto; }
+    footer { margin-top: 3rem; text-align: center; font: 13px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    @media (max-width: 900px) { .outil { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="espace-prof.html">‹ Retour à l’espace prof</a>
+    <span data-mode-prof style="margin-left:auto;"></span>
+  </div>
+</header>
+
+<main class="page" id="page" hidden>
+  <h1>Affiche des étapes du TP</h1>
+  <div class="outil">
+    <div class="reglages">
+      <div>
+        <h2>1. Le TP</h2>
+        <select id="tp" aria-label="TP en cours"></select>
+      </div>
+      <div>
+        <h2>2. Le titre</h2>
+        <input type="text" id="titre" maxlength="40" aria-label="Titre de l'affiche">
+      </div>
+      <div>
+        <h2>3. Les étapes</h2>
+        <div id="options"></div>
+        <p class="note">Les numéros se recalculent tout seuls quand tu retires une étape.</p>
+      </div>
+      <button class="btn" type="button" id="afficher">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        Afficher au tableau
+      </button>
+    </div>
+    <div class="apercu-zone">
+      <h2>Aperçu</h2>
+      <div class="cadre" id="cadre" title="Afficher au tableau"></div>
+    </div>
+  </div>
+</main>
+
+<div class="refus" id="refus" hidden>
+  <p><b>Cet outil est réservé au prof.</b></p>
+  <a class="btn" href="espace-prof.html">Aller à l’espace prof</a>
+</div>
+
+<div class="tableau" id="tableau" hidden>
+  <button class="fermer" type="button" id="fermer">Fermer</button>
+</div>
+
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script src="mode-prof.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const MEMO = 'fmtt-affiche-etapes';
+  const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+
+  // Petites icônes (traits, couleurs du site, pas d'emoji)
+  const ICONES = {
+    realiser: `<svg ${S}><path d="M3 17.5L17.5 3l3.5 3.5L6.5 21z"/><path d="M7 13.5l1.6 1.6M10 10.5l1.6 1.6M13 7.5l1.6 1.6M8.5 12l.8.8M11.5 9l.8.8M14.5 6l.8.8"/><path d="M3.5 3.5l2.8-.8 9 9-2 2-9-9z"/></svg>`,
+    verifier: `<svg ${S}><path d="M8.5 11V5.2a1.3 1.3 0 0 1 2.6 0V10"/><path d="M11.1 9.6V3.9a1.3 1.3 0 0 1 2.6 0v5.7"/><path d="M13.7 9.8V5.3a1.3 1.3 0 0 1 2.6 0v6"/><path d="M16.3 11.2V8.3a1.3 1.3 0 0 1 2.6 0v5.9c0 4-2.6 6.8-6.3 6.8-2.6 0-4.1-1.1-5.6-3.2l-2.4-3.6a1.4 1.4 0 0 1 2.1-1.8l1.8 1.9V11"/></svg>`,
+    autoeval: `<svg ${S}><rect x="5" y="2.5" width="14" height="19" rx="2.2"/><path d="M8.5 8l1.3 1.3 2.4-2.6"/><path d="M14 8.2h2"/><path d="M8.5 13.2l1.3 1.3 2.4-2.6"/><path d="M14 13.4h2"/><path d="M11 18.6h2"/></svg>`,
+    ranger: `<svg ${S}><rect x="2.5" y="9" width="19" height="11" rx="1.6"/><path d="M8.5 9V6.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V9"/><path d="M2.5 13.5h19"/><path d="M10.5 12.3h3v2.4h-3z"/></svg>`,
+    depasser: `<svg ${S}><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5v1.2A3.3 3.3 0 0 0 7.6 10"/><path d="M17 5.5h2.5v1.2A3.3 3.3 0 0 1 16.4 10"/><path d="M12 13v3.5"/><path d="M8.5 20.5h7l-.8-4h-5.4z"/></svg>`
+  };
+  const TABLETTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>`;
+  const FEUILLE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4"/><path d="M9 12h6M9 16h6"/></svg>`;
+
+  // Les 5 étapes, dans l'ordre de Denis
+  const ETAPES = [
+    { id: 'realiser', nom: 'Réaliser le TP', phrase: 'Suis les consignes du manuel.' },
+    { id: 'verifier', nom: 'Vérification', phrase: 'Lève la main : le prof vérifie ton travail.' },
+    { id: 'autoeval', nom: 'Auto-évaluation', phrase: 'Évalue honnêtement ton travail.', choix: true },
+    { id: 'ranger', nom: 'Ranger le matériel', phrase: 'Remets tout à sa place et nettoie ton poste.' },
+    { id: 'depasser', nom: 'Jeux de dépassement', phrase: 'Va plus loin et gagne des points pour ta classe.', app: true }
+  ];
+
+  // Liste des TP de secours (si l'accueil ne peut pas être lu)
+  let TPS = [
+    { num: 'TP 1.1', titre: 'Situation problématique', autoeval: false, jeu: 'Les montagnes russes de Funland' },
+    { num: 'TP 1.2', titre: 'Respect des conventions', autoeval: false, jeu: 'L’inspecteur de chantier' },
+    { num: 'TP 1.3', titre: 'Mon premier rapport de manipulation', autoeval: false, jeu: 'Le robot de Funland' },
+    { num: 'TP 1.6', titre: 'Le pied à coulisse', autoeval: true, jeu: 'Mission réparation' },
+    { num: 'TPB 1.1', titre: 'Dessin à l’équerre', autoeval: true, jeu: '' },
+    { num: 'TP 2.3', titre: 'La gestion de l’établi et du poste de travail', autoeval: false, jeu: 'Le grand rangement' },
+    { num: 'TP 2.4', titre: 'Les équipements et pictogrammes de sécurité', autoeval: false, jeu: 'Rush à l’atelier' }
+  ];
+
+  let reglages = { tp: '', titre: 'Les étapes du TP', actives: {}, autoeval: 'app' };
+  try { Object.assign(reglages, JSON.parse(localStorage.getItem(MEMO)) || {}); } catch (e) {}
+  const garder = () => { try { localStorage.setItem(MEMO, JSON.stringify(reglages)); } catch (e) {} };
+  const tpChoisi = () => TPS.find(t => t.num === reglages.tp) || TPS[0];
+
+  // Réglages par défaut d'un TP : auto-éval et jeux seulement s'ils existent sur l'app
+  function defautsTp(t) {
+    reglages.actives = { realiser: true, verifier: true, autoeval: true, ranger: true, depasser: !!t.jeu };
+    reglages.autoeval = t.autoeval ? 'app' : 'papier';
+  }
+
+  function remplirOptions() {
+    const zone = $('options'); zone.innerHTML = '';
+    ETAPES.forEach(e => {
+      const d = document.createElement('div'); d.className = 'etape-opt';
+      const l = document.createElement('label');
+      const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!reglages.actives[e.id];
+      c.onchange = () => { reglages.actives[e.id] = c.checked; garder(); dessiner(); };
+      l.append(c, document.createTextNode(e.nom)); d.appendChild(l);
+      if (e.choix) {
+        const s = document.createElement('select'); s.setAttribute('aria-label', 'Auto-évaluation sur l’app ou sur papier');
+        s.innerHTML = '<option value="app">sur l’app</option><option value="papier">sur papier</option>';
+        s.value = reglages.autoeval; s.onchange = () => { reglages.autoeval = s.value; garder(); dessiner(); };
+        d.appendChild(s);
+      }
+      zone.appendChild(d);
+    });
+  }
+
+  function fabriquerAffiche() {
+    const t = tpChoisi();
+    const a = document.createElement('div'); a.className = 'affiche';
+    const tete = document.createElement('div'); tete.className = 'tete';
+    const n = document.createElement('div'); n.className = 'num-tp'; n.textContent = t.num;
+    const ti = document.createElement('div'); ti.className = 'titre-tp'; ti.textContent = t.titre;
+    tete.append(n, ti); a.appendChild(tete);
+    const h = document.createElement('h3'); h.textContent = reglages.titre || 'Les étapes du TP'; a.appendChild(h);
+    const liste = ETAPES.filter(e => reglages.actives[e.id]);
+    const g = document.createElement('div'); g.className = 'etapes'; g.style.gridTemplateColumns = 'repeat(' + Math.max(liste.length, 1) + ', minmax(0, 1fr))';
+    liste.forEach((e, i) => {
+      const surApp = e.app || (e.choix && reglages.autoeval === 'app');
+      const c = document.createElement('div'); c.className = 'etape' + (surApp ? ' app' : '');
+      c.innerHTML = '<div class="numero"></div><div class="nom"></div><div class="icone">' + ICONES[e.id] + '</div><p class="phrase"></p>';
+      c.querySelector('.numero').textContent = i + 1;
+      c.querySelector('.nom').textContent = e.nom;
+      c.querySelector('.phrase').textContent = e.phrase;
+      if (surApp || e.choix) {
+        const b = document.createElement('div'); b.className = 'ipad';
+        const s = document.createElement('span');
+        if (surApp) {
+          s.innerHTML = TABLETTE + '<b></b>'; s.querySelector('b').textContent = 'Sur l’iPad';
+          const ch = document.createElement('p'); ch.className = 'chemin';
+          ch.textContent = t.num + ' › ' + (e.id === 'autoeval' ? 'M’auto-évaluer' : 'Jouer');
+          b.append(s, ch);
+        } else {
+          s.className = 'papier'; s.innerHTML = FEUILLE + '<b></b>'; s.querySelector('b').textContent = 'Sur papier';
+          b.appendChild(s);
+        }
+        c.appendChild(b);
+      }
+      g.appendChild(c);
+    });
+    a.appendChild(g);
+    const p = document.createElement('p'); p.className = 'pied'; p.textContent = 'Cours de FMTT - Mr. Van Damme'; a.appendChild(p);
+    return a;
+  }
+
+  function placer(boite, affiche) {
+    const l = boite.clientWidth, h = boite.clientHeight, k = Math.min(l / 1920, h / 1080);
+    affiche.style.transform = 'scale(' + k + ')';
+    affiche.style.left = ((l - 1920 * k) / 2) + 'px'; affiche.style.top = ((h - 1080 * k) / 2) + 'px';
+  }
+  function dessiner() {
+    const cadre = $('cadre'); cadre.innerHTML = '';
+    const a = fabriquerAffiche(); cadre.appendChild(a); placer(cadre, a);
+    if (!$('tableau').hidden) montrer();
+  }
+  function montrer() {
+    const tb = $('tableau'); tb.querySelectorAll('.affiche').forEach(x => x.remove());
+    tb.hidden = false; const a = fabriquerAffiche(); tb.appendChild(a); placer(tb, a);
+  }
+  function afficherAuTableau() {
+    montrer();
+    const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (f) try { const r = f.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  }
+  function quitter() {
+    $('tableau').hidden = true;
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (document.fullscreenElement || document.webkitFullscreenElement) try { ex.call(document); } catch (e) {}
+  }
+  $('afficher').onclick = afficherAuTableau;
+  $('cadre').onclick = afficherAuTableau;
+  $('fermer').onclick = e => { e.stopPropagation(); quitter(); };
+  $('tableau').onclick = quitter;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') quitter(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('tableau').hidden = true; else montrer(); });
+  window.addEventListener('resize', () => { dessiner(); });
+
+  function remplirTps() {
+    const s = $('tp'); s.innerHTML = '';
+    TPS.forEach(t => { const o = document.createElement('option'); o.value = t.num; o.textContent = t.num + ' · ' + t.titre; s.appendChild(o); });
+    if (!TPS.some(t => t.num === reglages.tp)) { reglages.tp = TPS[0].num; defautsTp(TPS[0]); }
+    s.value = reglages.tp;
+    s.onchange = () => { reglages.tp = s.value; defautsTp(tpChoisi()); garder(); remplirOptions(); dessiner(); };
+  }
+
+  // Lire les TP dans l'accueil (un nouveau TP apparaît ici tout seul)
+  async function lireAccueil() {
+    try {
+      const r = await fetch('index.html', { cache: 'no-store' });
+      if (!r.ok) return;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const lus = [];
+      doc.querySelectorAll('article.tp').forEach(art => {
+        const num = (art.querySelector('.tp-titre .num') || {}).textContent || '';
+        if (!/^TP/i.test(num.trim())) return;   // pas le Lexique
+        const jeu = art.querySelector('a.act[data-envie="jeu"] small');
+        lus.push({ num: num.trim(), titre: ((art.querySelector('.tp-titre h4') || {}).textContent || '').trim(),
+          autoeval: !!art.querySelector('a.act[data-envie="autoeval"]'), jeu: jeu ? jeu.textContent.trim() : '' });
+      });
+      if (lus.length) TPS = lus;
+    } catch (e) {}
+  }
+
+  (async () => {
+    if (!ModeProf.actif()) { $('refus').hidden = false; return; }
+    $('page').hidden = false;
+    await lireAccueil();
+    remplirTps();
+    if (!reglages.actives || !Object.keys(reglages.actives).length) defautsTp(tpChoisi());
+    $('titre').value = reglages.titre;
+    $('titre').oninput = () => { reglages.titre = $('titre').value; garder(); dessiner(); };
+    remplirOptions(); garder(); dessiner();
+  })();
+})();
+</script>
+</body>
+</html>
