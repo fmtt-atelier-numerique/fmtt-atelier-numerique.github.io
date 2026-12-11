@@ -92,10 +92,8 @@
     @media (max-width: 700px) { .barre nav { display: none; } .logo span span { display: none; } }
 
     /* ── 2. Ouverture ── */
-    /* Bandeau d’accueil (2026-12-10, choix de Denis) : une vraie photo d’atelier (Unsplash) + petit crédit en bas à droite */
+    /* Bandeau d’accueil (2026-12-10, choix de Denis) : une vraie photo d’atelier (Unsplash), sans crédit affiché (demande de Denis 11/12) */
     .bandeau { width: 100%; margin: 0; position: relative; }
-    .credit-photo { position: absolute; right: 12px; bottom: 14%; margin: 0; font-size: 11px; color: rgba(255,255,255,.75);
-      text-shadow: 0 1px 2px rgba(0,0,0,.6); pointer-events: none; }
     .bandeau img { display: block; width: 100%; height: clamp(220px, 38vw, 470px); object-fit: cover; object-position: 50% 52%;
       -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
     .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -303,7 +301,6 @@
 <section class="bandeau" id="haut">
   <h1 class="invisible">L’atelier numérique</h1>
   <img src="img/accueil/atelier-photo.jpg?v=10" srcset="img/accueil/atelier-photo-1024.jpg?v=10 1024w, img/accueil/atelier-photo-1536.jpg?v=10 1536w, img/accueil/atelier-photo.jpg?v=10 3072w" width="1536" height="864" sizes="100vw" alt="Un vieil atelier en bois : des marteaux accrochés au mur, un établi avec des outils, une lanterne devant la fenêtre.">
-  <p class="credit-photo">Photo : Daniel Khilchenko / Unsplash</p>
 </section>
 
 <div class="page">
@@ -420,15 +417,11 @@
     <div class="liste">
     <details>
       <summary>M’auto-évaluer, Jouer, Rattraper : c’est quoi la différence ?</summary>
-      <div class="rep"><b>M’auto-évaluer</b> : ton prof te le demande, pour vérifier ce que tu sais. <b>Jouer</b> : des mini-jeux pour aller plus loin après ton TP. <b>Rattraper</b> : une fiche pour revoir un TP si tu étais absent ou si tu as oublié.</div>
+      <div class="rep"><b>M’auto-évaluer</b> : ton prof te le demande, pour vérifier ce que tu sais. <b>Jouer</b> : un jeu pour aller plus loin après ton TP, avec d’abord un petit test de 5 questions. <b>Rattraper</b> : une fiche pour revoir un TP si tu étais absent ou si tu as oublié.</div>
     </details>
     <details>
       <summary>Comment mes points comptent pour ma classe ?</summary>
       <div class="rep">Au début d’une partie, tu <b>choisis</b> ta classe : à la fin, tes points s’ajoutent à son total dans le tableau des scores.</div>
-    </details>
-    <details>
-      <summary>Est-ce qu’on envoie mon nom ?</summary>
-      <div class="rep">Non. Le site envoie seulement ta classe et tes points. Pas de nom, pas de compte, pas de mot de passe.</div>
     </details>
     <details>
       <summary>Comment installer le site sur mon iPad ?</summary>
@@ -437,20 +430,8 @@
       </div>
     </details>
     <details>
-      <summary>Je ne trouve pas mon TP. C’est normal ?</summary>
-      <div class="rep">Oui : seuls les TP qui ont déjà des activités sont ici. D’autres arrivent au fil de l’année.</div>
-    </details>
-    <details>
-      <summary>À quoi sert le bouton « Scanner » ?</summary>
-      <div class="rep">Il ouvre la caméra de l’iPad. <b>Vise</b> un QR code de ton manuel : la bonne page s’ouvre toute seule.</div>
-    </details>
-    <details>
-      <summary>Pourquoi le site est fermé ?</summary>
-      <div class="rep">L’atelier est ouvert du lundi au vendredi, de 8 h à 18 h. Il est fermé le week-end et pendant les congés scolaires. Le compte à rebours te dit quand il rouvre.</div>
-    </details>
-    <details>
-      <summary>Un jeu ne marche pas. Que faire ?</summary>
-      <div class="rep"><b>Touche</b> « Signaler un bug » en bas de la page, ou le bouton bug en haut d’un jeu. <b>Explique</b> en une phrase ce qui ne va pas.</div>
+      <summary>Comment ce site a-t-il été créé ?</summary>
+      <div class="rep">Tout est imaginé par <b>Mr. Van Damme</b> : les jeux, les questions et les fiches, c’est lui qui crée tout le contenu. Les images viennent de <b>Pexels</b>, <b>Pixabay</b> et <b>Unsplash</b> : ce sont des images libres de droit. Le site est codé avec l’aide de <b>Claude Code</b>.</div>
     </details>
     </div>
   </section>
