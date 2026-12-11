@@ -13,7 +13,10 @@
    ► Dans la banque, la BONNE réponse est la première de « o » (le test mélange), sauf si « a » donne sa place.
      Une fonction = question fabriquée au hasard (nombres, objets…) : impossible à apprendre par cœur.
    ► Prévoir au moins 15 éléments : 2 essais ratés de suite reçoivent 10 questions différentes.
-   ► Image en haut du test (demande de Denis, 10/12) : img/tests/tpX-Y.jpg (1200 px de large, scène du TP, style de la planche),
+   ► Image en haut du test (demande de Denis, 10/12) : img/tests/tpX-Y.jpg (16:9, 1280 px de large environ),
+     Depuis le 11/12 : VRAIES PHOTOS libres de droit (choix de Denis), sans crédit visible sur le site :
+     1.1 Pixabay 211994 (12019) · 1.2 Pixabay 6257405 (MarkusSteinacher) · 1.3 Pixabay 864983 (picjumbo_com)
+     1.6 Pixabay 2820951 (falconp4) · 2.3 Unsplash ngLt4Y1vI_Q (Devin Berko) · 2.4 Unsplash hr849SrBjTg (Phil Hearing)
      puis ajouter le TP à IMAGES ci-dessous. Sans image, le test s'affiche comme avant.
    ► La page doit avoir les classes habituelles : .card .step-title .q-text .options .opt
      .feedback .btn-row .btn .btn-accent .btn-ghost .jude.
@@ -105,7 +108,7 @@ const TestEntree = (function () {
   function question() {
     const it = T.questions[T.i];
     window.scrollTo({ top: 0 });
-    const img = IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=1" alt="">` : '';
+    const img = IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=2" alt="">` : '';
     const contenu = `
         <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
         <div class="q-count">Question ${T.i + 1} / ${NB}</div>
