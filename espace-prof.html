@@ -108,6 +108,23 @@
     .grand p { font: 700 22px 'Montserrat', sans-serif; margin-top: 14px; text-align: center; }
     .grand .btn { margin-top: 14px; }
 
+
+    /* Menu de l'espace prof (demande de Denis, 11/12) : une tuile par outil, on n'affiche que la partie choisie */
+    .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 1.6rem; }
+    .tuile { display: flex; align-items: center; gap: 16px; text-align: left; background: #fff; border: 3px solid var(--taupe-clair); border-radius: var(--coin);
+      padding: 16px 18px; min-height: 96px; cursor: pointer; color: var(--encre); text-decoration: none; font: inherit; -webkit-tap-highlight-color: transparent; }
+    .tuile .rond { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--taupe-clair); color: var(--brun); display: flex; align-items: center; justify-content: center; }
+    .tuile .rond svg { width: 32px; height: 32px; }
+    .tuile b { display: block; font: 700 18px/1.2 'Montserrat', sans-serif; }
+    .tuile small { display: block; font-size: 14px; color: var(--encre-douce); line-height: 1.3; margin-top: 3px; }
+    .tuile[aria-pressed="true"] { border-color: var(--brun); }
+    .tuile[aria-pressed="true"] .rond { background: var(--brun); color: #fff; }
+    .partie[hidden] { display: none; }
+    .partie > h2:first-child { margin-top: 0; }
+    .outil-cadre { display: block; width: 100%; height: 760px; border: 0; background: transparent; }
+    .outil-carte { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; background: #fff; border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 20px; }
+    .outil-carte p { color: var(--encre-douce); }
+    @media (max-width: 760px) { .menu { grid-template-columns: 1fr; } .outil-carte { grid-template-columns: 1fr; } }
     .bientot { color: var(--encre-douce); font-size: 15px; margin-top: .8rem; }
     footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
     @media (max-width: 760px) { .carte, .installer { grid-template-columns: 1fr; } .installer .qr { width: 80vw; height: 80vw; } }
@@ -136,7 +153,22 @@
 
   <!-- 2. Contenu, visible après le code -->
   <div id="contenu" hidden>
-    <!-- 1. Installer le site : QR code déjà en grand, pour projeter en classe (choix de Denis, 9/12) -->
+    <!-- Menu (demande de Denis, 11/12) : on choisit l'outil, seule sa partie s'affiche (retenu sur l'appareil) -->
+    <nav class="menu" aria-label="Outils du prof">
+      <button class="tuile" type="button" data-partie="affiche"><span class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M6.5 10h2M11 10h2M15.5 10h2"/></svg></span><span><b>Affiche des étapes</b><small>À projeter au tableau pendant le TP</small></span></button>
+      <button class="tuile" type="button" data-partie="installer"><span class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M20 18v3"/></svg></span><span><b>Installer le site</b><small>QR code + étapes pour l’iPad</small></span></button>
+      <button class="tuile" type="button" data-partie="pdfs"><span class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></span><span><b>PDF du manuel</b><small>Pages du manuel avec leur QR code</small></span></button>
+    </nav>
+
+    <section class="partie" id="partie-affiche" hidden>
+      <h2>Affiche des étapes du TP</h2>
+      <!-- L'outil lui-même (affiche-etapes.html en mode intégré), directement ici (demande de Denis, 11/12) -->
+      <iframe class="outil-cadre" id="cadre-affiche" title="Affiche des étapes du TP" allow="fullscreen" allowfullscreen></iframe>
+    </section>
+
+    <section class="partie" id="partie-installer" hidden>
+    <h2>Installer le site</h2>
+    <!-- Installer le site : QR code déjà en grand, pour projeter en classe (choix de Denis, 9/12) -->
     <div class="installer">
       <div>
         <div class="qr" id="qr-site"></div>
@@ -158,10 +190,12 @@
         </div>
       </div>
     </div>
+    </section>
 
-
+    <section class="partie" id="partie-pdfs" hidden>
     <h2>PDF du manuel sur le site</h2>
     <div class="cartes" id="pdfs"><p class="vide">Chargement…</p></div>
+    </section>
 
   </div>
 </main>
@@ -313,6 +347,7 @@
     $('qr-site').innerHTML = svgQR(SITE);
     afficherListe(liste);
     ModeProf.placer();
+    choisirPartie(partieChoisie());
   }
   // Le même code ouvre aussi le site hors des heures d'ouverture (fermeture.js), au moins jusqu'à minuit
   function ouvrirHorsHeures() {
@@ -321,6 +356,23 @@
       if (!(a && a.e === EMPREINTE_PROF && a.jusqua > Date.now())) localStorage.setItem('fmtt-acces-prof', JSON.stringify({ e: EMPREINTE_PROF, jusqua: minuit() }));
     } catch (e) {}
   }
+
+
+  // Menu : une seule partie visible à la fois, choix retenu sur l'appareil
+  function choisirPartie(nom) {
+    if (!document.getElementById('partie-' + nom)) nom = 'affiche';
+    document.querySelectorAll('.tuile').forEach(t => t.setAttribute('aria-pressed', t.dataset.partie === nom ? 'true' : 'false'));
+    document.querySelectorAll('.partie').forEach(p => { p.hidden = p.id !== 'partie-' + nom; });
+    try { localStorage.setItem('fmtt-espace-partie', nom); } catch (e) {}
+    const cadre = $('cadre-affiche');
+    if (nom === 'affiche' && !$('contenu').hidden && !cadre.getAttribute('src')) cadre.src = 'affiche-etapes.html?integre';
+  }
+  window.addEventListener('message', e => {
+    if (e.origin === location.origin && e.data && e.data.fmttAfficheHauteur) $('cadre-affiche').style.height = (e.data.fmttAfficheHauteur + 4) + 'px';
+  });
+  document.querySelectorAll('.tuile').forEach(t => { t.onclick = () => choisirPartie(t.dataset.partie); });
+  function partieChoisie() { try { return localStorage.getItem('fmtt-espace-partie') || 'affiche'; } catch (e) { return 'affiche'; } }
+  choisirPartie(partieChoisie());
 
   $('sortir').onclick = () => { try { localStorage.removeItem(MEMO); } catch (e) {} location.href = 'index.html'; };
 
