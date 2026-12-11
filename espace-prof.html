@@ -366,11 +366,29 @@
     document.querySelectorAll('.partie').forEach(p => { p.hidden = p.id !== 'partie-' + nom; });
     try { localStorage.setItem('fmtt-espace-partie', nom); } catch (e) {}
     const cadre = $('cadre-affiche');
-    if (nom === 'affiche' && !$('contenu').hidden && !cadre.getAttribute('src')) cadre.src = 'affiche-etapes.html?integre';
+    if (nom === 'affiche' && !$('contenu').hidden && !cadre.getAttribute('src')) cadre.src = 'affiche-etapes.html?integre&v=3';   // changer v à chaque modification de l'outil (sinon l'iPad garde l'ancienne version)
   }
+  // Affiche au tableau : le cadre de l'outil passe en vrai plein écran (demande de Denis, 11/12)
+  const pleinEcranActif = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function afficheEnGrand(oui) {
+    const cadre = $('cadre-affiche');
+    cadre.classList.toggle('plein', oui);   // au minimum : toute la fenêtre
+    if (oui) {
+      const f = cadre.requestFullscreen || cadre.webkitRequestFullscreen;
+      if (f && !pleinEcranActif()) try { const r = f.call(cadre); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    } else if (pleinEcranActif()) {
+      const x = document.exitFullscreen || document.webkitExitFullscreen; try { x.call(document); } catch (e) {}
+    }
+  }
+  const finPleinEcran = () => { if (!pleinEcranActif() && $('cadre-affiche').classList.contains('plein')) {
+    $('cadre-affiche').classList.remove('plein');
+    try { $('cadre-affiche').contentWindow.postMessage({ fmttAfficheFermer: true }, location.origin); } catch (e) {}
+  } };
+  document.addEventListener('fullscreenchange', finPleinEcran);
+  document.addEventListener('webkitfullscreenchange', finPleinEcran);
   window.addEventListener('message', e => {
     if (e.origin === location.origin && e.data && e.data.fmttAfficheHauteur) $('cadre-affiche').style.height = (e.data.fmttAfficheHauteur + 4) + 'px';
-    if (e.origin === location.origin && e.data && 'fmttAfficheGrand' in e.data) $('cadre-affiche').classList.toggle('plein', !!e.data.fmttAfficheGrand);
+    if (e.origin === location.origin && e.data && 'fmttAfficheGrand' in e.data) afficheEnGrand(!!e.data.fmttAfficheGrand);
   });
   document.querySelectorAll('.tuile').forEach(t => { t.onclick = () => choisirPartie(t.dataset.partie); });
   function partieChoisie() { try { return localStorage.getItem('fmtt-espace-partie') || 'affiche'; } catch (e) { return 'affiche'; } }

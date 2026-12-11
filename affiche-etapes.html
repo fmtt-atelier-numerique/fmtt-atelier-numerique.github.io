@@ -267,12 +267,16 @@
   }
   // Intégré dans l'espace prof : le cadre prend tout l'écran (même si le plein écran est refusé)
   const auParent = grand => { if (window.parent !== window) try { window.parent.postMessage({ fmttAfficheGrand: grand }, location.origin); } catch (e) {} };
+  const integre = window.parent !== window;
   function afficherAuTableau() {
-    auParent(true);
     montrer();
+    // Intégré dans l'espace prof : c'est la page parente qui met le cadre en plein écran (un cadre n'y a souvent pas droit lui-même)
+    if (integre) { auParent(true); return; }
     const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
     if (f) try { const r = f.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) {}
   }
+  // La page parente prévient quand elle quitte le plein écran (touche Échap, geste…)
+  window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.fmttAfficheFermer && !$('tableau').hidden) quitter(); });
   function quitter() {
     $('tableau').hidden = true; auParent(false);
     const ex = document.exitFullscreen || document.webkitExitFullscreen;
