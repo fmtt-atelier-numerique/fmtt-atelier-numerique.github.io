@@ -80,12 +80,13 @@
     .affiche .pied { text-align: right; font: 600 20px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 16px; }
 
     /* Plein écran (TBI) */
-    .tableau { position: fixed; inset: 0; z-index: 100; background: var(--papier); overflow: hidden; cursor: zoom-out; }
+    .tableau { position: fixed; inset: 0; z-index: 100; background: var(--papier); overflow: hidden; }
     .tableau[hidden] { display: none; }
     .tableau .affiche { position: absolute; transform-origin: 0 0; }
-    .tableau .fermer { position: absolute; top: 14px; right: 14px; z-index: 2; font: 700 15px 'Montserrat', sans-serif; color: var(--brun); background: rgba(255,255,255,.85);
-      border: 2px solid var(--taupe); border-radius: 99px; padding: 8px 16px; min-height: 44px; cursor: pointer; opacity: .55; }
-    .tableau .fermer:hover { opacity: 1; }
+    .tableau .fermer { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+      background: transparent; color: var(--encre-douce); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: .6; }
+    .tableau .fermer:hover, .tableau .fermer:focus-visible { opacity: 1; background: var(--taupe-clair); }
+    .tableau .fermer svg { width: 22px; height: 22px; }
 
     .refus { max-width: 520px; margin: 3rem auto; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin); padding: 26px; text-align: center; }
     .refus .btn { margin-top: 1rem; width: auto; }
@@ -140,7 +141,7 @@
 </div>
 
 <div class="tableau" id="tableau" hidden>
-  <button class="fermer" type="button" id="fermer">Fermer</button>
+  <button class="fermer" type="button" id="fermer" aria-label="Quitter le plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
 <footer>Cours de FMTT - Mr. Van Damme</footer>
@@ -264,22 +265,25 @@
     const tb = $('tableau'); tb.querySelectorAll('.affiche').forEach(x => x.remove());
     tb.hidden = false; const a = fabriquerAffiche(); tb.appendChild(a); placer(tb, a);
   }
+  // Intégré dans l'espace prof : le cadre prend tout l'écran (même si le plein écran est refusé)
+  const auParent = grand => { if (window.parent !== window) try { window.parent.postMessage({ fmttAfficheGrand: grand }, location.origin); } catch (e) {} };
   function afficherAuTableau() {
+    auParent(true);
     montrer();
     const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
     if (f) try { const r = f.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) {}
   }
   function quitter() {
-    $('tableau').hidden = true;
+    $('tableau').hidden = true; auParent(false);
     const ex = document.exitFullscreen || document.webkitExitFullscreen;
     if (document.fullscreenElement || document.webkitFullscreenElement) try { ex.call(document); } catch (e) {}
   }
   $('afficher').onclick = afficherAuTableau;
   $('cadre').onclick = afficherAuTableau;
-  $('fermer').onclick = e => { e.stopPropagation(); quitter(); };
-  $('tableau').onclick = quitter;
+  $('fermer').onclick = e => { e.stopPropagation(); quitter(); };   // seule la croix ferme (demande de Denis, 11/12)
   document.addEventListener('keydown', e => { if (e.key === 'Escape') quitter(); });
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('tableau').hidden = true; else montrer(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) quitter(); else montrer(); });
+  document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement) quitter(); else montrer(); });
   window.addEventListener('resize', () => { dessiner(); });
 
   function remplirTps() {
