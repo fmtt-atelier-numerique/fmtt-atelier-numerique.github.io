@@ -96,6 +96,10 @@
     .bandeau { width: 100%; margin: 0; position: relative; }
     .bandeau img { display: block; width: 100%; height: clamp(220px, 38vw, 470px); object-fit: cover; object-position: 50% 50%;
       -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+    /* Diaporama (demande de Denis 11/12) : les photos des TP passent en fondu par-dessus la photo de l’établi */
+    .bandeau img.diapo { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.6s ease; }
+    .bandeau img.diapo.visible { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .bandeau img.diapo { transition: none; } }
     .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .surtitre { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase; color: var(--brun); margin-bottom: .5rem; }
@@ -297,11 +301,54 @@
 </header>
 
 <!-- 2. Ouverture (2026-12-11, choix de Denis) : vraie photo Pexels 37663438 (outils sur l’établi), plus d’image IA.
+     Diaporama : les grandes photos des TP (img/accueil/diapo/) passent par-dessus toutes les 15 s (script juste sous la section).
      Image : img/accueil/atelier-outils(-1024/-1536).jpg, recadrée en 16:9, JPG q95. Anciennes images atelier-photo*.jpg (Unsplash) et atelier-jude*.jpg gardées. -->
 <section class="bandeau" id="haut">
   <h1 class="invisible">L’atelier numérique</h1>
   <img src="img/accueil/atelier-outils.jpg?v=11" srcset="img/accueil/atelier-outils-1024.jpg?v=11 1024w, img/accueil/atelier-outils-1536.jpg?v=11 1536w, img/accueil/atelier-outils.jpg?v=11 3072w" width="1536" height="864" sizes="100vw" alt="Un établi couvert de copeaux : un mètre ruban, un marteau, un cutter, un crayon et une cale en bois.">
 </section>
+<script>
+/* Diaporama du bandeau (demande de Denis, 2026-12-11).
+   Toutes les 15 secondes (Denis 11/12 : 8 s trop rapide), une autre photo apparaît en fondu : la photo de l’établi + la grande photo de chaque TP.
+   Grande photo d’un TP = img/accueil/diapo/tpX-Y.jpg (3072 px) + tpX-Y-1536.jpg, recadrées en 16:9.
+   TP 1.1, 1.2, 1.3, 1.6 : photos Pixabay de 1280 px seulement (un peu douces sur iPad), mises quand même à la demande de Denis (11/12) ; les 2 noms de fichier contiennent la même image.
+   RIEN À RECOPIER dans ce script : les TP sont lus dans les cartes de la liste (« TP 1.2 »…) ; il suffit de déposer les 2 fichiers.
+   Un TP sans grande photo est simplement ignoré. Ordre mélangé à chaque visite. */
+document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP est plus bas dans la page */
+  var bandeau = document.querySelector('.bandeau');
+  var tps = [];
+  document.querySelectorAll('article.tp .num').forEach(function (n) {
+    var m = n.textContent.trim().match(/^TP (\d+\.\d+)$/);   /* « TP 1.2 » oui ; « TPB 1.1 » ou le lexique non */
+    if (m && tps.indexOf(m[1]) < 0) tps.push(m[1]);
+  });
+  var diapos = [];
+  tps.forEach(function (t) {
+    var img = new Image();
+    img.className = 'diapo';
+    img.alt = '';
+    img.decoding = 'async';
+    img.onload = function () { diapos.push(img); bandeau.appendChild(img); };
+    var f = 'img/accueil/diapo/tp' + t.replace('.', '-');
+    img.sizes = '100vw';
+    img.srcset = f + '-1536.jpg?v=1 1536w, ' + f + '.jpg?v=1 3072w';
+    img.src = f + '.jpg?v=1';
+  });
+  var ordre = [], actuelle = null;
+  function suivante() {
+    if (!diapos.length || document.hidden) return;
+    if (!ordre.length) {                       /* nouveau tour : établi + toutes les photos, mélangées */
+      ordre = diapos.concat([null]);
+      for (var i = ordre.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var x = ordre[i]; ordre[i] = ordre[k]; ordre[k] = x; }
+      if (ordre[0] === actuelle && ordre.length > 1) ordre.push(ordre.shift());
+    }
+    var img = ordre.shift();
+    if (actuelle) actuelle.classList.remove('visible');
+    if (img) img.classList.add('visible');     /* null = on revoit la photo de l’établi */
+    actuelle = img;
+  }
+  setInterval(suivante, 15000);
+});
+</script>
 
 <div class="page">
 
