@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Affiche des étapes du TP - FMTT</title>
   <script src="retour.js?v=2"></script>
+  <script>if (/[?&]integre/.test(location.search)) document.documentElement.classList.add('integre');</script>
   <!-- Outil prof (demande de Denis, 11/12/2026) : affiche à projeter au TBI pendant un TP.
        On choisit le TP et les étapes, puis « Afficher au tableau » (plein écran 16:9).
        La liste des TP est lue dans l'accueil (index.html, article.tp) : un TP ajouté à l'accueil apparaît ici tout seul.
@@ -89,6 +90,10 @@
     .refus { max-width: 520px; margin: 3rem auto; background: #fff; border: 2px solid var(--taupe); border-radius: var(--coin); padding: 26px; text-align: center; }
     .refus .btn { margin-top: 1rem; width: auto; }
     footer { margin-top: 3rem; text-align: center; font: 13px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    /* Intégré dans l'espace prof (?integre) : seulement l'outil */
+    html.integre .barre, html.integre footer, html.integre h1 { display: none; }
+    html.integre body { background: transparent; }
+    html.integre .page { padding: 0 0 6px; }
     @media (max-width: 900px) { .outil { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -313,6 +318,11 @@
     $('titre').value = reglages.titre;
     $('titre').oninput = () => { reglages.titre = $('titre').value; garder(); dessiner(); };
     remplirOptions(); garder(); dessiner();
+    // Dans l'espace prof : dire à la page parente quelle hauteur donner au cadre
+    if (window.parent !== window) {
+      const h = () => { try { window.parent.postMessage({ fmttAfficheHauteur: document.documentElement.scrollHeight }, location.origin); } catch (e) {} };
+      new ResizeObserver(h).observe(document.body); h();
+    }
   })();
 })();
 </script>
