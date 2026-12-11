@@ -9,7 +9,7 @@
   <!-- Outil prof (demande de Denis, 11/12/2026) : affiche à projeter au TBI pendant un TP.
        On choisit le TP et les étapes, puis « Afficher au tableau » (plein écran 16:9).
        La liste des TP est lue dans l'accueil (index.html, article.tp) : un TP ajouté à l'accueil apparaît ici tout seul.
-       Auto-évaluation proposée « sur l'app » si le TP a un bouton data-envie="autoeval", jeu si data-envie="jeu".
+       Auto-évaluation toujours sur l'app (cochée par défaut si le TP a un bouton data-envie="autoeval") ; jeux : « jeu du TP » ou « tous les jeux ».
        Pas de fermeture.js : comme l'espace prof, accessible le soir. Réservé au mode prof (mode-prof.js). -->
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="apple-mobile-web-app-title" content="FMTT" />
@@ -72,10 +72,10 @@
     .affiche .icone svg { width: 100px; height: 100px; }
     .affiche .phrase { font: 400 27px/1.3 'Andika', sans-serif; color: #2f2a26; margin-top: 18px; }
     .affiche .ipad { margin-top: auto; padding-top: 18px; }
-    .affiche .ipad span { display: inline-flex; align-items: center; gap: 12px; background: var(--vert); color: #fff; font: 700 25px/1.2 'Montserrat', sans-serif;
-      border-radius: 99px; padding: 12px 24px 12px 18px; }
+    .affiche .ipad span { display: inline-flex; align-items: center; gap: 10px; background: var(--vert); color: #fff; font: 700 24px/1.2 'Montserrat', sans-serif;
+      border-radius: 99px; padding: 12px 20px 12px 16px; white-space: nowrap; }
     .affiche .ipad span.papier { background: var(--taupe); color: #2f2a26; }
-    .affiche .ipad svg { width: 32px; height: 32px; flex: none; }
+    .affiche .ipad svg { width: 28px; height: 28px; flex: none; }
     .affiche .chemin { font: 700 24px/1.3 'Montserrat', sans-serif; color: var(--vert-fonce); margin-top: 10px; white-space: nowrap; }
     .affiche .pied { text-align: right; font: 600 20px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 16px; }
 
@@ -155,8 +155,8 @@
 
   // Petites icônes (traits, couleurs du site, pas d'emoji)
   const ICONES = {
-    realiser: `<svg ${S}><path d="M3 17.5L17.5 3l3.5 3.5L6.5 21z"/><path d="M7 13.5l1.6 1.6M10 10.5l1.6 1.6M13 7.5l1.6 1.6M8.5 12l.8.8M11.5 9l.8.8M14.5 6l.8.8"/><path d="M3.5 3.5l2.8-.8 9 9-2 2-9-9z"/></svg>`,
-    verifier: `<svg ${S}><path d="M8.5 11V5.2a1.3 1.3 0 0 1 2.6 0V10"/><path d="M11.1 9.6V3.9a1.3 1.3 0 0 1 2.6 0v5.7"/><path d="M13.7 9.8V5.3a1.3 1.3 0 0 1 2.6 0v6"/><path d="M16.3 11.2V8.3a1.3 1.3 0 0 1 2.6 0v5.9c0 4-2.6 6.8-6.3 6.8-2.6 0-4.1-1.1-5.6-3.2l-2.4-3.6a1.4 1.4 0 0 1 2.1-1.8l1.8 1.9V11"/></svg>`,
+    realiser: `<svg ${S}><g transform="rotate(-45 12 12) translate(0 -.5)"><rect x="10.8" y="9" width="2.4" height="13" rx="1.1"/><path d="M5.5 4.5h9.5l3.5 1.6v2.2H5.5z"/><path d="M8 4.5v3.8"/></g></svg>`,
+    verifier: `<svg ${S}><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/><path d="M7.6 10.6l2 2 3.6-3.8"/></svg>`,
     autoeval: `<svg ${S}><rect x="5" y="2.5" width="14" height="19" rx="2.2"/><path d="M8.5 8l1.3 1.3 2.4-2.6"/><path d="M14 8.2h2"/><path d="M8.5 13.2l1.3 1.3 2.4-2.6"/><path d="M14 13.4h2"/><path d="M11 18.6h2"/></svg>`,
     ranger: `<svg ${S}><rect x="2.5" y="9" width="19" height="11" rx="1.6"/><path d="M8.5 9V6.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V9"/><path d="M2.5 13.5h19"/><path d="M10.5 12.3h3v2.4h-3z"/></svg>`,
     depasser: `<svg ${S}><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5v1.2A3.3 3.3 0 0 0 7.6 10"/><path d="M17 5.5h2.5v1.2A3.3 3.3 0 0 1 16.4 10"/><path d="M12 13v3.5"/><path d="M8.5 20.5h7l-.8-4h-5.4z"/></svg>`
@@ -167,10 +167,10 @@
   // Les 5 étapes, dans l'ordre de Denis
   const ETAPES = [
     { id: 'realiser', nom: 'Réaliser le TP', phrase: 'Suis les consignes du manuel.' },
-    { id: 'verifier', nom: 'Vérification', phrase: 'Lève la main : le prof vérifie ton travail.' },
-    { id: 'autoeval', nom: 'Auto-évaluation', phrase: 'Évalue honnêtement ton travail.', choix: true },
+    { id: 'verifier', nom: 'Vérification', phrase: 'Le prof vérifie ton travail.' },
+    { id: 'autoeval', nom: 'Auto-évaluation', phrase: 'Évalue honnêtement ton travail.', app: true },
     { id: 'ranger', nom: 'Ranger le matériel', phrase: 'Remets tout à sa place et nettoie ton poste.' },
-    { id: 'depasser', nom: 'Jeux de dépassement', phrase: 'Va plus loin et gagne des points pour ta classe.', app: true }
+    { id: 'depasser', nom: 'Jeux de dépassement', phrase: 'Va plus loin et gagne des points pour ta classe.', app: true, choix: true }
   ];
 
   // Liste des TP de secours (si l'accueil ne peut pas être lu)
@@ -184,15 +184,15 @@
     { num: 'TP 2.4', titre: 'Les équipements et pictogrammes de sécurité', autoeval: false, jeu: 'Rush à l’atelier' }
   ];
 
-  let reglages = { tp: '', titre: 'Les étapes du TP', actives: {}, autoeval: 'app' };
+  let reglages = { tp: '', titre: 'Les étapes du TP', actives: {}, jeux: 'tp' };
   try { Object.assign(reglages, JSON.parse(localStorage.getItem(MEMO)) || {}); } catch (e) {}
   const garder = () => { try { localStorage.setItem(MEMO, JSON.stringify(reglages)); } catch (e) {} };
   const tpChoisi = () => TPS.find(t => t.num === reglages.tp) || TPS[0];
 
   // Réglages par défaut d'un TP : auto-éval et jeux seulement s'ils existent sur l'app
   function defautsTp(t) {
-    reglages.actives = { realiser: true, verifier: true, autoeval: true, ranger: true, depasser: !!t.jeu };
-    reglages.autoeval = t.autoeval ? 'app' : 'papier';
+    reglages.actives = { realiser: true, verifier: true, autoeval: !!t.autoeval, ranger: true, depasser: true };
+    reglages.jeux = t.jeu ? 'tp' : 'tous';   // TP sans jeu : « tous les jeux »
   }
 
   function remplirOptions() {
@@ -204,9 +204,10 @@
       c.onchange = () => { reglages.actives[e.id] = c.checked; garder(); dessiner(); };
       l.append(c, document.createTextNode(e.nom)); d.appendChild(l);
       if (e.choix) {
-        const s = document.createElement('select'); s.setAttribute('aria-label', 'Auto-évaluation sur l’app ou sur papier');
-        s.innerHTML = '<option value="app">sur l’app</option><option value="papier">sur papier</option>';
-        s.value = reglages.autoeval; s.onchange = () => { reglages.autoeval = s.value; garder(); dessiner(); };
+        const s = document.createElement('select'); s.setAttribute('aria-label', 'Quels jeux ?');
+        s.innerHTML = '<option value="tp">jeu du TP</option><option value="tous">tous les jeux</option>';
+        if (!tpChoisi().jeu) s.options[0].disabled = true;
+        s.value = reglages.jeux || 'tp'; s.onchange = () => { reglages.jeux = s.value; garder(); dessiner(); };
         d.appendChild(s);
       }
       zone.appendChild(d);
@@ -224,23 +225,21 @@
     const liste = ETAPES.filter(e => reglages.actives[e.id]);
     const g = document.createElement('div'); g.className = 'etapes'; g.style.gridTemplateColumns = 'repeat(' + Math.max(liste.length, 1) + ', minmax(0, 1fr))';
     liste.forEach((e, i) => {
-      const surApp = e.app || (e.choix && reglages.autoeval === 'app');
+      const surApp = e.app;
       const c = document.createElement('div'); c.className = 'etape' + (surApp ? ' app' : '');
       c.innerHTML = '<div class="numero"></div><div class="nom"></div><div class="icone">' + ICONES[e.id] + '</div><p class="phrase"></p>';
       c.querySelector('.numero').textContent = i + 1;
       c.querySelector('.nom').textContent = e.nom;
       c.querySelector('.phrase').textContent = e.phrase;
-      if (surApp || e.choix) {
+      if (surApp) {
         const b = document.createElement('div'); b.className = 'ipad';
         const s = document.createElement('span');
         if (surApp) {
           s.innerHTML = TABLETTE + '<b></b>'; s.querySelector('b').textContent = 'Sur l’app FMTT';
           const ch = document.createElement('p'); ch.className = 'chemin';
-          ch.textContent = t.num + ' › ' + (e.id === 'autoeval' ? 'M’auto-évaluer' : 'Jouer');
+          ch.textContent = e.id === 'autoeval' ? t.num + ' › M’auto-évaluer'
+            : (reglages.jeux === 'tous' || !t.jeu) ? 'Le jeu de ton choix' : t.num + ' › Jouer';
           b.append(s, ch);
-        } else {
-          s.className = 'papier'; s.innerHTML = FEUILLE + '<b></b>'; s.querySelector('b').textContent = 'Sur papier';
-          b.appendChild(s);
         }
         c.appendChild(b);
       }
