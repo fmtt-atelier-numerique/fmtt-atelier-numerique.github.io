@@ -79,6 +79,8 @@
     .barre nav a { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--encre);
       text-decoration: none; padding: 8px 12px; border-radius: 99px; }
     .barre nav a:hover, .barre nav a:focus-visible { background: var(--taupe-clair); }
+    .barre nav a.lien-tuto { display: inline-flex; align-items: center; gap: 5px; color: var(--brun); border: 2px solid var(--taupe); padding: 6px 12px 6px 9px; }
+    .barre nav a.lien-tuto svg { width: 15px; height: 15px; color: var(--vert); }
     .btn-qr { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600;
       color: var(--brun); background: transparent; border: 2px solid var(--brun); border-radius: 99px; padding: 8px 16px;
       cursor: pointer; min-height: 44px; -webkit-tap-highlight-color: transparent; }
@@ -291,6 +293,8 @@
       <a href="#trouver">Activités</a>
       <a href="#scores">Scores</a>
       <a href="#questions">Questions</a>
+      <!-- Tutoriel guidé (demande de Denis, 2026-12-11) : tutoriel.js ; adresse directe index.html#tutoriel -->
+      <a class="lien-tuto" href="#tutoriel" onclick="Tutoriel.demarrer();return false;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Tutoriel</a>
     </nav>
     <!-- Scanner : ouvre la caméra (scanner.html) pour lire un QR code du manuel -->
     <a class="btn-qr btn-scan" href="scanner.html">
@@ -510,6 +514,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <script src="classement.js?v=24"></script>
 <script src="signalement.js?v=1"></script>
 <script src="mode-prof.js?v=2"></script>
+<script src="tutoriel.js?v=1"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
