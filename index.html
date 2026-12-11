@@ -301,7 +301,7 @@
 </header>
 
 <!-- 2. Ouverture (2026-12-11, choix de Denis) : vraie photo Pexels 37663438 (outils sur l’établi), plus d’image IA.
-     Diaporama : les grandes photos des TP (img/accueil/diapo/) passent par-dessus toutes les 8 s (script juste sous la section).
+     Diaporama : les grandes photos des TP (img/accueil/diapo/) passent par-dessus toutes les 15 s (script juste sous la section).
      Image : img/accueil/atelier-outils(-1024/-1536).jpg, recadrée en 16:9, JPG q95. Anciennes images atelier-photo*.jpg (Unsplash) et atelier-jude*.jpg gardées. -->
 <section class="bandeau" id="haut">
   <h1 class="invisible">L’atelier numérique</h1>
@@ -309,7 +309,7 @@
 </section>
 <script>
 /* Diaporama du bandeau (demande de Denis, 2026-12-11).
-   Toutes les 8 secondes, une autre photo apparaît en fondu : la photo de l’établi + la grande photo de chaque TP.
+   Toutes les 15 secondes (Denis 11/12 : 8 s trop rapide), une autre photo apparaît en fondu : la photo de l’établi + la grande photo de chaque TP.
    Grande photo d’un TP = img/accueil/diapo/tpX-Y.jpg (3072 px) + tpX-Y-1536.jpg, recadrées en 16:9.
    SEULEMENT des photos nettes (Denis, 11/12) : pas de version 1280 px ici (TP 1.1, 1.2, 1.3, 1.6 exclus pour cette raison).
    RIEN À RECOPIER dans ce script : les TP sont lus dans les cartes de la liste (« TP 1.2 »…) ; il suffit de déposer les 2 fichiers.
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     if (img) img.classList.add('visible');     /* null = on revoit la photo de l’établi */
     actuelle = img;
   }
-  setInterval(suivante, 8000);
+  setInterval(suivante, 15000);
 });
 </script>
 
