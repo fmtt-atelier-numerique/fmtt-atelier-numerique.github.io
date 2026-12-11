@@ -366,7 +366,7 @@
     document.querySelectorAll('.partie').forEach(p => { p.hidden = p.id !== 'partie-' + nom; });
     try { localStorage.setItem('fmtt-espace-partie', nom); } catch (e) {}
     const cadre = $('cadre-affiche');
-    if (nom === 'affiche' && !$('contenu').hidden && !cadre.getAttribute('src')) cadre.src = 'affiche-etapes.html?integre&v=3';   // changer v à chaque modification de l'outil (sinon l'iPad garde l'ancienne version)
+    if (nom === 'affiche' && !$('contenu').hidden && !cadre.getAttribute('src')) cadre.src = 'affiche-etapes.html?integre&v=4';   // changer v à chaque modification de l'outil (sinon l'iPad garde l'ancienne version)
   }
   // Affiche au tableau : le cadre de l'outil passe en vrai plein écran (demande de Denis, 11/12)
   const pleinEcranActif = () => document.fullscreenElement || document.webkitFullscreenElement;

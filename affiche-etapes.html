@@ -54,7 +54,7 @@
     .cadre .affiche { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 
     /* ── L'affiche : dessinée en 1920 × 1080, mise à l'échelle ── */
-    .affiche { width: 1920px; height: 1080px; overflow: hidden; background: var(--papier); padding: 56px 72px 40px; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; }
+    .affiche { width: 1920px; height: 1080px; overflow: hidden; background: var(--papier); padding: 56px 72px 56px; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; }
     .affiche .tete { display: flex; align-items: center; gap: 28px; }
     .affiche .num-tp { background: var(--brun); color: #fff; font: 800 44px 'Montserrat', sans-serif; padding: 12px 34px; border-radius: 0 36px 36px 36px; white-space: nowrap; }
     .affiche .titre-tp { font: 600 36px/1.2 'Montserrat', sans-serif; color: var(--encre-douce); }
@@ -247,7 +247,7 @@
       g.appendChild(c);
     });
     a.appendChild(g);
-    const p = document.createElement('p'); p.className = 'pied'; p.textContent = 'Cours de FMTT - Mr. Van Damme'; a.appendChild(p);
+    // Pas de signature sur l'affiche (demande de Denis, 11/12)
     return a;
   }
 
