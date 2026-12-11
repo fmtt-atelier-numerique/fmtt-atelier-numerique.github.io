@@ -24,7 +24,7 @@ const Tutoriel = (function () {
 
   const ETAPES = [
     { titre: 'Bienvenue dans l’atelier !',
-      texte: 'Je te montre comment utiliser le site. Touche <b>Suivant</b> pour avancer.' },
+      texte: 'Je te montre comment utiliser l’application. Touche <b>Suivant</b> pour avancer.' },
     { cible: '.barre nav', haut: true, titre: 'Le menu',
       texte: 'Touche un mot pour aller directement à cette partie de la page.' },
     { cible: '.btn-scan', haut: true, titre: 'Scanner',
@@ -52,7 +52,7 @@ const Tutoriel = (function () {
     { jeu: 'test', cible: '#tu-m-test', titre: 'Le test d’entrée',
       texte: 'Avant de jouer : <b>5 questions</b> sur le TP. Tu as droit à <b>2 erreurs</b>. Raté ? Relis la fiche, puis réessaie avec de nouvelles questions.' },
     { jeu: 'jeu', cible: '#tu-m-jeu', titre: 'Le jeu',
-      texte: 'Un jeu par TP : une mission, un défi… Chaque partie est différente !' },
+      texte: 'Un jeu par TP : une mission, un défi… Ici, tu règles les piliers des montagnes russes. Chaque partie est différente !' },
     { jeu: 'jeu', cible: '#tu-m-aide', titre: 'Tu es bloqué ?',
       texte: 'Touche <b>?</b> : tu reçois des conseils et un lien vers la fiche du TP.' },
     { jeu: 'jeu', cible: ['#tu-m-coupe', '#tu-m-bug'], titre: 'La coupe et l’insecte',
@@ -68,7 +68,7 @@ const Tutoriel = (function () {
     { cible: '#questions .rubrique', titre: 'Tu te demandes…',
       texte: 'Une question ? Les réponses sont ici. Touche une question pour l’ouvrir.' },
     { cible: ['.pied .btn-idee', '.pied .btn-bug'], titre: 'Une idée ? Un bug ?',
-      texte: 'Propose une idée de jeu, ou signale un problème sur le site.' },
+      texte: 'Propose une idée de jeu, ou signale un problème dans l’application.' },
     { titre: 'Tu es prêt !', fin: true,
       texte: 'Tu sais tout. Bon travail à l’atelier ! Tu peux revoir ce tutoriel avec le bouton <b>Tutoriel</b>, en haut.' }
   ];
@@ -148,6 +148,7 @@ const Tutoriel = (function () {
   .tu-m-pts { font-size: 13px; font-weight: 700; background: #f0eae6; border-radius: 99px; padding: 5px 12px; }
   .tu-m-temps { flex: 1; height: 8px; background: #f0eae6; border-radius: 99px; margin: 0 12px; overflow: hidden; }
   .tu-m-temps i { display: block; width: 62%; height: 100%; background: #4ea62e; }
+  .tu-m-capture { padding: 6px; } .tu-m-capture img { display: block; width: 100%; border-radius: 12px; }
   .tu-m-tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tu-m-tuiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: #f0eae6; }
   .tu-m-fin { text-align: center; font-family: 'Open Sans', sans-serif; font-size: 14px; }
@@ -162,28 +163,27 @@ const Tutoriel = (function () {
   const ICONE_BUG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9"/><path d="M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/><path d="M12 20v-9M6 13H2M22 13h-4"/></svg>';
 
   const CORPS = {
-    classe: `<div class="tu-m-ex">Exemple : le jeu du TP 2.4</div>
+    classe: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte" id="tu-m-classes"><h4>Choisis ta classe</h4>
         <div class="tu-m-classes"><span>1A</span><span class="choisie">1B</span><span>1C</span><span>1D</span><span>1E</span><span>2A</span><span>2B</span><span>2C</span><span>2D</span><span>2E</span></div>
         <div class="tu-m-go">C’est parti !</div>
         <div class="tu-m-note">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</div></div>`,
-    test: `<div class="tu-m-ex">Exemple : le jeu du TP 2.4</div>
+    test: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte" id="tu-m-test"><h4>Test d’entrée</h4><div class="tu-m-test">
-        <img src="img/tests/tp2-4.jpg?v=2" alt="">
+        <img src="img/tests/tp1-1.jpg?v=2" alt="">
         <div class="q"><div class="tu-m-pastilles"><span>Question 1 sur 5</span><span>Erreurs : 0 sur 2</span></div>
-          <div class="tu-m-q">Un pictogramme rond et bleu, c’est…</div>
-          <div class="tu-m-opt ok">une obligation</div><div class="tu-m-opt">une interdiction</div><div class="tu-m-opt">une sortie de secours</div></div></div></div>`,
-    jeu: `<div class="tu-m-ex">Exemple : le jeu du TP 2.4</div>
-      <div class="tu-m-carte" id="tu-m-jeu"><h4>Rush à l’atelier</h4>
-        <div class="tu-m-infos"><span class="tu-m-pts">120 pts</span><span class="tu-m-temps"><i></i></span><span class="tu-m-pts">Mission 3</span></div>
-        <div class="tu-m-tuiles"><img src="img/tp2-4/inc-cable.jpg" alt=""><img src="img/tp2-4/inc-verre.jpg" alt=""><img src="img/tp2-4/inc-cartons.jpg" alt=""></div></div>`,
-    fin: `<div class="tu-m-ex">Exemple : le jeu du TP 2.4</div>
+          <div class="tu-m-q">Sur le plan, 1 cm représente 20 m. Un pilier de 3 cm mesure en vrai…</div>
+          <div class="tu-m-opt ok">60 m</div><div class="tu-m-opt">23 m</div><div class="tu-m-opt">6 m</div></div></div></div>`,
+    jeu: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
+      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><img src="img/tutoriel/jeu-tp1-1.jpg?v=1" alt="Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan."></div>`,
+    fin: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte tu-m-fin" id="tu-m-fin"><h4>Bilan de partie</h4>
-        <div>Je soussigné(e), <span class="vert">élève de la 1B</span>, déclare avoir joué à <span class="vert">« Rush à l’atelier »</span> et gagné pour ma classe :</div>
+        <div>Je soussigné(e), <span class="vert">élève de la 1B</span>, déclare avoir joué à <span class="vert">« Les montagnes russes de Funland »</span> et gagné pour ma classe :</div>
         <div class="score">320 points</div>
         <div class="tu-m-envoi">Points envoyés à la 1B</div></div>`
   };
 
+  /* Capture du jeu : img/tutoriel/jeu-tp1-1.jpg (vrai écran du jeu des montagnes russes, 11/12) */
   let el = null, i = 0, liste = [], jeton = 0;
 
   function construire() {
@@ -193,7 +193,7 @@ const Tutoriel = (function () {
     const trou = document.createElement('div'); trou.className = 'tu-trou vide';
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'tu-fleche'); svg.setAttribute('aria-hidden', 'true');
     const maq = document.createElement('div'); maq.className = 'tu-maquette'; maq.setAttribute('aria-hidden', 'true');
-    maq.innerHTML = `<div class="tu-m-tete"><span class="tu-m-rond">←</span><span class="tu-m-titre"><small>Jouer · TP 2.4</small><b>Les équipements et pictogrammes de sécurité</b></span>
+    maq.innerHTML = `<div class="tu-m-tete"><span class="tu-m-rond">←</span><span class="tu-m-titre"><small>Jouer · TP 1.1</small><b>Situation problématique</b></span>
       <span class="tu-m-rond r" id="tu-m-coupe">${ICONE_COUPE}</span><span class="tu-m-rond r" id="tu-m-bug">${ICONE_BUG}</span><span class="tu-m-rond r" id="tu-m-aide">?</span></div>
       <div class="tu-m-corps"></div>`;
     const bulle = document.createElement('div'); bulle.className = 'tu-bulle'; bulle.setAttribute('role', 'dialog'); bulle.setAttribute('aria-live', 'polite');
@@ -255,6 +255,7 @@ const Tutoriel = (function () {
     if (etape.jeu) {
       const corps = el.maq.querySelector('.tu-m-corps');
       if (corps.dataset.etat !== etape.jeu) { corps.innerHTML = CORPS[etape.jeu]; corps.dataset.etat = etape.jeu; }
+      corps.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', replacer, { once: true }); });   // la maquette grandit quand l'image arrive
       el.maq.classList.add('ouverte');
       placerMaquette();
     } else el.maq.classList.remove('ouverte');
