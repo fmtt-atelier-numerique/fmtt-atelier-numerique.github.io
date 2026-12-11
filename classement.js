@@ -250,7 +250,16 @@ const Classement = (() => {
       }
     }
     afficher();
-    return { actualiser: afficher };
+    // Retour sur la page sans rechargement (flèche « Retour », geste de Safari, onglet resté ouvert) :
+    // Safari remontre la page telle qu'elle était, avec les anciens points. On relit le classement
+    // (bug signalé par les élèves le 11/12/2026 : « les points ne se mettent pas à jour »).
+    let derniere = Date.now();
+    const rafraichir = () => { derniere = Date.now(); afficher(); };
+    window.addEventListener('pageshow', e => { if (e.persisted) rafraichir(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - derniere > 30000) rafraichir();
+    });
+    return { actualiser: rafraichir };
   }
 
   /* Petit « ? » à placer à côté du titre du classement : explique le système d'étoiles */
