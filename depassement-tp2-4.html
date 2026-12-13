@@ -1184,7 +1184,7 @@ function nouvelEleve(p){
   if (!choix.length) choix = TACHES2.map((_, k) => k).filter(k => !occupees.includes(k));
   const k = tirer(choix);
   j4.dernieres = j4.dernieres.concat(k).slice(-5);
-  p.el = { k, T: TACHES2[k], sel: new Set(), t: R.patience * 1000, tMax: R.patience * 1000 };
+  p.el = { k, T: TACHES2[k], choix: choixEPI(TACHES2[k]), sel: new Set(), t: R.patience * 1000, tMax: R.patience * 1000 };
 }
 function nouvelIncident(){
   const R = MANCHES4[j4.manche];
@@ -1255,7 +1255,7 @@ function dessinerRush(){
   if (j4.selP !== null && j4.postes[j4.selP].el) {
     const el = j4.postes[j4.selP].el;
     panneau = `<p class="armoire-titre">Armoire à EPI · <strong>${esc(el.T.c)}</strong></p>
-      <div class="armoire">${EPI.map(id => `<button class="epi4 ${el.sel.has(id) ? 'on' : ''}" onclick="epiRush('${id}')">${picto(id, 'picto-s')}<span>${NOM_EPI[id]}</span></button>`).join('')}</div>
+      <div class="armoire">${el.choix.map(id => `<button class="epi4 ${el.sel.has(id) ? 'on' : ''}" onclick="epiRush('${id}')">${picto(id, 'picto-s')}<span>${NOM_EPI[id]}</span></button>`).join('')}</div>
       <div class="btn-row"><button class="btn btn-accent" onclick="envoyerRush()" ${el.sel.size ? '' : 'disabled'}>Au travail !</button></div>`;
   } else if (x) {
     if (!x.opts) x.opts = shuffle([x.I.pr].concat(shuffle(Object.keys(PRATIQUES).filter(p => p !== x.I.pr)).slice(0, 2)));
@@ -1275,6 +1275,15 @@ function dessinerRush(){
     </div>`;
   j4.incidents.forEach(x => { x.vu = true; });
   majBarres();
+}
+/* Armoire réduite (demande de Denis du 13/12 : « trop compliqué ») : 5 EPI seulement par élève,
+   = les EPI obligatoires (lunettes OU visière au hasard pour les yeux) + le piège interdit s'il y en a un (gants près des pièces mobiles)
+   + des EPI inutiles tirés au hasard pour arriver à 5. Ordre mélangé : la liste change à chaque élève (pas de partie mémorisable). */
+function choixEPI(T){
+  const l = T.req.map(r => r === 'yeux' ? (Math.random() < 0.5 ? 'lunettes' : 'visiere') : r);
+  Object.keys(T.int).forEach(id => { if (!l.includes(id)) l.push(id); });
+  shuffle(EPI.filter(id => !l.includes(id) && !(groupeDe(id) === 'yeux' && l.some(x => groupeDe(x) === 'yeux')))).forEach(id => { if (l.length < 5) l.push(id); });
+  return shuffle(l);
 }
 /* Illustration de la tâche (mêmes images que le jeu 2) */
 const illus = k => `<img class="poste4-img" src="${imgTache(k)}" alt="">`;
