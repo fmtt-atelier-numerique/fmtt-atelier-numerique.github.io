@@ -777,11 +777,7 @@ function finish(jeu, points, lignes, message){
         <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
       </div>
     </div>
-    <!-- Fin de partie : top 10 du classement GÉNÉRAL (décision de Denis du 06/12/2026 ; le classement de chaque TP est dans les carnets). -->
-    <div class="card tablette">
-      <div class="section-label" style="margin-bottom:12px;">Classement général · top 10</div>
-      <div id="board2"><p class="hint">Chargement…</p></div>
-    </div>`;
+    <!-- Plus de classement en fin de partie (Denis, 13/12) : il reste dans le tableau des scores de l'accueil et les carnets. -->`;
   sendPoints();
 }
 async function sendPoints(){
@@ -814,7 +810,7 @@ async function sendPoints(){
     el.className = 'send ok';
     el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
       + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
-    $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+    if ($('#board2')) $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
   } catch (e) {
     el.className = 'send ko';
     el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
