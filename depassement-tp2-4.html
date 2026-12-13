@@ -1799,10 +1799,15 @@ function finManche(){
   const titre = deborde ? 'Apprenti (à revoir)' : t >= 300 ? 'Responsable sécurité' : t >= 180 ? 'Chef d’atelier' : 'Apprenti de l’atelier';
   const lignes = [['Ton titre', titre + (zero && !deborde ? ' · Atelier sans accident !' : '')], ['Élèves bien équipés', s.servis + ''],
     ['Dont élèves pressés', s.presses + ''], ['Dangers réglés', s.inc + ''], ['Accidents', s.accidents + ''], ['Élèves repartis', s.partis + '']];
-  finish(JEUX[2], t, lignes, `<strong>Titre : ${titre}${zero && !deborde ? ' · Atelier sans accident !' : ''}</strong><br>` + (deborde ? 'Mr. Van Damme est débordé : trop d’accidents et de soucis dans l’atelier ! Équipe les élèves avant qu’ils arrivent et règle d’abord les dangers graves. Relis l’aide (?) et réessaie !'
-    : t >= 320 ? 'Incroyable ! Tu gères tout l’atelier sans un seul faux pas. Tu es un vrai responsable sécurité !'
-    : t >= 200 ? 'Bien joué ! Pour aller plus vite, repère d’un coup d’œil les dangers à 3 points d’exclamation.'
-    : 'L’atelier, c’est beaucoup de choses à surveiller ! Relis l’aide (?) ou la fiche du TP 2.4, puis reviens.'));
+  /* Message de fin clair (Denis 13/12 : « je n'ai pas compris pourquoi j'ai perdu ») : d'abord pourquoi la partie s'arrête, puis UN conseil tiré de la partie */
+  const pl = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
+  const debut = deborde ? '<strong>Partie perdue : Mr. Van Damme est débordé !</strong> Sa jauge s’est remplie à cause des soucis dans l’atelier.'
+    : `<strong>Bravo, tu as tenu jusqu’au bout !</strong> La journée d’atelier est finie. Ton titre : ${titre}${zero ? ' · Atelier sans accident !' : '.'}`;
+  const conseil = s.accidents ? `Il y a eu ${pl(s.accidents, 'accident')} : règle d’abord les dangers les plus graves (<strong>!!!</strong>).`
+    : s.partis ? `${pl(s.partis, 'élève')} ${s.partis > 1 ? 'sont repartis' : 'est reparti'} sans protections : touche chaque élève dès qu’il entre.`
+    : t >= 320 ? 'Aucun faux pas : tu es un vrai responsable sécurité !'
+    : 'Pour gagner plus de points, équipe les élèves pressés (×2) en priorité et enchaîne les bonnes réponses (série).';
+  finish(JEUX[2], t, lignes, debut + '<br>' + conseil);
 }
 
 
