@@ -115,7 +115,8 @@
 
     /* Vocabulaire */
     .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot { overflow: hidden; background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot > img { display: block; width: calc(100% + 32px); margin: -12px -16px 10px; aspect-ratio: 3 / 2; object-fit: cover; }
     .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
     .mot span { font-size: 15px; }
     .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
@@ -295,12 +296,12 @@
 
   <h2><span class="n">5</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Pied à coulisse</b><span>Outil pour mesurer une longueur avec précision.</span></div>
-    <div class="mot"><b>Vernier</b><span>Petite règle qui glisse le long de la règle.</span></div>
-    <div class="mot"><b>Calibrer</b><span>Vérifier le zéro avant de mesurer.</span></div>
-    <div class="mot"><b>Alésage</b><span>Le diamètre intérieur d’un trou.</span></div>
-    <div class="mot"><b>Vis de blocage</b><span>Vis qu’on serre pour que rien ne bouge.</span></div>
-    <div class="mot"><b>Jauge de profondeur</b><span>Fine tige qui mesure la profondeur d’un trou.</span></div>
+    <div class="mot"><img src="img/lexique/pied-a-coulisse.jpg" alt="" loading="lazy"><b>Pied à coulisse</b><span>Outil pour mesurer une longueur avec précision.</span></div>
+    <div class="mot"><img src="img/lexique/vernier.jpg" alt="" loading="lazy"><b>Vernier</b><span>Petite règle qui glisse le long de la règle.</span></div>
+    <div class="mot"><img src="img/lexique/calibrer.jpg" alt="" loading="lazy"><b>Calibrer</b><span>Vérifier le zéro avant de mesurer.</span></div>
+    <div class="mot"><img src="img/lexique/alesage.jpg" alt="" loading="lazy"><b>Alésage</b><span>Le diamètre intérieur d’un trou.</span></div>
+    <div class="mot"><img src="img/lexique/vis-de-blocage.jpg" alt="" loading="lazy"><b>Vis de blocage</b><span>Vis qu’on serre pour que rien ne bouge.</span></div>
+    <div class="mot"><img src="img/lexique/jauge-de-profondeur.jpg" alt="" loading="lazy"><b>Jauge de profondeur</b><span>Fine tige qui mesure la profondeur d’un trou.</span></div>
   </div>
 
   <h2 id="test-titre"><span class="n">6</span>Teste-toi</h2>

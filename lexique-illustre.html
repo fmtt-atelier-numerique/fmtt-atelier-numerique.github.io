@@ -121,7 +121,7 @@
     <div class="tete">
       <div>
         <h1>Le lexique illustré</h1>
-        <p class="chapeau">Tous les mots de l’atelier, avec une vraie photo. Cherche un mot en haut, ou touche une lettre. Touche un mot pour le voir en grand.</p>
+        <p class="chapeau">Cherche un mot en haut, ou touche une lettre. Touche un mot pour le voir en grand.</p>
       </div>
     </div>
     <div id="liste"><p class="rien">Chargement des mots…</p></div>
@@ -194,7 +194,11 @@
   }
 
   function svg(cle, taille) { return IMAGES[cle] ? `<svg viewBox="0 0 40 40" width="${taille}" height="${taille}" aria-hidden="true">${IMAGES[cle]}</svg>` : ''; }
-  function defDe(m) { return m.def || DEF_IMAGES[m.mot] || ''; }
+  function defDe(m) {
+    const d = m.def || DEF_IMAGES[m.mot] || '';
+    // Une phrase se termine par un point (pas les formules comme « longueur × largeur »).
+    return /^[A-ZÀ-ÖØ-Þ0-9]/.test(d) && !/[.!?…]$/.test(d) && !d.includes('Formule') ? d + '.' : d;
+  }
   function photo(m, grand) {
     if (PHOTOS[m.mot]) return `<img src="img/lexique/${esc(PHOTOS[m.mot])}" alt="" ${grand ? '' : 'loading="lazy" decoding="async"'}>`;
     return m.img ? svg(m.img, 120) : `<span class="initiale" aria-hidden="true">${esc(lettreDe(m.mot))}</span>`;
