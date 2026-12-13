@@ -760,7 +760,7 @@ const MODE_TEST = false;  // ► true pendant les tests de Denis : aucun point e
 const JEUX = [
   { id: 'pictos',      retire: true, nom: 'Le bon pictogramme',                tag: 'classique', diff: '★',   desc: "Que veut dire ce pictogramme ? Et lequel est le bon ? 10 pictogrammes du manuel.", start: () => startPictos() },
   { id: 'equipe',      retire: true, nom: 'Équipe l’élève',                    tag: 'jeu',       diff: '★★',  desc: "Choisis tous les équipements de protection dont l'élève a besoin pour 5 tâches, et aucun de trop !", start: () => startEquipe() },
-  { id: 'rush',        nom: 'Rush à l’atelier',                  tag: 'jeu',       diff: '★★★', desc: "Pose les panneaux, équipe les élèves avant qu'ils arrivent à leur poste et règle les dangers de l'atelier. Le plus grave d'abord !", start: () => startRush() }
+  { id: 'rush',        nom: 'Rush à l’atelier',                  tag: 'jeu',       diff: '★★★', desc: "Équipe les élèves avant qu'ils arrivent à leur poste et règle les dangers de l'atelier. Le plus grave d'abord !", start: () => startRush() }
 ];
 function showHub(){
   const seuls = JEUX.filter(j => !j.retire);
@@ -1327,10 +1327,10 @@ const DIT_PARTI = 'Bon, tant pis…';
 const DIT_VOIT = ['Attention, là !', 'Oh, regarde ça !', 'Il y a un souci là-bas !'];
 
 /* Réglages des 3 manches (lents au début : Denis trouvait l'ancien rush trop rapide) */
-const MANCHES4 = [
-  { duree: 60, pieces: 1, max: 2, vitesse: 0.75, arrivee: [2500, 5000], inc: 14000, incT: [0, 26, 21, 17] },
-  { duree: 60, pieces: 2, max: 3, vitesse: 0.85, arrivee: [2200, 4500], inc: 11500, incT: [0, 23, 18, 14] },
-  { duree: 60, pieces: 3, max: 4, vitesse: 0.95, arrivee: [2000, 4000], inc: 9500,  incT: [0, 20, 16, 12] }
+const MANCHES4 = [   // simplifié le 13/12 : manche 1 = un élève à la fois, sans danger
+  { duree: 60, pieces: 1, max: 1, vitesse: 0.7, arrivee: [1500, 3000], inc: 0, incT: [0, 26, 21, 17] },
+  { duree: 60, pieces: 2, max: 2, vitesse: 0.75, arrivee: [2500, 4500], inc: 16000, incT: [0, 28, 23, 19] },
+  { duree: 60, pieces: 3, max: 3, vitesse: 0.8, arrivee: [2500, 4500], inc: 14000, incT: [0, 26, 21, 17] }
 ];
 /* Jauge « Mr. Van Damme débordé » (0 à 100) */
 const JAUGE = { accident: 25, oubliGrave: 20, oubli: 10, parti: 10, bien: -5, regle: -5 };
@@ -1355,14 +1355,19 @@ function optionsPanneau(k){
 }
 function introManche(){
   stopTimers();
-  const n = j4.manche, R = PIECES4[n];
-  j4.pose = R.postes.map(([k]) => Object.assign({ k }, optionsPanneau(k)));
+  const n = j4.manche;
+  /* Version simplifiée (Denis 13/12 : « beaucoup trop compliqué ») : une seule nouveauté par manche */
   const txt = [
-    'L’<strong>atelier bois</strong> ouvre ! D’abord, <strong>pose un panneau</strong> à chaque poste : un pictogramme d’obligation qui convient pour ce travail. Ensuite, les élèves entrent par la porte et marchent vers leur poste. <strong>Touche un élève</strong>, choisis ses EPI et touche <strong>Valider</strong> avant qu’il arrive. Touche aussi les dangers (!!) pour les régler.',
-    'L’<strong>atelier métal et chantier</strong> ouvre ! Pose ses panneaux. Les élèves marchent un peu plus vite. Un élève <strong>pressé</strong> (×2) rapporte le double de points.',
-    'L’<strong>atelier finitions</strong> ouvre : tout l’atelier tourne ! Pose les derniers panneaux. Règle d’abord les dangers les plus graves (!!!).'
+    'L’<strong>atelier bois</strong> ouvre ! Un élève entre et marche vers son poste. <strong>Touche-le</strong>, choisis ses protections et touche <strong>Valider</strong> avant qu’il arrive.',
+    'L’<strong>atelier métal et chantier</strong> ouvre. Nouveau : des <strong>dangers</strong> (!!) apparaissent. Touche-les et choisis le bon réflexe.',
+    'L’<strong>atelier finitions</strong> ouvre. Nouveau : un élève <strong>pressé</strong> (×2) rapporte le double, et certains élèves arrivent <strong>mal équipés</strong> (!) : corrige-les !'
   ][n];
-  dessinerPose(txt);
+  main.innerHTML = `
+    <div class="card rush">
+      <div class="ligne-haut"><span class="step-title">Manche ${n + 1} / 3 · ${PIECES4[n].n}</span><span class="pts">${pts4()} pts</span></div>
+      <div class="jude"><span>${txt}</span></div>
+      <div class="btn-row"><button class="btn btn-accent" onclick="lancerManche()">C’est parti !</button></div>
+    </div>`;
 }
 function dessinerPose(txt){
   const fini = j4.pose.every(p => p.choisi);
@@ -1480,13 +1485,13 @@ function nouvelEleve(){
   const k = tirer(choix);
   j4.dernieres = j4.dernieres.concat(k).slice(-4);
   const T = TACHES2[k];
-  const el = { uid: ++j4.uid, k, T, choix: choixEPI(T), sel: new Set(), etat: null, mal: false, presse: j4.manche > 0 && Math.random() < 0.15,
+  const el = { uid: ++j4.uid, k, T, choix: choixEPI(T), sel: new Set(), etat: null, mal: false, presse: j4.manche === 2 && Math.random() < 0.15,
     chemin: chemin4(k), seg: 0, phase: 'marche', tee: tirer(TEES), tresses: Math.random() < 0.45 };
   el.pos = el.chemin[0].slice();
   el.vitesse = R.vitesse * (el.presse ? 1.6 : 1) * (0.9 + Math.random() * 0.2);
   let dit = el.presse ? tirer(DIT_PRESSE) : tirer(DIT_ARRIVE);
   /* Élève mal équipé (~25 %) : il arrive déjà avec un mauvais EPI → l'enlever et compléter */
-  if (!el.presse && Math.random() < 0.25) {
+  if (j4.manche === 2 && !el.presse && Math.random() < 0.25) {
     const inutiles = el.choix.filter(id => !T.req.includes(groupeDe(id)) && !T.ok.includes(groupeDe(id)));
     const mauvais = T.int.gants && el.choix.includes('gants') ? 'gants' : inutiles.length ? tirer(inutiles) : null;
     if (mauvais) { el.sel.add(mauvais); el.mal = true; el.etat = 'ko'; dit = mauvais === 'gants' ? DIT_MAL.gants : DIT_MAL.autre; }
@@ -1536,13 +1541,13 @@ function arrive(el){
     el.triste = true; el.bulle = { txt: DIT_AIE[b.aie], cl: 'aie', t: 3500 };
     message4('ko', `<strong>Accident !</strong> ${esc(b.pourquoi)}`);
   } else if (b.etat === 'trop') {
-    j4.pts += 2 * x2; j4.stats.servis++; j4.combo = 0;
+    j4.pts += 4 * x2; j4.stats.servis++; j4.combo = 0;
     el.bulle = { txt: DIT_TROP, cl: '', t: 3000 };
-    message4('ko', `<strong>Bien protégé, mais trop chargé (+${2 * x2}).</strong> Inutile ici : ${b.trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`);
+    message4('ko', `<strong>Bien protégé, mais trop chargé (+${4 * x2}).</strong> Inutile ici : ${b.trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`);
   } else {
     j4.combo++; j4.stats.servis++; jauge4(JAUGE.bien);
     if (el.presse) j4.stats.presses++;
-    const gain = (4 + 2 * Math.min(j4.combo - 1, 3)) * x2;
+    const gain = (8 + 3 * Math.min(j4.combo - 1, 3)) * x2;
     j4.pts += gain;
     el.bulle = { txt: tirer(DIT_OK), cl: 'ok', t: 3000 };
     message4('ok', `<strong>Parfait (+${gain}) !</strong> ${el.presse ? 'L’élève pressé file au travail : points doublés !' : 'L’élève se met au travail.'}`);
@@ -1586,7 +1591,7 @@ function tickRush(){
   }
   /* dangers */
   j4.prochainInc -= TICK4;
-  if (j4.prochainInc <= 0) { nouvelIncident(); j4.prochainInc = R.inc * (0.8 + Math.random() * 0.4); changer = true; }
+  if (R.inc && j4.prochainInc <= 0) { nouvelIncident(); j4.prochainInc = R.inc * (0.8 + Math.random() * 0.4); changer = true; }
   for (const x of j4.incs.slice()) {
     x.t -= TICK4;
     if (x.t <= 0) {
@@ -1715,7 +1720,7 @@ function reflexe(pr){
   const x = j4.incs.find(y => y.uid === j4.selI); if (!x) return;
   if (pr === x.I.pr) {
     j4.combo++; j4.stats.inc++; jauge4(JAUGE.regle);
-    const gain = 3 * x.I.g + Math.min(j4.combo - 1, 3);
+    const gain = 6 * x.I.g + 2 * Math.min(j4.combo - 1, 3);
     j4.pts += gain;
     j4.incs = j4.incs.filter(y => y !== x); j4.selI = null;
     message4('ok', `<strong>Réglé (+${gain}) !</strong> ${esc(PRATIQUES[pr])}.`);
@@ -1742,7 +1747,7 @@ function finManche(){
   const t = pts4(), s = j4.stats, zero = s.accidents === 0;
   /* Titre de fin de partie */
   const titre = deborde ? 'Apprenti (à revoir)' : t >= 300 ? 'Responsable sécurité' : t >= 180 ? 'Chef d’atelier' : 'Apprenti de l’atelier';
-  const lignes = [['Ton titre', titre + (zero && !deborde ? ' · Atelier sans accident !' : '')], ['Panneaux bien posés du premier coup', s.panneaux + ' / 11'], ['Élèves bien équipés', s.servis + ''],
+  const lignes = [['Ton titre', titre + (zero && !deborde ? ' · Atelier sans accident !' : '')], ['Élèves bien équipés', s.servis + ''],
     ['Dont élèves pressés', s.presses + ''], ['Dangers réglés', s.inc + ''], ['Accidents', s.accidents + ''], ['Élèves repartis', s.partis + '']];
   finish(JEUX[2], t, lignes, `<strong>Titre : ${titre}${zero && !deborde ? ' · Atelier sans accident !' : ''}</strong><br>` + (deborde ? 'Mr. Van Damme est débordé : trop d’accidents et de soucis dans l’atelier ! Équipe les élèves avant qu’ils arrivent et règle d’abord les dangers graves. Relis l’aide (?) et réessaie !'
     : t >= 320 ? 'Incroyable ! Tu gères tout l’atelier sans un seul faux pas. Tu es un vrai responsable sécurité !'
