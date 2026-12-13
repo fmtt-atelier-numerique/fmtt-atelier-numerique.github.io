@@ -566,7 +566,7 @@
     .carte4 { position: relative; width: min(100%, calc((100vh - 188px) * 1.651)); margin: 0 auto; user-select: none; -webkit-user-select: none; }
     .carte4 svg { width: 100%; height: auto; display: block; }
     .el4, .inc4m { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .el4 { transition: transform .2s linear; } .el4.part { opacity: .6; }
+    .el4 { will-change: transform; } .el4.part { opacity: .6; }
     .dit4 { position: absolute; pointer-events: none; font: italic 600 12px/1.2 'Open Sans', sans-serif; background: #fff8e6; border: 2px solid var(--taupe); border-radius: 10px; padding: 2px 8px; white-space: nowrap; color: var(--ink); }
     .dit4.aie { background: #fde7e1; border-color: #d9442b; } .dit4.ok { background: #e6f4df; border-color: var(--green); }
     .bulle4m { position: absolute; width: 340px; background: #fff; border: 3px solid var(--brun); border-radius: 18px; padding: 8px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 5; }
@@ -889,7 +889,7 @@ const Maj = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* Barre des phases (noms donnés au début du jeu) */
 let phase = -1, phasesNoms = [], ptsCourant = null;
-function setPhase(p, noms){
+function setPhase(p, noms, sansDefiler){
   const bar = $('#phases');
   if (noms) {
     phasesNoms = noms;
@@ -908,7 +908,7 @@ function setPhase(p, noms){
   const sb = $('#scorebar');
   if (!on || !ptsCourant) sb.style.display = 'none';
   else { sb.style.display = 'block'; sb.textContent = ptsCourant() + ' pts'; }
-  if (p >= 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (p >= 0 && !sansDefiler) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ════════════════ NOS PICTOGRAMMES (dessinés pour le site, comme sur la fiche Rattraper du TP 2.4) ════════════════ */
@@ -1477,6 +1477,7 @@ function lancerManche(){
     </div>`;
   redessiner4();
   const t = setInterval(tickRush, TICK4); timers.push(t);
+  if (!j4.anim) j4.anim = requestAnimationFrame(anim4);
 }
 const enEcran = (gx, gy) => { const p = I4.P(gx, gy); return [(p[0] - VB4[0]) / VB4[2] * 100, (p[1] - VB4[1]) / VB4[3] * 100, p[0], p[1]]; };
 function chemin4(k){
@@ -1571,6 +1572,7 @@ function tickRush(){
   if (j4.fin || j4.pause) return;
   const R = MANCHES4[j4.manche];
   let changer = false;
+  j4.tTick = performance.now(); j4.els.forEach(el => { el.prev = el.pos.slice(); });
   j4.temps -= TICK4;
   if (j4.msg) { j4.msg.t -= TICK4; if (j4.msg.t <= 0) { j4.msg = null; changer = true; } }
   /* arrivées */
@@ -1630,7 +1632,7 @@ function redessiner4(){
   const gE = document.getElementById('els4'); if (!gE) return;
   const tri = j4.els.slice().sort((a, b) => (a.pos[0] + a.pos[1]) - (b.pos[0] + b.pos[1]));
   gE.innerHTML = tri.map(el => {
-    const [, , x, y] = enEcran(el.pos[0], el.pos[1]);
+    const [, , x, y] = enEcran(...posAff(el));
     return `<g class="el4 ${el.phase === 'fin' ? 'part' : ''} ${el.phase === 'attend' ? 'attend' : ''} ${j4.selE === el.uid ? 'choisi' : ''}" id="el${el.uid}" style="transform:translate(${x}px,${y}px)" onclick="choisirEl(${el.uid})">
       ${j4.selE === el.uid ? `<ellipse cx="0" cy="0" rx="26" ry="10" fill="none" stroke="${CO}" stroke-width="3"/>` : ''}
       ${eleve4(0, -42, 0.95, { tee: el.tee, tresses: el.tresses, epi: [...el.sel], ind: indic4(el), triste: el.triste })}
@@ -1673,6 +1675,27 @@ function redessiner4(){
   m.innerHTML = j4.msg ? j4.msg.html : '';
   bouger4();
 }
+/* Marche fluide (Denis 13/12 : « saccadé ») : entre deux ticks, on glisse de l'ancienne à la nouvelle position à chaque image */
+function posAff(el){
+  if (!el.prev || j4.pause) return el.pos;
+  const f = Math.min(1, (performance.now() - (j4.tTick || 0)) / TICK4);
+  return [el.prev[0] + (el.pos[0] - el.prev[0]) * f, el.prev[1] + (el.pos[1] - el.prev[1]) * f];
+}
+function placerEls4(){
+  const carte = document.getElementById('carte4'); if (!carte) return;
+  const W = carte.clientWidth, H = carte.clientHeight;
+  j4.els.forEach(el => {
+    const [lx, ly, x, y] = enEcran(...posAff(el));
+    const g = document.getElementById('el' + el.uid); if (g) g.style.transform = `translate(${x}px,${y}px)`;
+    const d = document.getElementById('dit' + el.uid);
+    if (d) { d.style.left = Math.min(W - d.offsetWidth - 4, Math.max(4, lx / 100 * W - d.offsetWidth / 2)) + 'px'; d.style.top = (ly / 100 * H - 108 * H / VB4[3] * 0.95 - d.offsetHeight) + 'px'; }
+  });
+}
+function anim4(){
+  if (j4.fin || !document.getElementById('carte4')) { j4.anim = null; return; }
+  placerEls4();
+  j4.anim = requestAnimationFrame(anim4);
+}
 const pointsChemin = el => [el.pos].concat(el.chemin.slice(el.seg + 1)).map(p => enEcran(p[0], p[1]).slice(2).map(v => v.toFixed(1)).join(',')).join(' ');
 function bouger4(){
   const carte = document.getElementById('carte4'); if (!carte) return;
@@ -1683,12 +1706,7 @@ function bouger4(){
   lar('jauge4', j4.jauge / 100, j4.jauge >= 60);
   const p4 = document.getElementById('pts4'); if (p4) p4.textContent = pts4() + ' pts';
   const c4 = document.getElementById('combo4'); if (c4) { c4.hidden = j4.combo < 2; c4.textContent = 'Série × ' + j4.combo; }
-  j4.els.forEach(el => {
-    const [lx, ly, x, y] = enEcran(el.pos[0], el.pos[1]);
-    const g = document.getElementById('el' + el.uid); if (g) g.style.transform = `translate(${x}px,${y}px)`;
-    const d = document.getElementById('dit' + el.uid);
-    if (d) { d.style.left = Math.min(W - d.offsetWidth - 4, Math.max(4, lx / 100 * W - d.offsetWidth / 2)) + 'px'; d.style.top = (ly / 100 * H - 108 * H / VB4[3] * 0.95 - d.offsetHeight) + 'px'; }
-  });
+  placerEls4();
   const ch = document.getElementById('chem4'), cib = j4.els.find(e => e.uid === j4.selE);
   if (ch && cib) ch.setAttribute('points', pointsChemin(cib));
   j4.incs.forEach(x => { const a = document.getElementById('anneau' + x.uid); if (a) a.setAttribute('stroke-dasharray', `${151 * x.t / x.tMax} 151`); });
@@ -1767,7 +1785,7 @@ function ouvrirPiece4(){
   j4.decor = decor4();
   const svg = document.querySelector('#carte4 svg');
   if (svg) svg.innerHTML = j4.decor + '<g id="incs4"></g><g id="els4"></g>';
-  setPhase(j4.manche);
+  setPhase(j4.manche, null, true);   // la page ne remonte pas (Denis 13/12)
   message4('ok', OUVRE4[j4.manche]); j4.msg.t = 6000;
   redessiner4();
 }
