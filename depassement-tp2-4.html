@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité</title>
   <script src="fermeture.js?v=7"></script>
   <meta name="description" content="Dépassement TP 2.4 : un jeu sur les pictogrammes et les équipements de sécurité. Chaque partie rapporte des points à ta classe." />
@@ -573,6 +574,9 @@
     .bulle4m .btn-row { margin-top: 8px; } .bulle4m .btn { min-height: 42px; padding: 8px 12px; }
     .bulle4m-inc { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 14px; } .bulle4m-inc p { margin: 0; }
     .bulle4m .opt { font-size: 14px; padding: 8px 10px; min-height: 0; }
+    .pause4 { min-height: 36px; padding: 6px 14px; font-size: 14px; margin-left: 8px; }
+    .pause4-ecran { position: absolute; inset: 0; background: rgba(248,244,242,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 10; border-radius: 16px; }
+    .pause4-ecran[hidden] { display: none; } .pause4-ecran p { font: 800 34px 'Montserrat', sans-serif; color: var(--brun); margin: 0; } .pause4-ecran .btn { min-width: 220px; }
     .armoire5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .armoire5 .epi4 { min-height: 58px; font-size: 10px; padding: 4px 2px; } .armoire5 .epi4 .picto-s { width: 32px; height: 32px; }
     .el4.attend { animation: attend4 .8s ease-in-out infinite alternate; } @keyframes attend4 { to { opacity: .55; } }
@@ -1311,6 +1315,7 @@ const OU_INC = { cartons: ['sortie'], pistolet: ['fin', 'bois'], gantsPerc: ['pe
   verre: ['fin'], plaques: ['couloir', 'metal'], papier: ['couloir', 'bois', 'fin'], tache: ['fin'], sciure: ['bois'] };
 const SPOT_FIXE = { sortie: [15.0, 1.0], perc: [9.9, 1.7] };
 const ZONE_OUVERTE = { couloir: 0, bois: 0, metal: 1, fin: 2, sortie: 2, perc: 1 };
+const NOM_POSTE4 = { ponc: 'Ponceuse', scie: 'Scie à main', saut: 'Scie sauteuse', plan: 'Planches', tron: 'Tronçonneuse', perc: 'Perceuse', cisa: 'Cisaille', chan: 'Échafaudage', peint: 'Peinture', elec: 'Électronique', verre: 'Verre' };
 const NOM_PICTO4 = Object.assign({}, NOM_EPI, { pasGants: 'Gants interdits' });
 const PICTO_GROUPE = { yeux: 'lunettes', oreilles: 'oreilles', vetement: 'vetement', masque: 'masque', gants: 'gants', chaussures: 'chaussures', casque: 'casque', manuel: 'manuel' };
 
@@ -1442,6 +1447,10 @@ function decor4(){
   PIECES4.forEach((R, ri) => { const m = (R.x0 + R.x1) / 2;
     s += box(R.x0, CY - 0.08, m - 0.7 - R.x0, 0.16, 22, bas) + box(m + 0.7, CY - 0.08, R.x1 - m - 0.7, 0.16, 22, bas);
     if (ri >= ouv) s += box(m - 0.7, CY - 0.08, 1.4, 0.16, 22, ['#c9b8a8', '#a8978a', '#b8a698']); });
+  PIECES4.forEach((R, ri) => R.postes.forEach(([k, m, gx, gy, dx, dy, pr]) => {   // nom du poste par terre, devant la machine (par-dessus tout le décor)
+    const c = P(gx + dx - 0.2, gy + pr + 0.25), t = NOM_POSTE4[m], w = t.length * 6.4 + 12;
+    s += `<g opacity="${ri < ouv ? 1 : 0.55}"><rect x="${c[0] - w / 2}" y="${c[1] - 9}" width="${w}" height="18" rx="9" fill="#fff" fill-opacity=".92" stroke="${CO}" stroke-width="1.5"/><text x="${c[0]}" y="${c[1] + 4}" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="${CO}" text-anchor="middle">${t}</text></g>`;
+  }));
   s += box(0.05, 7.2, 0.5, 1.0, 96, ['#7fb3e0', '#3e7cb5', '#5a9bd5']);
   { const a = P(0.55, 7.7, 70); s += piG('casque', a[0] - 9, a[1] - 9, 18); }
   [['#f3c943', 0], ['#5a9bd5', 0.45], [VERT, 0.9]].forEach(([c, o]) => { s += box(16.4 + o, 7.3, 0.38, 0.38, 26, [c, '#00000033', c]); });
@@ -1452,7 +1461,7 @@ function decor4(){
 function lancerManche(){
   const R = MANCHES4[j4.manche];
   if (j4.manche > 0) jauge4(-15);   // entre deux manches, Mr. Van Damme reprend un peu son souffle
-  Object.assign(j4, { temps: R.duree * 1000, els: [], incs: [], selE: null, selI: null, msg: null, prochainEl: 600, prochainInc: 7000, fin: false, msgPose: null });
+  Object.assign(j4, { pause: false, temps: R.duree * 1000, els: [], incs: [], selE: null, selI: null, msg: null, prochainEl: 600, prochainInc: 7000, fin: false, msgPose: null });
   j4.decor = decor4();
   if (j4.manche === 0) message4('ok', '<strong>Touche l’élève</strong> qui entre pour l’équiper avant qu’il arrive à son poste !');
   setPhase(j4.manche);
@@ -1460,12 +1469,13 @@ function lancerManche(){
     <div class="card rush">
       <div class="ligne-haut"><span class="step-title">Manche ${j4.manche + 1} / 3</span>
         <span class="jauge4" title="Mr. Van Damme débordé"><span>Mr. Van Damme débordé</span><span class="barre"><i id="jauge4"></i></span></span>
-        <span class="combo" id="combo4" hidden></span><span class="pts" id="pts4">${pts4()} pts</span></div>
+        <span class="combo" id="combo4" hidden></span><span class="pts" id="pts4">${pts4()} pts</span><button class="btn btn-ghost pause4" onclick="pause4()">Pause</button></div>
       <div class="barre barre-temps"><i id="rush-temps"></i></div>
       <div class="carte4" id="carte4">
         <svg viewBox="${VB4.join(' ')}" aria-label="L’atelier">${j4.decor}<g id="incs4"></g><g id="els4"></g></svg>
         <div id="ov4"></div>
         <div id="msg4" class="msg4"></div>
+        <div id="pause4" class="pause4-ecran" hidden><p>Pause</p><button class="btn btn-accent" onclick="pause4()">Reprendre</button></div>
       </div>
     </div>`;
   redessiner4();
@@ -1485,7 +1495,7 @@ function nouvelEleve(){
   const k = tirer(choix);
   j4.dernieres = j4.dernieres.concat(k).slice(-4);
   /* Pas de « Consulter le manuel » dans ce jeu (Denis, 13/12) */
-  const T0 = TACHES2[k], T = Object.assign({}, T0, { req: T0.req.filter(r => r !== 'manuel'), ok: T0.ok.filter(r => r !== 'manuel') });
+  const T0 = TACHES2[k], T = Object.assign({}, T0, { c: T0.c.replace(' (1re fois)', ''), req: T0.req.filter(r => r !== 'manuel'), ok: T0.ok.filter(r => r !== 'manuel') });
   const el = { uid: ++j4.uid, k, T, choix: choixEPI(T), sel: new Set(), etat: null, mal: false, presse: j4.manche === 2 && Math.random() < 0.15,
     chemin: chemin4(k), seg: 0, phase: 'marche', tee: tirer(TEES), tresses: Math.random() < 0.45 };
   el.pos = el.chemin[0].slice();
@@ -1555,8 +1565,13 @@ function arrive(el){
   }
   if (j4.selE === el.uid) j4.selE = null;
 }
-function tickRush(){
+function pause4(){
   if (j4.fin) return;
+  j4.pause = !j4.pause;
+  const e = document.getElementById('pause4'); if (e) e.hidden = !j4.pause;
+}
+function tickRush(){
+  if (j4.fin || j4.pause) return;
   const R = MANCHES4[j4.manche];
   let changer = false;
   j4.temps -= TICK4;
