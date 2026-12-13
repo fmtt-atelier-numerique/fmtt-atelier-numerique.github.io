@@ -581,6 +581,11 @@
     .armoire5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .armoire5 .epi4 { min-height: 58px; font-size: 10px; padding: 4px 2px; } .armoire5 .epi4 .picto-s { width: 32px; height: 32px; }
     .el4.attend { animation: attend4 .8s ease-in-out infinite alternate; } @keyframes attend4 { to { opacity: .55; } }
+    .mission4 { position: absolute; left: 8px; top: 8px; max-width: 44%; font: 700 13px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 2px solid #e0a21b; border-radius: 12px; padding: 6px 10px; }
+    .mission4 .m-t { display: block; font-size: 11px; color: #b07a0c; letter-spacing: .02em; }
+    .mission4 .m-b { display: block; height: 5px; margin-top: 5px; background: #f0e4cf; border-radius: 3px; overflow: hidden; } .mission4 .m-b i { display: block; height: 100%; background: #e0a21b; }
+    .mission4.ok { border-color: var(--vert); } .mission4.ok .m-t { color: var(--vert); } .mission4.rate { border-color: var(--taupe); opacity: .8; }
+    .alerte4 { position: absolute; right: 8px; bottom: 8px; background: #c8102e; color: #fff; font: 800 14px 'Montserrat', sans-serif; padding: 7px 14px; border-radius: 20px; animation: attend4 .5s ease-in-out infinite alternate; }
     .msg4 { position: absolute; left: 8px; bottom: 8px; max-width: 46%; display: none; font-size: 14px; background: #fff; border: 2px solid var(--taupe); border-radius: 12px; padding: 8px 12px; }
     .msg4.show { display: block; } .msg4.ok { border-color: var(--green); background: var(--green-soft); } .msg4.ko { border-color: var(--red); background: var(--red-soft); }
     .rush .step-title { margin-right: 0; }
@@ -648,7 +653,7 @@
       <h3>3. Les bons réflexes</h3>
       <p>Éteins un appareil que tu n’utilises pas, range ce qui encombre le passage, rentre la lame du cutter, jette tes déchets, balaie la sciure, reste attentif. Les sorties de secours restent toujours libres.</p>
       <h3>4. Comment jouer ?</h3>
-      <p>Touche un <strong>élève</strong> : sa bulle dit ce qu’il va faire et un chemin montre son poste. Choisis ses EPI et touche <strong>Valider</strong> avant qu’il arrive. Au-dessus de sa tête : <strong>?</strong> pas encore équipé, <strong>✓</strong> bien équipé, <strong>!</strong> mal équipé, <strong>×2</strong> pressé. Si l’atelier a trop de soucis, la jauge « Mr. Van Damme débordé » se remplit : quand elle est pleine, le jeu s’arrête.</p>
+      <p>Touche un <strong>élève</strong> : sa bulle dit ce qu’il va faire et un chemin montre son poste. Choisis ses EPI et touche <strong>Valider</strong> avant qu’il arrive. Au-dessus de sa tête : <strong>?</strong> pas encore équipé, <strong>✓</strong> bien équipé, <strong>!</strong> mal équipé, <strong>×2</strong> pressé. Si l’atelier a trop de soucis, la jauge « Mr. Van Damme débordé » se remplit : quand elle est pleine, le jeu s’arrête. En haut à gauche, une petite <strong>mission</strong> rapporte un bonus si tu la réussis à temps. Un <strong>panneau tombé</strong> ? Touche-le et remets le bon pictogramme d’obligation pour ce poste.</p>
       <h3>5. Plusieurs dangers en même temps ?</h3>
       <p>Commence par le plus grave (<strong>!!!</strong>) : une sortie de secours bloquée, un appareil allumé sans personne, des gants près d’une pièce qui tourne.</p>
       <div class="vers-fiche">
@@ -1347,8 +1352,8 @@ const TEES = [ORA, BLEU, '#5a8a5a', '#c9a227', '#8a5a44'];
 
 function startRush(){
   ptsCourant = pts4;
-  Object.assign(j4, { manche: 0, jauge: 0, pts: 0, combo: 0, uid: 0, panneaux: {}, dernieres: [],
-    stats: { servis: 0, partis: 0, accidents: 0, inc: 0, presses: 0, panneaux: 0 } });
+  Object.assign(j4, { manche: 0, jauge: 0, pts: 0, mission: null, prochMission: 12000, alerte: 0, combo: 0, uid: 0, panneaux: {}, dernieres: [],
+    stats: { servis: 0, partis: 0, accidents: 0, inc: 0, presses: 0, panneaux: 0, missions: 0, pans: 0 } });
   setPhase(0, ['Atelier bois', 'Métal et chantier', 'Finitions']);
   lancerManche();   // Denis 13/12 : pas d'écran d'explication, on joue tout de suite
 }
@@ -1472,6 +1477,8 @@ function lancerManche(){
         <svg viewBox="${VB4.join(' ')}" aria-label="L’atelier">${j4.decor}<g id="incs4"></g><g id="els4"></g></svg>
         <div id="ov4"></div>
         <div id="msg4" class="msg4"></div>
+        <div id="mission4" class="mission4" hidden></div>
+        <div id="alerte4" class="alerte4" hidden>Attention, Mr. Van Damme est presque débordé !</div>
         <div id="pause4" class="pause4-ecran" hidden><p>Pause</p><button class="btn btn-accent" onclick="pause4()">Reprendre</button></div>
       </div>
     </div>`;
@@ -1511,6 +1518,7 @@ function nouvelEleve(){
 function nouvelIncident(){
   const R = MANCHES4[j4.manche];
   if (j4.incs.length >= 3) return;
+  if (!j4.incs.some(x => x.pan) && Math.random() < 0.3 && nouveauPanneau4()) return;
   const ouverte = z => ZONE_OUVERTE[z] < R.pieces;
   const libres = INCIDENTS.filter(I => !j4.incs.some(x => x.I.id === I.id) && (OU_INC[I.id] || ['couloir']).some(ouverte));
   if (!libres.length) return;
@@ -1529,7 +1537,9 @@ function nouvelIncident(){
   if (proche && Math.hypot(proche.pos[0] - x.pos[0], proche.pos[1] - x.pos[1]) < 6) proche.bulle = { txt: tirer(DIT_VOIT), cl: 'aie', t: 2500 };
 }
 function jauge4(v){
+  const avant = j4.jauge;
   j4.jauge = Math.max(0, Math.min(100, j4.jauge + v));
+  if (avant < 75 && j4.jauge >= 75 && j4.jauge < 100) j4.alerte = 3500;   // Denis 13/12 : prévenir avant la fin
 }
 function message4(cl, html){ j4.msg = { cl, html, t: 4500 }; }
 function bilanEl(el){
@@ -1575,6 +1585,8 @@ function tickRush(){
   j4.tTick = performance.now(); j4.els.forEach(el => { el.prev = el.pos.slice(); });
   j4.temps -= TICK4;
   if (j4.msg) { j4.msg.t -= TICK4; if (j4.msg.t <= 0) { j4.msg = null; changer = true; } }
+  if (j4.alerte > 0) j4.alerte -= TICK4;
+  tickMission4();
   /* arrivées */
   j4.prochainEl -= TICK4;
   if (j4.prochainEl <= 0) {
@@ -1614,7 +1626,8 @@ function tickRush(){
       j4.incs = j4.incs.filter(y => y !== x);
       if (j4.selI === x.uid) j4.selI = null;
       j4.combo = 0;
-      if (x.I.g >= 2) { j4.stats.accidents++; jauge4(JAUGE.oubliGrave); message4('ko', `<strong>Accident !</strong> ${esc(x.I.nom)} : personne n’a réagi à temps. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`); }
+      if (x.pan) { jauge4(JAUGE.oubli); message4('ko', `<strong>Panneau pas remis !</strong> Pour « ${esc(x.I.tache.toLowerCase())} », il fallait : ${esc(NOM_PICTO4[x.I.pr])}.`); }
+      else if (x.I.g >= 2) { j4.stats.accidents++; jauge4(JAUGE.oubliGrave); message4('ko', `<strong>Accident !</strong> ${esc(x.I.nom)} : personne n’a réagi à temps. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`); }
       else { jauge4(JAUGE.oubli); message4('ko', `<strong>Oublié !</strong> ${esc(x.I.nom)}. Bon réflexe : ${esc(PRATIQUES[x.I.pr].toLowerCase())}.`); }
       changer = true;
     }
@@ -1646,6 +1659,10 @@ function redessiner4(){
   }
   document.getElementById('incs4').innerHTML = chem + j4.incs.map(x => {
     const [, , px, py] = enEcran(x.pos[0], x.pos[1]);
+    if (x.pan) return `<g class="inc4m ${j4.selI === x.uid ? 'choisi' : ''}" transform="translate(${px} ${py - 22})" onclick="choisirIncident(${x.uid})">
+      <circle r="24" fill="#fff" stroke="${BLEU}" stroke-width="4"/>
+      <circle r="24" fill="none" stroke="${ROUGE}" stroke-width="4" stroke-dasharray="151 151" id="anneau${x.uid}" transform="rotate(-90)"/>
+      <g transform="rotate(-25)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#fff" stroke="${CO}" stroke-width="2.5"/><circle r="8" fill="#1f5aa6"/><text x="0" y="5" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">?</text></g></g>`;
     return `<g class="inc4m ${j4.selI === x.uid ? 'choisi' : ''}" transform="translate(${px} ${py - 22})" onclick="choisirIncident(${x.uid})">
       <circle r="24" fill="#fff" stroke="${x.I.g === 3 ? ROUGE : x.I.g === 2 ? '#e0a21b' : '#cfc1b9'}" stroke-width="4"/>
       <circle r="24" fill="none" stroke="${ROUGE}" stroke-width="4" stroke-dasharray="151 151" id="anneau${x.uid}" transform="rotate(-90)"/>
@@ -1662,6 +1679,12 @@ function redessiner4(){
       <p class="bulle4m-nb">Choisis <strong>${el.T.req.length} protection${el.T.req.length > 1 ? 's' : ''}</strong> · ${el.sel.size} / ${el.T.req.length}</p>
       <div class="armoire5">${el.choix.map(id => `<button class="epi4 ${el.sel.has(id) ? 'on' : ''}" onclick="epiRush('${id}')">${picto(id, 'picto-s')}<span>${NOM_EPI[id]}</span></button>`).join('')}</div>
       <div class="btn-row"><button class="btn btn-accent" onclick="envoyerRush()" ${el.sel.size ? '' : 'disabled'}>Valider</button><button class="btn btn-ghost" onclick="fermerBulle4()">Fermer</button></div></div>`;
+  } else if (x && x.pan) {
+    ov += `<div class="bulle4m inc" id="bulle4">
+      <p class="bulle4m-titre"><strong>Panneau tombé !</strong> Poste : ${esc(x.I.tache)}</p>
+      <p class="bulle4m-nb">Quel panneau d’obligation remettre ?</p>
+      <div class="armoire5">${x.opts.map(id => `<button class="epi4 ${x.faux.includes(id) ? 'bad' : ''}" ${x.faux.includes(id) ? 'disabled' : ''} onclick="reflexe('${id}')">${picto(id, 'picto-s')}<span>${NOM_PICTO4[id]}</span></button>`).join('')}</div>
+      <div class="btn-row"><button class="btn btn-ghost" onclick="fermerBulle4()">Fermer</button></div></div>`;
   } else if (x) {
     if (!x.opts) x.opts = shuffle([x.I.pr].concat(shuffle(Object.keys(PRATIQUES).filter(p => p !== x.I.pr && !(x.I.exclu || []).includes(p))).slice(0, 2)));
     ov += `<div class="bulle4m inc" id="bulle4">
@@ -1674,6 +1697,40 @@ function redessiner4(){
   m.className = 'msg4' + (j4.msg ? ' show ' + j4.msg.cl : '');
   m.innerHTML = j4.msg ? j4.msg.html : '';
   bouger4();
+}
+/* Idée 1 (Denis 13/12) : petites missions en cours de partie, +8 points et la jauge descend */
+function missionsPossibles4(){
+  const m = j4.manche, l = [
+    { txt: 'Équipe 3 élèves', but: 3, val: b => j4.stats.servis - b.servis },
+    { txt: 'Fais une série de 3 bonnes réponses', but: 3, val: () => j4.comboMax || 0 },
+    { txt: '30 secondes sans élève reparti', calme: true, val: b => j4.stats.partis + j4.stats.accidents - b.partis - b.accidents }];
+  if (m >= 1) l.push({ txt: 'Règle 2 dangers', but: 2, val: b => j4.stats.inc + j4.stats.pans - b.inc - b.pans });
+  if (m >= 2) l.push({ txt: 'Équipe un élève pressé (×2)', but: 1, val: b => j4.stats.presses - b.presses });
+  return l.filter(x => !j4.mission || x.txt !== j4.mission.txt);
+}
+function tickMission4(){
+  const M = j4.mission;
+  if (!M) {
+    j4.prochMission -= TICK4;
+    if (j4.prochMission <= 0) { j4.mission = Object.assign({}, tirer(missionsPossibles4()), { base: Object.assign({}, j4.stats), t: 30000, etat: null }); j4.comboMax = 0; }
+    return;
+  }
+  if (M.etat) { M.t -= TICK4; if (M.t <= 0) { j4.mission = null; j4.prochMission = 9000; } return; }
+  j4.comboMax = Math.max(j4.comboMax || 0, j4.combo);
+  M.t -= TICK4;
+  const v = M.val(M.base);
+  const reussi = M.calme ? M.t <= 0 && v === 0 : v >= M.but;
+  const rate = M.calme ? v > 0 : M.t <= 0;
+  if (reussi) { M.etat = 'ok'; M.t = 2500; j4.pts += 8; jauge4(-10); j4.stats.missions++; }
+  else if (rate) { M.etat = 'rate'; M.t = 2000; }
+}
+function dessinerMission4(){
+  const d = document.getElementById('mission4'); if (!d) return;
+  const M = j4.mission; d.hidden = !M; if (!M) return;
+  d.className = 'mission4 ' + (M.etat || '');
+  const prog = M.etat ? 1 : M.calme ? 1 - M.t / 30000 : Math.min(1, M.val(M.base) / M.but);
+  d.innerHTML = `<span class="m-t">${M.etat === 'ok' ? 'MISSION RÉUSSIE · +8' : M.etat === 'rate' ? 'Mission ratée' : 'Mission · ' + Math.ceil(M.t / 1000) + ' s'}</span>${M.txt}${M.calme || M.etat ? '' : ` · ${Math.min(M.but, M.val(M.base))} / ${M.but}`}<span class="m-b"><i style="width:${prog * 100}%"></i></span>`;
+  const a = document.getElementById('alerte4'); if (a) a.hidden = !(j4.alerte > 0);
 }
 /* Marche fluide (Denis 13/12 : « saccadé ») : entre deux ticks, on glisse de l'ancienne à la nouvelle position à chaque image */
 function posAff(el){
@@ -1704,6 +1761,7 @@ function bouger4(){
   { const total = MANCHES4.reduce((t, m) => t + m.duree, 0) * 1000, reste = j4.temps + MANCHES4.slice(j4.manche + 1).reduce((t, m) => t + m.duree, 0) * 1000;
     lar('rush-temps', reste / total, reste < 10000); }   // une seule barre de temps pour toute la partie
   lar('jauge4', j4.jauge / 100, j4.jauge >= 60);
+  dessinerMission4();
   const p4 = document.getElementById('pts4'); if (p4) p4.textContent = pts4() + ' pts';
   const c4 = document.getElementById('combo4'); if (c4) { c4.hidden = j4.combo < 2; c4.textContent = 'Série × ' + j4.combo; }
   placerEls4();
@@ -1726,6 +1784,21 @@ function choisirEl(u){
   const el = j4.els.find(e => e.uid === u);
   if (j4.fin || !el || el.phase === 'fin') return;
   j4.selE = j4.selE === u ? null : u; j4.selI = null; redessiner4();
+}
+/* Idée 3 (Denis 13/12) : un panneau d'obligation est tombé à un poste, il faut remettre le bon pictogramme */
+function nouveauPanneau4(){
+  const R = MANCHES4[j4.manche];
+  const postes = Object.keys(POSTE4).map(Number).filter(k => POSTE4[k].ri < R.pieces && !j4.incs.some(x => x.k === k));
+  if (!postes.length) return false;
+  const k = tirer(postes), T = TACHES2[k], Po = POSTE4[k];
+  const bons = T.req.filter(r => r !== 'manuel').map(r => PICTO_GROUPE[r]).concat(T.int.gants ? ['pasGants'] : []);
+  const faux = shuffle(Object.keys(PICTO_GROUPE).filter(g => g !== 'manuel' && !T.req.includes(g) && !T.ok.includes(g)).map(g => PICTO_GROUPE[g]));
+  if (!bons.length || faux.length < 2) return false;
+  const bon = tirer(bons), d = 24000;
+  const nom = T.c.replace(' (1re fois)', '');
+  j4.incs.push({ uid: ++j4.uid, pan: true, k, I: { id: 'panneau', nom: 'Panneau tombé', g: 1, pr: bon, tache: nom }, pos: [Po.sx, Po.sy], t: d, tMax: d, faux: [],
+    opts: shuffle([bon].concat(faux.slice(0, 2))) });
+  return true;
 }
 function choisirIncident(u){ if (j4.fin) return; j4.selI = j4.selI === u ? null : u; j4.selE = null; redessiner4(); }
 function fermerBulle4(){ j4.selE = null; j4.selI = null; redessiner4(); }
@@ -1752,6 +1825,18 @@ function envoyerRush(){
 }
 function reflexe(pr){
   const x = j4.incs.find(y => y.uid === j4.selI); if (!x) return;
+  if (x.pan) {   // panneau tombé
+    if (pr === x.I.pr) {
+      j4.combo++; j4.stats.pans++; jauge4(JAUGE.regle);
+      const gain = 8 + 2 * Math.min(j4.combo - 1, 3); j4.pts += gain;
+      j4.incs = j4.incs.filter(y => y !== x); j4.selI = null;
+      message4('ok', `<strong>Panneau remis (+${gain}) !</strong> ${esc(NOM_PICTO4[pr])} : obligatoire pour « ${esc(x.I.tache.toLowerCase())} ».`);
+    } else {
+      x.faux.push(pr); j4.pts -= 2; j4.combo = 0;
+      message4('ko', `<strong>Pas ce panneau (−2).</strong> ${esc(NOM_PICTO4[pr])} n’est pas utile pour « ${esc(x.I.tache.toLowerCase())} ».`);
+    }
+    return redessiner4();
+  }
   if (pr === x.I.pr) {
     j4.combo++; j4.stats.inc++; jauge4(JAUGE.regle);
     const gain = 6 * x.I.g + 2 * Math.min(j4.combo - 1, 3);
