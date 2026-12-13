@@ -166,6 +166,12 @@
     .act-txt b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
     .act-txt small { display: block; font-size: 13px; color: var(--encre-douce); line-height: 1.3; }
     .act .fl { font-size: 28px; line-height: 1; color: var(--vert); font-weight: 700; }
+    /* Bandeau « Nouveau » (Denis 2026-12-13, style B « cadre vert » choisi) : sur UNE SEULE ligne de TP, celle qui a la date data-nouveau la plus récente (classe .est-nouveau posée par le petit script sous la liste) */
+    .tp .nouveau { display: none; }
+    .tp.est-nouveau .nouveau { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; line-height: 1;
+      color: #fff; background: var(--vert); padding: 5px 9px 4px; border-radius: 0 9px 9px 9px; white-space: nowrap; flex-shrink: 0; }
+    .vue.parcourir .tp.est-nouveau { position: relative; border: 2px solid var(--vert) !important; border-radius: 0 14px 14px 14px; margin: 14px -10px 6px; padding: 14px 8px 8px; }
+    .vue.parcourir .tp.est-nouveau .nouveau { position: absolute; top: -12px; left: -2px; }
     .etiq { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px;
       margin-left: 6px; vertical-align: 2px; background: var(--brun); color: #fff; }
     .etiq.revise { background: #e6f2e0; color: #2f6b1a; }
@@ -362,7 +368,9 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
        Pour ajouter une activité à un TP déjà présent : copier un bouton a.act dans sa carte (data-envie = autoeval / jeu / rattraper).
        Pour un nouveau TP : copier toute une carte article.tp sous la bonne bande de chantier (dans l'ordre du manuel).
        Ne pas créer de carte pour un TP sans activité ; une activité réservée à une année : data-annee="1sec" ou "2sec" sur ses boutons.
-       Plus de marque « Nouveau » en vert depuis le 2026-12-09 (choix de Denis).
+       Bandeau « Nouveau » (choix de Denis 2026-12-13) : UNE SEULE ligne de TP marquée, la dernière publiée (jeu + fiche Rattraper ensemble).
+       Quand tu publies un nouveau TP, mets data-nouveau="AAAA-MM-JJ" (date de publication) sur sa carte article.tp :
+       le bandeau quitte tout seul l'ancienne ligne (le script garde la date la plus récente ; les anciennes dates peuvent rester).
        Chaque bouton data-envie="autoeval" apparaît aussi tout seul sur auto-evaluations.html (page toujours ouverte, même hors horaires). -->
   <section class="partie etroit" id="trouver">
     <h2 class="rubrique">Trouve ton activité</h2>
@@ -422,9 +430,9 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.3" href="rattraper-tp2-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, danger ou pas, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
           </article>
-          <article class="tp">
+          <article class="tp" data-nouveau="2026-12-13">
             <div class="tp-titre"><span class="num">TP 2.4</span><h4>Les équipements et pictogrammes de sécurité</h4><a class="voir-manuel" href="m/#5tVJRAEenzyf.lHoHaCzQIwu0shJAZsYW3A" aria-label="Voir les pages du manuel" title="Voir les pages du manuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></a></div>
-            <a class="act" data-envie="jeu" data-annee="1sec 2sec" data-nouveau="2026-12-09" href="depassement-tp2-4.html">
+            <a class="act" data-envie="jeu" data-annee="1sec 2sec" href="depassement-tp2-4.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>Rush à l’atelier</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.4" href="rattraper-tp2-4.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, problème ou pas, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
@@ -450,6 +458,18 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 
       <div class="en-ecriture">D’autres activités arrivent au fil de l’année…</div>
     </div>
+    <script>
+    /* Bandeau « Nouveau » : la carte de TP à la date data-nouveau la plus récente ; à égalité, la dernière de la liste */
+    (function () {
+      var dernier = null;
+      document.querySelectorAll('#atelier .tp[data-nouveau]').forEach(function (t) {
+        if (!dernier || t.dataset.nouveau >= dernier.dataset.nouveau) dernier = t;
+      });
+      if (!dernier) return;
+      dernier.classList.add('est-nouveau');
+      dernier.querySelector('.tp-titre .num').insertAdjacentHTML('afterend', '<span class="nouveau">Nouveau</span>');
+    })();
+    </script>
   </section>
 
   <!-- 5. Scores -->
