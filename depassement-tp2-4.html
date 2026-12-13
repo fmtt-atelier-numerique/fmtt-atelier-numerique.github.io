@@ -535,6 +535,11 @@
     .poste4-tache { font: 600 15px 'Open Sans', sans-serif; line-height: 1.25; }
     .poste4-epi { display: flex; flex-wrap: wrap; gap: 3px; min-height: 26px; align-items: center; } .poste4-epi .picto-s { width: 26px; height: 26px; }
     .poste4-epi small { color: var(--ink-soft); }
+    .bulle4 { align-self: flex-start; max-width: 100%; font: italic 600 13px/1.25 'Open Sans', sans-serif; background: #fff8e6; border: 2px solid var(--taupe); border-radius: 12px 12px 12px 2px; padding: 3px 9px; color: var(--ink); }
+    .bulle4.aie { background: #fde7e1; border-color: #d9442b; }
+    .bulle4.ok { background: #e6f4df; border-color: var(--green); }
+    .presse4 { display: inline-block; font: 700 12px 'Montserrat', sans-serif; color: #fff; background: #e0662b; border-radius: 99px; padding: 2px 9px; margin-left: 6px; text-transform: none; letter-spacing: 0; }
+    .poste4.presse { border-color: #e0662b; }
     .incs4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; min-height: 76px; }
     .inc4 { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 4px 8px; text-align: left; font: 600 13px 'Open Sans', sans-serif; color: var(--ink);
       background: #fff; border: 3px solid var(--amber); border-radius: 14px; padding: 6px 8px; cursor: pointer; touch-action: manipulation; }
@@ -1137,6 +1142,19 @@ const COEUR = on => `<svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><
 /* Les tâches viennent de TACHES2 (mêmes réponses que le jeu 2). Chaque poste reçoit une tâche tirée au hasard dans les 11 :
    jamais une tâche déjà affichée à un autre poste, ni une des 5 dernières (demande de Denis du 9/12 : « 3 fois d'affilée la même »). */
 const LIEU4 = ['Tronçonneuse', 'Perceuse à colonne', 'Ponceuse', 'Poste de peinture', 'Atelier', 'Établi', 'Électronique', 'Atelier', 'Chantier', 'Établi', 'Établi'];
+/* Idées choisies par Denis le 13/12 pour rendre le jeu plus amusant :
+   1. les élèves parlent (bulle à l'arrivée, après le travail ou l'accident) ;
+   2. l'élève mal équipé : parfois il arrive avec un mauvais EPI déjà mis (gants à la perceuse, EPI inutile) → l'enlever ;
+   3. l'élève pressé : patience réduite de moitié, points × 2 ;
+   5. un titre en fin de partie (Apprenti, Chef d'atelier, Responsable sécurité, + « Atelier sans accident »). */
+const DIT_ARRIVE = ['C’est mon tour !', 'Je suis prêt !', 'On commence ?', 'Je peux y aller ?', 'Qu’est-ce que je mets ?', 'Salut ! J’ai du travail.'];
+const DIT_PRESSE = ['Vite, je suis pressé !', 'Dépêche-toi, s’il te plaît !', 'J’ai pas le temps !'];
+const DIT_MAL = { gants: 'J’ai déjà mis mes gants, c’est bon ?', autre: 'Je me suis déjà équipé tout seul !' };
+const DIT_OK = ['Merci, je suis bien protégé !', 'Super, au travail !', 'Parfait, merci !'];
+const DIT_TROP = 'C’est lourd, tout ça…';
+const DIT_AIE = { yeux: 'Aïe, j’ai reçu un éclat dans l’œil !', oreilles: 'Mes oreilles sifflent !', masque: 'Je tousse, cette poussière !', gants: 'Aïe, je me suis coupé la main !',
+  chaussures: 'Ouille, mon pied !', casque: 'Bong ! Sur ma tête !', vetement: 'Mes vêtements sont fichus !', manuel: 'Euh… comment ça marche, ce truc ?', interdit: 'Au secours, mon gant s’est fait attraper !' };
+const DIT_PARTI = 'Bon, tant pis, j’y vais…';
 /* Réglages des 3 manches : durée, patience des élèves, délai entre incidents, durée des incidents (× gravité) */
 const MANCHES4 = [   // ralenti le 9/12 à la demande de Denis (« ça va trop vite ») ; postes ouverts : 2, puis 3, puis 4
   { duree: 60, postes: 2, patience: 32, inc: 14000, incT: [0, 26, 21, 17] },
@@ -1149,7 +1167,7 @@ const TICK4 = 200;
 function startRush(){
   ptsCourant = pts4;
   Object.assign(j4, { manche: 0, vies: 3, pts: 0, combo: 0, uid: 0, stats: { servis: 0, partis: 0, accidents: 0, inc: 0 },
-    postes: [1, 2, 3, 4].map(n => ({ n, el: null, attente: 0 })), dernieres: [] });
+    postes: [1, 2, 3, 4].map(n => ({ n, el: null, attente: 0, bulle: null })), dernieres: [], presses: 0 });
   setPhase(0, ['Manche 1', 'Manche 2', 'Manche 3']);
   introManche();
 }
@@ -1157,8 +1175,8 @@ function introManche(){
   stopTimers();
   const n = j4.manche, R = MANCHES4[n];
   const txt = [
-    'Deux postes sont ouverts. Les élèves arrivent. <strong>Touche un élève</strong>, choisis ses EPI dans l’armoire, puis touche <strong>« Au travail ! »</strong>. Des incidents vont aussi apparaître : touche-les et choisis le bon réflexe.',
-    'Un 3e poste ouvre ! Les élèves sont un peu moins patients et les incidents arrivent plus vite. <strong>Règle d’abord les incidents les plus graves</strong> (3 points d’exclamation).',
+    'Deux postes sont ouverts. Les élèves arrivent. <strong>Touche un élève</strong>, choisis ses EPI dans l’armoire, puis touche <strong>« Au travail ! »</strong>. Des incidents vont aussi apparaître : touche-les et choisis le bon réflexe. Attention : certains élèves arrivent déjà mal équipés. Touche un EPI pour le lui enlever !',
+    'Un 3e poste ouvre ! Les élèves sont un peu moins patients et les incidents arrivent plus vite. <strong>Règle d’abord les incidents les plus graves</strong> (3 points d’exclamation). Un élève <strong>pressé</strong> rapporte le double de points… s’il ne repart pas avant !',
     'Dernière manche : les 4 postes sont ouverts, c’est le rush ! Garde ton calme : le plus grave d’abord, et jamais de gants près des pièces mobiles.'
   ][n];
   main.innerHTML = `
@@ -1184,7 +1202,19 @@ function nouvelEleve(p){
   if (!choix.length) choix = TACHES2.map((_, k) => k).filter(k => !occupees.includes(k));
   const k = tirer(choix);
   j4.dernieres = j4.dernieres.concat(k).slice(-5);
-  p.el = { k, T: TACHES2[k], choix: choixEPI(TACHES2[k]), sel: new Set(), t: R.patience * 1000, tMax: R.patience * 1000 };
+  const T = TACHES2[k], el = { k, T, choix: choixEPI(T), sel: new Set(), presse: false };
+  /* 3. Élève pressé (à partir de la manche 1, ~15 %) */
+  el.presse = Math.random() < 0.15;
+  /* 2. Élève mal équipé (~25 %) : le piège des gants s'il existe, sinon un EPI inutile de sa liste */
+  let dit = el.presse ? tirer(DIT_PRESSE) : tirer(DIT_ARRIVE);
+  if (!el.presse && Math.random() < 0.25) {
+    const inutiles = el.choix.filter(id => !T.req.includes(groupeDe(id)) && !T.ok.includes(groupeDe(id)));
+    const mauvais = T.int.gants && el.choix.includes('gants') ? 'gants' : inutiles.length ? tirer(inutiles) : null;
+    if (mauvais) { el.sel.add(mauvais); el.mal = true; dit = mauvais === 'gants' ? DIT_MAL.gants : DIT_MAL.autre; }
+  }
+  const pat = R.patience * 1000 * (el.presse ? 0.5 : 1);
+  el.t = pat; el.tMax = pat;
+  p.el = el; p.bulle = { txt: dit, cl: '', t: 4000 };
 }
 function nouvelIncident(){
   const R = MANCHES4[j4.manche];
@@ -1202,6 +1232,7 @@ function tickRush(){
   let changer = false;
   j4.temps -= TICK4;
   j4.postes.forEach((p, i) => {
+    if (p.bulle) { p.bulle.t -= TICK4; if (p.bulle.t <= 0) { p.bulle = null; changer = true; } }
     if (p.ferme) return;
     if (!p.el) { p.attente -= TICK4; if (p.attente <= 0) { nouvelEleve(p); changer = true; } return; }
     p.el.t -= TICK4;
@@ -1209,7 +1240,7 @@ function tickRush(){
       j4.stats.partis++; j4.combo = 0;
       j4.msg = ['ko', `<strong>Trop long !</strong> L’élève du poste ${p.n} (${esc(p.el.T.c.toLowerCase())}) est reparti sans travailler.`];
       if (j4.selP === i) j4.selP = null;
-      p.el = null; p.attente = rnd(1200, 2600); changer = true;
+      p.el = null; p.bulle = { txt: DIT_PARTI, cl: 'aie', t: 2500 }; p.attente = rnd(1200, 2600); changer = true;
     }
   });
   j4.prochainInc -= TICK4;
@@ -1238,10 +1269,12 @@ function dessinerRush(){
   const vies = [0, 1, 2].map(i => COEUR(i < j4.vies)).join('');
   const postes = j4.postes.map((p, i) => {
     if (p.ferme) return `<div class="poste4 vide ferme"><div class="poste4-nom">Poste ${p.n}</div><p class="poste4-att">Poste fermé : il ouvre à la manche ${i}.</p></div>`;
-    if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">Poste ${p.n}</div><p class="poste4-att">Personne pour l’instant…</p></div>`;
+    const bulle = p.bulle ? `<span class="bulle4 ${p.bulle.cl}">« ${esc(p.bulle.txt)} »</span>` : '';
+    if (!p.el) return `<div class="poste4 vide"><div class="poste4-nom">Poste ${p.n}</div>${bulle || '<p class="poste4-att">Personne pour l’instant…</p>'}</div>`;
     const T = p.el.T, sel = [...p.el.sel];
-    return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''}" onclick="choisirPoste(${i})">
-      <div class="poste4-nom">Poste ${p.n} · ${esc(LIEU4[p.el.k])}</div>
+    return `<button class="poste4 ${j4.selP === i ? 'choisi' : ''} ${p.el.presse ? 'presse' : ''}" onclick="choisirPoste(${i})">
+      <div class="poste4-nom">Poste ${p.n} · ${esc(LIEU4[p.el.k])}${p.el.presse ? '<span class="presse4">Pressé · points × 2</span>' : ''}</div>
+      ${bulle}
       <div class="poste4-corps">${illus(p.el.k)}<span class="poste4-tache">${esc(T.c)}</span></div>
       <div class="poste4-epi">${sel.length ? sel.map(id => picto(id, 'picto-s')).join('') : '<small>Aucun EPI</small>'}</div>
       <div class="barre"><i id="pat${i}"></i></div>
@@ -1304,14 +1337,19 @@ function envoyerRush(){
     j4.vies--; j4.stats.accidents++; j4.combo = 0;
     const pourquoi = interdit.length ? T.int[interdit[0]] : `Il manquait : ${manque.map(r => NOM_REQ[r]).join(', ')}.`;
     j4.msg = ['ko', `<strong>Accident !</strong> ${esc(pourquoi)}`];
+    p.bulle = { txt: interdit.length ? DIT_AIE.interdit : DIT_AIE[manque[0]], cl: 'aie', t: 3000 };
   } else if (trop.length) {
-    j4.pts += 5; j4.stats.servis++; j4.combo = 0;
-    j4.msg = ['ko', `<strong>Bien protégé, mais trop chargé (+5).</strong> Inutile ici : ${trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`];
+    const g = 5 * (p.el.presse ? 2 : 1);
+    j4.pts += g; j4.stats.servis++; j4.combo = 0;
+    j4.msg = ['ko', `<strong>Bien protégé, mais trop chargé (+${g}).</strong> Inutile ici : ${trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`];
+    p.bulle = { txt: DIT_TROP, cl: '', t: 2500 };
   } else {
     j4.combo++; j4.stats.servis++;
-    const gain = 15 + 5 * Math.min(j4.combo - 1, 3);
+    if (p.el.presse) j4.stats.presses = (j4.stats.presses || 0) + 1;
+    const gain = (15 + 5 * Math.min(j4.combo - 1, 3)) * (p.el.presse ? 2 : 1);
     j4.pts += gain;
-    j4.msg = ['ok', `<strong>Parfait (+${gain}) !</strong> L’élève se met au travail.`];
+    j4.msg = ['ok', `<strong>Parfait (+${gain}) !</strong> ${p.el.presse ? 'L’élève pressé file au travail : points doublés !' : 'L’élève se met au travail.'}`];
+    p.bulle = { txt: tirer(DIT_OK), cl: 'ok', t: 2500 };
   }
   p.el = null; p.attente = rnd(1500, 3000); j4.selP = null;
   if (j4.vies <= 0) return finManche();
@@ -1340,11 +1378,14 @@ function finManche(){
   }
   setPhase(3);
   const t = pts4(), s = j4.stats;
-  finish(JEUX[2], t, [['Élèves bien équipés', s.servis + ''], ['Incidents réglés', s.inc + ''], ['Accidents', s.accidents + ''], ['Élèves repartis', s.partis + '']],
-    j4.vies <= 0 ? 'Trois accidents… Pense d’abord aux pièces mobiles (pas de gants !) et règle les incidents graves en premier. Relis l’aide (?) et réessaie !'
+  /* 5. Titre de fin de partie */
+  const titre = j4.vies <= 0 ? 'Apprenti (à revoir)' : t >= 300 ? 'Responsable sécurité' : t >= 180 ? 'Chef d’atelier' : 'Apprenti de l’atelier';
+  const lignes = [['Ton titre', titre + (j4.vies === 3 ? ' · Atelier sans accident !' : '')], ['Élèves bien équipés', s.servis + ''], ['Dont élèves pressés', (s.presses || 0) + ''],
+    ['Incidents réglés', s.inc + ''], ['Accidents', s.accidents + ''], ['Élèves repartis', s.partis + '']];
+  finish(JEUX[2], t, lignes, `<strong>Titre : ${titre}${j4.vies === 3 ? ' · Atelier sans accident !' : ''}</strong><br>` + (j4.vies <= 0 ? 'Trois accidents… Pense d’abord aux pièces mobiles (pas de gants !) et règle les incidents graves en premier. Relis l’aide (?) et réessaie !'
     : t >= 320 ? 'Incroyable ! Tu gères tout l’atelier sans un seul faux pas. Tu es un vrai responsable sécurité !'
     : t >= 200 ? 'Bien joué ! Pour aller plus vite, repère d’un coup d’œil les incidents à 3 points d’exclamation.'
-    : 'L’atelier, c’est beaucoup de choses à surveiller ! Entraîne-toi au jeu 2, puis reviens.');
+    : 'L’atelier, c’est beaucoup de choses à surveiller ! Relis l’aide (?) ou la fiche du TP 2.4, puis reviens.'));
 }
 
 /* Version de test : petit bandeau sous l'en-tête */
