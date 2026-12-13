@@ -1349,8 +1349,8 @@ function startRush(){
   ptsCourant = pts4;
   Object.assign(j4, { manche: 0, jauge: 0, pts: 0, combo: 0, uid: 0, panneaux: {}, dernieres: [],
     stats: { servis: 0, partis: 0, accidents: 0, inc: 0, presses: 0, panneaux: 0 } });
-  setPhase(0, ['Manche 1', 'Manche 2', 'Manche 3']);
-  introManche();
+  setPhase(0, ['Atelier bois', 'Métal et chantier', 'Finitions']);
+  lancerManche();   // Denis 13/12 : pas d'écran d'explication, on joue tout de suite
 }
 /* Idée 2 : avant la manche, on pose un panneau d'obligation à chaque poste de la pièce qui ouvre */
 function optionsPanneau(k){
@@ -1442,16 +1442,13 @@ function decor4(){
     if (ri >= ouv) {   // pièce encore fermée (idée 1)
       s += poly([P(R.x0, 0), P(R.x1, 0), P(R.x1, CY), P(R.x0, CY)], '#5a4a40', 'fill-opacity=".5" stroke-opacity="0"');
       const c = P((R.x0 + R.x1) / 2, CY / 2, 20);
-      s += `<rect x="${c[0] - 78}" y="${c[1] - 16}" width="156" height="32" rx="16" fill="#fff" ${OL}/><text x="${c[0]}" y="${c[1] + 5}" font-family="Montserrat,sans-serif" font-weight="700" font-size="13" fill="${CO}" text-anchor="middle">Ouvre à la manche ${ri + 1}</text>`;
+      s += `<rect x="${c[0] - 78}" y="${c[1] - 16}" width="156" height="32" rx="16" fill="#fff" ${OL}/><text x="${c[0]}" y="${c[1] + 5}" font-family="Montserrat,sans-serif" font-weight="700" font-size="13" fill="${CO}" text-anchor="middle">Ouvre bientôt</text>`;
     }
   });
   PIECES4.forEach((R, ri) => { const m = (R.x0 + R.x1) / 2;
     s += box(R.x0, CY - 0.08, m - 0.7 - R.x0, 0.16, 22, bas) + box(m + 0.7, CY - 0.08, R.x1 - m - 0.7, 0.16, 22, bas);
     if (ri >= ouv) s += box(m - 0.7, CY - 0.08, 1.4, 0.16, 22, ['#c9b8a8', '#a8978a', '#b8a698']); });
-  PIECES4.forEach((R, ri) => R.postes.forEach(([k, m, gx, gy, dx, dy, pr]) => {   // nom du poste par terre, devant la machine (par-dessus tout le décor)
-    const c = P(gx + dx - 0.2, gy + pr + 0.25), t = NOM_POSTE4[m], w = t.length * 6.4 + 12;
-    s += `<g opacity="${ri < ouv ? 1 : 0.55}"><rect x="${c[0] - w / 2}" y="${c[1] - 9}" width="${w}" height="18" rx="9" fill="#fff" fill-opacity=".92" stroke="${CO}" stroke-width="1.5"/><text x="${c[0]}" y="${c[1] + 4}" font-family="Montserrat,sans-serif" font-weight="700" font-size="11" fill="${CO}" text-anchor="middle">${t}</text></g>`;
-  }));
+  /* Noms des postes retirés (Denis 13/12 : ça encombre trop) */
   s += box(0.05, 7.2, 0.5, 1.0, 96, ['#7fb3e0', '#3e7cb5', '#5a9bd5']);
   { const a = P(0.55, 7.7, 70); s += piG('casque', a[0] - 9, a[1] - 9, 18); }
   [['#f3c943', 0], ['#5a9bd5', 0.45], [VERT, 0.9]].forEach(([c, o]) => { s += box(16.4 + o, 7.3, 0.38, 0.38, 26, [c, '#00000033', c]); });
@@ -1461,14 +1458,13 @@ function decor4(){
 /* ── Une manche ── */
 function lancerManche(){
   const R = MANCHES4[j4.manche];
-  if (j4.manche > 0) jauge4(-15);   // entre deux manches, Mr. Van Damme reprend un peu son souffle
   Object.assign(j4, { pause: false, temps: R.duree * 1000, els: [], incs: [], selE: null, selI: null, msg: null, prochainEl: 600, prochainInc: 7000, fin: false, msgPose: null });
   j4.decor = decor4();
   if (j4.manche === 0) message4('ok', '<strong>Touche l’élève</strong> qui entre pour l’équiper avant qu’il arrive à son poste !');
   setPhase(j4.manche);
   main.innerHTML = `
     <div class="card rush">
-      <div class="ligne-haut"><span class="step-title">Manche ${j4.manche + 1} / 3</span>
+      <div class="ligne-haut"><span class="step-title">L’atelier</span>
         <span class="jauge4" title="Mr. Van Damme débordé"><span>Mr. Van Damme débordé</span><span class="barre"><i id="jauge4"></i></span></span>
         <span class="combo" id="combo4" hidden></span><span class="pts" id="pts4">${pts4()} pts</span><button class="btn btn-ghost pause4" onclick="pause4()">Pause</button></div>
       <div class="barre barre-temps"><i id="rush-temps"></i></div>
@@ -1580,7 +1576,7 @@ function tickRush(){
   /* arrivées */
   j4.prochainEl -= TICK4;
   if (j4.prochainEl <= 0) {
-    if (j4.els.filter(e => e.phase !== 'fin').length < R.max && j4.temps > 8000) { nouvelEleve(); changer = true; }
+    if (j4.els.filter(e => e.phase !== 'fin').length < R.max && (j4.manche < 2 || j4.temps > 8000)) { nouvelEleve(); changer = true; }
     j4.prochainEl = rnd(R.arrivee[0], R.arrivee[1]);
   }
   for (const el of j4.els.slice()) {
@@ -1682,7 +1678,8 @@ function bouger4(){
   const carte = document.getElementById('carte4'); if (!carte) return;
   const W = carte.clientWidth, H = carte.clientHeight;
   const lar = (id, f, urg) => { const e = document.getElementById(id); if (e) { e.style.width = Math.max(0, f * 100) + '%'; e.classList.toggle('urgent', urg); } };
-  lar('rush-temps', j4.temps / (MANCHES4[j4.manche].duree * 1000), j4.temps < 10000);
+  { const total = MANCHES4.reduce((t, m) => t + m.duree, 0) * 1000, reste = j4.temps + MANCHES4.slice(j4.manche + 1).reduce((t, m) => t + m.duree, 0) * 1000;
+    lar('rush-temps', reste / total, reste < 10000); }   // une seule barre de temps pour toute la partie
   lar('jauge4', j4.jauge / 100, j4.jauge >= 60);
   const p4 = document.getElementById('pts4'); if (p4) p4.textContent = pts4() + ' pts';
   const c4 = document.getElementById('combo4'); if (c4) { c4.hidden = j4.combo < 2; c4.textContent = 'Série × ' + j4.combo; }
@@ -1758,10 +1755,26 @@ function choixEPI(T){
   shuffle(EPI.filter(id => id !== 'manuel' && !l.includes(id) && !(groupeDe(id) === 'yeux' && l.some(x => groupeDe(x) === 'yeux')))).forEach(id => { if (l.length < 5) l.push(id); });
   return shuffle(l);
 }
+/* Une seule partie continue (Denis 13/12) : la pièce suivante s'ouvre sans quitter le jeu */
+const OUVRE4 = [null,
+  '<strong>L’atelier métal et chantier ouvre !</strong> Attention : des <strong>dangers</strong> apparaissent. Touche-les et choisis le bon réflexe.',
+  '<strong>L’atelier finitions ouvre !</strong> Un élève <strong>pressé</strong> (×2) rapporte le double. Certains arrivent <strong>mal équipés</strong> (!) : corrige-les !'];
+function ouvrirPiece4(){
+  j4.manche++;
+  jauge4(-15);   // Mr. Van Damme reprend un peu son souffle
+  const R = MANCHES4[j4.manche];
+  j4.temps = R.duree * 1000; j4.prochainInc = Math.min(j4.prochainInc, 5000);
+  j4.decor = decor4();
+  const svg = document.querySelector('#carte4 svg');
+  if (svg) svg.innerHTML = j4.decor + '<g id="incs4"></g><g id="els4"></g>';
+  setPhase(j4.manche);
+  message4('ok', OUVRE4[j4.manche]); j4.msg.t = 6000;
+  redessiner4();
+}
 function finManche(){
-  j4.fin = true; stopTimers();
   const deborde = j4.jauge >= 100;
-  if (!deborde && j4.manche < 2) { j4.manche++; return introManche(); }
+  if (!deborde && j4.manche < 2) return ouvrirPiece4();
+  j4.fin = true; stopTimers();
   setPhase(3);
   const t = pts4(), s = j4.stats, zero = s.accidents === 0;
   /* Titre de fin de partie */
