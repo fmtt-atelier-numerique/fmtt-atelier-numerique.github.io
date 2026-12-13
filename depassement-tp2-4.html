@@ -568,12 +568,14 @@
     .el4 { transition: transform .2s linear; } .el4.part { opacity: .6; }
     .dit4 { position: absolute; pointer-events: none; font: italic 600 12px/1.2 'Open Sans', sans-serif; background: #fff8e6; border: 2px solid var(--taupe); border-radius: 10px; padding: 2px 8px; white-space: nowrap; color: var(--ink); }
     .dit4.aie { background: #fde7e1; border-color: #d9442b; } .dit4.ok { background: #e6f4df; border-color: var(--green); }
-    .bulle4m { position: absolute; width: 390px; background: #fff; border: 3px solid var(--brun); border-radius: 18px; padding: 8px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 5; }
+    .bulle4m { position: absolute; width: 340px; background: #fff; border: 3px solid var(--brun); border-radius: 18px; padding: 8px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 5; }
     .bulle4m-titre { font-size: 14px; margin: 0 0 6px; }
     .bulle4m .btn-row { margin-top: 8px; } .bulle4m .btn { min-height: 42px; padding: 8px 12px; }
     .bulle4m-inc { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 14px; } .bulle4m-inc p { margin: 0; }
     .bulle4m .opt { font-size: 14px; padding: 8px 10px; min-height: 0; }
-    .armoire5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .armoire5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .armoire5 .epi4 { min-height: 58px; font-size: 10px; padding: 4px 2px; } .armoire5 .epi4 .picto-s { width: 32px; height: 32px; }
+    .el4.attend { animation: attend4 .8s ease-in-out infinite alternate; } @keyframes attend4 { to { opacity: .55; } }
     .msg4 { position: absolute; left: 8px; bottom: 8px; max-width: 46%; display: none; font-size: 14px; background: #fff; border: 2px solid var(--taupe); border-radius: 12px; padding: 8px 12px; }
     .msg4.show { display: block; } .msg4.ok { border-color: var(--green); background: var(--green-soft); } .msg4.ko { border-color: var(--red); background: var(--red-soft); }
     .rush .step-title { margin-right: 0; }
@@ -1385,8 +1387,8 @@ function poserPanneau(i, id){
   const p = j4.pose[i]; if (p.choisi) return;
   if (p.bons.includes(id)) {
     p.choisi = id; j4.panneaux[p.k] = id;
-    if (!p.faux.length) { j4.pts += 10; j4.stats.panneaux++; }
-    j4.msgPose = ['ok', `<strong>Bien vu${p.faux.length ? '' : ' (+10)'} !</strong> ${esc(NOM_PICTO4[id])} : ${id === 'pasGants' ? 'pièces mobiles, pas de gants.' : 'obligatoire pour ce travail.'}`];
+    if (!p.faux.length) { j4.pts += 5; j4.stats.panneaux++; }
+    j4.msgPose = ['ok', `<strong>Bien vu${p.faux.length ? '' : ' (+5)'} !</strong> ${esc(NOM_PICTO4[id])} : ${id === 'pasGants' ? 'pièces mobiles, pas de gants.' : 'obligatoire pour ce travail.'}`];
   } else {
     p.faux.push(id);
     const g = groupeDe(id), T = TACHES2[p.k];
@@ -1444,8 +1446,10 @@ function decor4(){
 /* ── Une manche ── */
 function lancerManche(){
   const R = MANCHES4[j4.manche];
+  if (j4.manche > 0) jauge4(-15);   // entre deux manches, Mr. Van Damme reprend un peu son souffle
   Object.assign(j4, { temps: R.duree * 1000, els: [], incs: [], selE: null, selI: null, msg: null, prochainEl: 600, prochainInc: 7000, fin: false, msgPose: null });
   j4.decor = decor4();
+  if (j4.manche === 0) message4('ok', '<strong>Touche l’élève</strong> qui entre pour l’équiper avant qu’il arrive à son poste !');
   setPhase(j4.manche);
   main.innerHTML = `
     <div class="card rush">
@@ -1532,13 +1536,13 @@ function arrive(el){
     el.triste = true; el.bulle = { txt: DIT_AIE[b.aie], cl: 'aie', t: 3500 };
     message4('ko', `<strong>Accident !</strong> ${esc(b.pourquoi)}`);
   } else if (b.etat === 'trop') {
-    j4.pts += 5 * x2; j4.stats.servis++; j4.combo = 0;
+    j4.pts += 2 * x2; j4.stats.servis++; j4.combo = 0;
     el.bulle = { txt: DIT_TROP, cl: '', t: 3000 };
-    message4('ko', `<strong>Bien protégé, mais trop chargé (+${5 * x2}).</strong> Inutile ici : ${b.trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`);
+    message4('ko', `<strong>Bien protégé, mais trop chargé (+${2 * x2}).</strong> Inutile ici : ${b.trop.map(id => NOM_EPI[id].toLowerCase()).join(', ')}.`);
   } else {
     j4.combo++; j4.stats.servis++; jauge4(JAUGE.bien);
     if (el.presse) j4.stats.presses++;
-    const gain = (15 + 5 * Math.min(j4.combo - 1, 3)) * x2;
+    const gain = (4 + 2 * Math.min(j4.combo - 1, 3)) * x2;
     j4.pts += gain;
     el.bulle = { txt: tirer(DIT_OK), cl: 'ok', t: 3000 };
     message4('ok', `<strong>Parfait (+${gain}) !</strong> ${el.presse ? 'L’élève pressé file au travail : points doublés !' : 'L’élève se met au travail.'}`);
@@ -1608,7 +1612,7 @@ function redessiner4(){
   const tri = j4.els.slice().sort((a, b) => (a.pos[0] + a.pos[1]) - (b.pos[0] + b.pos[1]));
   gE.innerHTML = tri.map(el => {
     const [, , x, y] = enEcran(el.pos[0], el.pos[1]);
-    return `<g class="el4 ${el.phase === 'fin' ? 'part' : ''} ${j4.selE === el.uid ? 'choisi' : ''}" id="el${el.uid}" style="transform:translate(${x}px,${y}px)" onclick="choisirEl(${el.uid})">
+    return `<g class="el4 ${el.phase === 'fin' ? 'part' : ''} ${el.phase === 'attend' ? 'attend' : ''} ${j4.selE === el.uid ? 'choisi' : ''}" id="el${el.uid}" style="transform:translate(${x}px,${y}px)" onclick="choisirEl(${el.uid})">
       ${j4.selE === el.uid ? `<ellipse cx="0" cy="0" rx="26" ry="10" fill="none" stroke="${CO}" stroke-width="3"/>` : ''}
       ${eleve4(0, -42, 0.95, { tee: el.tee, tresses: el.tresses, epi: [...el.sel], ind: indic4(el), triste: el.triste })}
       <rect x="-24" y="-74" width="48" height="78" fill="transparent"/></g>`;
@@ -1697,8 +1701,8 @@ function envoyerRush(){
   const b = bilanEl(el);
   el.etat = b.etat; el.mal = false;
   if (b.etat === 'ko') {
-    j4.pts -= 5; j4.combo = 0;
-    message4('ko', `<strong>Pas encore bon (−5) :</strong> ${esc(b.pourquoi)} Touche-le encore pour corriger !`);
+    j4.pts -= 2; j4.combo = 0;
+    message4('ko', `<strong>Pas encore bon (−2) :</strong> ${esc(b.pourquoi)} Touche-le encore pour corriger !`);
     el.bulle = { txt: 'Je ne suis pas bien protégé…', cl: 'aie', t: 2500 };
   } else {
     message4('ok', b.etat === 'trop' ? `<strong>Bien protégé</strong>, mais un EPI est inutile ici.` : `<strong>Bien équipé !</strong> Il file à son poste.`);
@@ -1711,13 +1715,13 @@ function reflexe(pr){
   const x = j4.incs.find(y => y.uid === j4.selI); if (!x) return;
   if (pr === x.I.pr) {
     j4.combo++; j4.stats.inc++; jauge4(JAUGE.regle);
-    const gain = 10 * x.I.g + 5 * Math.min(j4.combo - 1, 3);
+    const gain = 3 * x.I.g + Math.min(j4.combo - 1, 3);
     j4.pts += gain;
     j4.incs = j4.incs.filter(y => y !== x); j4.selI = null;
     message4('ok', `<strong>Réglé (+${gain}) !</strong> ${esc(PRATIQUES[pr])}.`);
   } else {
-    x.faux.push(pr); j4.pts -= 5; j4.combo = 0;
-    message4('ko', '<strong>Ce n’est pas le bon réflexe (−5).</strong> Essaie encore, vite !');
+    x.faux.push(pr); j4.pts -= 2; j4.combo = 0;
+    message4('ko', '<strong>Ce n’est pas le bon réflexe (−2).</strong> Essaie encore, vite !');
   }
   redessiner4();
 }
