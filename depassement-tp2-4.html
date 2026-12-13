@@ -570,7 +570,8 @@
     .dit4 { position: absolute; pointer-events: none; font: italic 600 12px/1.2 'Open Sans', sans-serif; background: #fff8e6; border: 2px solid var(--taupe); border-radius: 10px; padding: 2px 8px; white-space: nowrap; color: var(--ink); }
     .dit4.aie { background: #fde7e1; border-color: #d9442b; } .dit4.ok { background: #e6f4df; border-color: var(--green); }
     .bulle4m { position: absolute; width: 340px; background: #fff; border: 3px solid var(--brun); border-radius: 18px; padding: 8px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 5; }
-    .bulle4m-titre { font-size: 14px; margin: 0 0 6px; }
+    .bulle4m-titre { font-size: 14px; margin: 0 0 2px; }
+    .bulle4m-nb { font-size: 13px; margin: 0 0 6px; color: var(--brun); }
     .bulle4m .btn-row { margin-top: 8px; } .bulle4m .btn { min-height: 42px; padding: 8px 12px; }
     .bulle4m-inc { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 14px; } .bulle4m-inc p { margin: 0; }
     .bulle4m .opt { font-size: 14px; padding: 8px 10px; min-height: 0; }
@@ -1660,6 +1661,7 @@ function redessiner4(){
     const Po = POSTE4[el.k];
     ov += `<div class="bulle4m" id="bulle4">
       <p class="bulle4m-titre"><strong>${esc(el.T.c)}</strong> · ${PIECES4[Po.ri].n}${el.presse ? ' <span class="presse4">Pressé · × 2</span>' : ''}</p>
+      <p class="bulle4m-nb">Choisis <strong>${el.T.req.length} protection${el.T.req.length > 1 ? 's' : ''}</strong> · ${el.sel.size} / ${el.T.req.length}</p>
       <div class="armoire5">${el.choix.map(id => `<button class="epi4 ${el.sel.has(id) ? 'on' : ''}" onclick="epiRush('${id}')">${picto(id, 'picto-s')}<span>${NOM_EPI[id]}</span></button>`).join('')}</div>
       <div class="btn-row"><button class="btn btn-accent" onclick="envoyerRush()" ${el.sel.size ? '' : 'disabled'}>Valider</button><button class="btn btn-ghost" onclick="fermerBulle4()">Fermer</button></div></div>`;
   } else if (x) {
