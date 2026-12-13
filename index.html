@@ -166,14 +166,12 @@
     .act-txt b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
     .act-txt small { display: block; font-size: 13px; color: var(--encre-douce); line-height: 1.3; }
     .act .fl { font-size: 28px; line-height: 1; color: var(--vert); font-weight: 700; }
-    /* Bandeau « Nouveau » (Denis 2026-12-13) : sur UNE SEULE ligne de TP, celle qui a la date data-nouveau la plus récente (classe .est-nouveau posée par le petit script sous la liste) */
+    /* Bandeau « Nouveau » (Denis 2026-12-13, style B « cadre vert » choisi) : sur UNE SEULE ligne de TP, celle qui a la date data-nouveau la plus récente (classe .est-nouveau posée par le petit script sous la liste) */
     .tp .nouveau { display: none; }
     .tp.est-nouveau .nouveau { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; line-height: 1;
       color: #fff; background: var(--vert); padding: 5px 9px 4px; border-radius: 0 9px 9px 9px; white-space: nowrap; flex-shrink: 0; }
-    #atelier[data-style="a"] .tp.est-nouveau { background: #edf6e7; margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 0 14px 14px 14px; }
-    #atelier[data-style="b"] .tp.est-nouveau { position: relative; border: 2px solid var(--vert) !important; border-radius: 0 14px 14px 14px; margin: 14px -10px 6px; padding: 14px 8px 8px; }
-    #atelier[data-style="b"] .tp.est-nouveau .nouveau { position: absolute; top: -12px; left: -2px; }
-    #atelier[data-style="c"] .tp.est-nouveau { box-shadow: inset 6px 0 0 var(--vert); margin-left: -14px; padding-left: 14px; }
+    .vue.parcourir .tp.est-nouveau { position: relative; border: 2px solid var(--vert) !important; border-radius: 0 14px 14px 14px; margin: 14px -10px 6px; padding: 14px 8px 8px; }
+    .vue.parcourir .tp.est-nouveau .nouveau { position: absolute; top: -12px; left: -2px; }
     .etiq { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px;
       margin-left: 6px; vertical-align: 2px; background: var(--brun); color: #fff; }
     .etiq.revise { background: #e6f2e0; color: #2f6b1a; }
