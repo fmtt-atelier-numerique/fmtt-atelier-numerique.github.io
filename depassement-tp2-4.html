@@ -1344,6 +1344,8 @@ const MANCHES4 = [   // simplifié le 13/12 : manche 1 = un élève à la fois, 
   { duree: 60, pieces: 3, max: 3, vitesse: 0.8, arrivee: [2500, 4500], inc: 14000, incT: [0, 26, 21, 17] }
 ];
 /* Jauge « Mr. Van Damme débordé » (0 à 100) */
+/* Denis 13/12 : on avance à son rythme. Une pièce s'ouvre après N élèves bien équipés (au total) ; un seul chrono pour toute la partie */
+const SEUIL4 = [5, 12], TOTAL4 = 180000;
 const JAUGE = { accident: 25, oubliGrave: 20, oubli: 10, parti: 10, bien: -5, regle: -5 };
 const j4 = {};
 const pts4 = () => Math.min(400, Math.max(0, Math.round(j4.pts || 0)));
@@ -1447,7 +1449,7 @@ function decor4(){
     if (ri >= ouv) {   // pièce encore fermée (idée 1)
       s += poly([P(R.x0, 0), P(R.x1, 0), P(R.x1, CY), P(R.x0, CY)], '#5a4a40', 'fill-opacity=".5" stroke-opacity="0"');
       const c = P((R.x0 + R.x1) / 2, CY / 2, 20);
-      s += `<rect x="${c[0] - 78}" y="${c[1] - 16}" width="156" height="32" rx="16" fill="#fff" ${OL}/><text x="${c[0]}" y="${c[1] + 5}" font-family="Montserrat,sans-serif" font-weight="700" font-size="13" fill="${CO}" text-anchor="middle">Ouvre bientôt</text>`;
+      s += `<rect x="${c[0] - 78}" y="${c[1] - 16}" width="156" height="32" rx="16" fill="#fff" ${OL}/><text x="${c[0]}" y="${c[1] + 5}" font-family="Montserrat,sans-serif" font-weight="700" font-size="13" fill="${CO}" text-anchor="middle" id="ouvre4-${ri}">Ouvre bientôt</text>`;
     }
   });
   PIECES4.forEach((R, ri) => { const m = (R.x0 + R.x1) / 2;
@@ -1463,7 +1465,7 @@ function decor4(){
 /* ── Une manche ── */
 function lancerManche(){
   const R = MANCHES4[j4.manche];
-  Object.assign(j4, { pause: false, temps: R.duree * 1000, els: [], incs: [], selE: null, selI: null, msg: null, prochainEl: 600, prochainInc: 7000, fin: false, msgPose: null });
+  Object.assign(j4, { pause: false, temps: TOTAL4, els: [], incs: [], selE: null, selI: null, msg: null, prochainEl: 600, prochainInc: 7000, fin: false, msgPose: null });
   j4.decor = decor4();
   if (j4.manche === 0) message4('ok', '<strong>Touche l’élève</strong> qui entre pour l’équiper avant qu’il arrive à son poste !');
   setPhase(j4.manche);
@@ -1590,7 +1592,7 @@ function tickRush(){
   /* arrivées */
   j4.prochainEl -= TICK4;
   if (j4.prochainEl <= 0) {
-    if (j4.els.filter(e => e.phase !== 'fin').length < R.max && (j4.manche < 2 || j4.temps > 8000)) { nouvelEleve(); changer = true; }
+    if (j4.els.filter(e => e.phase !== 'fin').length < R.max && j4.temps > 8000) { nouvelEleve(); changer = true; }
     j4.prochainEl = rnd(R.arrivee[0], R.arrivee[1]);
   }
   for (const el of j4.els.slice()) {
@@ -1633,6 +1635,7 @@ function tickRush(){
     }
   }
   if (j4.jauge >= 100 || j4.temps <= 0) return finManche();
+  if (j4.manche < 2 && j4.stats.servis >= SEUIL4[j4.manche]) { ouvrirPiece4(); changer = true; }
   if (changer) redessiner4(); else bouger4();
 }
 /* Dessin des élèves, des dangers et des bulles (le décor ne bouge pas) */
@@ -1758,8 +1761,8 @@ function bouger4(){
   const carte = document.getElementById('carte4'); if (!carte) return;
   const W = carte.clientWidth, H = carte.clientHeight;
   const lar = (id, f, urg) => { const e = document.getElementById(id); if (e) { e.style.width = Math.max(0, f * 100) + '%'; e.classList.toggle('urgent', urg); } };
-  { const total = MANCHES4.reduce((t, m) => t + m.duree, 0) * 1000, reste = j4.temps + MANCHES4.slice(j4.manche + 1).reduce((t, m) => t + m.duree, 0) * 1000;
-    lar('rush-temps', reste / total, reste < 10000); }   // une seule barre de temps pour toute la partie
+  lar('rush-temps', j4.temps / TOTAL4, j4.temps < 10000);   // une seule barre de temps pour toute la partie
+  [1, 2].forEach(ri => { const o = document.getElementById('ouvre4-' + ri); if (o) o.textContent = ri === j4.manche + 1 ? `Ouvre dans ${Math.max(0, SEUIL4[ri - 1] - j4.stats.servis)} élève${SEUIL4[ri - 1] - j4.stats.servis > 1 ? 's' : ''}` : 'Ouvre plus tard'; });
   lar('jauge4', j4.jauge / 100, j4.jauge >= 60);
   dessinerMission4();
   const p4 = document.getElementById('pts4'); if (p4) p4.textContent = pts4() + ' pts';
@@ -1866,7 +1869,7 @@ function ouvrirPiece4(){
   j4.manche++;
   jauge4(-15);   // Mr. Van Damme reprend un peu son souffle
   const R = MANCHES4[j4.manche];
-  j4.temps = R.duree * 1000; j4.prochainInc = Math.min(j4.prochainInc, 5000);
+  j4.prochainInc = Math.min(j4.prochainInc, 5000);
   j4.decor = decor4();
   const svg = document.querySelector('#carte4 svg');
   if (svg) svg.innerHTML = j4.decor + '<g id="incs4"></g><g id="els4"></g>';
@@ -1876,7 +1879,6 @@ function ouvrirPiece4(){
 }
 function finManche(){
   const deborde = j4.jauge >= 100;
-  if (!deborde && j4.manche < 2) return ouvrirPiece4();
   j4.fin = true; stopTimers();
   setPhase(3);
   const t = pts4(), s = j4.stats, zero = s.accidents === 0;
