@@ -303,7 +303,10 @@
     const h = document.createElement('h3'); h.textContent = reglages.titre || 'Les étapes du TP';
     // Photo du TP (img/tests/tpX-Y.jpg, la même que le test d'entrée ; demande de Denis, 13/12). Pas de photo : rien.
     const haut = document.createElement('div'); haut.className = 'haut';
-    const ht = document.createElement('div'); ht.className = 'haut-texte'; ht.append(tete, h); haut.appendChild(ht);
+    const ht = document.createElement('div'); ht.className = 'haut-texte'; ht.appendChild(tete);
+    // Seule l'étape Jeux cochée : pas de titre « Les étapes du TP » (demande de Denis, 13/12)
+    if (!seulJeux(ETAPES.filter(e => reglages.actives[e.id]))) ht.appendChild(h);
+    haut.appendChild(ht);
     const m = t.num.match(/^TP (\d+)\.(\d+)$/);
     if (m) {
       const img = document.createElement('img'); img.className = 'photo'; img.alt = '';
