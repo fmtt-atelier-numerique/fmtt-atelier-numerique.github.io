@@ -1484,7 +1484,8 @@ function nouvelEleve(){
   if (!choix.length) choix = libres;
   const k = tirer(choix);
   j4.dernieres = j4.dernieres.concat(k).slice(-4);
-  const T = TACHES2[k];
+  /* Pas de « Consulter le manuel » dans ce jeu (Denis, 13/12) */
+  const T0 = TACHES2[k], T = Object.assign({}, T0, { req: T0.req.filter(r => r !== 'manuel'), ok: T0.ok.filter(r => r !== 'manuel') });
   const el = { uid: ++j4.uid, k, T, choix: choixEPI(T), sel: new Set(), etat: null, mal: false, presse: j4.manche === 2 && Math.random() < 0.15,
     chemin: chemin4(k), seg: 0, phase: 'marche', tee: tirer(TEES), tresses: Math.random() < 0.45 };
   el.pos = el.chemin[0].slice();
@@ -1568,6 +1569,7 @@ function tickRush(){
   }
   for (const el of j4.els.slice()) {
     if (el.bulle) { el.bulle.t -= TICK4; if (el.bulle.t <= 0) { el.bulle = null; changer = true; } }
+    if (el.uid === j4.selE && el.phase !== 'fin') continue;   // l'élève touché s'arrête (Denis, 13/12)
     if (el.phase === 'marche') {
       let reste = el.vitesse * TICK4 / 1000;
       while (reste > 0 && el.seg < el.chemin.length - 1) {
@@ -1736,7 +1738,7 @@ function reflexe(pr){
 function choixEPI(T){
   const l = T.req.map(r => r === 'yeux' ? (Math.random() < 0.5 ? 'lunettes' : 'visiere') : r);
   Object.keys(T.int).forEach(id => { if (!l.includes(id)) l.push(id); });
-  shuffle(EPI.filter(id => !l.includes(id) && !(groupeDe(id) === 'yeux' && l.some(x => groupeDe(x) === 'yeux')))).forEach(id => { if (l.length < 5) l.push(id); });
+  shuffle(EPI.filter(id => id !== 'manuel' && !l.includes(id) && !(groupeDe(id) === 'yeux' && l.some(x => groupeDe(x) === 'yeux')))).forEach(id => { if (l.length < 5) l.push(id); });
   return shuffle(l);
 }
 function finManche(){
