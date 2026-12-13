@@ -28,7 +28,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
     :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
       --vert: #4ea62e; --coin: 0 22px 22px 22px; }
-    html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 140px; }
     body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5;
       -webkit-font-smoothing: antialiased; overflow-x: clip; }
     button { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
@@ -39,7 +39,7 @@
     .barre-in { max-width: 1320px; margin: 0 auto; padding: 6px 1.4rem; display: flex; align-items: center; gap: 1rem; }
     .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
       padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
-    .barre-in [data-mode-prof] { margin-left: auto; }
+    .barre-in [data-mode-prof]:empty { display: none; }
     .lettres { max-width: 1320px; margin: 0 auto; padding: 0 1.4rem 8px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     .lettres::-webkit-scrollbar { display: none; }
     .lettres a, .lettres span { flex: 1 0 38px; height: 42px; display: grid; place-items: center; border-radius: 10px;
@@ -52,9 +52,11 @@
     .tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
     .chapeau { color: var(--encre-douce); margin-top: .4rem; }
-    .cherche { position: relative; flex: 0 1 340px; }
-    .cherche input { width: 100%; font: 17px 'Open Sans', sans-serif; padding: 12px 44px 12px 16px; border-radius: var(--coin);
-      border: 2px solid var(--taupe); background: #fff; min-height: 50px; color: var(--encre); }
+    .cherche { position: relative; flex: 1 1 auto; max-width: 460px; margin-left: auto; }
+    .cherche::before { content: ''; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -9px; border: 2.5px solid var(--brun); border-radius: 50%; pointer-events: none; }
+    .cherche::after { content: ''; position: absolute; left: 28px; top: 50%; width: 8px; height: 2.5px; margin-top: 5px; background: var(--brun); transform: rotate(45deg); pointer-events: none; }
+    .cherche input { width: 100%; font: 17px 'Open Sans', sans-serif; padding: 10px 44px 10px 44px; border-radius: var(--coin);
+      border: 2px solid var(--brun); background: #fff; min-height: 48px; color: var(--encre); }
     .cherche input:focus { outline: none; border-color: var(--brun); }
     .cherche button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; background: none;
       font-size: 22px; color: var(--encre-douce); cursor: pointer; }
@@ -71,6 +73,7 @@
     .carte .ph { aspect-ratio: 3 / 2; background: var(--taupe-clair); display: grid; place-items: center; overflow: hidden; }
     .carte .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .carte .ph svg { width: 46%; height: auto; }
+    .initiale { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 64px; color: var(--taupe); }
     .carte .txt { padding: 10px 14px 14px; }
     .carte b { display: block; font-family: 'Montserrat', sans-serif; font-size: 17px; color: var(--brun); line-height: 1.25; }
     .carte small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; line-height: 1.4; margin-top: 3px; }
@@ -104,6 +107,11 @@
   <div class="barre">
     <div class="barre-in">
       <a class="retour" id="retour" href="index.html">‹ Retour à l’accueil</a>
+      <!-- Recherche toujours visible en haut (demande de Denis, 13/12) -->
+      <div class="cherche">
+        <input id="cherche" type="text" inputmode="search" enterkeyhint="search" placeholder="Cherche un mot…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Cherche un mot">
+        <button id="efface" type="button" aria-label="Effacer" hidden>×</button>
+      </div>
       <span data-mode-prof></span>
     </div>
     <nav class="lettres" id="lettres" aria-label="Aller à une lettre"></nav>
@@ -113,11 +121,7 @@
     <div class="tete">
       <div>
         <h1>Le lexique illustré</h1>
-        <p class="chapeau">Tous les mots de l’atelier, avec une vraie photo. Touche un mot pour le voir en grand.</p>
-      </div>
-      <div class="cherche">
-        <input id="cherche" type="search" placeholder="Cherche un mot…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Cherche un mot">
-        <button id="efface" type="button" aria-label="Effacer" hidden>×</button>
+        <p class="chapeau">Tous les mots de l’atelier, avec une vraie photo. Cherche un mot en haut, ou touche une lettre. Touche un mot pour le voir en grand.</p>
       </div>
     </div>
     <div id="liste"><p class="rien">Chargement des mots…</p></div>
@@ -145,7 +149,7 @@
      Les mots et les définitions viennent de la page du lexique (revisions.html, liste CARTES_BRUTES) :
      corriger un mot là-bas le corrige ici aussi. Ici, on ajoute seulement la photo de chaque mot.
      ► Nouvelle photo : la mettre dans img/lexique/ (800 × 533, JPG) et l'ajouter à PHOTOS. */
-  const PHOTOS = { "Convention": "convention.jpg", "Symbole conventionnel": "symbole-conventionnel.jpg", "Légende": "legende.jpg", "Plan": "plan.jpg", "Échelle": "echelle.jpg", "Cote": "cote.jpg", "Échelle 1/50": "echelle-1-50.jpg", "Échelle 1/100": "echelle-1-100.jpg", "Échelle 1/200": "echelle-1-200.jpg", "Interrupteur": "interrupteur.jpg", "Éclairage": "eclairage.jpg", "Prise": "prise.jpg", "Trousse de secours": "trousse-de-secours.jpg", "Extincteur": "extincteur.jpg", "Gaz": "gaz.jpg", "Poubelle": "poubelle.jpg", "Ouvrage": "ouvrage.jpg", "Objectif": "objectif.jpg", "Mode opératoire": "mode-operatoire.jpg", "Schéma": "schema.jpg", "Fiche technique": "fiche-technique.jpg", "Mode d'emploi": "mode-d-emploi.jpg", "Outils": "outils.jpg", "Consommables": "consommables.jpg", "Superficie (aire)": "superficie-aire.jpg", "Périmètre": "perimetre.jpg", "Diamètre": "diametre.jpg", "Rayon": "rayon.jpg", "Aire du rectangle": "aire-du-rectangle.jpg", "Aire du triangle": "aire-du-triangle.jpg", "Aire du disque": "aire-du-disque.jpg", "Kilo": "kilo.jpg", "Hecto": "hecto.jpg", "Déca": "deca.jpg", "Abaque": "abaque.jpg", "Volt (V)": "volt-v.jpg", "Ampère (A)": "ampere-a.jpg", "Graduation": "graduation.jpg", "Pouce": "pouce.jpg", "Mesurer": "mesurer.jpg", "Contrôler": "controler.jpg", "Calibrer": "calibrer.jpg", "Latte": "latte.jpg", "Mètre ruban": "metre-ruban.jpg", "Décamètre": "decametre.jpg", "Pied à coulisse": "pied-a-coulisse.jpg", "Bec fixe": "bec-fixe.jpg", "Bec mobile": "bec-mobile.jpg", "Becs d'intérieur": "becs-d-interieur.jpg", "Vernier": "vernier.jpg", "Vis de blocage": "vis-de-blocage.jpg", "Jauge de profondeur": "jauge-de-profondeur.jpg", "Alésage": "alesage.jpg", "Équerre (type Aristo)": "equerre-type-aristo.jpg", "Hypoténuse": "hypotenuse.jpg", "Rapporteur": "rapporteur.jpg", "Droites parallèles": "droites-paralleles.jpg", "Droites perpendiculaires": "droites-perpendiculaires.jpg", "Pointe à tracer": "pointe-a-tracer.jpg", "Poinçon": "poincon.jpg", "Poinçonner": "poinconner.jpg", "Vis": "vis.jpg", "Tête de vis": "tete-de-vis.jpg", "Filetage": "filetage.jpg", "Pointe de vis": "pointe-de-vis.jpg", "Écrou": "ecrou.jpg", "Boulon": "boulon.jpg", "Rondelle": "rondelle.jpg", "Tige filetée": "tige-filetee.jpg", "Vis 5 × 50": "vis-5-50.jpg", "Empreinte plate": "empreinte-plate.jpg", "Empreinte cruciforme": "empreinte-cruciforme.jpg", "Empreinte Torx": "empreinte-torx.jpg", "Empreinte Allen": "empreinte-allen.jpg", "Matière": "matiere.jpg", "Matériau": "materiau.jpg", "Objet technologique": "objet-technologique.jpg", "Matériau minéral": "materiau-mineral.jpg", "Matériau organique": "materiau-organique.jpg", "Matériau métallique": "materiau-metallique.jpg", "Matériau plastique": "materiau-plastique.jpg", "Matériau composite": "materiau-composite.jpg", "Conducteur électrique": "conducteur-electrique.jpg", "Conducteur thermique": "conducteur-thermique.jpg", "Isolant": "isolant.jpg", "Inoxydable": "inoxydable.jpg", "Malléable": "malleable.jpg", "Élastique": "elastique.jpg", "Transparent": "transparent.jpg", "Alliage": "alliage.jpg", "Acier": "acier.jpg", "Inox": "inox.jpg", "Aluminium": "aluminium.jpg", "Cuivre": "cuivre.jpg", "Étain": "etain.jpg", "Oxydation": "oxydation.jpg", "Rouille": "rouille.jpg", "Vert-de-gris": "vert-de-gris.jpg", "Clé dichotomique": "cle-dichotomique.jpg", "Établi": "etabli.jpg", "Poste de travail": "poste-de-travail.jpg", "Posture ergonomique": "posture-ergonomique.jpg", "Danger": "danger.jpg", "Risque": "risque.jpg", "Liquide inflammable": "liquide-inflammable.jpg", "Asphyxie": "asphyxie.jpg", "Déchet recyclable": "dechet-recyclable.jpg", "Déchet compostable": "dechet-compostable.jpg", "Déchet récupérable": "dechet-recuperable.jpg", "EPI": "epi.jpg", "Lunettes de protection": "lunettes-de-protection.jpg", "Protection auditive": "protection-auditive.jpg", "Gants de protection": "gants-de-protection.jpg", "Chaussures de sécurité": "chaussures-de-securite.jpg", "Masque respiratoire": "masque-respiratoire.jpg", "Gants interdits": "gants-interdits.jpg", "Sortie de secours": "sortie-de-secours.jpg", "Obligation": "obligation.jpg", "Interdiction": "interdiction.jpg", "Avertissement (danger)": "avertissement-danger.jpg", "Sauvetage et secours": "sauvetage-et-secours.jpg", "Lutte contre l'incendie": "lutte-contre-l-incendie.jpg", "Produit chimique dangereux": "produit-chimique-dangereux.jpg", "Étau": "etau.jpg", "Serre-joint": "serre-joint.jpg", "Pince universelle": "pince-universelle.jpg", "Scie à métaux": "scie-a-metaux.jpg", "Cisaille": "cisaille.jpg", "Pince coupante": "pince-coupante.jpg", "Cutter": "cutter.jpg", "Tenaille": "tenaille.jpg", "Perceuse à colonne": "perceuse-a-colonne.jpg", "Mèche à métaux": "meche-a-metaux.jpg", "Tournevis": "tournevis.jpg", "Visseuse": "visseuse.jpg", "Clé plate": "cle-plate.jpg", "Clé à molette": "cle-a-molette.jpg", "Clé Allen": "cle-allen.jpg", "Pince à bec": "pince-a-bec.jpg", "Pince à dénuder": "pince-a-denuder.jpg", "Pince à riveter": "pince-a-riveter.jpg", "Lime": "lime.jpg", "Marteau": "marteau.jpg", "Façonner": "faconner.jpg", "Usiner": "usiner.jpg", "Tracer": "tracer.jpg", "Marteler": "marteler.jpg", "Cisailler": "cisailler.jpg", "Percer": "percer.jpg", "Pincer": "pincer.jpg", "Bavure": "bavure.jpg", "Ébavurer": "ebavurer.jpg", "Dénuder": "denuder.jpg", "Fil monobrin": "fil-monobrin.jpg", "Fil multibrins": "fil-multibrins.jpg", "Torsader": "torsader.jpg", "Ligaturer": "ligaturer.jpg", "Assembler": "assembler.jpg", "Visser": "visser.jpg", "Riveter": "riveter.jpg", "Rivet": "rivet.jpg", "Braser": "braser.jpg", "Souder": "souder.jpg", "Métal d'apport": "metal-d-apport.jpg", "Fer à souder": "fer-a-souder.jpg" };
+  const PHOTOS = {"Convention": "convention.jpg", "Symbole conventionnel": "symbole-conventionnel.jpg", "Légende": "legende.jpg", "Plan": "plan.jpg", "Échelle": "echelle.jpg", "Cote": "cote.jpg", "Échelle 1/50": "echelle-1-50.jpg", "Échelle 1/100": "echelle-1-100.jpg", "Échelle 1/200": "echelle-1-200.jpg", "Interrupteur": "interrupteur.jpg", "Éclairage": "eclairage.jpg", "Prise": "prise.jpg", "Trousse de secours": "trousse-de-secours.jpg", "Extincteur": "extincteur.jpg", "Gaz": "gaz.jpg", "Poubelle": "poubelle.jpg", "Ouvrage": "ouvrage.jpg", "Objectif": "objectif.jpg", "Mode opératoire": "mode-operatoire.jpg", "Schéma": "schema.jpg", "Fiche technique": "fiche-technique.jpg", "Mode d'emploi": "mode-d-emploi.jpg", "Outils": "outils.jpg", "Consommables": "consommables.jpg", "Superficie (aire)": "superficie-aire.jpg", "Diamètre": "diametre.jpg", "Aire du rectangle": "aire-du-rectangle.jpg", "Aire du triangle": "aire-du-triangle.jpg", "Aire du disque": "aire-du-disque.jpg", "Kilo": "kilo.jpg", "Déca": "deca.jpg", "Abaque": "abaque.jpg", "Volt (V)": "volt-v.jpg", "Ampère (A)": "ampere-a.jpg", "Graduation": "graduation.jpg", "Pouce": "pouce.jpg", "Mesurer": "mesurer.jpg", "Contrôler": "controler.jpg", "Calibrer": "calibrer.jpg", "Latte": "latte.jpg", "Mètre ruban": "metre-ruban.jpg", "Décamètre": "decametre.jpg", "Pied à coulisse": "pied-a-coulisse.jpg", "Bec fixe": "bec-fixe.jpg", "Bec mobile": "bec-mobile.jpg", "Becs d'intérieur": "becs-d-interieur.jpg", "Vernier": "vernier.jpg", "Vis de blocage": "vis-de-blocage.jpg", "Alésage": "alesage.jpg", "Équerre (type Aristo)": "equerre-type-aristo.jpg", "Hypoténuse": "hypotenuse.jpg", "Rapporteur": "rapporteur.jpg", "Droites parallèles": "droites-paralleles.jpg", "Droites perpendiculaires": "droites-perpendiculaires.jpg", "Pointe à tracer": "pointe-a-tracer.jpg", "Poinçonner": "poinconner.jpg", "Vis": "vis.jpg", "Tête de vis": "tete-de-vis.jpg", "Filetage": "filetage.jpg", "Pointe de vis": "pointe-de-vis.jpg", "Écrou": "ecrou.jpg", "Boulon": "boulon.jpg", "Rondelle": "rondelle.jpg", "Tige filetée": "tige-filetee.jpg", "Vis 5 × 50": "vis-5-50.jpg", "Empreinte plate": "empreinte-plate.jpg", "Empreinte cruciforme": "empreinte-cruciforme.jpg", "Empreinte Torx": "empreinte-torx.jpg", "Empreinte Allen": "empreinte-allen.jpg", "Matière": "matiere.jpg", "Matériau": "materiau.jpg", "Objet technologique": "objet-technologique.jpg", "Matériau minéral": "materiau-mineral.jpg", "Matériau organique": "materiau-organique.jpg", "Matériau métallique": "materiau-metallique.jpg", "Matériau plastique": "materiau-plastique.jpg", "Matériau composite": "materiau-composite.jpg", "Conducteur électrique": "conducteur-electrique.jpg", "Conducteur thermique": "conducteur-thermique.jpg", "Isolant": "isolant.jpg", "Inoxydable": "inoxydable.jpg", "Malléable": "malleable.jpg", "Élastique": "elastique.jpg", "Transparent": "transparent.jpg", "Alliage": "alliage.jpg", "Acier": "acier.jpg", "Inox": "inox.jpg", "Aluminium": "aluminium.jpg", "Cuivre": "cuivre.jpg", "Étain": "etain.jpg", "Oxydation": "oxydation.jpg", "Rouille": "rouille.jpg", "Vert-de-gris": "vert-de-gris.jpg", "Établi": "etabli.jpg", "Poste de travail": "poste-de-travail.jpg", "Posture ergonomique": "posture-ergonomique.jpg", "Danger": "danger.jpg", "Risque": "risque.jpg", "Liquide inflammable": "liquide-inflammable.jpg", "Asphyxie": "asphyxie.jpg", "Déchet recyclable": "dechet-recyclable.jpg", "Déchet compostable": "dechet-compostable.jpg", "Déchet récupérable": "dechet-recuperable.jpg", "EPI": "epi.jpg", "Lunettes de protection": "lunettes-de-protection.jpg", "Protection auditive": "protection-auditive.jpg", "Gants de protection": "gants-de-protection.jpg", "Chaussures de sécurité": "chaussures-de-securite.jpg", "Masque respiratoire": "masque-respiratoire.jpg", "Gants interdits": "gants-interdits.jpg", "Sortie de secours": "sortie-de-secours.jpg", "Obligation": "obligation.jpg", "Interdiction": "interdiction.jpg", "Avertissement (danger)": "avertissement-danger.jpg", "Sauvetage et secours": "sauvetage-et-secours.jpg", "Lutte contre l'incendie": "lutte-contre-l-incendie.jpg", "Produit chimique dangereux": "produit-chimique-dangereux.jpg", "Étau": "etau.jpg", "Serre-joint": "serre-joint.jpg", "Pince universelle": "pince-universelle.jpg", "Scie à métaux": "scie-a-metaux.jpg", "Cisaille": "cisaille.jpg", "Pince coupante": "pince-coupante.jpg", "Cutter": "cutter.jpg", "Tenaille": "tenaille.jpg", "Perceuse à colonne": "perceuse-a-colonne.jpg", "Mèche à métaux": "meche-a-metaux.jpg", "Tournevis": "tournevis.jpg", "Visseuse": "visseuse.jpg", "Clé plate": "cle-plate.jpg", "Clé à molette": "cle-a-molette.jpg", "Clé Allen": "cle-allen.jpg", "Pince à bec": "pince-a-bec.jpg", "Pince à dénuder": "pince-a-denuder.jpg", "Pince à riveter": "pince-a-riveter.jpg", "Lime": "lime.jpg", "Marteau": "marteau.jpg", "Façonner": "faconner.jpg", "Usiner": "usiner.jpg", "Tracer": "tracer.jpg", "Marteler": "marteler.jpg", "Cisailler": "cisailler.jpg", "Percer": "percer.jpg", "Pincer": "pincer.jpg", "Bavure": "bavure.jpg", "Ébavurer": "ebavurer.jpg", "Dénuder": "denuder.jpg", "Fil monobrin": "fil-monobrin.jpg", "Fil multibrins": "fil-multibrins.jpg", "Torsader": "torsader.jpg", "Ligaturer": "ligaturer.jpg", "Assembler": "assembler.jpg", "Visser": "visser.jpg", "Riveter": "riveter.jpg", "Rivet": "rivet.jpg", "Braser": "braser.jpg", "Souder": "souder.jpg", "Métal d'apport": "metal-d-apport.jpg", "Fer à souder": "fer-a-souder.jpg"};
   /* Les cartes « image » du lexique (symboles du plan, empreintes, familles de pictogrammes) n'ont pas de phrase : on en donne une ici. */
   const DEF_IMAGES = {
     'Interrupteur': "Appareil qu'on actionne pour allumer ou éteindre la lumière.",
@@ -193,13 +197,13 @@
   function defDe(m) { return m.def || DEF_IMAGES[m.mot] || ''; }
   function photo(m, grand) {
     if (PHOTOS[m.mot]) return `<img src="img/lexique/${esc(PHOTOS[m.mot])}" alt="" ${grand ? '' : 'loading="lazy" decoding="async"'}>`;
-    return m.img ? svg(m.img, 120) : '';
+    return m.img ? svg(m.img, 120) : `<span class="initiale" aria-hidden="true">${esc(lettreDe(m.mot))}</span>`;
   }
 
   function afficher() {
     const q = sansAccent($('cherche').value.trim());
     $('efface').hidden = !q;
-    vus = MOTS.filter(m => !q || sansAccent(m.mot).includes(q) || sansAccent(defDe(m)).includes(q));
+    vus = MOTS.filter(m => !q || sansAccent(m.mot).includes(q));   // on cherche dans les mots seulement (pas dans les définitions)
     const groupes = {};
     vus.forEach((m, i) => (groupes[lettreDe(m.mot)] ??= []).push(i));
     $('liste').innerHTML = vus.length ? Object.entries(groupes).map(([l, is]) =>
@@ -233,7 +237,8 @@
     if (ouvert < 0) return;
     if (e.key === 'Escape') fermer(); else if (e.key === 'ArrowLeft') ouvrir(ouvert - 1); else if (e.key === 'ArrowRight') ouvrir(ouvert + 1);
   });
-  $('cherche').addEventListener('input', afficher);
+  $('cherche').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('cherche').addEventListener('input', () => { afficher(); window.scrollTo({ top: 0, behavior: 'instant' }); });
   $('efface').addEventListener('click', () => { $('cherche').value = ''; afficher(); $('cherche').focus(); });
 
   fetch('revisions.html', { cache: 'no-cache' }).then(r => r.text()).then(src => {
