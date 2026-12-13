@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
+  <title>Le lexique illustré - FMTT</title>
+  <script src="fermeture.js?v=7"></script>
+  <script src="retour.js?v=2"></script>
+  <meta name="description" content="Le lexique illustré : tous les mots de l'atelier, avec une vraie photo et une définition courte, rangés de A à Z." />
+  <meta property="og:title" content="Le lexique illustré" />
+  <meta property="og:description" content="Tous les mots de l'atelier, avec une vraie photo, de A à Z." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/lexique-illustre.html" />
+  <meta property="og:type" content="website" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, button, a, input, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --coin: 0 22px 22px 22px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    button { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* Barre du haut (même modèle que les fiches Rattraper) + lettres */
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 6px 1.4rem; display: flex; align-items: center; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .barre-in [data-mode-prof]:empty { display: none; }
+    .lettres { max-width: 1320px; margin: 0 auto; padding: 0 1.4rem 8px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .lettres::-webkit-scrollbar { display: none; }
+    .lettres a, .lettres span { flex: 1 0 38px; height: 42px; display: grid; place-items: center; border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; text-decoration: none; }
+    .lettres a { background: #fff; color: var(--brun); box-shadow: 0 1px 0 var(--taupe); }
+    .lettres a:active { background: var(--brun); color: #fff; }
+    .lettres span { color: var(--taupe); }
+
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.4rem 1.4rem 2rem; }
+    .tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+    .chapeau { color: var(--encre-douce); margin-top: .4rem; }
+    .cherche { position: relative; flex: 1 1 auto; max-width: 460px; margin-left: auto; }
+    .cherche::before { content: ''; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -9px; border: 2.5px solid var(--brun); border-radius: 50%; pointer-events: none; }
+    .cherche::after { content: ''; position: absolute; left: 28px; top: 50%; width: 8px; height: 2.5px; margin-top: 5px; background: var(--brun); transform: rotate(45deg); pointer-events: none; }
+    .cherche input { width: 100%; font: 17px 'Open Sans', sans-serif; padding: 10px 44px 10px 44px; border-radius: var(--coin);
+      border: 2px solid var(--brun); background: #fff; min-height: 48px; color: var(--encre); }
+    .cherche input:focus { outline: none; border-color: var(--brun); }
+    .cherche button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; background: none;
+      font-size: 22px; color: var(--encre-douce); cursor: pointer; }
+    .cherche button[hidden] { display: none; }
+
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 30px; color: var(--brun); display: flex; align-items: center; gap: 12px;
+      margin: 1.8rem 0 .8rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .carte { all: unset; box-sizing: border-box; display: flex; flex-direction: column; background: #fff; border-radius: var(--coin); overflow: hidden; cursor: pointer;
+      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.07); transition: transform .12s; }
+    .carte:active { transform: scale(.98); }
+    .carte:focus-visible { outline: 3px solid var(--brun); outline-offset: 3px; }
+    .carte .ph { aspect-ratio: 3 / 2; background: var(--taupe-clair); display: grid; place-items: center; overflow: hidden; }
+    .carte .ph img { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
+    .carte .ph svg { width: 46%; height: auto; }
+    .initiale { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 64px; color: var(--taupe); }
+    .carte .txt { padding: 10px 14px 14px; }
+    .carte b { display: block; font-family: 'Montserrat', sans-serif; font-size: 17px; color: var(--brun); line-height: 1.25; }
+    .carte small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; line-height: 1.4; margin-top: 3px; }
+    .rien { color: var(--encre-douce); margin-top: 1.4rem; }
+
+    /* Grande carte (quand on touche un mot) */
+    .voile { position: fixed; inset: 0; z-index: 100; background: rgba(40,30,22,.6); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .voile.ouvert { display: flex; }
+    .grande { background: #fff; border-radius: 26px; overflow: hidden; width: min(920px, 100%); max-height: 100%; display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); position: relative; }
+    .grande .ph { background: var(--taupe-clair); display: grid; place-items: center; min-height: 300px; }
+    .grande .ph img { width: 100%; height: 100%; object-fit: cover; display: block; max-height: 80vh; }
+    .grande .ph svg { width: 50%; height: auto; }
+    .grande .txt { padding: 26px 24px 80px; overflow-y: auto; }
+    .grande h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; color: var(--brun); margin-bottom: .6rem; }
+    .grande p { font-size: 18px; }
+    .grande .symb { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 15px; color: var(--encre-douce); }
+    .grande .symb svg { width: 64px; height: 64px; background: #fff; border: 2px solid var(--taupe-clair); border-radius: 12px; padding: 4px; flex-shrink: 0; }
+    .fermer { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92);
+      font-size: 26px; line-height: 1; cursor: pointer; color: var(--brun); box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 2; }
+    .nav { position: absolute; right: 20px; bottom: 18px; display: flex; gap: 10px; }
+    .nav button { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; min-height: 48px; padding: 0 18px; border-radius: var(--coin);
+      border: 2px solid var(--taupe); background: #fff; color: var(--brun); cursor: pointer; }
+    .nav button:active { background: var(--brun); color: #fff; }
+    @media (max-width: 760px) { .grande { grid-template-columns: 1fr; } .grande .ph { min-height: 0; aspect-ratio: 3 / 2; } .grande .ph img { max-height: 40vh; } }
+
+    footer { text-align: center; color: var(--encre-douce); font-size: 14px; padding: 1.4rem 1rem 2rem; }
+  </style>
+</head>
+<body>
+  <div class="barre">
+    <div class="barre-in">
+      <a class="retour" id="retour" href="index.html">‹ Retour à l’accueil</a>
+      <!-- Recherche toujours visible en haut (demande de Denis, 13/12) -->
+      <div class="cherche">
+        <input id="cherche" type="text" inputmode="search" enterkeyhint="search" placeholder="Cherche un mot…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Cherche un mot">
+        <button id="efface" type="button" aria-label="Effacer" hidden>×</button>
+      </div>
+      <span data-mode-prof></span>
+    </div>
+    <nav class="lettres" id="lettres" aria-label="Aller à une lettre"></nav>
+  </div>
+
+  <main class="page">
+    <div class="tete">
+      <div>
+        <h1>Le lexique illustré</h1>
+        <p class="chapeau">Tous les mots de l’atelier, avec une vraie photo. Cherche un mot en haut, ou touche une lettre. Touche un mot pour le voir en grand.</p>
+      </div>
+    </div>
+    <div id="liste"><p class="rien">Chargement des mots…</p></div>
+  </main>
+
+  <div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="g-mot">
+    <div class="grande">
+      <button class="fermer" id="fermer" type="button" aria-label="Fermer">×</button>
+      <div class="ph" id="g-ph"></div>
+      <div class="txt">
+        <h3 id="g-mot"></h3>
+        <p id="g-def"></p>
+        <div id="g-symb"></div>
+      </div>
+      <div class="nav"><button id="prec" type="button">‹ Avant</button><button id="suiv" type="button">Après ›</button></div>
+    </div>
+  </div>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script src="mode-prof.js?v=2"></script>
+<script>
+{
+  /* ═══ LEXIQUE ILLUSTRÉ ═══
+     Les mots et les définitions viennent de la page du lexique (revisions.html, liste CARTES_BRUTES) :
+     corriger un mot là-bas le corrige ici aussi. Ici, on ajoute seulement la photo de chaque mot.
+     ► Nouvelle photo : la mettre dans img/lexique/ (800 × 533, JPG) et l'ajouter à PHOTOS. */
+  const PHOTOS = {"Convention": "convention.jpg", "Symbole conventionnel": "symbole-conventionnel.jpg", "Légende": "legende.jpg", "Plan": "plan.jpg", "Échelle": "echelle.jpg", "Cote": "cote.jpg", "Échelle 1/50": "echelle-1-50.jpg", "Échelle 1/100": "echelle-1-100.jpg", "Échelle 1/200": "echelle-1-200.jpg", "Interrupteur": "interrupteur.jpg", "Éclairage": "eclairage.jpg", "Prise": "prise.jpg", "Trousse de secours": "trousse-de-secours.jpg", "Extincteur": "extincteur.jpg", "Gaz": "gaz.jpg", "Poubelle": "poubelle.jpg", "Ouvrage": "ouvrage.jpg", "Objectif": "objectif.jpg", "Mode opératoire": "mode-operatoire.jpg", "Schéma": "schema.jpg", "Fiche technique": "fiche-technique.jpg", "Mode d'emploi": "mode-d-emploi.jpg", "Outils": "outils.jpg", "Consommables": "consommables.jpg", "Superficie (aire)": "superficie-aire.jpg", "Diamètre": "diametre.jpg", "Aire du rectangle": "aire-du-rectangle.jpg", "Aire du triangle": "aire-du-triangle.jpg", "Aire du disque": "aire-du-disque.jpg", "Kilo": "kilo.jpg", "Déca": "deca.jpg", "Abaque": "abaque.jpg", "Volt (V)": "volt-v.jpg", "Ampère (A)": "ampere-a.jpg", "Graduation": "graduation.jpg", "Pouce": "pouce.jpg", "Mesurer": "mesurer.jpg", "Contrôler": "controler.jpg", "Calibrer": "calibrer.jpg", "Latte": "latte.jpg", "Mètre ruban": "metre-ruban.jpg", "Décamètre": "decametre.jpg", "Pied à coulisse": "pied-a-coulisse.jpg", "Bec fixe": "bec-fixe.jpg", "Bec mobile": "bec-mobile.jpg", "Becs d'intérieur": "becs-d-interieur.jpg", "Vernier": "vernier.jpg", "Vis de blocage": "vis-de-blocage.jpg", "Alésage": "alesage.jpg", "Équerre (type Aristo)": "equerre-type-aristo.jpg", "Hypoténuse": "hypotenuse.jpg", "Rapporteur": "rapporteur.jpg", "Droites parallèles": "droites-paralleles.jpg", "Droites perpendiculaires": "droites-perpendiculaires.jpg", "Pointe à tracer": "pointe-a-tracer.jpg", "Poinçonner": "poinconner.jpg", "Vis": "vis.jpg", "Tête de vis": "tete-de-vis.jpg", "Filetage": "filetage.jpg", "Pointe de vis": "pointe-de-vis.jpg", "Écrou": "ecrou.jpg", "Boulon": "boulon.jpg", "Rondelle": "rondelle.jpg", "Tige filetée": "tige-filetee.jpg", "Vis 5 × 50": "vis-5-50.jpg", "Empreinte plate": "empreinte-plate.jpg", "Empreinte cruciforme": "empreinte-cruciforme.jpg", "Empreinte Torx": "empreinte-torx.jpg", "Empreinte Allen": "empreinte-allen.jpg", "Matière": "matiere.jpg", "Matériau": "materiau.jpg", "Objet technologique": "objet-technologique.jpg", "Matériau minéral": "materiau-mineral.jpg", "Matériau organique": "materiau-organique.jpg", "Matériau métallique": "materiau-metallique.jpg", "Matériau plastique": "materiau-plastique.jpg", "Matériau composite": "materiau-composite.jpg", "Conducteur électrique": "conducteur-electrique.jpg", "Conducteur thermique": "conducteur-thermique.jpg", "Isolant": "isolant.jpg", "Inoxydable": "inoxydable.jpg", "Malléable": "malleable.jpg", "Élastique": "elastique.jpg", "Transparent": "transparent.jpg", "Alliage": "alliage.jpg", "Acier": "acier.jpg", "Inox": "inox.jpg", "Aluminium": "aluminium.jpg", "Cuivre": "cuivre.jpg", "Étain": "etain.jpg", "Oxydation": "oxydation.jpg", "Rouille": "rouille.jpg", "Vert-de-gris": "vert-de-gris.jpg", "Établi": "etabli.jpg", "Poste de travail": "poste-de-travail.jpg", "Posture ergonomique": "posture-ergonomique.jpg", "Danger": "danger.jpg", "Risque": "risque.jpg", "Liquide inflammable": "liquide-inflammable.jpg", "Asphyxie": "asphyxie.jpg", "Déchet recyclable": "dechet-recyclable.jpg", "Déchet compostable": "dechet-compostable.jpg", "Déchet récupérable": "dechet-recuperable.jpg", "EPI": "epi.jpg", "Lunettes de protection": "lunettes-de-protection.jpg", "Protection auditive": "protection-auditive.jpg", "Gants de protection": "gants-de-protection.jpg", "Chaussures de sécurité": "chaussures-de-securite.jpg", "Masque respiratoire": "masque-respiratoire.jpg", "Gants interdits": "gants-interdits.jpg", "Sortie de secours": "sortie-de-secours.jpg", "Obligation": "obligation.jpg", "Interdiction": "interdiction.jpg", "Avertissement (danger)": "avertissement-danger.jpg", "Sauvetage et secours": "sauvetage-et-secours.jpg", "Lutte contre l'incendie": "lutte-contre-l-incendie.jpg", "Produit chimique dangereux": "produit-chimique-dangereux.jpg", "Étau": "etau.jpg", "Serre-joint": "serre-joint.jpg", "Pince universelle": "pince-universelle.jpg", "Scie à métaux": "scie-a-metaux.jpg", "Cisaille": "cisaille.jpg", "Pince coupante": "pince-coupante.jpg", "Cutter": "cutter.jpg", "Tenaille": "tenaille.jpg", "Perceuse à colonne": "perceuse-a-colonne.jpg", "Mèche à métaux": "meche-a-metaux.jpg", "Tournevis": "tournevis.jpg", "Visseuse": "visseuse.jpg", "Clé plate": "cle-plate.jpg", "Clé à molette": "cle-a-molette.jpg", "Clé Allen": "cle-allen.jpg", "Pince à bec": "pince-a-bec.jpg", "Pince à dénuder": "pince-a-denuder.jpg", "Pince à riveter": "pince-a-riveter.jpg", "Lime": "lime.jpg", "Marteau": "marteau.jpg", "Façonner": "faconner.jpg", "Usiner": "usiner.jpg", "Tracer": "tracer.jpg", "Marteler": "marteler.jpg", "Cisailler": "cisailler.jpg", "Percer": "percer.jpg", "Pincer": "pincer.jpg", "Bavure": "bavure.jpg", "Ébavurer": "ebavurer.jpg", "Dénuder": "denuder.jpg", "Fil monobrin": "fil-monobrin.jpg", "Fil multibrins": "fil-multibrins.jpg", "Torsader": "torsader.jpg", "Ligaturer": "ligaturer.jpg", "Assembler": "assembler.jpg", "Visser": "visser.jpg", "Riveter": "riveter.jpg", "Rivet": "rivet.jpg", "Braser": "braser.jpg", "Souder": "souder.jpg", "Métal d'apport": "metal-d-apport.jpg", "Fer à souder": "fer-a-souder.jpg", "Clé dichotomique": "cle-dichotomique.jpg", "Hecto": "hecto.jpg", "Jauge de profondeur": "jauge-de-profondeur.jpg", "Odomètre": "odometre.jpg", "Périmètre": "perimetre.jpg", "Poinçon": "poincon.jpg", "Rayon": "rayon.jpg"};
+  /* Les cartes « image » du lexique (symboles du plan, empreintes, familles de pictogrammes) n'ont pas de phrase : on en donne une ici. */
+  const DEF_IMAGES = {
+    'Interrupteur': "Appareil qu'on actionne pour allumer ou éteindre la lumière.",
+    'Éclairage': 'Lampe ou point lumineux.',
+    'Prise': 'Prise de courant où l’on branche un appareil électrique.',
+    'Trousse de secours': 'Boîte qui contient le matériel des premiers soins.',
+    'Extincteur': 'Appareil qui projette un produit pour éteindre un début d’incendie.',
+    'Gaz': 'Arrivée de gaz, avec sa vanne pour l’ouvrir ou la fermer.',
+    'Poubelle': 'Récipient où l’on jette les déchets.',
+    'Empreinte plate': 'Forme creusée dans la tête de la vis : une simple fente droite. On visse avec un tournevis plat.',
+    'Empreinte cruciforme': 'Forme creusée dans la tête de la vis : une croix. On visse avec un tournevis cruciforme.',
+    'Empreinte Torx': 'Forme creusée dans la tête de la vis : une étoile à six branches. On visse avec un tournevis Torx.',
+    'Empreinte Allen': 'Forme creusée dans la tête de la vis : un creux à six côtés. On visse avec une clé Allen.',
+    'Obligation': 'Famille de pictogrammes ronds et bleus : ils disent ce qu’on doit faire.',
+    'Interdiction': 'Famille de pictogrammes ronds, au bord rouge barré de rouge : ils disent ce qu’il ne faut pas faire.',
+    'Avertissement (danger)': 'Famille de pictogrammes en triangle jaune bordé de noir : ils préviennent d’un danger.',
+    'Sauvetage et secours': 'Famille de pictogrammes verts : ils montrent la sortie de secours ou le matériel de premiers soins.',
+    "Lutte contre l'incendie": 'Famille de pictogrammes rouges : ils montrent où trouver le matériel contre le feu.',
+    'Produit chimique dangereux': 'Famille de pictogrammes en losange bordé de rouge : ils préviennent qu’un produit est dangereux.'
+  };
+  const LEGENDE_IMAGE = { sym: 'Son symbole sur un plan :', emp: 'Vue de dessus :', picto: 'Forme et couleur :' };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const lettreDe = m => sansAccent(m)[0].toUpperCase();
+  let MOTS = [], IMAGES = {}, vus = [], ouvert = -1;
+
+  function extraire(src, debut) {
+    const i = src.indexOf(debut); if (i < 0) throw new Error(debut);
+    const j = i + debut.length - 1;   // le [ ou le { qui ouvre la liste
+    const ouvre = src[j], ferme = ouvre === '[' ? ']' : '}'; let n = 0, k = j, ch = null;
+    for (; k < src.length; k++) {           // on cherche la fin du tableau en sautant les textes entre guillemets
+      const c = src[k];
+      if (ch) { if (c === '\\') k++; else if (c === ch) ch = null; continue; }
+      if (c === "'" || c === '"' || c === '`') ch = c;
+      else if (c === '/' && src[k + 1] === '*') k = src.indexOf('*/', k) + 1;
+      else if (c === ouvre) n++;
+      else if (c === ferme && --n === 0) break;
+    }
+    return new Function('return ' + src.slice(j, k + 1))();
+  }
+
+  function svg(cle, taille) { return IMAGES[cle] ? `<svg viewBox="0 0 40 40" width="${taille}" height="${taille}" aria-hidden="true">${IMAGES[cle]}</svg>` : ''; }
+  function defDe(m) { return m.def || DEF_IMAGES[m.mot] || ''; }
+  function photo(m, grand) {
+    if (PHOTOS[m.mot]) return `<img src="img/lexique/${esc(PHOTOS[m.mot])}" alt="" ${grand ? '' : 'loading="lazy" decoding="async"'}>`;
+    return m.img ? svg(m.img, 120) : `<span class="initiale" aria-hidden="true">${esc(lettreDe(m.mot))}</span>`;
+  }
+
+  function afficher() {
+    const q = sansAccent($('cherche').value.trim());
+    $('efface').hidden = !q;
+    vus = MOTS.filter(m => !q || sansAccent(m.mot).includes(q));   // on cherche dans les mots seulement (pas dans les définitions)
+    const groupes = {};
+    vus.forEach((m, i) => (groupes[lettreDe(m.mot)] ??= []).push(i));
+    $('liste').innerHTML = vus.length ? Object.entries(groupes).map(([l, is]) =>
+      `<h2 id="lettre-${l}">${l}</h2><div class="grille">` + is.map(i => { const m = vus[i];
+        return `<button class="carte" type="button" data-i="${i}"><span class="ph">${photo(m)}</span><span class="txt"><b>${esc(m.mot)}</b><small>${esc(defDe(m))}</small></span></button>`; }).join('') + '</div>').join('')
+      : '<p class="rien">Aucun mot ne correspond. Essaie autrement !</p>';
+    const toutes = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    $('lettres').innerHTML = toutes.map(l => groupes[l] ? `<a href="#lettre-${l}">${l}</a>` : `<span aria-hidden="true">${l}</span>`).join('');
+  }
+
+  function ouvrir(i) {
+    if (i < 0 || i >= vus.length) return;
+    ouvert = i; const m = vus[i];
+    $('g-ph').innerHTML = photo(m, true);
+    $('g-mot').textContent = m.mot;
+    $('g-def').textContent = defDe(m);
+    $('g-symb').innerHTML = PHOTOS[m.mot] && m.img ? `<div class="symb"><span>${LEGENDE_IMAGE[m.g] || ''}</span>${svg(m.img, 64)}</div>` : '';
+    $('prec').disabled = i === 0; $('suiv').disabled = i === vus.length - 1;
+    $('prec').style.visibility = i === 0 ? 'hidden' : ''; $('suiv').style.visibility = i === vus.length - 1 ? 'hidden' : '';
+    $('voile').classList.add('ouvert');
+    document.body.style.overflow = 'hidden';
+  }
+  function fermer() { $('voile').classList.remove('ouvert'); document.body.style.overflow = ''; ouvert = -1; }
+
+  $('liste').addEventListener('click', e => { const b = e.target.closest('.carte'); if (b) ouvrir(+b.dataset.i); });
+  $('fermer').addEventListener('click', fermer);
+  $('voile').addEventListener('click', e => { if (e.target === $('voile')) fermer(); });
+  $('prec').addEventListener('click', () => ouvrir(ouvert - 1));
+  $('suiv').addEventListener('click', () => ouvrir(ouvert + 1));
+  document.addEventListener('keydown', e => {
+    if (ouvert < 0) return;
+    if (e.key === 'Escape') fermer(); else if (e.key === 'ArrowLeft') ouvrir(ouvert - 1); else if (e.key === 'ArrowRight') ouvrir(ouvert + 1);
+  });
+  $('cherche').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('cherche').addEventListener('input', () => { afficher(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+  $('efface').addEventListener('click', () => { $('cherche').value = ''; afficher(); $('cherche').focus(); });
+
+  fetch('revisions.html', { cache: 'no-cache' }).then(r => r.text()).then(src => {
+    const brutes = extraire(src, 'const CARTES_BRUTES = [');
+    IMAGES = extraire(src, 'const IMAGES = {');
+    const deja = new Set();
+    MOTS = brutes.map(([c, g, mot, def, img]) => ({ c, g, mot, def, img }))
+      .filter(m => !deja.has(m.mot) && deja.add(m.mot))
+      .sort((a, b) => a.mot.localeCompare(b.mot, 'fr', { sensitivity: 'base' }));
+    afficher();
+  }).catch(() => { $('liste').innerHTML = '<p class="rien">Les mots n’ont pas pu être chargés. Vérifie la connexion, puis recharge la page.</p>'; });
+}
+</script>
+</body>
+</html>

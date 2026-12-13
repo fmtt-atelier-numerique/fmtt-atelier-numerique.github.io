@@ -26,7 +26,7 @@ const Tutoriel = (function () {
     { titre: 'Bienvenue dans l’atelier !',
       texte: 'Je te montre comment utiliser l’application. Touche <b>Suivant</b> pour avancer.' },
     { cible: '.barre nav', haut: true, titre: 'Le menu',
-      texte: 'Touche un mot pour aller directement à cette partie de la page.' },
+      texte: 'Touche un mot pour aller directement à cette partie de la page. <b>Lexique</b> ouvre tous les mots de l’atelier, en photo.' },
     { cible: '.btn-scan', haut: true, titre: 'Scanner',
       texte: 'Un QR code dans ton manuel ? Touche <b>Scanner</b> et montre-le à la caméra.' },
     { cible: '.bandeau', haut: true, titre: 'Les photos',
