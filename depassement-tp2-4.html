@@ -576,7 +576,7 @@
     .bulle4m-inc { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 14px; } .bulle4m-inc p { margin: 0; }
     .bulle4m .opt { font-size: 14px; padding: 8px 10px; min-height: 0; }
     .pause4 { min-height: 36px; padding: 6px 14px; font-size: 14px; margin-left: 8px; }
-    .pause4-ecran { position: absolute; inset: 0; background: rgba(248,244,242,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 10; border-radius: 16px; }
+    .pause4-ecran { position: absolute; inset: 0; background: #f8f4f2;   /* opaque (Denis 14/12) : on ne voit plus le jeu pendant la pause */ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 50; border-radius: 16px; }
     .pause4-ecran[hidden] { display: none; } .pause4-ecran p { font: 800 34px 'Montserrat', sans-serif; color: var(--brun); margin: 0; } .pause4-ecran .btn { min-width: 220px; }
     .armoire5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .armoire5 .epi4 { min-height: 58px; font-size: 10px; padding: 4px 2px; } .armoire5 .epi4 .picto-s { width: 32px; height: 32px; }
@@ -1574,6 +1574,7 @@ function arrive(el){
 function pause4(){
   if (j4.fin) return;
   j4.pause = !j4.pause;
+  if (j4.pause && (j4.selE || j4.selI)) { j4.selE = null; j4.selI = null; redessiner4(); }   // la bulle d'EPI se ferme : pas de réflexion pendant la pause
   const e = document.getElementById('pause4'); if (e) e.hidden = !j4.pause;
 }
 function tickRush(){
