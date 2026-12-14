@@ -38,6 +38,7 @@
     .chapeau { color: var(--encre-douce); font-size: 19px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; padding: 12px 30px; border-radius: var(--coin);
       border: 2px solid var(--brun); background: var(--brun); color: #fff; font: 700 20px 'Montserrat', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    a.btn { text-decoration: none; }
     .btn[hidden], [hidden] { display: none !important; }
     .btn:disabled { opacity: .5; }
     .erreur { color: var(--rouge); font-weight: 600; min-height: 1.5em; margin-top: .8rem; }
@@ -108,12 +109,12 @@
   <section class="ecran" id="e-code">
     <div class="centre">
       <h1>Quiz en direct</h1>
-      <p class="chapeau">Tape le code affiché au tableau.</p>
-      <form class="carte-code" id="form-code" autocomplete="off">
-        <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="Code du quiz" autocomplete="off">
-        <button class="btn" type="submit" id="rejoindre">Rejoindre</button>
+      <!-- Pas de code à taper (Denis 14/12) : on arrive ici seulement en scannant le QR code du tableau (quiz.html?code=…) -->
+      <p class="chapeau">Scanne le QR code affiché au tableau avec le Scanner de l’app.</p>
+      <div class="carte-code">
+        <a class="btn" href="scanner.html" id="rejoindre">Ouvrir le Scanner</a>
         <p class="erreur" id="erreur" aria-live="polite"></p>
-      </form>
+      </div>
       <p class="coop">Ici, pas de pseudo et pas de classement entre vous : chaque bonne réponse fait gagner des points à toute la classe.</p>
     </div>
   </section>
@@ -178,25 +179,23 @@
 
   let code = '', stop = null, nVu = -2, monChoix = {}, ordres = {}, minuterie = null, dernier = null;
 
-  $('code').addEventListener('input', () => { $('code').value = $('code').value.replace(/\D/g, '').slice(0, 4); $('erreur').textContent = ''; });
-  $('form-code').onsubmit = e => { e.preventDefault(); rejoindre($('code').value); };
 
   async function rejoindre(c) {
-    if (!/^\d{4}$/.test(c)) { $('erreur').textContent = 'Le code a 4 chiffres.'; return; }
-    $('rejoindre').disabled = true; $('erreur').textContent = '';
+    if (!/^\d{4}$/.test(c)) return;
+    $('erreur').textContent = 'Connexion au quiz…';
     try {
       await Direct.pret();
-      if (!(await Direct.existe(c))) { $('erreur').textContent = 'Ce code ne marche pas. Regarde bien le tableau.'; $('rejoindre').disabled = false; return; }
+      if (!(await Direct.existe(c))) { $('erreur').textContent = 'Ce quiz n’existe plus. Scanne à nouveau le QR code du tableau.'; return; }
       try { await Direct.rejoindre(c); } catch (e) { /* déjà dans ce quiz (page rechargée) */ }
       if (code !== c) { suite = null; monChoix = {}; ordres = {}; nVu = -2; }
       code = c; try { sessionStorage.setItem(CLE, c); } catch (e) {}
       if (stop) stop();
+      $('erreur').textContent = '';
       stop = Direct.ecouterPartie(c, afficher);
     } catch (e) {
       console.error(e);
       $('erreur').textContent = 'Pas de connexion. Vérifie le Wi-Fi et réessaie.';
     }
-    $('rejoindre').disabled = false;
   }
 
   function afficher(p) {
@@ -297,7 +296,7 @@
   const m = location.search.match(/[?&]code=(\d{4})/);
   let repris = ''; try { repris = sessionStorage.getItem(CLE) || ''; } catch (e) {}
   const depart = m ? m[1] : repris;
-  if (depart) { $('code').value = depart; rejoindre(depart); } else $('code').focus();
+  if (depart) rejoindre(depart);
 })();
 </script>
 </body>
