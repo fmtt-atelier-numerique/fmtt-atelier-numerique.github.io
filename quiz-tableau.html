@@ -390,7 +390,7 @@
     $('att-titre').textContent = 'Quiz de la ' + P.classe;
     $('att-code').textContent = P.code;
     $('titre-barre').textContent = 'Quiz de la ' + P.classe;
-    const qr = qrcode(0, 'M'); qr.addData('FMTT-QUIZ:' + P.code);   // pas une adresse : seul le Scanner de l'app l'ouvre (pas l'appareil photo) qr.make();
+    const qr = qrcode(0, 'M'); qr.addData('FMTT-QUIZ:' + P.code); qr.make();   // pas une adresse : seul le Scanner de l'app l'ouvre (pas l'appareil photo)
     $('att-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
     if (stopJoueurs) stopJoueurs();
     stopJoueurs = Direct.ecouterJoueurs(P.code, n => {
