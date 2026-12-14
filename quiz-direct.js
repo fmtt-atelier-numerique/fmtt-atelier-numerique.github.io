@@ -87,10 +87,10 @@ const Direct = (function () {
   return Object.assign({ mode }, b);
 })();
 
-/* Barème coopératif (validé par Denis, 14/12) : 10 points par bonne réponse d'un élève,
-   + 50 points de bonus d'équipe quand au moins 80 % des iPad connectés ont trouvé. Plafond : 3000 (script Google). */
+/* Barème coopératif (Denis, 14/12) : 20 questions, 5 points par bonne réponse d'un élève (10 quand il y avait 10 questions),
+   + 25 points de bonus d'équipe quand au moins 80 % des iPad connectés ont trouvé. Plafond : 3000 (script Google). */
 const QuizBareme = {
-  PAR_BONNE: 10, BONUS: 50, SEUIL: 0.8, MAX: 3000, NB_QUESTIONS: 10, DUREE: 20,
+  PAR_BONNE: 5, BONUS: 25, SEUIL: 0.8, MAX: 3000, NB_QUESTIONS: 20, DUREE: 20,
   points(bonnes, joueurs) {
     const bonus = joueurs > 0 && bonnes / joueurs >= this.SEUIL ? this.BONUS : 0;
     return { points: bonnes * this.PAR_BONNE + bonus, bonus: bonus > 0 };

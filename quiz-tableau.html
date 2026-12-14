@@ -150,15 +150,15 @@
   <!-- 1. Préparer : choisir le TP et la classe -->
   <section class="ecran" id="e-preparer">
     <h1>Quiz de la classe en direct</h1>
-    <p class="chapeau">Choisis le TP et la classe : le quiz se crée tout seul avec 10 questions tirées au hasard.</p>
+    <p class="chapeau">Choisis le TP et la classe : le quiz se crée tout seul avec 20 questions tirées au hasard.</p>
     <h2>Le TP</h2>
     <div class="choix" id="choix-tp"></div>
     <h2>La classe</h2>
     <div class="classes" id="choix-classe"></div>
     <div class="bas">
       <button class="btn" type="button" id="creer" disabled>Créer le quiz</button>
-      <p class="regle-coop">Toute la classe joue ensemble : chaque bonne réponse rapporte 10 points à la classe,
-        et 50 points de bonus d’équipe quand au moins 80 % ont trouvé.</p>
+      <p class="regle-coop">Toute la classe joue ensemble : chaque bonne réponse rapporte <span id="r-pts">5</span> points à la classe,
+        et <span id="r-bonus">25</span> points de bonus d’équipe quand au moins 80 % ont trouvé.</p>
     </div>
     <p class="erreur" id="erreur-creer" aria-live="polite"></p>
   </section>
@@ -223,7 +223,7 @@
 <script src="qrcode.js"></script>
 <script src="classement.js?v=25"></script>
 <script src="firebase-quiz.js?v=1"></script>
-<script src="quiz-direct.js?v=2"></script>
+<script src="quiz-direct.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -236,6 +236,7 @@
   const pts = n => nb(n) + (Math.abs(n) > 1 ? ' points' : ' point');
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   if (Direct.mode === 'essai') $('essai').hidden = false;
+  $('r-pts').textContent = B.PAR_BONNE; $('r-bonus').textContent = B.BONUS;
 
   function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
 
@@ -416,7 +417,7 @@
     const sm = document.createElement('small');
     sm.textContent = (g.bonus ? 'Bonus d’équipe : plus de 80 % de bonnes réponses. ' : taux > 0.5 ? 'Encore un peu et c’est le bonus d’équipe (80 %). ' : '') + q.e;
     $('b-phrase').appendChild(sm);
-    $('b-gain').innerHTML = '+' + nb(g.points) + (g.bonus ? '<small>dont 50 de bonus d’équipe</small>' : '<small>pour la classe</small>');
+    $('b-gain').innerHTML = '+' + nb(g.points) + (g.bonus ? '<small>dont ' + B.BONUS + ' de bonus d’équipe</small>' : '<small>pour la classe</small>');
     $('e-question').classList.add('corr');
     $('q-bilan').hidden = false; $('voir').hidden = true; $('suivante').hidden = false;
     $('suivante').textContent = P.n + 1 >= P.questions.length ? 'Voir le score final ›' : 'Question suivante ›';
