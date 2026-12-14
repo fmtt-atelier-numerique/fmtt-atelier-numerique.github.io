@@ -232,7 +232,14 @@ const NOMS_JEUX = {
   'TP 2.3|rangement':  { nom: 'Le grand rangement', max: 400 },
   'TP 2.4|rush':       { nom: 'Rush à l’atelier', max: 400 },
   'TP 0.1|paires':     { nom: 'Le chrono des paires', max: 300 },
-  'TP 0.1|pluie':      { nom: 'La pluie de mots', max: 400 }
+  'TP 0.1|pluie':      { nom: 'La pluie de mots', max: 400 },
+  // Quiz de la classe en direct (lancé par le prof au tableau, 14/12) : toute la classe, jusqu'à 3000 pts, pas un jeu à essayer seul
+  'TP 1.1|quiz':    { nom: 'Quiz de la classe en direct', max: 3000, cache: true },
+  'TP 1.2|quiz':    { nom: 'Quiz de la classe en direct', max: 3000, cache: true },
+  'TP 1.3|quiz':    { nom: 'Quiz de la classe en direct', max: 3000, cache: true },
+  'TP 1.6|quiz':    { nom: 'Quiz de la classe en direct', max: 3000, cache: true },
+  'TP 2.3|quiz':    { nom: 'Quiz de la classe en direct', max: 3000, cache: true },
+  'TP 2.4|quiz':    { nom: 'Quiz de la classe en direct', max: 3000, cache: true }
 };
 const jeuVisible = cle => !(NOMS_JEUX[cle] && NOMS_JEUX[cle].cache);
 const nomJeu = cle => NOMS_JEUX[cle] ? NOMS_JEUX[cle].nom : cle.split('|')[1];

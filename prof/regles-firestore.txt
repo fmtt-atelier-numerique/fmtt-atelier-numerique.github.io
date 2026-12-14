@@ -1,0 +1,33 @@
+rules_version = '2';
+// Règles de sécurité du quiz en direct (quiz-direct.js) — à coller dans la console Firebase :
+// Firestore Database › Règles › tout remplacer par ce texte › Publier.
+// Seul l'appareil qui a créé la partie (le tableau du prof) peut la modifier et voir les réponses.
+// Un iPad d'élève peut seulement rejoindre et envoyer UNE réponse (0 à 3) à la question en cours.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function partie(code) { return get(/databases/$(db)/documents/parties/$(code)).data; }
+    function connecte() { return request.auth != null; }
+
+    match /parties/{code} {
+      allow get: if connecte();
+      allow create: if connecte() && code.matches('[0-9]{4}') && request.resource.data.prof == request.auth.uid;
+      allow update: if connecte() && resource.data.prof == request.auth.uid
+                             && request.resource.data.prof == resource.data.prof;
+
+      match /joueurs/{uid} {
+        allow list: if connecte() && partie(code).prof == request.auth.uid;
+        allow create: if connecte() && uid == request.auth.uid && request.resource.data.keys().hasOnly(['t']);
+      }
+
+      match /reponses/{id} {
+        allow list: if connecte() && partie(code).prof == request.auth.uid;
+        allow create: if connecte()
+          && request.resource.data.keys().hasOnly(['n', 'choix'])
+          && request.resource.data.n is int && request.resource.data.choix is int
+          && request.resource.data.choix >= 0 && request.resource.data.choix <= 3
+          && id == request.auth.uid + '_' + string(request.resource.data.n)
+          && partie(code).etat == 'question' && partie(code).n == request.resource.data.n;
+      }
+    }
+  }
+}

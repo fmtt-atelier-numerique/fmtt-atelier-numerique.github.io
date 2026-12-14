@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script>
+  <title>Quiz de la classe - FMTT</title>
+  <script src="retour.js?v=2"></script>
+  <!-- Quiz de la classe en direct, ÉCRAN DU TABLEAU (demande de Denis, 14/12/2026).
+       Ouvert depuis l'espace prof (tuile « Quiz en direct ») : réservé au mode prof (code prof déjà tapé sur l'appareil).
+       Pas de fermeture.js : comme l'espace prof, il est protégé par le code.
+       Les questions viennent des banques du test d'entrée de chaque jeu (la page du jeu est chargée en cadre caché).
+       Coopération : un score commun pour la classe, aucun score par élève, aucun nom. -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px;
+      --r0: #6b4f3b; --r1: #4ea62e; --r2: #b9752f; --r3: #3f6f86; }
+    html, body { height: 100%; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 18px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+    .barre { background: rgba(248,244,242,.94); border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; gap: 12px; min-height: 60px; max-width: 1600px; }
+    .retour { font: 700 15px 'Montserrat', sans-serif; color: var(--brun); text-decoration: none; padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .titre-barre { font: 700 16px 'Montserrat', sans-serif; color: var(--encre-douce); margin-left: auto; }
+    .petit-btn { font: 600 14px 'Montserrat', sans-serif; color: var(--brun); background: none; border: 2px solid var(--brun); border-radius: 99px;
+      padding: 8px 16px; min-height: 44px; cursor: pointer; }
+    main { flex: 1; width: 100%; max-width: 1600px; margin: 0 auto; padding: 1.4rem 1.8rem 1.6rem; display: flex; flex-direction: column; }
+    .ecran { flex: 1; display: flex; flex-direction: column; }
+    .ecran[hidden] { display: none; }
+    h1 { font: 700 34px/1.15 'Montserrat', sans-serif; margin-bottom: .3rem; }
+    h2 { font: 700 22px 'Montserrat', sans-serif; display: flex; align-items: center; gap: 12px; margin: 1.6rem 0 .8rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    .chapeau { color: var(--encre-douce); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 12px 28px; border-radius: var(--coin);
+      border: 2px solid var(--brun); background: var(--brun); color: #fff; font: 700 18px 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; }
+    .btn.clair { background: #fff; color: var(--brun); }
+    .btn.vert { background: var(--vert); border-color: var(--vert); }
+    .btn[hidden], [hidden] { display: none !important; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .erreur { color: var(--rouge); font-weight: 600; min-height: 1.5em; margin-top: .6rem; }
+
+    /* 1. Préparer */
+    .choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .choix button { text-align: left; background: #fff; border: 3px solid var(--taupe-clair); border-radius: var(--coin); padding: 14px 18px; cursor: pointer;
+      font: inherit; color: var(--encre); min-height: 84px; }
+    .choix button b { display: block; font: 700 14px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    .choix button span { display: block; font: 700 18px/1.25 'Montserrat', sans-serif; margin-top: 2px; }
+    .choix button[aria-pressed="true"] { border-color: var(--brun); background: var(--taupe-clair); }
+    .classes { display: flex; flex-wrap: wrap; gap: 10px; }
+    .classes button { font: 700 20px 'Montserrat', sans-serif; min-width: 76px; min-height: 60px; border-radius: 0 16px 16px 16px; border: 3px solid var(--taupe-clair);
+      background: #fff; color: var(--encre); cursor: pointer; }
+    .classes button[aria-pressed="true"] { border-color: var(--brun); background: var(--brun); color: #fff; }
+    .bas { margin-top: 1.6rem; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .regle-coop { background: #fff; border-left: 6px solid var(--vert); border-radius: 0 16px 16px 0; padding: 12px 18px; color: var(--encre-douce); font-size: 16px; }
+
+    /* 2. Salle d'attente */
+    .attente { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+    .etiquette { display: inline-block; background: var(--taupe); color: #fff; font: 700 16px 'Montserrat', sans-serif; border-radius: 0 16px 16px 0;
+      margin-left: -1.8rem; padding: 8px 22px 8px 1.8rem; }
+    .grand-titre { font: 800 54px/1.1 'Montserrat', sans-serif; margin: 18px 0 10px; }
+    .consigne { font-size: 26px; line-height: 1.4; }
+    .consigne b { color: var(--brun); }
+    .code { font: 800 clamp(90px, 13vw, 190px)/1 'Montserrat', sans-serif; letter-spacing: .12em; color: var(--brun); margin: 18px 0 6px; }
+    .qr { width: min(34vw, 52vh); aspect-ratio: 1; background: #fff; border: 3px solid var(--taupe); border-radius: 18px; padding: 10px; }
+    .qr svg { display: block; width: 100%; height: 100%; }
+    .qr-legende { text-align: center; font: 600 16px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 8px; }
+    .connectes { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; background: #fff; border: 3px solid var(--taupe-clair);
+      border-radius: var(--coin); padding: 14px 24px; font: 700 26px 'Montserrat', sans-serif; }
+    .connectes .n { font-size: 46px; color: var(--vert); min-width: 1.4em; text-align: center; }
+
+    /* 3. Question */
+    .haut-q { display: flex; align-items: center; gap: 18px; }
+    .num { font: 700 18px 'Montserrat', sans-serif; color: #fff; background: var(--brun); border-radius: 0 16px 16px 16px; padding: 8px 18px; }
+    .compte { margin-left: auto; font: 700 22px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    .compte b { color: var(--encre); font-size: 30px; }
+    .chrono { font: 800 40px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 4px solid var(--brun); border-radius: 50%;
+      width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; flex: none; }
+    .chrono.fin { color: var(--rouge); border-color: var(--rouge); }
+    .question { font: 700 clamp(26px, 3vw, 46px)/1.25 'Montserrat', sans-serif; margin: 10px 0 14px; text-align: center; }
+    .q-image { display: block; height: clamp(140px, 27vh, 380px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; margin: 0 auto 18px;
+      background: var(--taupe-clair); border: 4px solid #fff; box-shadow: 0 6px 20px rgba(107,79,59,.18); }
+    .corr .q-image { display: none; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-content: start; }
+    .rep { display: flex; align-items: center; gap: 18px; color: #fff; border-radius: var(--coin); padding: 14px 22px; min-height: clamp(76px, 11vh, 120px);
+      font: 700 clamp(20px, 2vw, 30px)/1.25 'Montserrat', sans-serif; transition: opacity .3s, transform .3s; position: relative; }
+    .rep .lettre { flex: none; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    .rep .nb { margin-left: auto; font-size: 22px; background: rgba(0,0,0,.18); border-radius: 99px; padding: 4px 14px; white-space: nowrap; }
+    .rep.terne { opacity: .28; }
+    .rep.bonne { outline: 6px solid #2e7d1a; outline-offset: 3px; transform: scale(1.02); }
+    .rep.bonne .lettre::after { content: ''; }
+    .rep.neutre { background: #fff; color: var(--encre); border: 3px solid var(--taupe); justify-content: center; text-align: center; }
+    .rep.neutre.bonne { background: var(--vert); border-color: var(--vert); color: #fff; outline: 0; }
+    .rep.neutre .nb { position: absolute; right: 14px; }
+    .rep.neutre.bonne .nb { background: rgba(0,0,0,.18); }
+    .manche { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; margin: 18px 0; }
+    .manche-image { height: clamp(180px, 42vh, 520px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 5px solid #fff;
+      box-shadow: 0 8px 26px rgba(107,79,59,.2); background: var(--taupe-clair); }
+    .manche-titre { font: 800 clamp(34px, 4.2vw, 64px)/1.1 'Montserrat', sans-serif; color: var(--brun); }
+    .manche-texte { font-size: clamp(20px, 2vw, 30px); margin-top: 12px; }
+    .corr .manche { margin: 8px 0; }
+    .corr .manche-image { height: clamp(140px, 26vh, 360px); }
+    .r0 { background: var(--r0); } .r1 { background: var(--r1); } .r2 { background: var(--r2); } .r3 { background: var(--r3); }
+    .barre-temps { height: 10px; background: var(--taupe-clair); border-radius: 6px; overflow: hidden; margin-top: 18px; }
+    .barre-temps span { display: block; height: 100%; background: var(--brun); width: 100%; transition: width 1s linear; }
+    /* Pendant la correction : tout tient sur un écran (réponses plus basses, bilan en dessous) */
+    .corr .question { margin: 12px 0 14px; font-size: clamp(24px, 2.6vw, 40px); }
+    .corr .rep { min-height: 74px; padding: 10px 18px; }
+    .corr .rep .lettre { width: 44px; height: 44px; font-size: 22px; }
+    .corr .barre-temps { display: none; }
+    .corr .bilan-q { margin-top: 14px; padding: 12px 20px; }
+    .corr .bilan-q .phrase { font-size: 23px; }
+    .corr .gain { font-size: 34px; }
+    .corr .jauge { margin-top: 10px; }
+    .corr .bas-q { margin-top: 10px; }
+    .bas-q { display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; }
+
+    /* Correction : bandeau de la classe */
+    .bilan-q { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: #fff; border: 3px solid var(--taupe-clair);
+      border-radius: var(--coin); padding: 16px 22px; margin-top: 18px; }
+    .bilan-q .phrase { font: 700 26px/1.3 'Montserrat', sans-serif; }
+    .bilan-q .phrase small { display: block; font: 400 17px 'Open Sans', sans-serif; color: var(--encre-douce); margin-top: 4px; }
+    .gain { font: 800 40px 'Montserrat', sans-serif; color: var(--vert); text-align: right; white-space: nowrap; }
+    .gain small { display: block; font: 700 16px 'Montserrat', sans-serif; color: var(--brun); }
+    .jauge { margin-top: 16px; }
+    .jauge .lib { display: flex; justify-content: space-between; font: 700 18px 'Montserrat', sans-serif; margin-bottom: 6px; }
+    .jauge .piste { height: 26px; background: var(--taupe-clair); border-radius: 14px; overflow: hidden; }
+    .jauge .piste span { display: block; height: 100%; background: linear-gradient(90deg, #6fbf4f, var(--vert)); width: 0; border-radius: 14px; transition: width 1.2s ease; }
+
+    /* 4. Fin */
+    .fin { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .fin .score { font: 800 clamp(90px, 12vw, 170px)/1 'Montserrat', sans-serif; color: var(--vert); margin: 16px 0 4px; }
+    .fin .unite { font: 700 30px 'Montserrat', sans-serif; color: var(--brun); }
+    .fin .detail { font-size: 22px; color: var(--encre-douce); margin-top: 16px; max-width: 900px; }
+    .fin .envoi { font: 600 18px 'Montserrat', sans-serif; margin-top: 18px; min-height: 1.5em; }
+    .fin .bas { justify-content: center; }
+    .chargement { flex: 1; display: flex; align-items: center; justify-content: center; font: 700 24px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    .essai { background: #fff3cd; border: 2px solid #e0c36c; border-radius: 12px; padding: 8px 14px; font-size: 15px; margin-bottom: 12px; }
+    .essai[hidden] { display: none; }
+    footer { text-align: center; font: 13px 'Montserrat', sans-serif; color: var(--encre-douce); padding: 10px; }
+    @media (max-width: 900px) { .choix { grid-template-columns: 1fr 1fr; } .attente { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="espace-prof.html" id="retour">‹ Espace prof</a>
+    <span class="titre-barre" id="titre-barre">Quiz de la classe en direct</span>
+    <button class="petit-btn" type="button" id="musique" aria-pressed="true">Musique : oui</button>
+    <button class="petit-btn" type="button" id="plein">Plein écran</button>
+  </div>
+</header>
+
+<main>
+  <p class="essai" id="essai" hidden>Mode essai : le direct n’est pas encore relié à Firebase. Il ne marche qu’entre deux onglets de ce navigateur
+    (ouvre <b>quiz.html</b> dans un autre onglet pour jouer le rôle d’un élève).</p>
+
+  <!-- 1. Préparer : choisir le TP et la classe -->
+  <section class="ecran" id="e-preparer">
+    <h1>Quiz de la classe en direct</h1>
+    <p class="chapeau">Choisis le TP et la classe : le quiz se crée tout seul avec 15 questions tirées au hasard.</p>
+    <h2>Le TP</h2>
+    <div class="choix" id="choix-tp"></div>
+    <h2>La classe</h2>
+    <div class="classes" id="choix-classe"></div>
+    <div class="bas">
+      <button class="btn" type="button" id="creer" disabled>Créer le quiz</button>
+      <p class="regle-coop">Toute la classe joue ensemble : chaque bonne réponse rapporte <span id="r-pts">5</span> points à la classe,
+        et <span id="r-bonus">25</span> points de bonus d’équipe quand au moins 80 % ont trouvé.</p>
+    </div>
+    <p class="erreur" id="erreur-creer" aria-live="polite"></p>
+  </section>
+
+  <section class="ecran" id="e-chargement" hidden><p class="chargement" id="texte-chargement">Préparation du quiz…</p></section>
+
+  <!-- 2. Salle d'attente : le code à taper sur les iPad -->
+  <section class="ecran" id="e-attente" hidden>
+    <div class="attente">
+      <div>
+        <span class="etiquette" id="att-tp"></span>
+        <p class="grand-titre" id="att-titre"></p>
+        <p class="consigne">Sur ton iPad, ouvre l’app <b>FMTT</b>, touche <b>« Quiz en direct »</b> et tape le code :</p>
+        <p class="code" id="att-code"></p>
+        <div class="connectes"><span class="n" id="att-n">0</span><span id="att-n-txt">iPad connectés</span></div>
+        <div class="bas"><button class="btn vert" type="button" id="commencer" disabled>Commencer le quiz</button>
+          <button class="btn clair" type="button" id="annuler">Annuler</button></div>
+      </div>
+      <div><div class="qr" id="att-qr"></div><p class="qr-legende">ou scanne ce QR code</p></div>
+    </div>
+  </section>
+
+  <!-- 3. Question puis correction -->
+  <section class="ecran" id="e-question" hidden>
+    <div class="haut-q">
+      <span class="num" id="q-num"></span>
+      <span class="compte" id="q-compte"></span>
+      <span class="chrono" id="q-chrono"></span>
+    </div>
+    <!-- Une question différente par iPad (Denis 14/12) : le tableau ne montre que la manche, le chrono et les résultats -->
+    <div class="manche">
+      <img class="manche-image" id="q-image" alt="">
+      <div>
+        <p class="manche-titre" id="q-titre">Chacun sa question !</p>
+        <p class="manche-texte" id="q-texte">Lis bien la question sur ton iPad et réponds avant la fin du chrono.</p>
+      </div>
+    </div>
+    <div class="barre-temps" id="q-barre"><span id="q-barre-in"></span></div>
+    <div id="q-bilan" hidden>
+      <div class="bilan-q">
+        <p class="phrase" id="b-phrase"></p>
+        <p class="gain" id="b-gain"></p>
+      </div>
+    </div>
+    <div class="jauge"><div class="lib"><span>Le score de la classe</span><span id="j-total">0 point</span></div>
+      <div class="piste"><span id="j-piste"></span></div></div>
+    <div class="bas-q">
+      <button class="btn clair" type="button" id="voir">Arrêter le chrono</button>
+      <button class="btn" type="button" id="suivante" hidden>Question suivante ›</button>
+    </div>
+  </section>
+
+  <!-- 4. Fin -->
+  <section class="ecran" id="e-fin" hidden>
+    <div class="fin">
+      <span class="etiquette" id="fin-tp" style="margin-left:0;border-radius:0 16px 16px 16px"></span>
+      <p class="grand-titre" id="fin-titre"></p>
+      <p class="score" id="fin-score"></p>
+      <p class="unite">points pour toute la classe</p>
+      <p class="detail" id="fin-detail"></p>
+      <p class="envoi" id="fin-envoi" aria-live="polite"></p>
+      <div class="bas"><button class="btn" type="button" id="nouveau">Nouveau quiz</button></div>
+    </div>
+  </section>
+</main>
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script src="qrcode.js"></script>
+<script src="classement.js?v=25"></script>
+<script src="firebase-quiz.js?v=1"></script>
+<script src="quiz-direct.js?v=4"></script>
+<script src="quiz-musique.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  const EMPREINTE_PROF = '455ae2dfc77dd77562c06dc893a49d84795a93e4f86ea2e92006940c870ec044';
+  const SITE = 'https://fmtt-atelier-numerique.github.io/';
+  const $ = id => document.getElementById(id);
+  const B = QuizBareme;
+  const LETTRES = ['A', 'B', 'C', 'D'];
+  const nb = n => Math.round(n).toLocaleString('fr-BE');
+  const pts = n => nb(n) + (Math.abs(n) > 1 ? ' points' : ' point');
+  const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  if (Direct.mode === 'essai') $('essai').hidden = false;
+  $('r-pts').textContent = B.PAR_BONNE; $('r-bonus').textContent = B.BONUS;
+
+  function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
+
+  /* ── Réservé au mode prof : le code prof doit déjà être tapé sur cet appareil ── */
+  async function empreinte(code) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+    return Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  let codeProf = '';
+  (async () => {
+    try { codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+    if (!codeProf || !window.crypto || !crypto.subtle || await empreinte(codeProf) !== EMPREINTE_PROF) { location.replace('espace-prof.html'); return; }
+    preparer();
+  })();
+
+  /* ── 1. Choisir le TP et la classe ── */
+  const TPS = TP_JEUX.filter(t => t.tp !== '0.1');      // le lexique n'a pas de test d'entrée
+  let tpChoisi = null, classeChoisie = null;
+  function preparer() {
+    const zt = $('choix-tp'); zt.innerHTML = '';
+    TPS.forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<b>TP ${t.tp}</b><span></span>`; b.querySelector('span').textContent = t.nom;
+      b.onclick = () => { tpChoisi = t; zt.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); verifier(); };
+      zt.appendChild(b);
+    });
+    const zc = $('choix-classe'); zc.innerHTML = '';
+    CLASSES[1].concat(CLASSES[2]).forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { classeChoisie = c; zc.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); verifier(); };
+      zc.appendChild(b);
+    });
+    montrer('e-preparer');
+  }
+  function verifier() { $('creer').disabled = !(tpChoisi && classeChoisie); }
+
+  /* ── Les questions : la banque du test d'entrée du jeu du TP (chargée dans un cadre caché) ── */
+  function chargerBanque(lien) {
+    return new Promise((ok, ko) => {
+      const f = document.createElement('iframe');
+      f.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0;visibility:hidden';
+      f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      const fin = setTimeout(() => { f.remove(); ko(new Error('délai')); }, 20000);
+      f.onload = () => {
+        try {
+          const w = f.contentWindow;
+          const banque = w.eval('typeof banqueTest24 === "function" ? banqueTest24() : banqueTest()');
+          // On fabrique tout de suite les questions (les fonctions de la page meurent avec le cadre)
+          const tirees = melange(Array.from(banque)).map(b => typeof b === 'function' ? b() : b);
+          const vues = new Set(), qs = [];
+          tirees.forEach(it => {
+            if (!it || !it.q || !it.o || it.o.length < 2 || vues.has(it.q) || qs.length >= B.RESERVE) return;
+            vues.add(it.q);
+            const bonne = typeof it.a === 'number' ? it.a : 0;
+            const ordre = melange(Array.from(it.o).slice(0, 4).map((_, i) => i));
+            qs.push({ q: String(it.q), o: ordre.map(i => String(it.o[i])), a: ordre.indexOf(bonne), e: String(it.e || '') });
+          });
+          // Pas assez de questions différentes : on refait les questions fabriquées au hasard (nombres, objets…)
+          const fabriques = Array.from(banque).filter(b => typeof b === 'function');
+          for (let k = 0; k < 120 && qs.length < B.RESERVE && fabriques.length; k++) {
+            const it = fabriques[k % fabriques.length]();
+            if (!it || !it.q || vues.has(it.q)) continue;
+            vues.add(it.q);
+            const bonne = typeof it.a === 'number' ? it.a : 0;
+            const ordre = melange(Array.from(it.o).slice(0, 4).map((_, i) => i));
+            qs.push({ q: String(it.q), o: ordre.map(i => String(it.o[i])), a: ordre.indexOf(bonne), e: String(it.e || '') });
+          }
+          qs.splice(0, qs.length, ...melange(qs));
+          clearTimeout(fin); f.remove(); ok(qs);
+        } catch (e) { clearTimeout(fin); f.remove(); ko(e); }
+      };
+      f.src = lien + '?banque';
+      document.body.appendChild(f);
+    });
+  }
+
+  /* ── Une image par question (demande de Denis, 14/12) : la photo du mot du lexique cité dans la question
+     (photos du lexique illustré, liste PHOTOS de lexique-illustre.html). On ne regarde QUE la question,
+     jamais les réponses (sinon l'image donnerait la bonne réponse). Sans mot trouvé : la photo du TP. ── */
+  const sansAccent = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'«»()\-]/g, ' ').replace(/\s+/g, ' ');
+  async function chargerPhotos() {
+    try {
+      const t = await (await fetch('lexique-illustre.html', { cache: 'no-cache' })).text();
+      const m = t.match(/const PHOTOS = (\{[\s\S]*?\n\s*\});/);
+      const d = JSON.parse(m[1]);
+      return Object.keys(d).map(mot => ({ cle: sansAccent(mot).trim(), img: 'img/lexique/' + d[mot] }))
+        .filter(x => x.cle.length >= 3).sort((a, b) => b.cle.length - a.cle.length);   // le mot le plus long d'abord (« pied à coulisse » avant « pied »)
+    } catch (e) { return []; }
+  }
+  function imageDe(q, photos, tp) {
+    const texte = ' ' + sansAccent(q) + ' ';
+    const trouve = photos.find(x => new RegExp('[^a-z0-9]' + x.cle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|x)?[^a-z0-9]').test(texte));
+    return trouve ? trouve.img : 'img/tests/tp' + tp.replace('.', '-') + '.jpg';
+  }
+
+  /* ── 2. Créer la partie ── */
+  let P = null;   // la partie en cours : { code, tp, classe, questions, n, score, joueurs, ... }
+  let stopJoueurs = null, stopReponses = null, minuterie = null;
+  $('creer').onclick = async () => {
+    $('erreur-creer').textContent = '';
+    montrer('e-chargement'); $('texte-chargement').textContent = 'Préparation du quiz…';
+    try {
+      const [questions, photos] = await Promise.all([chargerBanque(tpChoisi.lien), chargerPhotos(), Direct.pret()]);
+      questions.forEach(q => { q.img = imageDe(q.q, photos, tpChoisi.tp); });
+      if (questions.length < 3) throw new Error('banque vide');
+      const total = Math.min(B.NB_QUESTIONS, questions.length);
+      let code = '', ok = false;
+      for (let essai = 0; essai < 8 && !ok; essai++) {
+        code = String(1000 + Math.floor(Math.random() * 9000));
+        ok = await Direct.creer(code, { etat: 'attente', tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, n: -1, total, score: 0,
+          // Une question différente par iPad (Denis 14/12) : chaque iPad tire sa suite dans cette réserve et se corrige lui-même
+          reserve: questions.map(q => ({ q: q.q, o: q.o, a: q.a, e: q.e, img: q.img })) });
+      }
+      if (!ok) throw new Error('code');
+      P = { code, tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, questions, total, n: -1, score: 0, joueurs: 0, bonnesTotal: 0, reponsesTotal: 0, bonus: 0, reponses: [] };
+      if (Direct.mode === 'essai') window.partieEssai = P;   // pour les vérifications en mode essai
+      salleAttente();
+    } catch (e) {
+      console.error(e);
+      montrer('e-preparer');
+      $('erreur-creer').textContent = 'Le quiz n’a pas pu être créé. Vérifie la connexion à Internet et réessaie.';
+    }
+  };
+
+  function salleAttente() {
+    $('att-tp').textContent = 'TP ' + P.tp + ' · ' + P.nomTp;
+    $('att-titre').textContent = 'Quiz de la ' + P.classe;
+    $('att-code').textContent = P.code;
+    $('titre-barre').textContent = 'Quiz de la ' + P.classe + ' · code ' + P.code;
+    const qr = qrcode(0, 'M'); qr.addData(SITE + 'quiz.html?code=' + P.code); qr.make();
+    $('att-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    if (stopJoueurs) stopJoueurs();
+    stopJoueurs = Direct.ecouterJoueurs(P.code, n => {
+      P.joueurs = n; $('att-n').textContent = n; $('att-n-txt').textContent = n > 1 ? 'iPad connectés' : 'iPad connecté';
+      $('commencer').disabled = n < 1;
+      if (P.etatLocal === 'question') afficherCompte();
+    });
+    montrer('e-attente');
+  }
+  $('annuler').onclick = () => { arreter(); Direct.maj(P.code, { etat: 'annule' }).catch(() => {}); P = null; preparer(); $('titre-barre').textContent = 'Quiz de la classe en direct'; };
+  $('commencer').onclick = () => questionSuivante();
+
+  /* ── 3. Une question ── */
+  function arreter() { QuizMusique.arreter(); if (stopJoueurs) stopJoueurs(); if (stopReponses) stopReponses(); stopJoueurs = stopReponses = null; clearInterval(minuterie); }
+  function afficherCompte() {
+    const r = P.reponses.length;
+    $('q-compte').innerHTML = `<b>${r}</b> / ${P.joueurs} ${r > 1 ? 'réponses' : 'réponse'}`;
+  }
+  function jauge() {
+    const max = Math.max(1, P.joueurs) * B.NB_QUESTIONS * B.PAR_BONNE + B.NB_QUESTIONS * B.BONUS;
+    $('j-total').textContent = pts(P.score);
+    $('j-piste').style.width = Math.min(100, P.score / Math.min(B.MAX, max) * 100) + '%';
+  }
+  async function questionSuivante() {
+    P.n++;
+    if (P.n >= P.total) return terminer();
+    P.reponses = []; P.etatLocal = 'question';
+    montrer('e-question');
+    $('q-num').textContent = 'Question ' + (P.n + 1) + ' / ' + P.total;
+    $('q-image').src = 'img/tests/tp' + P.tp.replace('.', '-') + '.jpg';
+    $('q-titre').textContent = 'Chacun sa question !';
+    $('q-texte').textContent = 'Lis bien la question sur ton iPad et réponds avant la fin du chrono.';
+    $('e-question').classList.remove('corr');
+    $('q-bilan').hidden = true; $('voir').hidden = false; $('suivante').hidden = true; $('q-barre').style.visibility = 'visible';
+    afficherCompte(); jauge();
+    try { await Direct.maj(P.code, { etat: 'question', n: P.n, duree: B.DUREE, score: P.score }); }
+    catch (e) { console.error(e); }
+    if (stopReponses) stopReponses();
+    const n = P.n;
+    stopReponses = Direct.ecouterReponses(P.code, n, liste => {
+      if (P.n !== n || P.etatLocal !== 'question') return;
+      P.reponses = liste; afficherCompte();
+      if (P.joueurs > 0 && liste.length >= P.joueurs) setTimeout(() => { if (P.n === n && P.etatLocal === 'question') correction(); }, 800);
+    });
+    QuizMusique.jouer();
+    let reste = B.DUREE;
+    const chrono = $('q-chrono'), barre = $('q-barre-in');
+    chrono.textContent = reste; chrono.classList.remove('fin');
+    barre.style.transition = 'none'; barre.style.width = '100%'; void barre.offsetWidth; barre.style.transition = '';
+    clearInterval(minuterie);
+    minuterie = setInterval(() => {
+      reste--; chrono.textContent = Math.max(0, reste); chrono.classList.toggle('fin', reste <= 5); if (reste === 5) QuizMusique.accelerer();
+      barre.style.width = Math.max(0, reste / B.DUREE * 100) + '%';
+      if (reste <= 0) correction();
+    }, 1000);
+  }
+  $('voir').onclick = () => correction();
+
+  async function correction() {
+    if (!P || P.etatLocal !== 'question') return;
+    P.etatLocal = 'correction';
+    clearInterval(minuterie); if (stopReponses) { stopReponses(); stopReponses = null; }
+    QuizMusique.arreter();
+    // Chaque iPad envoie 1 (bonne réponse à SA question) ou 0
+    const bonnes = P.reponses.filter(c => c === 1).length;
+    const joueurs = Math.max(P.joueurs, P.reponses.length);
+    const g = B.points(bonnes, joueurs);
+    P.score = Math.min(B.MAX, P.score + g.points);
+    P.bonnesTotal += bonnes; P.reponsesTotal += joueurs; if (g.bonus) P.bonus++;
+    if (bonnes > 0) QuizMusique.bonne();
+    $('q-titre').textContent = bonnes === joueurs && joueurs > 0 ? 'Bravo, tout le monde !' : bonnes ? 'Bien joué !' : 'Courage !';
+    $('q-texte').textContent = 'Regarde la correction de ta question sur ton iPad.';
+    $('q-chrono').textContent = '✓'; $('q-barre').style.visibility = 'hidden';
+    const taux = joueurs ? bonnes / joueurs : 0;
+    $('b-phrase').innerHTML = '';
+    $('b-phrase').append(bonnes === joueurs && joueurs > 0 ? 'Toute la classe a trouvé !' : `${bonnes} sur ${joueurs} ont trouvé.`);
+    const sm = document.createElement('small');
+    sm.textContent = g.bonus ? 'Bonus d’équipe : au moins 80 % de bonnes réponses.' : taux > 0.5 ? 'Encore un peu et c’est le bonus d’équipe (80 %).' : 'Le bonus d’équipe arrive quand au moins 80 % trouvent.';
+    $('b-phrase').appendChild(sm);
+    $('b-gain').innerHTML = '+' + nb(g.points) + (g.bonus ? '<small>dont ' + B.BONUS + ' de bonus d’équipe</small>' : '<small>pour la classe</small>');
+    $('e-question').classList.add('corr');
+    $('q-bilan').hidden = false; $('voir').hidden = true; $('suivante').hidden = false;
+    $('suivante').textContent = P.n + 1 >= P.total ? 'Voir le score final ›' : 'Question suivante ›';
+    jauge();
+    try { await Direct.maj(P.code, { etat: 'correction', bonnes, joueurs, gain: g.points, bonus: g.bonus, score: P.score }); }
+    catch (e) { console.error(e); }
+  }
+  $('suivante').onclick = () => questionSuivante();
+
+  /* ── 4. Fin : le score commun part au classement des classes (jeu « quiz ») ── */
+  async function terminer() {
+    P.etatLocal = 'fin'; arreter(); QuizMusique.arreter(); QuizMusique.fin();
+    montrer('e-fin');
+    $('fin-tp').textContent = 'TP ' + P.tp + ' · ' + P.nomTp;
+    $('fin-titre').textContent = 'Bravo à toute la ' + P.classe + ' !';
+    $('fin-score').textContent = nb(P.score);
+    const taux = P.reponsesTotal ? Math.round(P.bonnesTotal / P.reponsesTotal * 100) : 0;
+    $('fin-detail').textContent = `${taux} % de bonnes réponses` + (P.bonus ? `, et ${P.bonus} bonus d’équipe sur ${P.total} questions.` : '.');
+    try { await Direct.maj(P.code, { etat: 'fin', score: P.score }); } catch (e) { console.error(e); }
+    const envoi = $('fin-envoi');
+    if (P.score <= 0) { envoi.textContent = ''; return; }
+    envoi.textContent = 'Envoi des points au classement…';
+    try {
+      await Classement.envoyer(P.tp, P.classe, 'quiz', P.score, codeProf);
+      envoi.textContent = 'Les ' + pts(P.score) + ' sont ajoutés au classement de la ' + P.classe + '.';
+    } catch (e) {
+      envoi.textContent = 'Les points n’ont pas pu être envoyés au classement (connexion ou atelier fermé).';
+    }
+  }
+  $('nouveau').onclick = () => { P = null; $('titre-barre').textContent = 'Quiz de la classe en direct'; preparer(); };
+
+  /* Musique (quiz-musique.js) : bouton oui / non, retenu sur l'appareil */
+  function boutonMusique() { const on = QuizMusique.estActive(); $('musique').textContent = 'Musique : ' + (on ? 'oui' : 'non'); $('musique').setAttribute('aria-pressed', on); }
+  $('musique').onclick = () => { QuizMusique.active(!QuizMusique.estActive()); boutonMusique();
+    if (QuizMusique.estActive() && P && P.etatLocal === 'question') QuizMusique.jouer(); };
+  boutonMusique();
+
+  /* Plein écran pour le projecteur */
+  $('plein').onclick = () => {
+    const d = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (d.requestFullscreen || d.webkitRequestFullscreen).call(d);
+  };
+  // Quitter en pleine partie : on prévient les iPad
+  window.addEventListener('pagehide', () => { if (P && P.etatLocal !== 'fin') Direct.maj(P.code, { etat: 'annule' }).catch(() => {}); });
+})();
+</script>
+</body>
+</html>
