@@ -524,30 +524,7 @@
     </div>
   </div>
 
-  <!-- ── AIDE (?) ── -->
-  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
-    <div class="modal">
-      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
-      <h2>Lire un pied à coulisse</h2>
-      <p>Le pied à coulisse mesure jusqu'au <strong>dixième de millimètre</strong> (0,1 mm).</p>
-      <h3>1. Les millimètres entiers</h3>
-      <p>Regarde le <strong>0 du vernier</strong> (la petite règle qui glisse). Le dernier trait de la règle <em>avant</em> ce 0 donne les millimètres entiers.</p>
-      <h3>2. Les dixièmes de millimètre</h3>
-      <p>Cherche le trait du vernier <strong>parfaitement aligné</strong> avec un trait de la règle. Son numéro donne les dixièmes.</p>
-      <div class="tip">Exemple : le 0 du vernier est juste après 23 mm et le trait n° 6 est aligné → <strong>23,6 mm</strong>.</div>
-      <h3>3. Quels becs utiliser ?</h3>
-      <p>• <strong>Bec fixe + bec mobile</strong> : dimensions extérieures.<br>
-         • <strong>Becs d'intérieur</strong> : dimensions intérieures (les trous, les alésages).<br>
-         • <strong>Jauge de profondeur</strong> : la profondeur d'un trou.</p>
-      <h3>4. Les conversions</h3>
-      <p>1 cm = 10 mm. Donc 23,6 mm = 2,36 cm et 1,7 cm = 17 mm.</p>
-      <div class="vers-fiche">
-        <b>Tu ne comprends toujours pas ?</b>
-        <p>La fiche du TP 1.6 t’explique tout, pas à pas.</p>
-        <a href="rattraper-tp1-6.html">Ouvrir la fiche ›</a>
-      </div>
-    </div>
-  </div>
+  <!-- ── AIDE (?) : le bouton « ? » rouvre la fenêtre des règles du jeu (regles.js, Denis 14/12 : plus de synthèse du cours ici) ── -->
 
   <header>
     <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
@@ -559,7 +536,7 @@
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
     </button>
-    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+    <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
   </header>
   <div class="classbar" id="classbar" style="display:none;">
     <span>Tu joues pour <strong id="classname"></strong></span>
@@ -578,6 +555,7 @@
   <main id="main"></main>
 
 <script src="classement.js?v=25"></script>
+<script src="regles.js?v=1"></script>
 <script src="mode-prof.js?v=2"></script>
 <script src="signalement.js?v=1"></script>
 <script src="test-entree.js?v=8"></script>
@@ -1572,7 +1550,14 @@ function startReparation(){
   liste[liste.length - 1].unit = 'cm';
   M = { liste, i: 0, points: 0, outilsOk: 0, lecturesOk: 0 };
   renderPiece();
+  Regles.lancement();   // fenêtre des règles par-dessus le jeu (Denis 14/12, regles.js)
 }
+Regles.definir({ fiche: 'rattraper-tp1-6.html', titre: 'Mission réparation', etapes: [
+  { titre: 'Le but', texte: 'Le vaisseau est en panne. Pour le réparer, mesure <b>5 pièces</b> avec le pied à coulisse.' },
+  { titre: 'Choisis la bonne partie', texte: 'Regarde la <b>flèche rouge</b> sur la pièce. Faut-il mesurer l’extérieur, l’intérieur ou la profondeur ? Touche la bonne partie du pied à coulisse.' },
+  { titre: 'Lis la mesure', texte: 'Lis ce qu’indique le pied à coulisse et écris la mesure. Attention à l’unité : <b>mm</b> ou <b>cm</b>.' },
+  { titre: 'Les points', texte: 'Juste du premier coup = plus de points. <b>400 points</b> maximum.' }
+] });
 function shipBar(){
   return `<div class="ship">${M.liste.map((_, k) => `<span class="${k < M.i ? 'on' : ''} ${k === M.i ? 'cur' : ''}">${k < M.i ? '✓' : 'Pièce ' + (k + 1)}</span>`).join('')}</div>`;
 }

@@ -648,30 +648,7 @@
     </div>
   </div>
 
-  <!-- ── AIDE (?) ── -->
-  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
-    <div class="modal">
-      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
-      <h2>Un poste de travail sûr</h2>
-      <p>Avant de travailler, on <strong>prépare</strong> son poste. Pendant le travail, on le garde <strong>en ordre</strong>. À la fin, on <strong>range</strong> et on <strong>trie</strong> les déchets.</p>
-      <h3>1. Seulement ce qui sert</h3>
-      <p>Sur l'établi, on garde seulement le matériel utile à la tâche : ce qui est nécessaire, et ce qui peut aussi servir (une gomme pour tracer, des gants pour poncer). Le reste est rangé : il encombre et peut tomber.</p>
-      <h3>2. Les objets qui coupent</h3>
-      <p>Lame du cutter rentrée, ciseaux fermés et rangés, verre cassé jeté tout de suite. Les lunettes de sécurité protègent tes yeux des éclats et des étincelles.</p>
-      <h3>3. Le feu</h3>
-      <p>Pas de flamme allumée sans raison. Les liquides inflammables restent loin des flammes. Une pile ne doit pas toucher du métal (étincelles).</p>
-      <div class="tip">Il faut trois choses pour faire un feu : un combustible (ce qui brûle), un comburant (l'air) et de l'énergie (la chaleur d'une flamme ou d'une étincelle). Retire-en un seul, et le feu ne peut pas démarrer.</div>
-      <h3>4. Les produits et les déchets</h3>
-      <p>Flacons debout et fermés. On ne mange pas, on ne boit pas et on ne fume pas en travaillant. Les déchets sont triés : PMC, papier-carton, compost (ce qui pourrit), piles, résiduels… et ce qui peut resservir va au réemploi.</p>
-      <h3>5. Le gaz</h3>
-      <p>On sent le gaz quand il remplit 1 % du volume de la pièce ; il peut exploser à 5 %. Si ça sent le gaz : préviens le professeur, aère, ne touche à rien d'électrique, aucune flamme, et quitte la pièce.</p>
-      <div class="vers-fiche">
-        <b>Tu ne comprends toujours pas ?</b>
-        <p>La fiche du TP 2.3 t’explique tout, pas à pas.</p>
-        <a href="rattraper-tp2-3.html">Ouvrir la fiche ›</a>
-      </div>
-</div>
-  </div>
+  <!-- ── AIDE (?) : le bouton « ? » rouvre la fenêtre des règles du jeu (regles.js, Denis 14/12 : plus de synthèse du cours ici) ── -->
 
   <header>
     <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
@@ -683,7 +660,7 @@
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
     </button>
-    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+    <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
   </header>
   <div class="classbar" id="classbar" style="display:none;">
     <span>Tu joues pour <strong id="classname"></strong></span>
@@ -697,6 +674,7 @@
   <main id="main"></main>
 
 <script src="classement.js?v=25"></script>
+<script src="regles.js?v=1"></script>
 <script src="mode-prof.js?v=2"></script>
 <script src="signalement.js?v=1"></script>
 <script src="test-entree.js?v=8"></script>
@@ -1550,26 +1528,23 @@ function startRangement(){
   ptsCourant = pts3;
   R3 = { ok: 0, ko: 0, rates: 0, feux: 0, incendies: 0, vies: 3, gaz: 0, manche: -1, missions: shuffle(MISSIONS3).slice(0, 3), stop: true };
   setPhase(-1, ['Manche 1', 'Manche 2', 'Manche 3', 'Fuite de gaz']);
-  main.innerHTML = `
-    <div class="card">
-      <div class="step-title">Le grand rangement</div>
-      <div class="intro-rang">
-        <svg viewBox="-75 0 410 240" class="tri-intro" role="img" aria-label="Le triangle du feu">${triangleSVG(130, 128, 96, { comb: 1, air: 1, chal: 1 }, true)}</svg>
-        <div>
-          <div class="jude"><span>L'atelier est sens dessus dessous ! Les objets arrivent sur le tapis : <strong>glisse-les</strong> au bon endroit avant qu'ils ne tombent.</span></div>
-          <ul class="intro-liste">
-            <li><strong>Sur l'établi</strong> : seulement le matériel qui sert à la <strong>mission</strong> (elle change à chaque manche). Un outil qui peut aussi servir est accepté.</li>
-            <li><strong>Dans l'armoire</strong> : le matériel propre qui ne sert pas. <strong>Touche</strong> d'abord ce qui est dangereux (bougie allumée, lame sortie, flacon couché) pour le sécuriser.</li>
-            <li><strong>Réemploi</strong> (nouveau !) : ce qui est propre et peut resservir (chute de carton, bocal). C'est donner une 2e vie à un déchet.</li>
-            <li><strong>Les poubelles</strong> : PMC, papier-carton, <strong>compost</strong> (ce qui pourrit : trognon, copeaux de bois brut), résiduels et piles.</li>
-            <li><strong>Le triangle du feu</strong> (nouveau !) : un feu a besoin d'un <strong>combustible</strong> (ce qui brûle), d'un <strong>comburant</strong> (l'air) et d'<strong>énergie</strong> (une flamme, une étincelle). Retire vite l'un des trois… sinon, c'est l'incendie !</li>
-            <li><strong>Pour finir</strong> : une fuite de gaz dans l'atelier. Calcule quand on la sentira, et dis ce qu'il faut faire.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="btn-row"><button class="btn btn-accent" onclick="mancheRang(0)">C'est parti !</button></div>
-    </div>`;
+  /* Plus de page d'explication (Denis 14/12) : la 1re manche démarre, en pause sous la fenêtre des règles (regles.js) */
+  mancheRang(0);
+  Regles.lancement();
 }
+Regles.definir({ titre: 'Le grand rangement', fiche: 'rattraper-tp2-3.html',
+  pause: on => {               // le tapis s'arrête pendant la lecture des règles
+    if (!R3 || R3.stop || R3.fin) return;
+    if (on) { R3.avantRegles = R3.pause; R3.pause = true; } else R3.pause = !!R3.avantRegles;
+  },
+  etapes: [
+    { titre: 'Le but', texte: 'Des objets arrivent sur le tapis, de plus en plus vite. <b>Fais glisser</b> chaque objet au bon endroit avant qu’il tombe. 3 manches, puis une fuite de gaz.' },
+    { titre: 'L’établi et l’armoire', texte: ['<b>Sur l’établi</b> : seulement le matériel de la <b>mission</b>. Elle change à chaque manche.', '<b>Dans l’armoire</b> : le matériel propre qui ne sert pas.'] },
+    { titre: 'Un objet dangereux ?', texte: 'Bougie allumée, lame sortie, flacon couché : <b>touche-le</b> d’abord pour le sécuriser, puis range-le.' },
+    { titre: 'Les autres endroits', texte: 'Tu peux aussi glisser un objet dans le bac <b>Réemploi</b> ou dans la bonne <b>poubelle</b>.' },
+    { titre: 'Attention au feu', texte: 'Un feu se prépare ? Retire vite un des objets en cause. Sinon, c’est l’incendie et tu perds une <b>vie</b>. Tu as 3 vies.' },
+    { titre: 'La fuite de gaz', texte: 'Pour finir : une fuite de gaz. Réponds aux questions, puis choisis les bons réflexes. <b>400 points</b> maximum.' }
+  ] });
 
 /* ── Le triangle du feu (dessin) ── */
 function triangleSVG(cx, cy, r, on, grand){
