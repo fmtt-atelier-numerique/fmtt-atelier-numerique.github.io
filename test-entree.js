@@ -103,7 +103,7 @@ const TestEntree = (function () {
     T.essai++;
     T.questions = tirer(T.opt);
     T.i = 0; T.erreurs = 0; T.bonnes = 0;
-    question();   // plus de fenêtre « Commencer le test » : la 1re question s'affiche tout de suite (Denis 14/12, chemin plus court)
+    if (T.essai === 1) fenetreTest(question); else question();   // fenêtre « Test d'entrée » gardée (Denis 14/12)
   }
 
   const compte = () => `Bonnes réponses : ${T.bonnes} / ${BUT} pour jouer · Erreurs permises : ${Math.max(0, MAX_ERREURS - T.erreurs)}`;
@@ -126,7 +126,6 @@ const TestEntree = (function () {
   }
 
   /* Fenêtre avant le 1er essai : elle annonce le test (demande de Denis, 10/12 ; photo du TP au lieu de Jude depuis le 14/12) */
-  /* (Plus utilisée depuis le 14/12 : gardée si Denis veut la remettre) */
   function fenetreTest(suite) {
     const v = document.createElement('div');
     v.className = 'te-voile';
