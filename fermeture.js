@@ -113,8 +113,9 @@
   #fermeture * { box-sizing: border-box; }
   #fermeture .f-centre { flex: 1; width: 100%; padding-bottom: 2vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   #fermeture h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 7vw, 48px); line-height: 1.1; margin: 0 0 14px; }
-  #fermeture .f-bulle { position: relative; max-width: 560px; background: var(--taupe); border-radius: 0 26px 26px 26px;
-    padding: 14px 22px 12px; font-family: 'Andika', sans-serif; font-size: 18px; line-height: 1.45; text-align: left; margin: 0 0 14px; display: flow-root; }
+  /* Plus de bulle taupe en Andika (ancienne bulle de Jude) : simple phrase sous le titre, comme les autres pages (Denis 14/12) */
+  #fermeture .f-bulle { max-width: 600px; font-family: 'Open Sans', sans-serif; font-size: 18px; line-height: 1.45; color: #6f625a;
+    text-align: center; margin: 0 0 14px; }
   #fermeture .f-bulle .sig { float: right; font-weight: 700; margin-left: 10px; }
   #fermeture .f-minuteur { width: 100%; max-width: 640px; padding: 4px 14px 0; }
   #fermeture .f-minuteur svg { width: 100%; height: auto; max-height: 210px; display: block; }

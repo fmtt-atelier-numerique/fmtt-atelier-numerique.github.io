@@ -43,6 +43,14 @@ const TestEntree = (function () {
     .te-droite { flex: 1; }
     .te-droite .q-text { margin-top: 4px; }
     .te-droite .options { margin-top: 8px; }
+    /* Plus grand sur iPad couché (Denis 14/12 : le bas de l'écran restait vide) */
+    @media (min-width: 761px) {
+      .te-image { width: 50%; max-width: none; aspect-ratio: 4 / 3; }
+      .te-droite .q-text { font-size: 22px; line-height: 1.3; }
+      .te-droite .options { gap: 10px; }
+      .te-droite .opt { min-height: 62px; font-size: 18px; padding: 14px 18px; }
+      .te-droite .q-count { font-size: 15px; }
+    }
     @media (max-width: 760px) { .te-2col { flex-direction: column; } .te-image { width: 100%; max-width: none; position: static; } }
     /* Fenêtre avant le test */
     .te-voile { position: fixed; inset: 0; z-index: 1000; background: rgba(43,33,26,.55); display: flex; align-items: center;
