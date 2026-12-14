@@ -11,7 +11,8 @@
        On choisit le TP et les étapes, puis « Afficher au tableau » (plein écran 16:9).
        La liste des TP est lue dans l'accueil (index.html, article.tp) : un TP ajouté à l'accueil apparaît ici tout seul.
        Auto-évaluation toujours sur l'app (cochée par défaut si le TP a un bouton data-envie="autoeval") ; jeux : « jeu du TP » ou « tous les jeux ».
-       Pas de fermeture.js : comme l'espace prof, accessible le soir. Réservé au mode prof (mode-prof.js). -->
+       Pas de fermeture.js : comme l'espace prof, accessible le soir. Réservé au mode prof (mode-prof.js).
+       13/12 : photo du TP en haut à droite ; si seule l'étape « Jeux de dépassement » est cochée, classement à côté (classement.js). -->
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="apple-mobile-web-app-title" content="FMTT" />
   <meta name="theme-color" content="#6b4f3b" />
@@ -56,6 +57,10 @@
 
     /* ── L'affiche : dessinée en 1920 × 1080, mise à l'échelle ── */
     .affiche { width: 1920px; height: 1080px; overflow: hidden; background: var(--papier); padding: 56px 72px 56px; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; }
+    .affiche .haut { display: flex; align-items: center; gap: 40px; }
+    .affiche .haut-texte { flex: 1; min-width: 0; }
+    .affiche .photo { flex: none; width: 400px; height: 225px; border-radius: 0 44px 44px 44px; object-fit: cover; border: 4px solid #fff;
+      box-shadow: 0 10px 26px rgba(107,79,59,.18); background: var(--taupe-clair); }
     .affiche .tete { display: flex; align-items: center; gap: 28px; }
     .affiche .num-tp { background: var(--brun); color: #fff; font: 800 44px 'Montserrat', sans-serif; padding: 12px 34px; border-radius: 0 36px 36px 36px; white-space: nowrap; }
     .affiche .titre-tp { font: 600 36px/1.2 'Montserrat', sans-serif; color: var(--encre-douce); }
@@ -71,13 +76,33 @@
       margin: 14px 0 0; color: var(--brun); }
     .affiche .etape.app .icone { background: #e6f3df; color: var(--vert-fonce); }
     .affiche .icone svg { width: 100px; height: 100px; }
-    .affiche .phrase { font: 400 27px/1.3 'Andika', sans-serif; color: #2f2a26; margin-top: 18px; }
+    .affiche .phrase { font: 700 35px/1.25 'Andika', sans-serif; color: #2f2a26; margin-top: 18px; }
     .affiche .ipad { margin-top: auto; padding-top: 18px; }
     .affiche .ipad span { display: inline-flex; align-items: center; gap: 10px; background: var(--vert); color: #fff; font: 700 24px/1.2 'Montserrat', sans-serif;
       border-radius: 99px; padding: 12px 20px 12px 16px; white-space: nowrap; }
     .affiche .ipad span.papier { background: var(--taupe); color: #2f2a26; }
     .affiche .ipad svg { width: 28px; height: 28px; flex: none; }
     .affiche .chemin { font: 700 24px/1.3 'Montserrat', sans-serif; color: var(--vert-fonce); margin-top: 10px; white-space: nowrap; }
+    /* Seule l'étape « Jeux de dépassement » : le classement à côté (demande de Denis, 13/12) */
+    .affiche .etapes.avec-classement { grid-template-columns: 520px minmax(0, 1fr) !important; }
+    .affiche .avec-classement .etape { justify-content: center; }
+    .affiche .avec-classement .ipad { margin-top: 40px; }
+    .affiche .classement { background: #fff; border: 4px solid var(--taupe-clair); border-radius: 0 44px 44px 44px; padding: 30px 40px 26px;
+      display: flex; flex-direction: column; min-height: 0; }
+    .affiche .classement h4 { font: 800 44px/1.1 'Montserrat', sans-serif; color: var(--brun); }
+    .affiche .classement .sous { font: 600 24px/1.3 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 6px; }
+    .affiche .cl-lignes { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; margin-top: 14px; }
+    .affiche .cl-l { display: grid; grid-template-columns: 70px 120px 1fr 210px; align-items: center; gap: 22px; min-height: 62px; }
+    .affiche .cl-l .rg { font: 800 38px 'Montserrat', sans-serif; color: var(--encre-douce); text-align: center; }
+    .affiche .cl-l:nth-child(-n+3) .rg { color: #fff; background: var(--brun); border-radius: 50%; width: 62px; height: 62px; line-height: 62px; margin: 0 auto; font-size: 32px; }
+    .affiche .cl-l:first-child .rg { background: #d9a400; }
+    .affiche .cl-l .cl { font: 800 40px 'Montserrat', sans-serif; color: #2f2a26; }
+    .affiche .cl-l .br { height: 26px; border-radius: 99px; background: var(--taupe-clair); overflow: hidden; }
+    .affiche .cl-l .br span { display: block; height: 100%; border-radius: 99px; background: var(--vert); }
+    .affiche .cl-l:first-child .br span { background: #d9a400; }
+    .affiche .cl-l .pt { font: 800 38px 'Montserrat', sans-serif; color: #2f2a26; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .affiche .cl-l .pt small { font-size: 24px; font-weight: 600; color: var(--encre-douce); }
+    .affiche .cl-msg { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font: 600 34px/1.3 'Andika', sans-serif; color: var(--encre-douce); }
     .affiche .pied { text-align: right; font: 600 20px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 16px; }
 
     /* Plein écran (TBI) */
@@ -147,6 +172,7 @@
 
 <footer>Cours de FMTT - Mr. Van Damme</footer>
 
+<script src="classement.js?v=25"></script>
 <script src="mode-prof.js?v=2"></script>
 <script>
 (function () {
@@ -168,8 +194,8 @@
 
   // Les 5 étapes, dans l'ordre de Denis
   const ETAPES = [
-    { id: 'realiser', nom: 'Réaliser le TP', phrase: 'Suis les consignes du manuel.' },
-    { id: 'verifier', nom: 'Vérification', phrase: 'Le prof vérifie ton travail.' },
+    { id: 'realiser', nom: 'Réaliser le TP', phrase: 'Consignes du manuel et/ou de ton professeur.' },
+    { id: 'verifier', nom: 'Vérification', phrase: 'Fais vérifier ton travail.' },
     { id: 'autoeval', nom: 'Auto-évaluation', phrase: 'Évalue honnêtement ton travail.', app: true },
     { id: 'ranger', nom: 'Ranger le matériel', phrase: 'Remets tout à sa place et nettoie ton poste.' },
     { id: 'depasser', nom: 'Jeux de dépassement', phrase: 'Va plus loin et gagne des points pour ta classe.', app: true, choix: true }
@@ -216,21 +242,87 @@
     });
   }
 
+  // ── Classement (seulement l'étape « Jeux de dépassement » cochée ; demande de Denis, 13/12) ──
+  // « jeu du TP » → classement de ce TP ; « tous les jeux » → classement général. Relu toutes les 2 minutes.
+  const seulJeux = liste => liste.length === 1 && liste[0].id === 'depasser';
+  const quelClassement = t => {
+    const m = t.num.match(/^TP (\d+\.\d+)$/);
+    const tp = m && TP_JEUX.some(j => j.tp === m[1]) ? m[1] : '';
+    return (reglages.jeux === 'tous' || !t.jeu || !tp) ? 'general' : tp;
+  };
+  const cl = { cle: '', data: null, erreur: false, quand: 0, enCours: false };
+  async function chargerClassement(cle) {
+    if (cl.enCours) return;
+    cl.enCours = true;
+    try {
+      const d = cle === 'general' ? await Classement.lireGeneral() : await Classement.lire(cle);
+      if (cl.cle === cle) { cl.data = d; cl.erreur = false; }
+    } catch (e) { if (cl.cle === cle) cl.erreur = true; }
+    cl.enCours = false; cl.quand = Date.now();
+    if (cl.cle === cle) dessiner();
+  }
+  setInterval(() => { if (cl.cle && document.visibilityState === 'visible') chargerClassement(cl.cle); }, 120000);
+  function blocClassement(t) {
+    const cle = quelClassement(t);
+    if (cl.cle !== cle) { cl.cle = cle; cl.data = null; cl.erreur = false; setTimeout(() => chargerClassement(cle)); }
+    const b = document.createElement('div'); b.className = 'classement';
+    const h = document.createElement('h4'); h.textContent = cle === 'general' ? 'Le classement des classes' : 'Le classement du ' + t.num;
+    const sous = document.createElement('p'); sous.className = 'sous';
+    sous.textContent = cle === 'general' ? 'Total des points de tous les jeux' : 'Points gagnés au jeu « ' + t.jeu + ' »';
+    b.append(h, sous);
+    const lignes = Object.entries(cl.data || {}).filter(([c, v]) => c !== PROF.id && v && v.points > 0)
+      .sort((x, y) => y[1].points - x[1].points).slice(0, 8);
+    if (!lignes.length) {
+      const p = document.createElement('p'); p.className = 'cl-msg';
+      p.textContent = cl.erreur ? 'Classement indisponible pour l’instant (pas de connexion ?).'
+        : !cl.data ? 'Chargement du classement…' : 'Pas encore de points. À vous de jouer !';
+      b.appendChild(p); return b;
+    }
+    const max = lignes[0][1].points;
+    const zone = document.createElement('div'); zone.className = 'cl-lignes';
+    lignes.forEach(([c, v], i) => {
+      const l = document.createElement('div'); l.className = 'cl-l';
+      l.innerHTML = '<span class="rg"></span><span class="cl"></span><span class="br"><span></span></span><span class="pt"><b></b> <small>pts</small></span>';
+      l.querySelector('.rg').textContent = i + 1;
+      l.querySelector('.cl').textContent = nomClasse(c);
+      l.querySelector('.br span').style.width = Math.max(3, Math.round(v.points / max * 100)) + '%';
+      l.querySelector('.pt b').textContent = v.points.toLocaleString('fr-BE');
+      zone.appendChild(l);
+    });
+    b.appendChild(zone);
+    return b;
+  }
+
   function fabriquerAffiche() {
     const t = tpChoisi();
     const a = document.createElement('div'); a.className = 'affiche';
     const tete = document.createElement('div'); tete.className = 'tete';
     const n = document.createElement('div'); n.className = 'num-tp'; n.textContent = t.num;
     const ti = document.createElement('div'); ti.className = 'titre-tp'; ti.textContent = t.titre;
-    tete.append(n, ti); a.appendChild(tete);
-    const h = document.createElement('h3'); h.textContent = reglages.titre || 'Les étapes du TP'; a.appendChild(h);
+    tete.append(n, ti);
+    const h = document.createElement('h3'); h.textContent = reglages.titre || 'Les étapes du TP';
+    // Photo du TP (img/tests/tpX-Y.jpg, la même que le test d'entrée ; demande de Denis, 13/12). Pas de photo : rien.
+    const haut = document.createElement('div'); haut.className = 'haut';
+    const ht = document.createElement('div'); ht.className = 'haut-texte'; ht.appendChild(tete);
+    // Seule l'étape Jeux cochée : pas de titre « Les étapes du TP » (demande de Denis, 13/12)
+    if (!seulJeux(ETAPES.filter(e => reglages.actives[e.id]))) ht.appendChild(h);
+    haut.appendChild(ht);
+    const m = t.num.match(/^TP (\d+)\.(\d+)$/);
+    if (m) {
+      const img = document.createElement('img'); img.className = 'photo'; img.alt = '';
+      img.src = 'img/tests/tp' + m[1] + '-' + m[2] + '.jpg';
+      img.onerror = () => img.remove();
+      haut.appendChild(img);
+    }
+    a.appendChild(haut);
     const liste = ETAPES.filter(e => reglages.actives[e.id]);
     const g = document.createElement('div'); g.className = 'etapes'; g.style.gridTemplateColumns = 'repeat(' + Math.max(liste.length, 1) + ', minmax(0, 1fr))';
     liste.forEach((e, i) => {
       const surApp = e.app;
       const c = document.createElement('div'); c.className = 'etape' + (surApp ? ' app' : '');
       c.innerHTML = '<div class="numero"></div><div class="nom"></div><div class="icone">' + ICONES[e.id] + '</div><p class="phrase"></p>';
-      c.querySelector('.numero').textContent = i + 1;
+      if (liste.length > 1) c.querySelector('.numero').textContent = i + 1;
+      else c.querySelector('.numero').remove();   // une seule étape : pas de « 1 » (demande de Denis, 13/12)
       c.querySelector('.nom').textContent = e.nom;
       c.querySelector('.phrase').textContent = e.phrase;
       if (surApp) {
@@ -247,6 +339,7 @@
       }
       g.appendChild(c);
     });
+    if (seulJeux(liste)) { g.classList.add('avec-classement'); g.appendChild(blocClassement(t)); }
     a.appendChild(g);
     // Pas de signature sur l'affiche (demande de Denis, 11/12)
     return a;

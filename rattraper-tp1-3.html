@@ -115,7 +115,8 @@
 
     /* Vocabulaire */
     .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot { overflow: hidden; background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot > img { display: block; width: calc(100% + 32px); margin: -12px -16px 10px; aspect-ratio: 3 / 2; object-fit: cover; }
     .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
     .mot span { font-size: 15px; }
     .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
@@ -267,12 +268,12 @@
 
   <h2><span class="n">2</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Rapport de manipulation</b><span>Document qui explique un travail, étape par étape.</span></div>
-    <div class="mot"><b>Objectif</b><span>Le but : ce qu’on veut obtenir à la fin.</span></div>
-    <div class="mot"><b>Outil</b><span>Il sert à travailler. On le récupère à la fin.</span></div>
-    <div class="mot"><b>Consommable</b><span>Matière utilisée pour fabriquer. On ne la récupère pas.</span></div>
-    <div class="mot"><b>Étapes de réalisation</b><span>Les actions à faire, numérotées, dans l’ordre.</span></div>
-    <div class="mot"><b>Schéma</b><span>Dessin simple du résultat à obtenir.</span></div>
+    <div class="mot"><img src="img/lexique/fiche-rapport-de-manipulation.jpg" alt="" loading="lazy"><b>Rapport de manipulation</b><span>Document qui explique un travail, étape par étape.</span></div>
+    <div class="mot"><img src="img/lexique/objectif.jpg" alt="" loading="lazy"><b>Objectif</b><span>Le but : ce qu’on veut obtenir à la fin.</span></div>
+    <div class="mot"><img src="img/lexique/outils.jpg" alt="" loading="lazy"><b>Outil</b><span>Il sert à travailler. On le récupère à la fin.</span></div>
+    <div class="mot"><img src="img/lexique/consommables.jpg" alt="" loading="lazy"><b>Consommable</b><span>Matière utilisée pour fabriquer. On ne la récupère pas.</span></div>
+    <div class="mot"><img src="img/lexique/mode-operatoire.jpg" alt="" loading="lazy"><b>Étapes de réalisation</b><span>Les actions à faire, numérotées, dans l’ordre.</span></div>
+    <div class="mot"><img src="img/lexique/schema.jpg" alt="" loading="lazy"><b>Schéma</b><span>Dessin simple du résultat à obtenir.</span></div>
   </div>
 
   <h2><span class="n">3</span>Un exemple complet</h2>

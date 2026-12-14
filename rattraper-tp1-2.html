@@ -115,7 +115,8 @@
 
     /* Vocabulaire */
     .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .mot { background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot { overflow: hidden; background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot > img { display: block; width: calc(100% + 32px); margin: -12px -16px 10px; aspect-ratio: 3 / 2; object-fit: cover; }
     .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
     .mot span { font-size: 15px; }
     .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
@@ -250,12 +251,12 @@
 
   <h2><span class="n">2</span>Les mots du TP</h2>
   <div class="mots">
-    <div class="mot"><b>Plan</b><span>Dessin d’un lieu vu du dessus.</span></div>
-    <div class="mot"><b>Échelle</b><span>Combien de fois le dessin est plus petit que la réalité.</span></div>
-    <div class="mot"><b>Légende</b><span>Liste qui explique chaque symbole du plan.</span></div>
-    <div class="mot"><b>Symbole</b><span>Petit dessin simple qui représente un objet.</span></div>
-    <div class="mot"><b>Convention</b><span>Règle que tout le monde suit, pour se comprendre.</span></div>
-    <div class="mot"><b>Cote</b><span>Mesure réelle écrite sur le plan, entre deux flèches.</span></div>
+    <div class="mot"><img src="img/lexique/plan.jpg" alt="" loading="lazy"><b>Plan</b><span>Dessin d’un lieu vu du dessus.</span></div>
+    <div class="mot"><img src="img/lexique/echelle.jpg" alt="" loading="lazy"><b>Échelle</b><span>Combien de fois le dessin est plus petit que la réalité.</span></div>
+    <div class="mot"><img src="img/lexique/legende.jpg" alt="" loading="lazy"><b>Légende</b><span>Liste qui explique chaque symbole du plan.</span></div>
+    <div class="mot"><img src="img/lexique/symbole-conventionnel.jpg" alt="" loading="lazy"><b>Symbole</b><span>Petit dessin simple qui représente un objet.</span></div>
+    <div class="mot"><img src="img/lexique/convention.jpg" alt="" loading="lazy"><b>Convention</b><span>Règle que tout le monde suit, pour se comprendre.</span></div>
+    <div class="mot"><img src="img/lexique/cote.jpg" alt="" loading="lazy"><b>Cote</b><span>Mesure réelle écrite sur le plan, entre deux flèches.</span></div>
   </div>
 
   <h2><span class="n">3</span>Un exemple</h2>
