@@ -2,7 +2,7 @@
    Test d'entrée — commun à toutes les pages de jeux (décision de Denis, 2026-12-09)
    Avant de jouer (et de gagner des points), l'élève répond à 5 questions maximum
    de niveau 1-2 sur le TP. Dès 3 bonnes réponses, le test est réussi et il passe au jeu
-   sans répondre aux suivantes (demande de Denis, 14/12). Plus de 2 erreurs : il revoit
+   sans répondre aux suivantes (demande de Denis, 14/12). Dès 3 erreurs, le test s'arrête aussi : il revoit
    la fiche Rattraper s'il veut, puis reçoit de NOUVELLES questions.
 
    Utilisation dans une page de jeux :
@@ -44,13 +44,13 @@ const TestEntree = (function () {
     .te-droite .q-text { margin-top: 4px; }
     .te-droite .options { margin-top: 8px; }
     @media (max-width: 760px) { .te-2col { flex-direction: column; } .te-image { width: 100%; max-width: none; position: static; } }
-    /* Fenêtre de Jude avant le test */
+    /* Fenêtre avant le test */
     .te-voile { position: fixed; inset: 0; z-index: 1000; background: rgba(43,33,26,.55); display: flex; align-items: center;
       justify-content: center; padding: 20px; animation: te-fondu .25s ease; }
     .te-pop { background: #f8f4f2; border-radius: 0 28px 28px 28px; max-width: 620px; width: 100%; padding: 26px 28px 24px;
       display: flex; gap: 22px; align-items: center; box-shadow: 0 18px 50px rgba(0,0,0,.3); animation: te-monte .3s ease; }
-    .te-pop-jude { width: 132px; height: 132px; flex-shrink: 0; border-radius: 50%; border: 8px solid #cfc1b9;
-      background: #fff url(jude-bilan.png) center / cover no-repeat; }
+    .te-pop-photo { width: 150px; height: 150px; flex-shrink: 0; border-radius: 22px; border: 6px solid #cfc1b9;
+      background: #f0eae6 center / cover no-repeat; }   /* photo du TP (Denis 14/12 : plus de Jude) */
     .te-pop h2 { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: #6b4f3b; margin: 0 0 6px; }
     .te-pop p { font-family: 'Andika', 'Open Sans', sans-serif; font-size: 18px; line-height: 1.45; margin: 0 0 18px; color: #000; }
     .te-pastilles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -103,7 +103,7 @@ const TestEntree = (function () {
     T.essai++;
     T.questions = tirer(T.opt);
     T.i = 0; T.erreurs = 0; T.bonnes = 0;
-    if (T.essai === 1) fenetreJude(question); else question();
+    if (T.essai === 1) fenetreTest(question); else question();
   }
 
   function question() {
@@ -123,12 +123,12 @@ const TestEntree = (function () {
     T.opt.main.innerHTML = `<div class="card">${img ? `<div class="te-2col">${img}<div class="te-droite">${contenu}</div></div>` : contenu}</div>`;
   }
 
-  /* Fenêtre de Jude avant le 1er essai : il annonce le test (demande de Denis, 10/12) */
-  function fenetreJude(suite) {
+  /* Fenêtre avant le 1er essai : elle annonce le test (demande de Denis, 10/12 ; photo du TP au lieu de Jude depuis le 14/12) */
+  function fenetreTest(suite) {
     const v = document.createElement('div');
     v.className = 'te-voile';
     v.innerHTML = `<div class="te-pop" role="dialog" aria-modal="true" aria-labelledby="te-pop-titre">
-        <div class="te-pop-jude" role="img" aria-label="Jude"></div>
+        ${IMAGES.has(T.opt.tp) ? `<div class="te-pop-photo" style="background-image:url(img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=2)"></div>` : ''}
         <div>
           <h2 id="te-pop-titre">Test d'entrée</h2>
           <p>Avant de jouer, tu dois réaliser ce test sur le TP. Dès que tu as <b>${BUT} bonnes réponses</b>, il est réussi : place au jeu ! Tu as droit à <b>${MAX_ERREURS} erreurs</b> maximum.</p>
@@ -148,13 +148,13 @@ const TestEntree = (function () {
     const fb = document.getElementById('te-fb');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
     fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e || '');
-    if (T.bonnes >= BUT) document.getElementById('te-suite-btn').textContent = 'Voir mon résultat ›';   // 3 bonnes : fini
+    if (T.bonnes >= BUT || T.erreurs > MAX_ERREURS) document.getElementById('te-suite-btn').textContent = 'Voir mon résultat ›';   // 3 bonnes ou 3 erreurs : fini
     document.getElementById('te-suite').style.display = 'flex';
   }
 
   function suite() {
     T.i++;
-    if (T.i < NB && T.bonnes < BUT) return question();   // dès 3 bonnes réponses : test réussi, on s'arrête
+    if (T.i < NB && T.bonnes < BUT && T.erreurs <= MAX_ERREURS) return question();   // dès 3 bonnes : réussi ; dès 3 erreurs : raté (Denis 14/12)
     const bonnes = T.bonnes, posees = T.i;
     window.scrollTo({ top: 0 });
     if (T.erreurs <= MAX_ERREURS) {

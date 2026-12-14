@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>Dépassement TP 1.3 : Mon premier rapport de manipulation</title>
-  <script src="fermeture.js?v=7"></script>
+  <script src="fermeture.js?v=8"></script>
   <script src="retour.js?v=2"></script>
   <meta name="description" content="Dépassement TP 1.3 : un jeu sur le rapport de manipulation. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Dépassement TP 1.3 : Mon premier rapport de manipulation" />
@@ -617,6 +617,18 @@
     [data-glisse] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
     .glisse-origine { opacity: .35; }
     .glisse-survol { outline: 3px solid var(--green); outline-offset: 2px; background: #fff; }
+
+    /* Bilan sans Jude (Denis 14/12) : photo du TP à la place du médaillon, message dans un simple encadré */
+    .contrat-photo { flex: 0 0 auto; width: 150px; height: 100px; border-radius: 16px; border: 5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #f0eae6 center / cover no-repeat; }
+    .contrat .bulle { border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; font-family: 'Open Sans', sans-serif; }
+    .contrat .bulle::before, .contrat .bulle::after { content: none !important; display: none !important; }
+    @media (max-width: 520px) { .contrat-photo { width: 96px; height: 64px; } }
+    /* Plus de mains de Jude autour de la tablette du classement (Denis 14/12) */
+    .tablette::before, .tablette::after, .final::before, .final::after { content: none !important; display: none !important; }
+    /* Plus de bulles de Jude (Denis 14/12) : les anciennes bulles « .jude » deviennent une simple consigne, sans queue ni signature */
+    .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
+      font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .jude::before, .jude::after { content: none !important; display: none !important; }
   </style>
 </head>
 <body>
@@ -627,15 +639,11 @@
       
       <h2 style="text-align:center;">Dépassement TP 1.3</h2>
       <p style="text-align:center;margin-bottom:1rem;">Mon premier rapport de manipulation</p>
-      <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> sur le rapport de manipulation. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
-      </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
       <div class="class-year">2e secondaire</div>
       <div class="class-grid" id="grid2"></div>
       <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
-      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
       <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
       <div id="codebox" style="display:none;margin-top:8px;">
         <div class="answer-row" style="margin-top:0;">
@@ -660,28 +668,7 @@
     </div>
   </div>
 
-  <!-- ── AIDE (?) ── -->
-  <div class="modal-bg" id="help" onclick="if(event.target===this)closeModal('help')">
-    <div class="modal">
-      <button class="close" onclick="closeModal('help')" aria-label="Fermer">✕</button>
-      <h2>Le rapport de manipulation</h2>
-      <p>Un rapport explique comment réaliser un travail, <strong>étape par étape</strong>, comme une recette. Quelqu'un d'autre doit pouvoir le suivre sans aide.</p>
-      <h3>1. L'objectif</h3>
-      <p>Le but : ce qu'on veut obtenir, et pourquoi. Il vient toujours en premier.</p>
-      <h3>2. Le matériel</h3>
-      <p><strong>Outils</strong> : ils servent à travailler, on les récupère à la fin. <strong>Consommables</strong> : ils sont utilisés et ne reviennent pas.</p>
-      <div class="tip">Une agrafeuse est un outil, les agrafes sont des consommables. Un pinceau est un outil, la peinture est un consommable. Dans une recette, le saladier est un outil, la farine un consommable.</div>
-      <h3>3. Les étapes de réalisation</h3>
-      <p>Numérotées, dans l'ordre où on les fait. Chacune commence par un <strong>verbe d'action</strong> et donne les mesures. Chaque outil cité doit être dans la liste des outils.</p>
-      <h3>4. Le schéma</h3>
-      <p>Le dessin du résultat, avec ses cotes. Il n'est pas toujours obligatoire, mais les mesures des étapes doivent lui correspondre.</p>
-      <div class="vers-fiche">
-        <b>Tu ne comprends toujours pas ?</b>
-        <p>La fiche du TP 1.3 t’explique tout, pas à pas.</p>
-        <a href="rattraper-tp1-3.html">Ouvrir la fiche ›</a>
-      </div>
-</div>
-  </div>
+  <!-- ── AIDE (?) : le bouton « ? » rouvre la fenêtre des règles du jeu (regles.js, Denis 14/12 : plus de synthèse du cours ici) ── -->
 
   <header>
     <a class="back" href="index.html" aria-label="Retour à l'accueil">←</a>
@@ -693,7 +680,7 @@
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
     </button>
-    <button class="help-btn" onclick="openModal('help')" aria-label="Aide">?</button>
+    <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
   </header>
   <div class="classbar" id="classbar" style="display:none;">
     <span>Tu joues pour <strong id="classname"></strong></span>
@@ -707,9 +694,10 @@
   <main id="main"></main>
 
 <script src="classement.js?v=25"></script>
+<script src="regles.js?v=1"></script>
 <script src="mode-prof.js?v=2"></script>
-<script src="signalement.js?v=1"></script>
-<script src="test-entree.js?v=7"></script>
+<script src="signalement.js?v=2"></script>
+<script src="test-entree.js?v=9"></script>
 <script>
 const TP = '1.3';
 
@@ -843,7 +831,7 @@ function finish(jeu, points, lignes, message){
     <div class="contrat">
       <div class="contrat-titre">Bilan de partie</div>
       <div class="contrat-jude">
-        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="contrat-photo" style="background-image:url(img/tests/tp${TP.replace('.', '-')}.jpg?v=2)"></div>
         <div class="bulle">${message}</div>
       </div>
       <div class="contrat-texte">
@@ -1834,7 +1822,7 @@ function suiteRog(){
    JEU 3 : LE ROBOT DE FUNLAND (★★★ — 400 pts)
    (06/12/2026) Simplifié pour le début d'année : seulement le matériel de la trousse (carton, ciseaux,
    compas, colle…), mais le jeu reste le plus exigeant des trois (règle de Denis : le ★★★ peut être complexe).
-   Une commande tirée au hasard parmi 3 (le wagon, la fusée de Jude, le panneau de Funland), 3 pièces chacune.
+   Une commande tirée au hasard parmi 3 (le wagon, la fusée, le panneau de Funland), 3 pièces chacune.
    Le robot Bricobot fabrique en suivant À LA LETTRE le rapport de l'élève.
    Pour chaque pièce : 1) ranger le matériel (outils / consommables) dans les bacs du robot,
    2) mettre les cartes d'étapes dans l'ordre (2 cartes pièges en plus : mètres au lieu de cm,
@@ -1893,7 +1881,7 @@ const COMMANDES = [
               "Où est le centre ? Rien n'est tracé… Je perce au hasard !", '?'),
             carteR('D', 'deco', 'Peindre les roues en noir, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Un beau noir brillant.')] }; },
       () => { const L = tirer([20, 22, 24, 26]), l = tirer([4, 5, 6]);
-        return { nom: 'Le garde-corps', court: 'le garde-corps', commande: `Un garde-corps : une bande de carton de ${L} cm sur ${l} cm, pliée en deux dans la longueur pour être solide, puis collée sur le plancher pour que Jude ne tombe pas !`,
+        return { nom: 'Le garde-corps', court: 'le garde-corps', commande: `Un garde-corps : une bande de carton de ${L} cm sur ${l} cm, pliée en deux dans la longueur pour être solide, puis collée sur le plancher pour que le passager ne tombe pas !`,
           schema: { type: 'rect', L, l, pli: true }, F: { type: 'rect', L, l, n: 1, autre: l + 6, mat: '#cdb38b', deco: '#cdb38b', plie: 'pli', base: true },
           outils: ['latte', 'crayon', 'ciseaux'], consos: ['carton', 'colle'],
           trace: (u, v) => `Tracer une bande de ${L} cm sur ${v || l} ${u} sur le carton, avec la latte et le crayon.`,
@@ -1902,8 +1890,8 @@ const COMMANDES = [
             carteR('C', 'plie', 'Plier la bande en deux dans la longueur.', [], [], ['coupe'], 'Je plie : la bande est deux fois plus solide.'),
             carteR('D', 'colle', 'Coller le garde-corps sur le plancher, avec la colle.', [], ['colle'], ['coupe', 'plie'], 'Collé ! Il tient bien.')] }; }
     ] },
-  { id: 'fusee', titre: 'la fusée de Jude', court: 'La fusée',
-    intro: "Pour l'entrée de Funland, M. Smith commande une <strong>maquette de la fusée de Jude</strong> !",
+  { id: 'fusee', titre: 'la fusée', court: 'La fusée',
+    intro: "Pour l'entrée de Funland, M. Smith commande une <strong>maquette de fusée</strong> !",
     fin: 'on lance la fusée devant tout Funland',
     pieces: [
       () => { const L = tirer([18, 20, 22, 24]), l = tirer([12, 14, 16]);
@@ -1924,7 +1912,7 @@ const COMMANDES = [
           suite: [
             carteR('B', 'coupe', 'Découper le cercle avec les ciseaux.', ['ciseaux'], [], ['trace'], 'Je découpe le hublot.'),
             carteR('C', 'deco', 'Peindre le hublot en bleu, avec le pinceau.', ['pinceau'], ['peinture'], ['coupe'], 'Bleu comme le ciel.'),
-            carteR('D', 'colle', 'Coller le hublot en haut de la fusée, avec la colle.', [], ['colle'], ['coupe', 'deco'], 'Collé ! Jude pourra regarder dehors.')] }; },
+            carteR('D', 'colle', 'Coller le hublot en haut de la fusée, avec la colle.', [], ['colle'], ['coupe', 'deco'], 'Collé ! On pourra regarder dehors.')] }; },
       () => { const L = tirer([6, 7, 8]), l = tirer([4, 5]);
         return { nom: 'Les ailerons', court: 'les ailerons', commande: `Trois ailerons en carton de ${L} cm sur ${l} cm, peints en rouge, collés au bas de la fusée.`,
           schema: { type: 'rect', L, l, n: 3 }, F: { type: 'rect', L, l, n: 3, autre: L + 5, mat: '#cdb38b', deco: '#b5452b', base: true },
@@ -2083,18 +2071,19 @@ function startRobot(){
   const C = tirer(COMMANDES);
   const noms = C.pieces.map(f => f().nom);
   robot = { res: [], C, noms, courts: noms.map(x => Maj(x.replace(/^(Le |La |Les )(quatre |deux )?/, ''))) };
-  const liste = noms.map(x => `<strong>${x.charAt(0).toLowerCase() + x.slice(1)}</strong>`);
-  main.innerHTML = `
-    <div class="card">
-      <div class="titre-jeu">Le robot de Funland</div>
-      <div class="jude">${C.intro} C'est <strong>Bricobot</strong>, le robot de l'atelier, qui fabrique la commande… mais il suit ton rapport <strong>à la lettre</strong>. Un outil oublié, une étape au mauvais endroit, et c'est la catastrophe !</div>
-      <div class="intro-robot">${robotSVG(true)}
-        <ol class="intro-liste"><li>${Maj(liste[0])}, ${liste[1]}, puis ${liste[2]} : pour chaque pièce, prépare le matériel du robot, puis mets les étapes dans l'ordre.</li>
-        <li>Attention : deux cartes d'étapes sont des pièges. Compare chaque mesure avec le schéma !</li>
-        <li>À la fin, le grand test : ${C.fin}.</li></ol></div>
-      <div class="actions"><button class="btn btn-accent" onclick="pieceRobot(0)">C'est parti !</button></div>
-    </div>`;
+  /* Plus de page d'explication (Denis 14/12) : la fenêtre des règles s'ouvre par-dessus la 1re pièce (regles.js) */
+  pieceRobot(0);
+  Regles.lancement();
 }
+Regles.definir({ titre: 'Le robot de Funland', fiche: 'rattraper-tp1-3.html', etapes: () => {
+  const l = robot && robot.noms ? robot.noms.map(x => `<b>${x.charAt(0).toLowerCase() + x.slice(1)}</b>`) : null;
+  return [
+    { titre: 'Le but', texte: `Le robot de l’atelier fabrique <b>3 pièces</b>${l ? ` : ${l[0]}, ${l[1]}, puis ${l[2]}` : ''}. Il suit tes consignes <b>à la lettre</b> : la moindre erreur se verra !` },
+    { titre: 'Prépare le matériel', texte: 'Pour chaque pièce, fais glisser les objets de l’étagère dans le bon bac. Prends seulement ce qui sert : un robot trop chargé travaille mal.' },
+    { titre: 'Mets les étapes dans l’ordre', texte: 'Fais glisser les cartes sur les numéros, dans l’ordre. Attention : <b>2 cartes sont des pièges</b>. Compare chaque mesure avec le schéma.' },
+    { titre: 'Le grand test', texte: 'À la fin, on teste ce que le robot a fabriqué. Plus tes pièces sont justes, plus tu gagnes de points. <b>400 points</b> maximum.' }
+  ];
+} });
 function enTeteRobot(titre){
   return `<div class="ligne-haut">
       <span class="titre-jeu">${titre}</span>
@@ -2309,7 +2298,7 @@ function wagonSVG(){
   const roue = x => r ? `<circle cx="${x}" cy="2" r="7" fill="#2b2b2b" stroke="#000" stroke-width="2"/><circle cx="${x}" cy="2" r="2" fill="#cfc1b9"/>`
     : `<rect x="${x - 7}" y="-5" width="14" height="14" fill="#cdb38b" stroke="#000" stroke-width="2" transform="rotate(12 ${x} 2)"/>`;
   return `<g id="wagon">
-      <g id="passager"><image href="jude-rond.png" x="-17" y="-56" width="34" height="34"/></g>
+      <g id="passager">${mannequin(0, -39)}</g>
       ${g ? `<polyline points="-24,-12 -24,-34 24,-34 24,-12" fill="none" stroke="#7d8a90" stroke-width="4" stroke-linejoin="round"/>`
           : `<polyline points="-24,-12 -10,-26 18,-20" fill="none" stroke="#7d8a90" stroke-width="4" stroke-linejoin="round"/>`}
       <g id="caisse"><rect x="-30" y="-14" width="60" height="12" rx="3" fill="#e7c999" stroke="#000" stroke-width="2.5"/>
@@ -2323,7 +2312,7 @@ function testWagon(){
   main.innerHTML = `
     <div class="card">
       ${enTeteRobot('Le grand test')}
-      <div class="jude" id="jude-test">Le wagon est assemblé ! Je monte dedans… Si une pièce n'est pas comme sur le schéma, je risque de le sentir passer. Prêt ?</div>
+      <div class="jude" id="jude-test">Le wagon est assemblé ! On l’essaie… Si une pièce n’est pas comme sur le schéma, ça va se voir.</div>
       <div class="atelier"><svg id="circuit" viewBox="0 0 900 380" role="img" aria-label="Le wagon sur les montagnes russes">
         <rect x="0" y="340" width="900" height="40" fill="#e7f3e0"/>
         ${[120, 300, 470, 650, 800].map(x => `<line x1="${x}" y1="${x === 470 ? 124 : x === 120 ? 114 : 304}" x2="${x}" y2="340" stroke="#cfc1b9" stroke-width="6"/>`).join('')}
@@ -2364,17 +2353,23 @@ function tourDeManege(){
     const q = posRail(s);
     v = Math.sqrt(Math.max(400, 70 * 70 + 2 * 260 * (q.y - 100)));
     s += v * dt;
-    if (panne === 'garde' && !ejecte && s >= sSommet) { ejecte = true; ejecterJude(q); jude("Aaaaah ! Le garde-corps n'a pas tenu !"); }
+    if (panne === 'garde' && !ejecte && s >= sSommet) { ejecte = true; ejecterPassager(q); jude("Oh non ! Le garde-corps n'a pas tenu !"); }
     if (s >= stop) { robot.sStop = Math.min(s, L); return finTour(panne, q); }
     w.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${q.a})`);
     requestAnimationFrame(pas);
   }
   requestAnimationFrame(pas);
 }
-function ejecterJude(q){
+/* Le passager du wagon = un mannequin de crash-test (Denis 14/12 : plus de Jude dans les jeux) */
+function mannequin(x, y){
+  return `<g transform="translate(${x} ${y})"><path d="M-12 17 Q-12 4 0 4 Q12 4 12 17 Z" fill="#f2c230" stroke="#000" stroke-width="2"/>
+    <circle cx="0" cy="-6" r="10" fill="#f2c230" stroke="#000" stroke-width="2"/>
+    <path d="M0 -6 L0 -16 A10 10 0 0 1 10 -6 Z M0 -6 L0 4 A10 10 0 0 1 -10 -6 Z" fill="#000"/></g>`;
+}
+function ejecterPassager(q){
   const j = $('#passager');
   j.remove();
-  $('#effets2').innerHTML = `<g id="vol"><image href="jude-rond.png" x="-17" y="-17" width="34" height="34"/></g>`;
+  $('#effets2').innerHTML = `<g id="vol">${mannequin(0, 0)}</g>`;
   const vol = $('#vol');
   let x = q.x, y = q.y - 40, vx = 120, vy = -260, ang = 0, t0 = performance.now();
   (function anim(t){
@@ -2408,7 +2403,7 @@ function finTour(panne, q){
     (function tombe(){ if (!$('#wagon')) return; vy += 0.8; y = Math.min(330, y + vy); w.setAttribute('transform', `translate(${q.x} ${y}) rotate(${(y - q.y) * 0.8})`); if (y < 330) requestAnimationFrame(tombe); })();
     jude('Crac ! Le plancher n\'était pas comme sur le schéma : il a lâché dans le looping !');
   } else if (panne === 'garde') {
-    jude("Aïe… Je suis tombé dans les buissons. Un garde-corps, ça doit être solide et à la bonne taille !");
+    jude("Aïe… Le mannequin est tombé dans les buissons. Un garde-corps, ça doit être solide et à la bonne taille !");
   } else {
     $('#effets2').innerHTML = Array.from({ length: 40 }, (_, i) => `<rect class="confetti" x="${600 + Math.random() * 280}" y="${-20 - Math.random() * 120}" width="8" height="14" fill="${['#4ea62e', '#f2c230', '#6b4f3b', '#93cfcf', '#b5452b'][i % 5]}" style="animation-delay:${(Math.random() * 0.8).toFixed(2)}s"/>`).join('');
     jude('Youhouuu ! Quel wagon ! M. Smith va l\'installer à Funland dès demain. On refait un tour ?');
@@ -2445,7 +2440,7 @@ function fuseeSVG(){
       <rect x="-30" y="-170" width="60" height="170" fill="${c ? '#f2c230' : '#e4d6c3'}" stroke="#000" stroke-width="3"/>
       ${c ? '' : '<path d="M-30 -90 l20 8 l-8 14 l18 6" fill="none" stroke="#000" stroke-width="2"/>'}
       <path d="M-30 -170 L0 -215 L30 -170z" fill="#b5452b" stroke="#000" stroke-width="3"/>
-      ${h ? '<circle cx="0" cy="-125" r="16" fill="#93cfcf" stroke="#000" stroke-width="3"/><image href="jude-rond.png" x="-12" y="-137" width="24" height="24"/>' : '<rect x="-14" y="-139" width="28" height="28" fill="#f6efe6" stroke="#000" stroke-width="2.5" transform="rotate(10 0 -125)"/>'}
+      ${h ? '<circle cx="0" cy="-125" r="16" fill="#93cfcf" stroke="#000" stroke-width="3"/><path d="M-8 -131 q6 -5 12 -1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' : '<rect x="-14" y="-139" width="28" height="28" fill="#f6efe6" stroke="#000" stroke-width="2.5" transform="rotate(10 0 -125)"/>'}
     </g>`;
 }
 function lancerFusee(){

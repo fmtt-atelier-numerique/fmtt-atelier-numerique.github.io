@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>Les carnets de l'atelier - FMTT</title>
-  <script src="fermeture.js?v=7"></script>
+  <script src="fermeture.js?v=8"></script>
   <script src="retour.js?v=2"></script>
   <meta name="description" content="Les statistiques des mini-jeux : tout l'atelier ou ta classe. Parties jouées, points, records, jeux préférés et activité semaine après semaine." />
   <meta property="og:title" content="Les carnets de l'atelier" />
@@ -180,7 +180,7 @@
 
 <script src="classement.js?v=25"></script>
 <script src="mode-prof.js?v=2"></script>
-<script src="signalement.js?v=1"></script>
+<script src="signalement.js?v=2"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
    Les carnets de l'atelier — statistiques de tout l'atelier et de chaque classe
@@ -499,7 +499,7 @@ function vueTout() {
       <div class="tuile"><div class="lib">Record de l’atelier</div><div class="val">${nb(t.record)} <small>pts</small></div>
         <div class="comp">Détenu par la <b>${recordClasses.join(', ')}</b></div></div>
     </div>
-    <div class="bulle">${phraseToutJude(t, general)}<span class="signe">— Jude</span></div>
+    <div class="bulle">${phraseToutJude(t, general)}</div>
 
     ${blocChampions()}
 
@@ -585,7 +585,7 @@ function vueClasse(c) {
     </div>
     ${rang ? `<div class="rang"><span class="num">${ordinal(rang)}</span>
       <span>au <b>classement général</b>, sur ${general.length} classe${general.length > 1 ? 's' : ''} qui ont des points.</span></div>` : ''}
-    <div class="bulle">${phraseClasseJude(c, s, rang)}<span class="signe">— Jude</span></div>
+    <div class="bulle">${phraseClasseJude(c, s, rang)}</div>
     ${parTP.html}
     ${semaines.html}
     ${blocJeux(s, 'Les jeux préférés de la ' + c)}

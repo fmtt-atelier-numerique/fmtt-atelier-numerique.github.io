@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>FMTT - Boîte à idées</title>
-  <script src="fermeture.js?v=7"></script>
+  <script src="fermeture.js?v=8"></script>
   <script src="retour.js?v=2"></script>
   <meta name="description" content="Propose une idée de jeu ou d’amélioration pour l’atelier numérique du cours de FMTT — Mr. Van Damme" />
 
@@ -63,8 +63,8 @@
       position: relative; z-index: 1;
     }
     .consigne-jude p {
-      flex: 1; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -30px;
-      padding: 12px 20px 12px 42px; font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.45;
+      flex: 1; background: var(--taupe); border-radius: 0 22px 22px 22px; margin-left: 0;
+      padding: 12px 20px;   /* plus de médaillon de Jude (Denis 14/12) */ font-family: 'Montserrat', sans-serif; font-size: 15px; line-height: 1.45;
     }
 
     .idees-boite { background: var(--taupe-clair); padding: 18px 20px 22px; border-radius: 0 22px 22px 22px; }
@@ -109,7 +109,6 @@
   <h1>Une idée ?</h1>
 
   <div class="consigne-jude">
-    <div class="rond-jude" role="img" aria-label="Jude"></div>
     <p>Une idée de jeu, ou pour améliorer le site ? <b>Propose-la</b> : Mr. Van Damme lit toutes les idées sérieuses.</p>
   </div>
 
@@ -136,7 +135,7 @@
 </div>
 
 <script src="classement.js?v=25"></script>
-<script src="signalement.js?v=1"></script>
+<script src="signalement.js?v=2"></script>
 <script>
   /* ── Boîte à idées : l'idée part vers le script Google (même adresse que le classement),
         qui la trie puis la range dans Notion. Seuls le type et le texte sont envoyés (la classe n'est plus demandée depuis le 2026-12-06). ── */

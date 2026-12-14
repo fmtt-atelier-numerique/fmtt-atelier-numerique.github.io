@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>Rattraper le TP 1.6 : lire un pied à coulisse - FMTT</title>
-  <script src="fermeture.js?v=7"></script>
+  <script src="fermeture.js?v=8"></script>
   <script src="retour.js?v=2"></script>
   <meta name="description" content="Fiche de rattrapage du TP 1.6 : les parties du pied à coulisse, les 3 mesures, la lecture du vernier au dixième de millimètre. Avec un simulateur et un petit test." />
   <meta property="og:title" content="Rattraper le TP 1.6 : lire un pied à coulisse" />
@@ -284,7 +284,7 @@
 
   <h2><span class="n">4</span>Entraîne-toi sur le simulateur</h2>
   <div class="carte">
-    <p class="consigne"><b>Fais glisser</b> le curseur pour bouger le vernier. <b>Lis</b> la mesure, puis <b>vérifie</b> avec Jude.</p>
+    <p class="consigne"><b>Fais glisser</b> le curseur pour bouger le vernier. <b>Lis</b> la mesure, puis touche <b>Vérifier</b>.</p>
     <div class="svg-zone" id="simu"></div>
     <div class="simu-commandes">
       <input type="range" id="simu-curseur" min="0" max="1200" step="1" value="236" aria-label="Position du vernier">
@@ -573,7 +573,7 @@ function caliperSVG(ids){
   nouvellePartie();
 </script>
 <script src="classement.js?v=25"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
-<script src="signalement.js?v=1"></script>
+<script src="signalement.js?v=2"></script>
 <script>
   // Arrivé depuis l’aide « ? » d’un jeu : le bouton du haut ramène au jeu (pas à l’accueil)
   (function () { const r = document.referrer, b = document.getElementById("retour");

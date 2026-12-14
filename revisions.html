@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>Lexique : tous les mots du cours</title>
-  <script src="fermeture.js?v=7"></script>
+  <script src="fermeture.js?v=8"></script>
   <script src="retour.js?v=2"></script>
   <meta name="description" content="Lexique : 2 mini-jeux sur tous les mots du cours. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Lexique : tous les mots du cours" />
@@ -527,6 +527,14 @@
     .cible-def { font-size: 17px; line-height: 1.35; font-weight: 600; }
     .vie { color: #c0392b; font-size: 16px; margin-left: 2px; }
     .vie.perdue { color: #cbbfb3; }
+  
+    /* Plus de Jude (Denis 14/12) : consignes en simple encadré, plus de mains autour du classement, bilan sans médaillon */
+    .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
+      font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .jude::before, .jude::after { content: none !important; display: none !important; }
+    .tablette::before, .tablette::after, .final::before, .final::after { content: none !important; display: none !important; }
+    .contrat .bulle { border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; font-family: 'Open Sans', sans-serif; }
+    .contrat .bulle::before, .contrat .bulle::after { content: none !important; display: none !important; }
   </style>
 </head>
 <body>
@@ -537,15 +545,11 @@
       
       <h2 style="text-align:center;">Lexique : tous les mots du cours</h2>
       <p style="text-align:center;margin-bottom:1rem;">Les mots de l'atelier</p>
-      <div class="jude" style="margin-bottom:0;">
-                <span>Révise les mots de l'atelier des chantiers déjà vus ! Voici <strong>2 mini-jeux</strong>. Chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
-      </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
       <div class="class-year">2e secondaire</div>
       <div class="class-grid" id="grid2"></div>
       <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
-      <p class="hint" style="text-align:center;margin-top:10px;">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</p>
       <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
       <div id="codebox" style="display:none;margin-top:8px;">
         <div class="answer-row" style="margin-top:0;">
@@ -614,7 +618,7 @@
 
 <script src="classement.js?v=25"></script>
 <script src="mode-prof.js?v=2"></script>
-<script src="signalement.js?v=1"></script>
+<script src="signalement.js?v=2"></script>
 <script>
 const TP = '0.1';   // révisions : « TP 0.1 » dans la feuille Google, onglet « Révisions »
 
@@ -733,7 +737,6 @@ function finish(jeu, points, lignes, message){
     <div class="contrat">
       <div class="contrat-titre">Bilan de partie</div>
       <div class="contrat-jude">
-        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
         <div class="bulle">${message}</div>
       </div>
       <div class="contrat-texte">
