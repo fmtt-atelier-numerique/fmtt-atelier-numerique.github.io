@@ -536,6 +536,11 @@
     .calc-touches .large { grid-column: span 2; }
     .calc-touches .egal { background: var(--brun); color: #fff; border-color: var(--brun); }
     .calc-rep { width: 100%; margin-top: 8px; }
+
+    /* Plus de bulles de Jude (Denis 14/12) : les anciennes bulles « .jude » deviennent une simple consigne, sans queue ni signature */
+    .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
+      font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .jude::before, .jude::after { content: none !important; display: none !important; }
   </style>
 </head>
 <body>
@@ -547,7 +552,7 @@
       <h2 style="text-align:center;">Dépassement TP 1.1</h2>
       <p style="text-align:center;margin-bottom:1rem;">Situation problématique</p>
       <div class="jude" style="margin-bottom:0;">
-                <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> : construire des montagnes russes à l’échelle. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+                <span>Tu as terminé ton TP ? Voici <strong>un jeu</strong> : construire des montagnes russes à l’échelle. Réussis d’abord le test d’entrée. Ensuite, chaque partie rapporte des points à <strong>ta classe</strong>.</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
@@ -1067,7 +1072,7 @@ function construire(n){
     const e = parmi([5, 10, 20]); echelleM1 = e;
     const nb = parmi([5, 6]), cm = profil(nb, 7), noms = nomsProfil(nb);
     return { nom: NOMS[0], echelle: e, hmax: 7, badge: `1 cm représente ${e} m`, badgePetit: '',
-      jude: "M. Smith a dessiné un nouveau circuit à l'échelle, comme celui de mon livre. <strong>Règle</strong> la hauteur de chaque pilier sur le plan… puis on l'essaie !",
+      jude: "<strong>Règle</strong> la hauteur de chaque pilier sur le plan, puis lance le wagon.",
       items: cm.map((c, k) => ({ nom: noms[k], m: c * e, texte: txtDirect(noms[k], c * e) })) };
   }
   if (n === 1) {
@@ -1089,13 +1094,13 @@ function construire(n){
     // l'arrivée aussi, une fois sur deux
     if (Math.random() < 0.5 && cm[5] > cm[3]) { const d = (cm[5] - cm[3]) * e; items[5].texte = `Quai d'arrivée : ${fmtM(d)} m plus haut que le ${noms[3]}`; items[5].calc = `${fmtM(cm[3] * e)} m + ${fmtM(d)} m = ${fmtM(cm[5] * e)} m`; }
     return { nom: NOMS[1], echelle: e, hmax: 8, badge: `1 cm représente ${e} m`, badgePetit: '',
-      jude: "Attention, ce plan-ci est dessiné à une <strong>autre échelle</strong> ! Et M. Smith a écrit sa commande comme une énigme…", items };
+      jude: "Attention : ce plan a une <strong>autre échelle</strong>. Certaines hauteurs sont des énigmes à calculer.", items };
   }
   // n === 2 : échelle écrite en fraction + looping
   const N = parmi([500, 1000, 2000]), e = N / 100;
   const S = hasard(6.5, 8), L = hasard(0.5, 1.5), d = hasard(1.5, Math.max(1.5, S - L - 2.5)), B = hasard(2, S - 2), A = hasard(0.5, 1.5);
   return { nom: NOMS[2], echelle: e, hmax: 8, badge: `Échelle 1/${N.toLocaleString('fr-BE')}`, badgePetit: `1 cm sur le plan = ${N.toLocaleString('fr-BE')} cm en vrai`, fraction: N,
-    jude: "Le clou du spectacle : un <strong>looping</strong> ! Mais s'il est trop grand, le wagon n'aura pas assez d'élan pour faire le tour…",
+    jude: "Nouveau : un <strong>looping</strong>. S'il est trop grand, le wagon n'aura pas assez d'élan pour faire le tour.",
     items: [
       { nom: 'Départ', m: S * e, texte: `Départ à ${fmtM(S * e)} m de haut` },
       { nom: 'Bas du looping', m: L * e, texte: `Bas du looping à ${fmtM(L * e)} m du sol` },

@@ -600,6 +600,11 @@
     .epi4[disabled] { cursor: default; color: var(--ink); }
     @media (orientation: portrait) and (max-width: 900px) { .rush-jeu { grid-template-columns: 1fr; } }
     .bandeau-test { max-width: calc(1320px - 2.8rem); margin: 10px auto 0; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--brun); background: var(--taupe-clair); border-radius: 99px; padding: 6px 14px; }
+
+    /* Plus de bulles de Jude (Denis 14/12) : les anciennes bulles « .jude » deviennent une simple consigne, sans queue ni signature */
+    .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
+      font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .jude::before, .jude::after { content: none !important; display: none !important; }
   </style>
 </head>
 <body>
@@ -610,7 +615,7 @@
       <h2 style="text-align:center;">Dépassement TP 2.4</h2>
       <p style="text-align:center;margin-bottom:1rem;">Les équipements et pictogrammes de sécurité</p>
       <div class="jude" style="margin-bottom:0;">
-        <span>Bravo, tu as terminé ton TP ! Voici <strong>un jeu</strong> sur les pictogrammes et les équipements de sécurité. Réussis d’abord un petit test de 5 questions, puis chaque partie rapporte des points à <strong>ta classe</strong>. Quelle classe sera la meilleure ?</span>
+        <span>Tu as terminé ton TP ? Voici <strong>un jeu</strong> sur les pictogrammes et les équipements de sécurité. Réussis d’abord le test d’entrée. Ensuite, chaque partie rapporte des points à <strong>ta classe</strong>.</span>
       </div>
       <div class="class-year">Choisis ta classe · 1re secondaire</div>
       <div class="class-grid" id="grid1"></div>
