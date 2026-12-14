@@ -274,7 +274,7 @@
     .pied .btn-bug:hover, .pied .btn-bug:focus-visible { background: rgba(255,255,255,.12); border-color: #fff; }
     .faq .rep button { font: inherit; font-weight: 600; color: var(--brun); background: none; border: 0; border-bottom: 2px solid var(--taupe); cursor: pointer; padding: 0; }
     .pied .btn-idee { display: inline-block; margin-top: 14px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
-      color: var(--brun); background: var(--papier); text-decoration: none; border-radius: var(--coin); padding: 12px 20px; }
+      color: var(--brun); background: var(--papier); text-decoration: none; border: 0; cursor: pointer; min-height: 44px; border-radius: var(--coin); padding: 12px 20px; -webkit-tap-highlight-color: transparent; }
     .pied .liens { font-family: 'Montserrat', sans-serif; font-size: 14px; }
     .pied .liens b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
     .pied .liens a { display: block; color: #fff; text-decoration: none; padding: 4px 0; }
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     <div>
       <h2>Une idée pour l’atelier ?</h2>
       <p>Tu as imaginé un nouveau jeu, ou une façon de rendre un jeu encore plus amusant ? <b>Écris</b> ton idée : Mr. Van Damme la lira.</p>
-      <a class="btn-idee" href="idees.html">Proposer une idée ›</a>
+      <button class="btn-idee" type="button" onclick="Signalement.idee()">Proposer une idée ›</button>
     </div>
     <div class="liens">
       <b>Sur cette page</b>
@@ -538,7 +538,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 </div>
 
 <script src="classement.js?v=25"></script>
-<script src="signalement.js?v=1"></script>
+<script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=2"></script>
 <script src="tutoriel.js?v=6"></script>
 <script>

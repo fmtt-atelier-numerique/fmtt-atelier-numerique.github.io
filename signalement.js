@@ -9,6 +9,9 @@
    Envoyé : genre de problème, message, page, jeu, appareil, classe choisie.
    Jamais de nom d'élève.
 
+   Aussi : fenêtre « Proposer une idée » (Signalement.idee(), bouton de l'accueil,
+   Denis 14/12) : même style, même envoi que l'ancienne page idees.html (action « idee »).
+
    ═══════════════════════════════════════════════════════════════ */
 /* L'adresse est celle du classement (CLASSEMENT_URL, dans classement.js) :
    les signalements vont dans l'onglet « Signalements » de la même feuille Google. */
@@ -71,6 +74,7 @@ const SIGNALEMENT_URL = (typeof CLASSEMENT_URL === 'string') ? CLASSEMENT_URL : 
       .bug-genres { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
       .bug-genres button { min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1px solid #cfc1b9; background: #fff;
         font: 600 13px Montserrat, sans-serif; color: #000; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .bug-genres.idee-types { grid-template-columns: 1fr 1fr 1fr; }
       .bug-genres button.actif { background: #6b4f3b; border-color: #6b4f3b; color: #fff; }
       .bug-boite textarea { width: 100%; min-height: 110px; resize: vertical; display: block; box-sizing: border-box;
         padding: 10px 12px; border-radius: 12px; border: 1px solid #cfc1b9; background: #fff; font: 16px 'Open Sans', sans-serif; }
@@ -180,6 +184,101 @@ const SIGNALEMENT_URL = (typeof CLASSEMENT_URL === 'string') ? CLASSEMENT_URL : 
     setTimeout(() => form.querySelector('.bug-genres button').focus(), 50);
   }
 
+  /* ── Fenêtre « Proposer une idée » : l'idée part vers le script Google (action « idee »),
+        qui la trie puis la range dans Notion. Seuls le type et le texte sont envoyés. ── */
+  function ouvrirIdee() {
+    styles();
+    const TYPES = ['Jeu', 'Amélioration du site', 'Autre'];
+    const NOMS = { 'Amélioration du site': "Améliorer l'app" };
+    const MAX = 300, MIN_CAR = 15, MIN_MOTS = 3;
+    const CLE = 'fmtt-idee-envoyee';
+    const fond = document.createElement('div');
+    fond.className = 'bug-fond';
+    fond.innerHTML = `
+      <form class="bug-boite" role="dialog" aria-label="Proposer une idée" autocomplete="off">
+        <button type="button" class="bug-fermer" aria-label="Fermer">✕</button>
+        <h2>Une idée ?</h2>
+        <p class="bug-intro">Une idée de jeu, ou pour améliorer l'app ? <b>Propose-la</b> : Mr. Van Damme lit toutes les idées sérieuses.</p>
+        <label>C'est une idée de…</label>
+        <div class="bug-genres idee-types">${TYPES.map(t => `<button type="button" data-type="${t}">${NOMS[t] || t}</button>`).join('')}</div>
+        <label for="idee-texte">Ton idée</label>
+        <textarea id="idee-texte" maxlength="${MAX}" placeholder="Explique ton idée en une ou deux phrases."></textarea>
+        <div class="bug-compte"><span class="idee-conseil" style="float:left"></span><span class="bug-nb">0</span> / ${MAX}</div>
+        <p class="bug-attention"><b>N'écris pas ton nom</b>, ni celui d'un camarade.</p>
+        <div class="bug-piege" aria-hidden="true"><input type="text" tabindex="-1" class="bug-site"></div>
+        <button type="submit" class="bug-envoyer" disabled>Envoyer mon idée</button>
+        <div class="bug-message" role="status"></div>
+      </form>`;
+    document.body.appendChild(fond);
+
+    const form = fond.querySelector('form');
+    const texte = form.querySelector('textarea');
+    const bouton = form.querySelector('.bug-envoyer');
+    const message = form.querySelector('.bug-message');
+    const conseil = form.querySelector('.idee-conseil');
+    let type = '';
+
+    const fermer = () => fond.remove();
+    fond.addEventListener('click', e => { if (e.target === fond) fermer(); });
+    form.querySelector('.bug-fermer').onclick = fermer;
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { fermer(); document.removeEventListener('keydown', esc); }
+    });
+
+    const nbMots = t => (t.match(/[a-zA-ZÀ-ÿ]{2,}/g) || []).length;
+    function verifier() {
+      const t = texte.value.trim();
+      form.querySelector('.bug-nb').textContent = texte.value.length;
+      const assez = t.length >= MIN_CAR && nbMots(t) >= MIN_MOTS;
+      conseil.textContent = t && !assez ? 'Explique un peu plus.' : '';
+      bouton.disabled = !(type && assez);
+    }
+    form.querySelectorAll('.idee-types button').forEach(b => b.onclick = () => {
+      type = b.dataset.type;
+      form.querySelectorAll('.idee-types button').forEach(x => x.classList.toggle('actif', x === b));
+      verifier();
+    });
+    texte.addEventListener('input', verifier);
+
+    function afficher(t, ok) { message.textContent = t; message.className = 'bug-message ' + (ok ? 'ok' : 'erreur'); }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (bouton.disabled) return;
+      let derniere = 0;
+      try { derniere = Number(localStorage.getItem(CLE)) || 0; } catch (err) {}
+      if (Date.now() - derniere < ATTENTE_MS) { afficher('Attends une minute avant d\'envoyer une autre idée.', false); return; }
+
+      const envoi = { action: 'idee', type, texte: texte.value.trim(), site: form.querySelector('.bug-site').value };
+      bouton.disabled = true;
+      if (!SIGNALEMENT_URL.trim()) {                       // mode essai : rien ne part
+        console.log('[Mode essai] Idée qui serait envoyée :', envoi);
+        afficher('Mode essai : rien n\'a été envoyé (voir la console).', true);
+        verifier();
+        return;
+      }
+      afficher('Envoi en cours…', true);
+      const ctrl = new AbortController();
+      const minuterie = setTimeout(() => ctrl.abort(), 30000);
+      try {
+        const rep = await fetch(SIGNALEMENT_URL.trim(), { method: 'POST', signal: ctrl.signal, body: JSON.stringify(envoi) });
+        const json = await rep.json();
+        if (!json.ok) throw new Error(json.erreur || 'refusé');
+        try { localStorage.setItem(CLE, String(Date.now())); } catch (err) {}
+        texte.value = '';
+        afficher('Merci ! Ton idée est bien arrivée chez Mr. Van Damme.', true);
+        setTimeout(fermer, 2500);
+      } catch (err) {
+        afficher(/trop/.test(err.message) ? 'Beaucoup d\'idées sont arrivées en même temps. Réessaie dans quelques minutes.'
+                                          : 'Oups, l\'idée n\'est pas partie. Vérifie ta connexion et réessaie.', false);
+      } finally {
+        clearTimeout(minuterie);
+        verifier();
+      }
+    });
+    setTimeout(() => form.querySelector('.idee-types button').focus(), 50);
+  }
+
   function placerBouton() {
     styles();
     const aide = document.querySelector('header .help-btn:last-of-type');
@@ -205,7 +304,7 @@ const SIGNALEMENT_URL = (typeof CLASSEMENT_URL === 'string') ? CLASSEMENT_URL : 
     }
   }
 
-  window.Signalement = { ouvrir };
+  window.Signalement = { ouvrir, idee: ouvrirIdee };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placerBouton);
   else placerBouton();
 })();
