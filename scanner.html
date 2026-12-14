@@ -160,6 +160,10 @@
   }
 
   function traiter(texte) {
+    // 0. Quiz en direct (Denis 14/12) : le QR du tableau n'est PAS une adresse (l'appareil photo de l'iPad ne l'ouvre pas),
+    //    seulement « FMTT-QUIZ:1234 » ; seul ce Scanner de l'app sait l'ouvrir.
+    const quiz = String(texte).trim().match(/^FMTT-QUIZ:(\d{4})$/i);
+    if (quiz) { ouvrir('quiz.html?code=' + quiz[1]); return; }
     let url = null;
     try { url = new URL(texte); } catch (e) {}
     if (url && (url.protocol === 'https:' || url.protocol === 'http:')) {
