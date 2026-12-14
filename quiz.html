@@ -65,7 +65,10 @@
     .chrono { margin-left: auto; font: 800 26px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 3px solid var(--brun); border-radius: 50%;
       width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
     .chrono.fin { color: var(--rouge); border-color: var(--rouge); }
-    .question { font: 700 28px/1.3 'Montserrat', sans-serif; margin: 16px 0 18px; }
+    .q-ligne { display: flex; align-items: center; gap: 18px; margin: 12px 0 16px; }
+    .q-image { flex: none; height: 150px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--taupe-clair); }
+    .q-image:not([src]) { display: none; }
+    .question { font: 700 28px/1.3 'Montserrat', sans-serif; }
     .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; align-content: start; }
     .rep { display: flex; align-items: center; gap: 16px; text-align: left; color: #fff; border: 0; border-radius: var(--coin); padding: 16px 20px; min-height: 130px;
       font: 700 22px/1.25 'Montserrat', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .25s, transform .15s; }
@@ -82,12 +85,13 @@
     .verdict.ok { color: var(--vert); } .verdict.ko { color: var(--brun); }
     .explication { font-size: 20px; max-width: 760px; }
     .explication b { font-family: 'Montserrat', sans-serif; }
+    .explication .rappel { display: block; color: var(--encre-douce); font-size: 17px; margin-bottom: 8px; }
     .classe-carte { margin-top: 26px; background: #fff; border: 3px solid var(--taupe-clair); border-radius: var(--coin); padding: 18px 26px; max-width: 640px; width: 100%; }
     .classe-carte .lib { font: 700 16px 'Montserrat', sans-serif; color: var(--encre-douce); }
     .classe-carte .val { font: 800 46px 'Montserrat', sans-serif; color: var(--vert); }
     .classe-carte .det { font-size: 17px; }
     footer { text-align: center; font: 13px 'Montserrat', sans-serif; color: var(--encre-douce); padding: 10px; }
-    @media (max-width: 700px) { .reponses { grid-template-columns: 1fr; } .rep { min-height: 84px; } .question { font-size: 23px; } }
+    @media (max-width: 700px) { .q-image { height: 90px; } .reponses { grid-template-columns: 1fr; } .rep { min-height: 84px; } .question { font-size: 23px; } }
   </style>
 </head>
 <body>
@@ -127,7 +131,7 @@
   <!-- 3. Question -->
   <section class="ecran" id="e-question" hidden>
     <div class="haut-q"><span class="num" id="q-num"></span><span class="chrono" id="q-chrono"></span></div>
-    <p class="question" id="q-texte"></p>
+    <div class="q-ligne"><img class="q-image" id="q-image" alt=""><p class="question" id="q-texte"></p></div>
     <div class="reponses" id="q-reponses"></div>
     <p class="envoye" id="q-envoye" aria-live="polite"></p>
   </section>
@@ -160,18 +164,19 @@
 
 <script src="mode-prof.js?v=2"></script>
 <script src="firebase-quiz.js?v=1"></script>
-<script src="quiz-direct.js?v=3"></script>
+<script src="quiz-direct.js?v=4"></script>
 <script>
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
   const LETTRES = ['A', 'B', 'C', 'D'];
+  const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nb = n => Math.round(n).toLocaleString('fr-BE');
   const pts = n => nb(n) + (Math.abs(n) > 1 ? ' points' : ' point');
   const CLE = 'fmtt-quiz-code';           // sessionStorage : pour revenir dans le quiz si la page se recharge
   function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
 
-  let code = '', stop = null, nVu = -2, monChoix = {}, minuterie = null, dernier = null;
+  let code = '', stop = null, nVu = -2, monChoix = {}, ordres = {}, minuterie = null, dernier = null;
 
   $('code').addEventListener('input', () => { $('code').value = $('code').value.replace(/\D/g, '').slice(0, 4); $('erreur').textContent = ''; });
   $('form-code').onsubmit = e => { e.preventDefault(); rejoindre($('code').value); };
@@ -183,6 +188,7 @@
       await Direct.pret();
       if (!(await Direct.existe(c))) { $('erreur').textContent = 'Ce code ne marche pas. Regarde bien le tableau.'; $('rejoindre').disabled = false; return; }
       try { await Direct.rejoindre(c); } catch (e) { /* déjà dans ce quiz (page rechargée) */ }
+      if (code !== c) { suite = null; monChoix = {}; ordres = {}; nVu = -2; }
       code = c; try { sessionStorage.setItem(CLE, c); } catch (e) {}
       if (stop) stop();
       stop = Direct.ecouterPartie(c, afficher);
@@ -208,7 +214,7 @@
       $('att-titre').textContent = 'Tu es dans le quiz de la ' + p.classe + ' !';
       montrer('e-attente');
     } else if (p.etat === 'question') {
-      if (p.n !== nVu) question(p);
+      if (p.n !== nVu && p.reserve) question(p);
     } else if (p.etat === 'correction') {
       correction(p);
     } else if (p.etat === 'fin') {
@@ -221,17 +227,32 @@
     }
   }
 
+  /* Une question différente par iPad (Denis 14/12) : chaque iPad tire SA suite de questions dans la réserve
+     de la partie (retenue si la page se recharge), et se corrige lui-même : il n'envoie que 1 (bonne) ou 0. */
+  let suite = null;
+  function maQuestion(p) {
+    if (!suite) {
+      const cle = 'fmtt-quiz-suite:' + code;
+      try { suite = JSON.parse(sessionStorage.getItem(cle)); } catch (e) {}
+      if (!suite || suite.length < p.total) { suite = melange(p.reserve.map((_, i) => i)); try { sessionStorage.setItem(cle, JSON.stringify(suite)); } catch (e) {} }
+    }
+    return p.reserve[suite[p.n % suite.length]];
+  }
   function question(p) {
     nVu = p.n;
+    const q = maQuestion(p);
     montrer('e-question');
     $('q-num').textContent = 'Question ' + (p.n + 1) + ' / ' + p.total;
-    $('q-texte').textContent = p.q;
+    $('q-texte').textContent = q.q;
+    if (q.img) $('q-image').src = q.img; else $('q-image').removeAttribute('src');
     const z = $('q-reponses'); z.innerHTML = '';
     const deja = monChoix[p.n];
-    p.o.forEach((t, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'rep r' + i;
-      b.innerHTML = `<span class="lettre">${LETTRES[i]}</span><span class="txt"></span>`; b.querySelector('.txt').textContent = t;
-      b.onclick = () => choisir(p.n, i);
+    // Anti-copie (Denis 14/12) : chaque iPad a les réponses dans son propre ordre (couleurs et lettres différentes du voisin)
+    const ordre = ordres[p.n] || (ordres[p.n] = melange(q.o.map((_, i) => i)));
+    ordre.forEach((i, k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rep r' + k; b.dataset.i = i;
+      b.innerHTML = `<span class="lettre">${LETTRES[k]}</span><span class="txt"></span>`; b.querySelector('.txt').textContent = q.o[i];
+      b.onclick = () => choisir(p.n, i, q.a);
       z.appendChild(b);
     });
     $('q-envoye').textContent = '';
@@ -245,26 +266,27 @@
   }
   function bloquer() { document.querySelectorAll('#q-reponses .rep').forEach(b => { b.disabled = true; }); }
   function marquer(i) {
-    document.querySelectorAll('#q-reponses .rep').forEach((b, k) => { b.disabled = true; b.classList.add(k === i ? 'choisie' : 'terne'); });
+    document.querySelectorAll('#q-reponses .rep').forEach(b => { b.disabled = true; b.classList.add(Number(b.dataset.i) === i ? 'choisie' : 'terne'); });
     $('q-envoye').textContent = 'Réponse envoyée ! On attend les autres…';
   }
-  async function choisir(n, i) {
+  async function choisir(n, i, bonne) {
     if (monChoix[n] !== undefined) return;
     monChoix[n] = i; marquer(i);
-    try { await Direct.repondre(code, n, i); }
+    try { await Direct.repondre(code, n, i === bonne ? 1 : 0); }
     catch (e) { console.error(e); $('q-envoye').textContent = 'Trop tard pour cette question.'; }
   }
 
   function correction(p) {
     clearInterval(minuterie);
-    const moi = monChoix[p.n];
+    const moi = monChoix[p.n], q = maQuestion(p);
     const v = $('c-verdict'), ex = $('c-explication');
     ex.innerHTML = '';
-    if (moi === p.bonne) { v.textContent = 'Bien joué !'; v.className = 'verdict ok'; }
+    const rappel = document.createElement('span'); rappel.className = 'rappel'; rappel.textContent = q.q; ex.appendChild(rappel);
+    if (moi === q.a) { v.textContent = 'Bien joué !'; v.className = 'verdict ok'; }
     else { v.textContent = moi === undefined ? 'Pas de réponse cette fois.' : 'Pas cette fois.'; v.className = 'verdict ko';
-      const b = document.createElement('b'); b.textContent = 'La bonne réponse : ' + LETTRES[p.bonne] + '. ' + (p.o ? p.o[p.bonne] : '');
+      const b = document.createElement('b'); b.textContent = 'La bonne réponse : ' + q.o[q.a] + '.';
       ex.appendChild(b); ex.appendChild(document.createElement('br')); }
-    ex.appendChild(document.createTextNode(p.e || ''));
+    ex.appendChild(document.createTextNode(q.e || ''));
     $('c-lib').textContent = 'Toute la ' + p.classe + ' : ' + (p.bonnes === p.joueurs && p.joueurs > 0 ? 'tout le monde a trouvé !' : p.bonnes + ' sur ' + p.joueurs + ' ont trouvé');
     $('c-gain').textContent = '+' + pts(p.gain || 0);
     $('c-det').textContent = (p.bonus ? 'Avec le bonus d’équipe ! ' : '') + 'Score de la classe : ' + pts(p.score || 0) + '.';

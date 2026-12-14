@@ -84,15 +84,29 @@
     .chrono { font: 800 40px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 4px solid var(--brun); border-radius: 50%;
       width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; flex: none; }
     .chrono.fin { color: var(--rouge); border-color: var(--rouge); }
-    .question { font: 700 clamp(28px, 3.1vw, 46px)/1.25 'Montserrat', sans-serif; margin: 22px 0 24px; text-align: center; }
+    .question { font: 700 clamp(26px, 3vw, 46px)/1.25 'Montserrat', sans-serif; margin: 10px 0 14px; text-align: center; }
+    .q-image { display: block; height: clamp(140px, 27vh, 380px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; margin: 0 auto 18px;
+      background: var(--taupe-clair); border: 4px solid #fff; box-shadow: 0 6px 20px rgba(107,79,59,.18); }
+    .corr .q-image { display: none; }
     .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-content: start; }
-    .rep { display: flex; align-items: center; gap: 18px; color: #fff; border-radius: var(--coin); padding: 18px 22px; min-height: 110px;
+    .rep { display: flex; align-items: center; gap: 18px; color: #fff; border-radius: var(--coin); padding: 14px 22px; min-height: clamp(76px, 11vh, 120px);
       font: 700 clamp(20px, 2vw, 30px)/1.25 'Montserrat', sans-serif; transition: opacity .3s, transform .3s; position: relative; }
     .rep .lettre { flex: none; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; font-size: 26px; }
     .rep .nb { margin-left: auto; font-size: 22px; background: rgba(0,0,0,.18); border-radius: 99px; padding: 4px 14px; white-space: nowrap; }
     .rep.terne { opacity: .28; }
     .rep.bonne { outline: 6px solid #2e7d1a; outline-offset: 3px; transform: scale(1.02); }
     .rep.bonne .lettre::after { content: ''; }
+    .rep.neutre { background: #fff; color: var(--encre); border: 3px solid var(--taupe); justify-content: center; text-align: center; }
+    .rep.neutre.bonne { background: var(--vert); border-color: var(--vert); color: #fff; outline: 0; }
+    .rep.neutre .nb { position: absolute; right: 14px; }
+    .rep.neutre.bonne .nb { background: rgba(0,0,0,.18); }
+    .manche { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; margin: 18px 0; }
+    .manche-image { height: clamp(180px, 42vh, 520px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 5px solid #fff;
+      box-shadow: 0 8px 26px rgba(107,79,59,.2); background: var(--taupe-clair); }
+    .manche-titre { font: 800 clamp(34px, 4.2vw, 64px)/1.1 'Montserrat', sans-serif; color: var(--brun); }
+    .manche-texte { font-size: clamp(20px, 2vw, 30px); margin-top: 12px; }
+    .corr .manche { margin: 8px 0; }
+    .corr .manche-image { height: clamp(140px, 26vh, 360px); }
     .r0 { background: var(--r0); } .r1 { background: var(--r1); } .r2 { background: var(--r2); } .r3 { background: var(--r3); }
     .barre-temps { height: 10px; background: var(--taupe-clair); border-radius: 6px; overflow: hidden; margin-top: 18px; }
     .barre-temps span { display: block; height: 100%; background: var(--brun); width: 100%; transition: width 1s linear; }
@@ -139,6 +153,7 @@
   <div class="barre-in">
     <a class="retour" href="espace-prof.html" id="retour">‹ Espace prof</a>
     <span class="titre-barre" id="titre-barre">Quiz de la classe en direct</span>
+    <button class="petit-btn" type="button" id="musique" aria-pressed="true">Musique : oui</button>
     <button class="petit-btn" type="button" id="plein">Plein écran</button>
   </div>
 </header>
@@ -150,7 +165,7 @@
   <!-- 1. Préparer : choisir le TP et la classe -->
   <section class="ecran" id="e-preparer">
     <h1>Quiz de la classe en direct</h1>
-    <p class="chapeau">Choisis le TP et la classe : le quiz se crée tout seul avec 20 questions tirées au hasard.</p>
+    <p class="chapeau">Choisis le TP et la classe : le quiz se crée tout seul avec 15 questions tirées au hasard.</p>
     <h2>Le TP</h2>
     <div class="choix" id="choix-tp"></div>
     <h2>La classe</h2>
@@ -188,8 +203,14 @@
       <span class="compte" id="q-compte"></span>
       <span class="chrono" id="q-chrono"></span>
     </div>
-    <p class="question" id="q-texte"></p>
-    <div class="reponses" id="q-reponses"></div>
+    <!-- Une question différente par iPad (Denis 14/12) : le tableau ne montre que la manche, le chrono et les résultats -->
+    <div class="manche">
+      <img class="manche-image" id="q-image" alt="">
+      <div>
+        <p class="manche-titre" id="q-titre">Chacun sa question !</p>
+        <p class="manche-texte" id="q-texte">Lis bien la question sur ton iPad et réponds avant la fin du chrono.</p>
+      </div>
+    </div>
     <div class="barre-temps" id="q-barre"><span id="q-barre-in"></span></div>
     <div id="q-bilan" hidden>
       <div class="bilan-q">
@@ -200,7 +221,7 @@
     <div class="jauge"><div class="lib"><span>Le score de la classe</span><span id="j-total">0 point</span></div>
       <div class="piste"><span id="j-piste"></span></div></div>
     <div class="bas-q">
-      <button class="btn clair" type="button" id="voir">Voir la réponse</button>
+      <button class="btn clair" type="button" id="voir">Arrêter le chrono</button>
       <button class="btn" type="button" id="suivante" hidden>Question suivante ›</button>
     </div>
   </section>
@@ -223,7 +244,8 @@
 <script src="qrcode.js"></script>
 <script src="classement.js?v=25"></script>
 <script src="firebase-quiz.js?v=1"></script>
-<script src="quiz-direct.js?v=3"></script>
+<script src="quiz-direct.js?v=4"></script>
+<script src="quiz-musique.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -288,18 +310,48 @@
           const tirees = melange(Array.from(banque)).map(b => typeof b === 'function' ? b() : b);
           const vues = new Set(), qs = [];
           tirees.forEach(it => {
-            if (!it || !it.q || !it.o || it.o.length < 2 || vues.has(it.q) || qs.length >= B.NB_QUESTIONS) return;
+            if (!it || !it.q || !it.o || it.o.length < 2 || vues.has(it.q) || qs.length >= B.RESERVE) return;
             vues.add(it.q);
             const bonne = typeof it.a === 'number' ? it.a : 0;
             const ordre = melange(Array.from(it.o).slice(0, 4).map((_, i) => i));
             qs.push({ q: String(it.q), o: ordre.map(i => String(it.o[i])), a: ordre.indexOf(bonne), e: String(it.e || '') });
           });
+          // Pas assez de questions différentes : on refait les questions fabriquées au hasard (nombres, objets…)
+          const fabriques = Array.from(banque).filter(b => typeof b === 'function');
+          for (let k = 0; k < 120 && qs.length < B.RESERVE && fabriques.length; k++) {
+            const it = fabriques[k % fabriques.length]();
+            if (!it || !it.q || vues.has(it.q)) continue;
+            vues.add(it.q);
+            const bonne = typeof it.a === 'number' ? it.a : 0;
+            const ordre = melange(Array.from(it.o).slice(0, 4).map((_, i) => i));
+            qs.push({ q: String(it.q), o: ordre.map(i => String(it.o[i])), a: ordre.indexOf(bonne), e: String(it.e || '') });
+          }
+          qs.splice(0, qs.length, ...melange(qs));
           clearTimeout(fin); f.remove(); ok(qs);
         } catch (e) { clearTimeout(fin); f.remove(); ko(e); }
       };
       f.src = lien + '?banque';
       document.body.appendChild(f);
     });
+  }
+
+  /* ── Une image par question (demande de Denis, 14/12) : la photo du mot du lexique cité dans la question
+     (photos du lexique illustré, liste PHOTOS de lexique-illustre.html). On ne regarde QUE la question,
+     jamais les réponses (sinon l'image donnerait la bonne réponse). Sans mot trouvé : la photo du TP. ── */
+  const sansAccent = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'«»()\-]/g, ' ').replace(/\s+/g, ' ');
+  async function chargerPhotos() {
+    try {
+      const t = await (await fetch('lexique-illustre.html', { cache: 'no-cache' })).text();
+      const m = t.match(/const PHOTOS = (\{[\s\S]*?\n\s*\});/);
+      const d = JSON.parse(m[1]);
+      return Object.keys(d).map(mot => ({ cle: sansAccent(mot).trim(), img: 'img/lexique/' + d[mot] }))
+        .filter(x => x.cle.length >= 3).sort((a, b) => b.cle.length - a.cle.length);   // le mot le plus long d'abord (« pied à coulisse » avant « pied »)
+    } catch (e) { return []; }
+  }
+  function imageDe(q, photos, tp) {
+    const texte = ' ' + sansAccent(q) + ' ';
+    const trouve = photos.find(x => new RegExp('[^a-z0-9]' + x.cle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|x)?[^a-z0-9]').test(texte));
+    return trouve ? trouve.img : 'img/tests/tp' + tp.replace('.', '-') + '.jpg';
   }
 
   /* ── 2. Créer la partie ── */
@@ -309,15 +361,20 @@
     $('erreur-creer').textContent = '';
     montrer('e-chargement'); $('texte-chargement').textContent = 'Préparation du quiz…';
     try {
-      const [questions] = await Promise.all([chargerBanque(tpChoisi.lien), Direct.pret()]);
+      const [questions, photos] = await Promise.all([chargerBanque(tpChoisi.lien), chargerPhotos(), Direct.pret()]);
+      questions.forEach(q => { q.img = imageDe(q.q, photos, tpChoisi.tp); });
       if (questions.length < 3) throw new Error('banque vide');
+      const total = Math.min(B.NB_QUESTIONS, questions.length);
       let code = '', ok = false;
       for (let essai = 0; essai < 8 && !ok; essai++) {
         code = String(1000 + Math.floor(Math.random() * 9000));
-        ok = await Direct.creer(code, { etat: 'attente', tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, n: -1, total: questions.length, score: 0 });
+        ok = await Direct.creer(code, { etat: 'attente', tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, n: -1, total, score: 0,
+          // Une question différente par iPad (Denis 14/12) : chaque iPad tire sa suite dans cette réserve et se corrige lui-même
+          reserve: questions.map(q => ({ q: q.q, o: q.o, a: q.a, e: q.e, img: q.img })) });
       }
       if (!ok) throw new Error('code');
-      P = { code, tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, questions, n: -1, score: 0, joueurs: 0, bonnesTotal: 0, reponsesTotal: 0, bonus: 0, reponses: [] };
+      P = { code, tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, questions, total, n: -1, score: 0, joueurs: 0, bonnesTotal: 0, reponsesTotal: 0, bonus: 0, reponses: [] };
+      if (Direct.mode === 'essai') window.partieEssai = P;   // pour les vérifications en mode essai
       salleAttente();
     } catch (e) {
       console.error(e);
@@ -345,7 +402,7 @@
   $('commencer').onclick = () => questionSuivante();
 
   /* ── 3. Une question ── */
-  function arreter() { if (stopJoueurs) stopJoueurs(); if (stopReponses) stopReponses(); stopJoueurs = stopReponses = null; clearInterval(minuterie); }
+  function arreter() { QuizMusique.arreter(); if (stopJoueurs) stopJoueurs(); if (stopReponses) stopReponses(); stopJoueurs = stopReponses = null; clearInterval(minuterie); }
   function afficherCompte() {
     const r = P.reponses.length;
     $('q-compte').innerHTML = `<b>${r}</b> / ${P.joueurs} ${r > 1 ? 'réponses' : 'réponse'}`;
@@ -357,23 +414,17 @@
   }
   async function questionSuivante() {
     P.n++;
-    if (P.n >= P.questions.length) return terminer();
-    const q = P.questions[P.n];
+    if (P.n >= P.total) return terminer();
     P.reponses = []; P.etatLocal = 'question';
     montrer('e-question');
-    $('q-num').textContent = 'Question ' + (P.n + 1) + ' / ' + P.questions.length;
-    $('q-texte').textContent = q.q;
-    const z = $('q-reponses'); z.innerHTML = '';
-    q.o.forEach((t, i) => {
-      const d = document.createElement('div'); d.className = 'rep r' + i;
-      d.innerHTML = `<span class="lettre">${LETTRES[i]}</span><span class="txt"></span>`; d.querySelector('.txt').textContent = t;
-      z.appendChild(d);
-    });
+    $('q-num').textContent = 'Question ' + (P.n + 1) + ' / ' + P.total;
+    $('q-image').src = 'img/tests/tp' + P.tp.replace('.', '-') + '.jpg';
+    $('q-titre').textContent = 'Chacun sa question !';
+    $('q-texte').textContent = 'Lis bien la question sur ton iPad et réponds avant la fin du chrono.';
     $('e-question').classList.remove('corr');
     $('q-bilan').hidden = true; $('voir').hidden = false; $('suivante').hidden = true; $('q-barre').style.visibility = 'visible';
     afficherCompte(); jauge();
-    // Les iPad reçoivent la question SANS la bonne réponse
-    try { await Direct.maj(P.code, { etat: 'question', n: P.n, q: q.q, o: q.o, duree: B.DUREE, bonne: -1, score: P.score }); }
+    try { await Direct.maj(P.code, { etat: 'question', n: P.n, duree: B.DUREE, score: P.score }); }
     catch (e) { console.error(e); }
     if (stopReponses) stopReponses();
     const n = P.n;
@@ -382,13 +433,14 @@
       P.reponses = liste; afficherCompte();
       if (P.joueurs > 0 && liste.length >= P.joueurs) setTimeout(() => { if (P.n === n && P.etatLocal === 'question') correction(); }, 800);
     });
+    QuizMusique.jouer();
     let reste = B.DUREE;
     const chrono = $('q-chrono'), barre = $('q-barre-in');
     chrono.textContent = reste; chrono.classList.remove('fin');
     barre.style.transition = 'none'; barre.style.width = '100%'; void barre.offsetWidth; barre.style.transition = '';
     clearInterval(minuterie);
     minuterie = setInterval(() => {
-      reste--; chrono.textContent = Math.max(0, reste); chrono.classList.toggle('fin', reste <= 5);
+      reste--; chrono.textContent = Math.max(0, reste); chrono.classList.toggle('fin', reste <= 5); if (reste === 5) QuizMusique.accelerer();
       barre.style.width = Math.max(0, reste / B.DUREE * 100) + '%';
       if (reste <= 0) correction();
     }, 1000);
@@ -399,43 +451,42 @@
     if (!P || P.etatLocal !== 'question') return;
     P.etatLocal = 'correction';
     clearInterval(minuterie); if (stopReponses) { stopReponses(); stopReponses = null; }
-    const q = P.questions[P.n];
-    const comptes = [0, 0, 0, 0]; P.reponses.forEach(c => { if (c >= 0 && c < 4) comptes[c]++; });
-    const bonnes = comptes[q.a];
+    QuizMusique.arreter();
+    // Chaque iPad envoie 1 (bonne réponse à SA question) ou 0
+    const bonnes = P.reponses.filter(c => c === 1).length;
     const joueurs = Math.max(P.joueurs, P.reponses.length);
     const g = B.points(bonnes, joueurs);
     P.score = Math.min(B.MAX, P.score + g.points);
     P.bonnesTotal += bonnes; P.reponsesTotal += joueurs; if (g.bonus) P.bonus++;
-    document.querySelectorAll('#q-reponses .rep').forEach((d, i) => {
-      d.classList.add(i === q.a ? 'bonne' : 'terne');
-      const s = document.createElement('span'); s.className = 'nb'; s.textContent = comptes[i]; d.appendChild(s);
-    });
+    if (bonnes > 0) QuizMusique.bonne();
+    $('q-titre').textContent = bonnes === joueurs && joueurs > 0 ? 'Bravo, tout le monde !' : bonnes ? 'Bien joué !' : 'Courage !';
+    $('q-texte').textContent = 'Regarde la correction de ta question sur ton iPad.';
     $('q-chrono').textContent = '✓'; $('q-barre').style.visibility = 'hidden';
     const taux = joueurs ? bonnes / joueurs : 0;
     $('b-phrase').innerHTML = '';
     $('b-phrase').append(bonnes === joueurs && joueurs > 0 ? 'Toute la classe a trouvé !' : `${bonnes} sur ${joueurs} ont trouvé.`);
     const sm = document.createElement('small');
-    sm.textContent = (g.bonus ? 'Bonus d’équipe : plus de 80 % de bonnes réponses. ' : taux > 0.5 ? 'Encore un peu et c’est le bonus d’équipe (80 %). ' : '') + q.e;
+    sm.textContent = g.bonus ? 'Bonus d’équipe : au moins 80 % de bonnes réponses.' : taux > 0.5 ? 'Encore un peu et c’est le bonus d’équipe (80 %).' : 'Le bonus d’équipe arrive quand au moins 80 % trouvent.';
     $('b-phrase').appendChild(sm);
     $('b-gain').innerHTML = '+' + nb(g.points) + (g.bonus ? '<small>dont ' + B.BONUS + ' de bonus d’équipe</small>' : '<small>pour la classe</small>');
     $('e-question').classList.add('corr');
     $('q-bilan').hidden = false; $('voir').hidden = true; $('suivante').hidden = false;
-    $('suivante').textContent = P.n + 1 >= P.questions.length ? 'Voir le score final ›' : 'Question suivante ›';
+    $('suivante').textContent = P.n + 1 >= P.total ? 'Voir le score final ›' : 'Question suivante ›';
     jauge();
-    try { await Direct.maj(P.code, { etat: 'correction', bonne: q.a, e: q.e, bonnes, joueurs, gain: g.points, bonus: g.bonus, score: P.score }); }
+    try { await Direct.maj(P.code, { etat: 'correction', bonnes, joueurs, gain: g.points, bonus: g.bonus, score: P.score }); }
     catch (e) { console.error(e); }
   }
   $('suivante').onclick = () => questionSuivante();
 
   /* ── 4. Fin : le score commun part au classement des classes (jeu « quiz ») ── */
   async function terminer() {
-    P.etatLocal = 'fin'; arreter();
+    P.etatLocal = 'fin'; arreter(); QuizMusique.arreter(); QuizMusique.fin();
     montrer('e-fin');
     $('fin-tp').textContent = 'TP ' + P.tp + ' · ' + P.nomTp;
     $('fin-titre').textContent = 'Bravo à toute la ' + P.classe + ' !';
     $('fin-score').textContent = nb(P.score);
     const taux = P.reponsesTotal ? Math.round(P.bonnesTotal / P.reponsesTotal * 100) : 0;
-    $('fin-detail').textContent = `${taux} % de bonnes réponses` + (P.bonus ? `, et ${P.bonus} bonus d’équipe sur ${P.questions.length} questions.` : '.');
+    $('fin-detail').textContent = `${taux} % de bonnes réponses` + (P.bonus ? `, et ${P.bonus} bonus d’équipe sur ${P.total} questions.` : '.');
     try { await Direct.maj(P.code, { etat: 'fin', score: P.score }); } catch (e) { console.error(e); }
     const envoi = $('fin-envoi');
     if (P.score <= 0) { envoi.textContent = ''; return; }
@@ -448,6 +499,12 @@
     }
   }
   $('nouveau').onclick = () => { P = null; $('titre-barre').textContent = 'Quiz de la classe en direct'; preparer(); };
+
+  /* Musique (quiz-musique.js) : bouton oui / non, retenu sur l'appareil */
+  function boutonMusique() { const on = QuizMusique.estActive(); $('musique').textContent = 'Musique : ' + (on ? 'oui' : 'non'); $('musique').setAttribute('aria-pressed', on); }
+  $('musique').onclick = () => { QuizMusique.active(!QuizMusique.estActive()); boutonMusique();
+    if (QuizMusique.estActive() && P && P.etatLocal === 'question') QuizMusique.jouer(); };
+  boutonMusique();
 
   /* Plein écran pour le projecteur */
   $('plein').onclick = () => {

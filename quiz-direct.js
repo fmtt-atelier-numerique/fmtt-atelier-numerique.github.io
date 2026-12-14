@@ -77,6 +77,7 @@ const Direct = (function () {
       ecouterPartie: (code, cb) => F.onSnapshot(partie(code), s => cb(s.exists() ? s.data() : null), () => cb(null)),
       rejoindre: code => F.setDoc(F.doc(db, 'parties', code, 'joueurs', uid), { t: F.serverTimestamp() }),
       ecouterJoueurs: (code, cb) => F.onSnapshot(F.collection(db, 'parties', code, 'joueurs'), s => cb(s.size)),
+      // choix = 1 si l'iPad a bien répondu à SA question, 0 sinon (une question différente par iPad, 14/12)
       repondre: (code, n, choix) => F.setDoc(F.doc(db, 'parties', code, 'reponses', uid + '_' + n), { n, choix }),
       ecouterReponses: (code, n, cb) => F.onSnapshot(F.query(F.collection(db, 'parties', code, 'reponses'), F.where('n', '==', n)),
         s => cb(s.docs.map(d => d.data().choix)))
@@ -87,10 +88,10 @@ const Direct = (function () {
   return Object.assign({ mode }, b);
 })();
 
-/* Barème coopératif (Denis, 14/12) : 20 questions, 5 points par bonne réponse d'un élève (10 quand il y avait 10 questions),
+/* Barème coopératif (Denis, 14/12) : 15 questions, 5 points par bonne réponse d'un élève (10 quand il y avait 10 questions),
    + 25 points de bonus d'équipe quand au moins 80 % des iPad connectés ont trouvé. Plafond : 3000 (script Google). */
 const QuizBareme = {
-  PAR_BONNE: 5, BONUS: 25, SEUIL: 0.8, MAX: 3000, NB_QUESTIONS: 20, DUREE: 20,
+  PAR_BONNE: 5, BONUS: 25, SEUIL: 0.8, MAX: 3000, NB_QUESTIONS: 15, RESERVE: 40, DUREE: 20,
   points(bonnes, joueurs) {
     const bonus = joueurs > 0 && bonnes / joueurs >= this.SEUIL ? this.BONUS : 0;
     return { points: bonnes * this.PAR_BONNE + bonus, bonus: bonus > 0 };
