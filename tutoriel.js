@@ -52,7 +52,7 @@ const Tutoriel = (function () {
     { jeu: 'classe', cible: '#tu-m-classes', titre: 'Dans un jeu : ta classe',
       texte: 'D’abord, touche ta classe. Tes points iront à ta classe. Ton nom n’est jamais enregistré.' },
     { jeu: 'test', cible: '#tu-m-test', titre: 'Le test d’entrée',
-      texte: 'Avant de jouer : <b>5 questions</b> sur le TP. Tu as droit à <b>2 erreurs</b>. Raté ? Relis la fiche, puis réessaie avec de nouvelles questions.' },
+      texte: 'Avant de jouer : un petit test sur le TP. Dès <b>3 bonnes réponses</b>, c\'est réussi. Tu as droit à <b>2 erreurs</b>. Raté ? Relis la fiche, puis réessaie avec de nouvelles questions.' },
     { jeu: 'jeu', cible: '#tu-m-jeu', titre: 'Le jeu',
       texte: 'Un jeu par TP : une mission, un défi… Ici, tu règles les piliers des montagnes russes. Chaque partie est différente !' },
     { jeu: 'jeu', cible: '#tu-m-aide', titre: 'Tu es bloqué ?',

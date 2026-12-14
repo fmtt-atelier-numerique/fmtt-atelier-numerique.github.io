@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    Test d'entrée — commun à toutes les pages de jeux (décision de Denis, 2026-12-09)
-   Avant de jouer (et de gagner des points), l'élève répond à 5 questions
-   de niveau 1-2 sur le TP. Plus de 2 erreurs : il revoit la fiche Rattraper
-   s'il veut, puis reçoit de NOUVELLES questions.
+   Avant de jouer (et de gagner des points), l'élève répond à 5 questions maximum
+   de niveau 1-2 sur le TP. Dès 3 bonnes réponses, le test est réussi et il passe au jeu
+   sans répondre aux suivantes (demande de Denis, 14/12). Plus de 2 erreurs : il revoit
+   la fiche Rattraper s'il veut, puis reçoit de NOUVELLES questions.
 
    Utilisation dans une page de jeux :
      TestEntree.avant(() => JEUX[i].start(), {
@@ -22,7 +23,7 @@
      .feedback .btn-row .btn .btn-accent .btn-ghost .jude.
    ═══════════════════════════════════════════════════════════════ */
 const TestEntree = (function () {
-  const NB = 5, MAX_ERREURS = 2;
+  const NB = 5, MAX_ERREURS = 2, BUT = NB - MAX_ERREURS;   // BUT = bonnes réponses qui suffisent (3)
   /* Quand le test revient-il ? 'page' = à chaque ouverture de la page (pas pour un « Rejouer ») */
   const MODE = 'page';
   /* TP qui ont une image dans img/tests/ (tp1-1.jpg…) */
@@ -101,7 +102,7 @@ const TestEntree = (function () {
   function commencer() {
     T.essai++;
     T.questions = tirer(T.opt);
-    T.i = 0; T.erreurs = 0;
+    T.i = 0; T.erreurs = 0; T.bonnes = 0;
     if (T.essai === 1) fenetreJude(question); else question();
   }
 
@@ -111,12 +112,12 @@ const TestEntree = (function () {
     const img = IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=2" alt="">` : '';
     const contenu = `
         <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
-        <div class="q-count">Question ${T.i + 1} / ${NB}</div>
+        <div class="q-count">Question ${T.i + 1} / ${NB} · Bonnes réponses : ${T.bonnes} / ${BUT}</div>
         <div class="q-text">${esc(it.q)}</div>
         <div class="options">${it.o.map((t, k) => `<button class="opt" onclick="TestEntree._repondre(${k})">${esc(t)}</button>`).join('')}</div>
         <div class="feedback" id="te-fb"></div>
         <div class="btn-row" id="te-suite" style="display:none;">
-          <button class="btn btn-accent" onclick="TestEntree._suite()">${T.i + 1 < NB ? 'Question suivante ›' : 'Voir mon résultat ›'}</button>
+          <button class="btn btn-accent" id="te-suite-btn" onclick="TestEntree._suite()">${T.i + 1 < NB ? 'Question suivante ›' : 'Voir mon résultat ›'}</button>
         </div>`;
     // Avec une image : l'image à gauche, la question à droite (demande de Denis, 10/12)
     T.opt.main.innerHTML = `<div class="card">${img ? `<div class="te-2col">${img}<div class="te-droite">${contenu}</div></div>` : contenu}</div>`;
@@ -130,7 +131,7 @@ const TestEntree = (function () {
         <div class="te-pop-jude" role="img" aria-label="Jude"></div>
         <div>
           <h2 id="te-pop-titre">Test d'entrée</h2>
-          <p>Avant de jouer, tu dois réaliser ce test : <b>${NB} questions</b> sur le TP. Tu as droit à <b>${MAX_ERREURS} erreurs</b> maximum. Ensuite, place au jeu !</p>
+          <p>Avant de jouer, tu dois réaliser ce test sur le TP. Dès que tu as <b>${BUT} bonnes réponses</b>, il est réussi : place au jeu ! Tu as droit à <b>${MAX_ERREURS} erreurs</b> maximum.</p>
           <button type="button" class="te-go">Commencer le test ›</button>
         </div>
       </div>`;
@@ -143,30 +144,31 @@ const TestEntree = (function () {
   function repondre(k) {
     const it = T.questions[T.i], opts = T.opt.main.querySelectorAll('.opt'), ok = k === it.a;
     opts.forEach(b => b.disabled = true);
-    opts[it.a].classList.add('good'); if (!ok) { opts[k].classList.add('bad'); T.erreurs++; }
+    opts[it.a].classList.add('good'); if (!ok) { opts[k].classList.add('bad'); T.erreurs++; } else T.bonnes++;
     const fb = document.getElementById('te-fb');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
     fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e || '');
+    if (T.bonnes >= BUT) document.getElementById('te-suite-btn').textContent = 'Voir mon résultat ›';   // 3 bonnes : fini
     document.getElementById('te-suite').style.display = 'flex';
   }
 
   function suite() {
     T.i++;
-    if (T.i < NB) return question();
-    const bonnes = NB - T.erreurs;
+    if (T.i < NB && T.bonnes < BUT) return question();   // dès 3 bonnes réponses : test réussi, on s'arrête
+    const bonnes = T.bonnes, posees = T.i;
     window.scrollTo({ top: 0 });
     if (T.erreurs <= MAX_ERREURS) {
       reussis[T.opt.tp] = true;
       T.opt.main.innerHTML = `
         <div class="card">
-          <div class="step-title">Test réussi : ${bonnes} / ${NB}</div>
-          <div class="jude"><span>${bonnes === NB ? 'Parfait, tu as tout compris !' : 'Bien joué, tu as compris l\'essentiel.'} Place au jeu : c'est là que tu gagnes des points pour ta classe.</span></div>
+          <div class="step-title">Test réussi : ${bonnes} / ${posees}</div>
+          <div class="jude"><span>${T.erreurs === 0 ? 'Parfait, sans aucune erreur !' : 'Bien joué, tu as compris l\'essentiel.'} Place au jeu : c'est là que tu gagnes des points pour ta classe.</span></div>
           <div class="btn-row"><button class="btn btn-accent" onclick="TestEntree._jouer()">Jouer ›</button></div>
         </div>`;
     } else {
       T.opt.main.innerHTML = `
         <div class="card">
-          <div class="step-title">Pas encore : ${bonnes} / ${NB}</div>
+          <div class="step-title">Pas encore : ${bonnes} / ${posees}</div>
           <div class="jude"><span>Tu as fait ${T.erreurs} erreurs : c'est plus de ${MAX_ERREURS}. ${T.opt.fiche ? 'Relis la fiche du TP, puis réessaie' : 'Relis l\'aide (?) en haut, puis réessaie'} avec de <strong>nouvelles questions</strong>.</span></div>
           <div class="btn-row">
             ${T.opt.fiche ? `<a class="btn btn-ghost" href="${esc(T.opt.fiche)}">Ouvrir la fiche ›</a>` : ''}
