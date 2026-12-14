@@ -62,14 +62,14 @@
     .regle-coop { background: #fff; border-left: 6px solid var(--vert); border-radius: 0 16px 16px 0; padding: 12px 18px; color: var(--encre-douce); font-size: 16px; }
 
     /* 2. Salle d'attente */
-    .attente { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+    .attente { flex: 1; display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
     .etiquette { display: inline-block; background: var(--taupe); color: #fff; font: 700 16px 'Montserrat', sans-serif; border-radius: 0 16px 16px 0;
       margin-left: -1.8rem; padding: 8px 22px 8px 1.8rem; }
     .grand-titre { font: 800 54px/1.1 'Montserrat', sans-serif; margin: 18px 0 10px; }
     .consigne { font-size: 26px; line-height: 1.4; }
     .consigne b { color: var(--brun); }
     .consigne.petit { font-size: 20px; color: var(--encre-douce); margin-top: 10px; }
-    .code { font: 800 clamp(70px, 9vw, 140px)/1 'Montserrat', sans-serif; letter-spacing: .12em; color: var(--brun); margin: 18px 0 6px; }
+    .code { font: 800 clamp(110px, 16vw, 230px)/1 'Montserrat', sans-serif; letter-spacing: .12em; color: var(--brun); margin: 18px 0 6px; }
     .qr { width: min(40vw, 62vh); aspect-ratio: 1; background: #fff; border: 3px solid var(--taupe); border-radius: 18px; padding: 10px; }
     .qr svg { display: block; width: 100%; height: 100%; }
     .qr-legende { text-align: center; font: 600 16px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 8px; }
@@ -187,14 +187,13 @@
       <div>
         <span class="etiquette" id="att-tp"></span>
         <p class="grand-titre" id="att-titre"></p>
-        <p class="consigne">Sur ton iPad, ouvre l’app <b>FMTT</b>, touche <b>« Scanner »</b> et scanne le QR code.</p>
-        <!-- Pas de code à taper (Denis 14/12) : le QR code contient tout -->
-        <p class="code" id="att-code" hidden></p>
+        <!-- Denis 14/12 23 h 50 : plus de QR code, seulement un code à taper -->
+        <p class="consigne">Sur ton iPad, ouvre l’app <b>FMTT</b>, touche <b>« Quiz en direct »</b> et tape ce code :</p>
+        <p class="code" id="att-code"></p>
         <div class="connectes"><span class="n" id="att-n">0</span><span id="att-n-txt">iPad connectés</span></div>
         <div class="bas"><button class="btn vert" type="button" id="commencer" disabled>Commencer le quiz</button>
           <button class="btn clair" type="button" id="annuler">Annuler</button></div>
       </div>
-      <div><div class="qr" id="att-qr"></div><p class="qr-legende">Scanne-moi avec le Scanner de l’app</p></div>
     </div>
   </section>
 
@@ -243,7 +242,6 @@
 </main>
 <footer>Cours de FMTT - Mr. Van Damme</footer>
 
-<script src="qrcode.js"></script>
 <script src="classement.js?v=25"></script>
 <script src="firebase-quiz.js?v=1"></script>
 <script src="quiz-direct.js?v=5"></script>
@@ -389,9 +387,7 @@
     $('att-tp').textContent = 'TP ' + P.tp + ' · ' + P.nomTp;
     $('att-titre').textContent = 'Quiz de la ' + P.classe;
     $('att-code').textContent = P.code;
-    $('titre-barre').textContent = 'Quiz de la ' + P.classe;
-    const qr = qrcode(0, 'M'); qr.addData('FMTT-QUIZ:' + P.code); qr.make();   // pas une adresse : seul le Scanner de l'app l'ouvre (pas l'appareil photo)
-    $('att-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    $('titre-barre').textContent = 'Quiz de la ' + P.classe + ' · code ' + P.code;
     if (stopJoueurs) stopJoueurs();
     stopJoueurs = Direct.ecouterJoueurs(P.code, n => {
       P.joueurs = n; $('att-n').textContent = n; $('att-n-txt').textContent = n > 1 ? 'iPad connectés' : 'iPad connecté';
