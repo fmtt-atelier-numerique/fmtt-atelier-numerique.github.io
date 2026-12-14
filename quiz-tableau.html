@@ -188,8 +188,8 @@
         <span class="etiquette" id="att-tp"></span>
         <p class="grand-titre" id="att-titre"></p>
         <p class="consigne">Sur ton iPad, ouvre l’app <b>FMTT</b>, touche <b>« Scanner »</b> et scanne le QR code.</p>
-        <p class="consigne petit">Ou touche « Quiz en direct » et tape le code :</p>
-        <p class="code" id="att-code"></p>
+        <!-- Pas de code à taper (Denis 14/12) : le QR code contient tout -->
+        <p class="code" id="att-code" hidden></p>
         <div class="connectes"><span class="n" id="att-n">0</span><span id="att-n-txt">iPad connectés</span></div>
         <div class="bas"><button class="btn vert" type="button" id="commencer" disabled>Commencer le quiz</button>
           <button class="btn clair" type="button" id="annuler">Annuler</button></div>
@@ -389,7 +389,7 @@
     $('att-tp').textContent = 'TP ' + P.tp + ' · ' + P.nomTp;
     $('att-titre').textContent = 'Quiz de la ' + P.classe;
     $('att-code').textContent = P.code;
-    $('titre-barre').textContent = 'Quiz de la ' + P.classe + ' · code ' + P.code;
+    $('titre-barre').textContent = 'Quiz de la ' + P.classe;
     const qr = qrcode(0, 'M'); qr.addData(SITE + 'quiz.html?code=' + P.code); qr.make();
     $('att-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
     if (stopJoueurs) stopJoueurs();
