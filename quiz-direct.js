@@ -10,7 +10,14 @@
      d'un même navigateur (pour tester sur un seul ordinateur).
    ► Règles de sécurité Firestore : voir prof/regles-firestore.txt (à coller dans la console Firebase).
    ═══════════════════════════════════════════════════════════════ */
-const FIREBASE_CONFIG = null;   // ex. { apiKey: '…', authDomain: '…', projectId: '…', appId: '…' }
+const FIREBASE_CONFIG = {        // projet Firebase « FMTT-QUIZ » de Mr. Van Damme (14/12/2026)
+  apiKey: 'AIzaSyD9twqTiZwk31g9VG8ipjuOcfRFivNQEPo',
+  authDomain: 'fmtt-quiz.firebaseapp.com',
+  projectId: 'fmtt-quiz',
+  storageBucket: 'fmtt-quiz.firebasestorage.app',
+  messagingSenderId: '45032475743',
+  appId: '1:45032475743:web:c07227180961fd3cc19fea'
+};
 
 const Direct = (function () {
   const essai = !FIREBASE_CONFIG || /[?&]essai\b/.test(location.search);
