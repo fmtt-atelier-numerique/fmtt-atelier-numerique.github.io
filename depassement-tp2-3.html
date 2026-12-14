@@ -606,6 +606,11 @@
     .reflexes .opt.choisi { background: var(--taupe-clair); border-color: var(--brun); border-width: 2.5px; font-weight: 600; }
     .step-title small { font-weight: 400; font-size: 14px; color: var(--ink-muted); }
 
+    /* Bilan sans Jude (Denis 14/12) : photo du TP à la place du médaillon, message dans un simple encadré */
+    .contrat-photo { flex: 0 0 auto; width: 150px; height: 100px; border-radius: 16px; border: 5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #f0eae6 center / cover no-repeat; }
+    .contrat .bulle { border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; font-family: 'Open Sans', sans-serif; }
+    .contrat .bulle::before, .contrat .bulle::after { content: none !important; display: none !important; }
+    @media (max-width: 520px) { .contrat-photo { width: 96px; height: 64px; } }
     /* Plus de bulles de Jude (Denis 14/12) : les anciennes bulles « .jude » deviennent une simple consigne, sans queue ni signature */
     .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
       font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
@@ -678,7 +683,7 @@
 <script src="regles.js?v=1"></script>
 <script src="mode-prof.js?v=2"></script>
 <script src="signalement.js?v=1"></script>
-<script src="test-entree.js?v=8"></script>
+<script src="test-entree.js?v=9"></script>
 <script>
 const TP = '2.3';
 
@@ -857,7 +862,7 @@ function finish(jeu, points, lignes, message){
     <div class="contrat">
       <div class="contrat-titre">Bilan de partie</div>
       <div class="contrat-jude">
-        <img src="jude-bilan.png" alt="Jude" width="120" height="120">
+        <div class="contrat-photo" style="background-image:url(img/tests/tp${TP.replace('.', '-')}.jpg?v=2)"></div>
         <div class="bulle">${message}</div>
       </div>
       <div class="contrat-texte">
