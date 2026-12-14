@@ -97,7 +97,7 @@
     /* ── 2. Ouverture ── */
     /* Bandeau d’accueil (2026-12-10, choix de Denis) : une vraie photo d’établi (Pexels), sans crédit affiché (demande de Denis 11/12) */
     .bandeau { width: 100%; margin: 0; position: relative; }
-    .bandeau img { display: block; width: 100%; height: clamp(220px, 38vw, 470px); object-fit: cover; object-position: 50% 50%;
+    .bandeau img { display: block; width: 100%; height: clamp(180px, 21vw, 300px);  /* moins haute (Denis 14/12) : les TP se voient dès le premier écran */ object-fit: cover; object-position: 50% 50%;
       -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
     /* Diaporama (demande de Denis 11/12) : les photos des TP passent en fondu par-dessus la photo de l’établi */
     .bandeau img.diapo { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 1.6s ease; }
@@ -540,7 +540,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <script src="classement.js?v=25"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=2"></script>
-<script src="tutoriel.js?v=6"></script>
+<script src="tutoriel.js?v=7"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;

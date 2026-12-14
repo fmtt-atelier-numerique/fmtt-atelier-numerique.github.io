@@ -103,8 +103,10 @@ const TestEntree = (function () {
     T.essai++;
     T.questions = tirer(T.opt);
     T.i = 0; T.erreurs = 0; T.bonnes = 0;
-    if (T.essai === 1) fenetreTest(question); else question();
+    question();   // plus de fenêtre « Commencer le test » : la 1re question s'affiche tout de suite (Denis 14/12, chemin plus court)
   }
+
+  const compte = () => `Bonnes réponses : ${T.bonnes} / ${BUT} pour jouer · Erreurs permises : ${Math.max(0, MAX_ERREURS - T.erreurs)}`;
 
   function question() {
     const it = T.questions[T.i];
@@ -112,7 +114,7 @@ const TestEntree = (function () {
     const img = IMAGES.has(T.opt.tp) ? `<img class="te-image" src="img/tests/tp${T.opt.tp.replace('.', '-')}.jpg?v=2" alt="">` : '';
     const contenu = `
         <div class="te-haut"><div class="step-title">Test d'entrée</div>${boutonPasser()}</div>
-        <div class="q-count">Question ${T.i + 1} / ${NB} · Bonnes réponses : ${T.bonnes} / ${BUT}</div>
+        <div class="q-count" id="te-compte">${compte()}</div>
         <div class="q-text">${esc(it.q)}</div>
         <div class="options">${it.o.map((t, k) => `<button class="opt" onclick="TestEntree._repondre(${k})">${esc(t)}</button>`).join('')}</div>
         <div class="feedback" id="te-fb"></div>
@@ -124,6 +126,7 @@ const TestEntree = (function () {
   }
 
   /* Fenêtre avant le 1er essai : elle annonce le test (demande de Denis, 10/12 ; photo du TP au lieu de Jude depuis le 14/12) */
+  /* (Plus utilisée depuis le 14/12 : gardée si Denis veut la remettre) */
   function fenetreTest(suite) {
     const v = document.createElement('div');
     v.className = 'te-voile';
@@ -148,7 +151,10 @@ const TestEntree = (function () {
     const fb = document.getElementById('te-fb');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
     fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e || '');
-    if (T.bonnes >= BUT || T.erreurs > MAX_ERREURS) document.getElementById('te-suite-btn').textContent = 'Voir mon résultat ›';   // 3 bonnes ou 3 erreurs : fini
+    document.getElementById('te-compte').textContent = compte();   // compteur à jour tout de suite
+    const btn = document.getElementById('te-suite-btn');
+    if (T.bonnes >= BUT) btn.textContent = 'Test réussi : jouer ›';   // 3 bonnes : on va droit au jeu, sans écran « Test réussi » (Denis 14/12)
+    else if (T.erreurs > MAX_ERREURS) btn.textContent = 'Voir mon résultat ›';   // 3 erreurs : fini
     document.getElementById('te-suite').style.display = 'flex';
   }
 
@@ -159,6 +165,7 @@ const TestEntree = (function () {
     window.scrollTo({ top: 0 });
     if (T.erreurs <= MAX_ERREURS) {
       reussis[T.opt.tp] = true;
+      if (T.bonnes >= BUT) return jouer();   // réussi : directement au jeu (la fenêtre des règles s'ouvre par-dessus)
       T.opt.main.innerHTML = `
         <div class="card">
           <div class="step-title">Test réussi : ${bonnes} / ${posees}</div>

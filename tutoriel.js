@@ -173,7 +173,7 @@ const Tutoriel = (function () {
     test: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte" id="tu-m-test"><h4>Test d’entrée</h4><div class="tu-m-test">
         <img src="img/tests/tp1-1.jpg?v=2" alt="">
-        <div class="q"><div class="tu-m-pastilles"><span>Question 1 sur 5</span><span>Erreurs : 0 sur 2</span></div>
+        <div class="q"><div class="tu-m-pastilles"><span>Bonnes réponses : 0 sur 3</span><span>Erreurs permises : 2</span></div>
           <div class="tu-m-q">Sur le plan, 1 cm représente 20 m. Un pilier de 3 cm mesure en vrai…</div>
           <div class="tu-m-opt ok">60 m</div><div class="tu-m-opt">23 m</div><div class="tu-m-opt">6 m</div></div></div></div>`,
     jeu: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
