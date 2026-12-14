@@ -68,8 +68,9 @@
     .grand-titre { font: 800 54px/1.1 'Montserrat', sans-serif; margin: 18px 0 10px; }
     .consigne { font-size: 26px; line-height: 1.4; }
     .consigne b { color: var(--brun); }
-    .code { font: 800 clamp(90px, 13vw, 190px)/1 'Montserrat', sans-serif; letter-spacing: .12em; color: var(--brun); margin: 18px 0 6px; }
-    .qr { width: min(34vw, 52vh); aspect-ratio: 1; background: #fff; border: 3px solid var(--taupe); border-radius: 18px; padding: 10px; }
+    .consigne.petit { font-size: 20px; color: var(--encre-douce); margin-top: 10px; }
+    .code { font: 800 clamp(70px, 9vw, 140px)/1 'Montserrat', sans-serif; letter-spacing: .12em; color: var(--brun); margin: 18px 0 6px; }
+    .qr { width: min(40vw, 62vh); aspect-ratio: 1; background: #fff; border: 3px solid var(--taupe); border-radius: 18px; padding: 10px; }
     .qr svg { display: block; width: 100%; height: 100%; }
     .qr-legende { text-align: center; font: 600 16px 'Montserrat', sans-serif; color: var(--encre-douce); margin-top: 8px; }
     .connectes { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; background: #fff; border: 3px solid var(--taupe-clair);
@@ -186,13 +187,14 @@
       <div>
         <span class="etiquette" id="att-tp"></span>
         <p class="grand-titre" id="att-titre"></p>
-        <p class="consigne">Sur ton iPad, ouvre l’app <b>FMTT</b>, touche <b>« Quiz en direct »</b> et tape le code :</p>
+        <p class="consigne">Sur ton iPad, ouvre l’app <b>FMTT</b>, touche <b>« Scanner »</b> et scanne le QR code.</p>
+        <p class="consigne petit">Ou touche « Quiz en direct » et tape le code :</p>
         <p class="code" id="att-code"></p>
         <div class="connectes"><span class="n" id="att-n">0</span><span id="att-n-txt">iPad connectés</span></div>
         <div class="bas"><button class="btn vert" type="button" id="commencer" disabled>Commencer le quiz</button>
           <button class="btn clair" type="button" id="annuler">Annuler</button></div>
       </div>
-      <div><div class="qr" id="att-qr"></div><p class="qr-legende">ou scanne ce QR code</p></div>
+      <div><div class="qr" id="att-qr"></div><p class="qr-legende">Scanne-moi avec le Scanner de l’app</p></div>
     </div>
   </section>
 
