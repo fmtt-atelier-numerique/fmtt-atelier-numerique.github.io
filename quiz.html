@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script>
+  <title>Quiz en direct - FMTT</title>
+  <script src="fermeture.js?v=9"></script>
+  <script src="retour.js?v=2"></script>
+  <!-- Quiz de la classe en direct, PAGE DE L'ÉLÈVE (demande de Denis, 14/12/2026).
+       L'élève tape seulement le code affiché au tableau : pas de pseudo, aucun nom.
+       Il ne voit jamais de score personnel : seulement si SA réponse est bonne et le score commun de la classe. -->
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px;
+      --r0: #6b4f3b; --r1: #4ea62e; --r2: #b9752f; --r3: #3f6f86; }
+    html, body { height: 100%; }
+    html, button, a, input { touch-action: manipulation; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 18px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+    .barre { background: rgba(248,244,242,.94); border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; gap: 12px; min-height: 60px; }
+    .retour { font: 700 15px 'Montserrat', sans-serif; color: var(--brun); text-decoration: none; padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .classe-barre { margin-left: auto; font: 700 16px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 1.2rem 1.4rem; display: flex; flex-direction: column; }
+    .ecran { flex: 1; display: flex; flex-direction: column; }
+    .ecran[hidden] { display: none; }
+    .centre { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    h1 { font: 700 34px/1.15 'Montserrat', sans-serif; margin-bottom: .4rem; }
+    .chapeau { color: var(--encre-douce); font-size: 19px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; padding: 12px 30px; border-radius: var(--coin);
+      border: 2px solid var(--brun); background: var(--brun); color: #fff; font: 700 20px 'Montserrat', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .btn[hidden], [hidden] { display: none !important; }
+    .btn:disabled { opacity: .5; }
+    .erreur { color: var(--rouge); font-weight: 600; min-height: 1.5em; margin-top: .8rem; }
+
+    /* Code */
+    .carte-code { background: #fff; border: 3px solid var(--taupe-clair); border-radius: var(--coin); padding: 28px 34px; max-width: 520px; width: 100%; margin-top: 22px; }
+    .carte-code input { width: 100%; font: 800 56px 'Montserrat', sans-serif; letter-spacing: .3em; text-align: center; padding: 10px 0 10px .3em;
+      border: 3px solid var(--taupe); border-radius: 18px; background: var(--papier); color: var(--brun); }
+    .carte-code input:focus { outline: none; border-color: var(--brun); }
+    .carte-code .btn { width: 100%; margin-top: 16px; }
+    .coop { margin-top: 22px; max-width: 560px; color: var(--encre-douce); font-size: 16px; }
+
+    /* Attente */
+    .pastille { display: inline-block; background: var(--taupe); color: #fff; font: 700 15px 'Montserrat', sans-serif; border-radius: 0 16px 16px 16px; padding: 6px 16px; }
+    .grand { font: 800 40px/1.15 'Montserrat', sans-serif; margin: 14px 0 8px; }
+    .points { display: flex; gap: 10px; margin-top: 26px; }
+    .points span { width: 16px; height: 16px; border-radius: 50%; background: var(--taupe); animation: sauter 1.2s infinite ease-in-out; }
+    .points span:nth-child(2) { animation-delay: .2s; } .points span:nth-child(3) { animation-delay: .4s; }
+    @keyframes sauter { 0%, 80%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-12px); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .points span { animation: none; } }
+
+    /* Question */
+    .haut-q { display: flex; align-items: center; gap: 14px; }
+    .num { font: 700 16px 'Montserrat', sans-serif; color: #fff; background: var(--brun); border-radius: 0 14px 14px 14px; padding: 6px 16px; }
+    .chrono { margin-left: auto; font: 800 26px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 3px solid var(--brun); border-radius: 50%;
+      width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+    .chrono.fin { color: var(--rouge); border-color: var(--rouge); }
+    .question { font: 700 28px/1.3 'Montserrat', sans-serif; margin: 16px 0 18px; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; align-content: start; }
+    .rep { display: flex; align-items: center; gap: 16px; text-align: left; color: #fff; border: 0; border-radius: var(--coin); padding: 16px 20px; min-height: 130px;
+      font: 700 22px/1.25 'Montserrat', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .25s, transform .15s; }
+    .rep:active { transform: scale(.98); }
+    .rep .lettre { flex: none; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .rep.choisie { outline: 5px solid var(--encre); outline-offset: 3px; }
+    .rep.terne { opacity: .3; }
+    .rep:disabled { cursor: default; }
+    .r0 { background: var(--r0); } .r1 { background: var(--r1); } .r2 { background: var(--r2); } .r3 { background: var(--r3); }
+    .envoye { margin-top: 16px; text-align: center; font: 700 20px 'Montserrat', sans-serif; color: var(--brun); min-height: 1.5em; }
+
+    /* Correction */
+    .verdict { font: 800 44px/1.1 'Montserrat', sans-serif; margin-bottom: 8px; }
+    .verdict.ok { color: var(--vert); } .verdict.ko { color: var(--brun); }
+    .explication { font-size: 20px; max-width: 760px; }
+    .explication b { font-family: 'Montserrat', sans-serif; }
+    .classe-carte { margin-top: 26px; background: #fff; border: 3px solid var(--taupe-clair); border-radius: var(--coin); padding: 18px 26px; max-width: 640px; width: 100%; }
+    .classe-carte .lib { font: 700 16px 'Montserrat', sans-serif; color: var(--encre-douce); }
+    .classe-carte .val { font: 800 46px 'Montserrat', sans-serif; color: var(--vert); }
+    .classe-carte .det { font-size: 17px; }
+    footer { text-align: center; font: 13px 'Montserrat', sans-serif; color: var(--encre-douce); padding: 10px; }
+    @media (max-width: 700px) { .reponses { grid-template-columns: 1fr; } .rep { min-height: 84px; } .question { font-size: 23px; } }
+  </style>
+</head>
+<body>
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html">‹ Retour à l’atelier</a>
+    <span data-mode-prof></span>
+    <span class="classe-barre" id="classe-barre"></span>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Taper le code -->
+  <section class="ecran" id="e-code">
+    <div class="centre">
+      <h1>Quiz en direct</h1>
+      <p class="chapeau">Tape le code affiché au tableau.</p>
+      <form class="carte-code" id="form-code" autocomplete="off">
+        <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="Code du quiz" autocomplete="off">
+        <button class="btn" type="submit" id="rejoindre">Rejoindre</button>
+        <p class="erreur" id="erreur" aria-live="polite"></p>
+      </form>
+      <p class="coop">Ici, pas de pseudo et pas de classement entre vous : chaque bonne réponse fait gagner des points à toute la classe.</p>
+    </div>
+  </section>
+
+  <!-- 2. En attente du tableau -->
+  <section class="ecran" id="e-attente" hidden>
+    <div class="centre">
+      <span class="pastille" id="att-tp"></span>
+      <p class="grand" id="att-titre">Tu es dans le quiz !</p>
+      <p class="chapeau" id="att-texte">Regarde le tableau : le quiz va commencer.</p>
+      <div class="points" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <!-- 3. Question -->
+  <section class="ecran" id="e-question" hidden>
+    <div class="haut-q"><span class="num" id="q-num"></span><span class="chrono" id="q-chrono"></span></div>
+    <p class="question" id="q-texte"></p>
+    <div class="reponses" id="q-reponses"></div>
+    <p class="envoye" id="q-envoye" aria-live="polite"></p>
+  </section>
+
+  <!-- 4. Correction -->
+  <section class="ecran" id="e-correction" hidden>
+    <div class="centre">
+      <p class="verdict" id="c-verdict"></p>
+      <p class="explication" id="c-explication"></p>
+      <div class="classe-carte">
+        <p class="lib" id="c-lib"></p>
+        <p class="val" id="c-gain"></p>
+        <p class="det" id="c-det"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Fin -->
+  <section class="ecran" id="e-fin" hidden>
+    <div class="centre">
+      <span class="pastille" id="fin-tp"></span>
+      <p class="grand" id="fin-titre"></p>
+      <p class="verdict ok" id="fin-score"></p>
+      <p class="chapeau">C’est le score de toute la classe. Merci pour ton aide !</p>
+      <p style="margin-top:24px"><a class="btn" href="index.html">Retour à l’atelier</a></p>
+    </div>
+  </section>
+</main>
+<footer>Cours de FMTT - Mr. Van Damme</footer>
+
+<script src="mode-prof.js?v=2"></script>
+<script src="firebase-quiz.js?v=1"></script>
+<script src="quiz-direct.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LETTRES = ['A', 'B', 'C', 'D'];
+  const nb = n => Math.round(n).toLocaleString('fr-BE');
+  const pts = n => nb(n) + (Math.abs(n) > 1 ? ' points' : ' point');
+  const CLE = 'fmtt-quiz-code';           // sessionStorage : pour revenir dans le quiz si la page se recharge
+  function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
+
+  let code = '', stop = null, nVu = -2, monChoix = {}, minuterie = null, dernier = null;
+
+  $('code').addEventListener('input', () => { $('code').value = $('code').value.replace(/\D/g, '').slice(0, 4); $('erreur').textContent = ''; });
+  $('form-code').onsubmit = e => { e.preventDefault(); rejoindre($('code').value); };
+
+  async function rejoindre(c) {
+    if (!/^\d{4}$/.test(c)) { $('erreur').textContent = 'Le code a 4 chiffres.'; return; }
+    $('rejoindre').disabled = true; $('erreur').textContent = '';
+    try {
+      await Direct.pret();
+      if (!(await Direct.existe(c))) { $('erreur').textContent = 'Ce code ne marche pas. Regarde bien le tableau.'; $('rejoindre').disabled = false; return; }
+      try { await Direct.rejoindre(c); } catch (e) { /* déjà dans ce quiz (page rechargée) */ }
+      code = c; try { sessionStorage.setItem(CLE, c); } catch (e) {}
+      if (stop) stop();
+      stop = Direct.ecouterPartie(c, afficher);
+    } catch (e) {
+      console.error(e);
+      $('erreur').textContent = 'Pas de connexion. Vérifie le Wi-Fi et réessaie.';
+    }
+    $('rejoindre').disabled = false;
+  }
+
+  function afficher(p) {
+    if (!p || p.etat === 'annule') {
+      try { sessionStorage.removeItem(CLE); } catch (e) {}
+      if (stop) { stop(); stop = null; }
+      montrer('e-code'); $('classe-barre').textContent = '';
+      if (p && p.etat === 'annule') $('erreur').textContent = 'Le quiz est terminé.';
+      return;
+    }
+    dernier = p;
+    $('classe-barre').textContent = 'Quiz de la ' + p.classe;
+    if (p.etat === 'attente') {
+      $('att-tp').textContent = 'TP ' + p.tp + ' · ' + p.nomTp;
+      $('att-titre').textContent = 'Tu es dans le quiz de la ' + p.classe + ' !';
+      montrer('e-attente');
+    } else if (p.etat === 'question') {
+      if (p.n !== nVu) question(p);
+    } else if (p.etat === 'correction') {
+      correction(p);
+    } else if (p.etat === 'fin') {
+      clearInterval(minuterie);
+      try { sessionStorage.removeItem(CLE); } catch (e) {}
+      $('fin-tp').textContent = 'TP ' + p.tp + ' · ' + p.nomTp;
+      $('fin-titre').textContent = 'Bravo à toute la ' + p.classe + ' !';
+      $('fin-score').textContent = pts(p.score || 0);
+      montrer('e-fin');
+    }
+  }
+
+  function question(p) {
+    nVu = p.n;
+    montrer('e-question');
+    $('q-num').textContent = 'Question ' + (p.n + 1) + ' / ' + p.total;
+    $('q-texte').textContent = p.q;
+    const z = $('q-reponses'); z.innerHTML = '';
+    const deja = monChoix[p.n];
+    p.o.forEach((t, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rep r' + i;
+      b.innerHTML = `<span class="lettre">${LETTRES[i]}</span><span class="txt"></span>`; b.querySelector('.txt').textContent = t;
+      b.onclick = () => choisir(p.n, i);
+      z.appendChild(b);
+    });
+    $('q-envoye').textContent = '';
+    if (deja !== undefined) marquer(deja);
+    // Chrono : compté sur l'iPad à partir de l'arrivée de la question (le tableau a le vrai chrono)
+    let reste = p.duree || 20; const ch = $('q-chrono');
+    ch.textContent = reste; ch.classList.remove('fin');
+    clearInterval(minuterie);
+    minuterie = setInterval(() => { reste = Math.max(0, reste - 1); ch.textContent = reste; ch.classList.toggle('fin', reste <= 5);
+      if (reste <= 0) { clearInterval(minuterie); if (monChoix[p.n] === undefined) { bloquer(); $('q-envoye').textContent = 'Temps écoulé ! Regarde le tableau.'; } } }, 1000);
+  }
+  function bloquer() { document.querySelectorAll('#q-reponses .rep').forEach(b => { b.disabled = true; }); }
+  function marquer(i) {
+    document.querySelectorAll('#q-reponses .rep').forEach((b, k) => { b.disabled = true; b.classList.add(k === i ? 'choisie' : 'terne'); });
+    $('q-envoye').textContent = 'Réponse envoyée ! On attend les autres…';
+  }
+  async function choisir(n, i) {
+    if (monChoix[n] !== undefined) return;
+    monChoix[n] = i; marquer(i);
+    try { await Direct.repondre(code, n, i); }
+    catch (e) { console.error(e); $('q-envoye').textContent = 'Trop tard pour cette question.'; }
+  }
+
+  function correction(p) {
+    clearInterval(minuterie);
+    const moi = monChoix[p.n];
+    const v = $('c-verdict'), ex = $('c-explication');
+    ex.innerHTML = '';
+    if (moi === p.bonne) { v.textContent = 'Bien joué !'; v.className = 'verdict ok'; }
+    else { v.textContent = moi === undefined ? 'Pas de réponse cette fois.' : 'Pas cette fois.'; v.className = 'verdict ko';
+      const b = document.createElement('b'); b.textContent = 'La bonne réponse : ' + LETTRES[p.bonne] + '. ' + (p.o ? p.o[p.bonne] : '');
+      ex.appendChild(b); ex.appendChild(document.createElement('br')); }
+    ex.appendChild(document.createTextNode(p.e || ''));
+    $('c-lib').textContent = 'Toute la ' + p.classe + ' : ' + (p.bonnes === p.joueurs && p.joueurs > 0 ? 'tout le monde a trouvé !' : p.bonnes + ' sur ' + p.joueurs + ' ont trouvé');
+    $('c-gain').textContent = '+' + pts(p.gain || 0);
+    $('c-det').textContent = (p.bonus ? 'Avec le bonus d’équipe ! ' : '') + 'Score de la classe : ' + pts(p.score || 0) + '.';
+    montrer('e-correction');
+  }
+
+  // Arrivée par le QR code du tableau (quiz.html?code=1234) ou page rechargée pendant le quiz
+  const m = location.search.match(/[?&]code=(\d{4})/);
+  let repris = ''; try { repris = sessionStorage.getItem(CLE) || ''; } catch (e) {}
+  const depart = m ? m[1] : repris;
+  if (depart) { $('code').value = depart; rejoindre(depart); } else $('code').focus();
+})();
+</script>
+</body>
+</html>
