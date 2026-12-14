@@ -2,7 +2,7 @@
    Test d'entrée — commun à toutes les pages de jeux (décision de Denis, 2026-12-09)
    Avant de jouer (et de gagner des points), l'élève répond à 5 questions maximum
    de niveau 1-2 sur le TP. Dès 3 bonnes réponses, le test est réussi et il passe au jeu
-   sans répondre aux suivantes (demande de Denis, 14/12). Plus de 2 erreurs : il revoit
+   sans répondre aux suivantes (demande de Denis, 14/12). Dès 3 erreurs, le test s'arrête aussi : il revoit
    la fiche Rattraper s'il veut, puis reçoit de NOUVELLES questions.
 
    Utilisation dans une page de jeux :
@@ -148,13 +148,13 @@ const TestEntree = (function () {
     const fb = document.getElementById('te-fb');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
     fb.innerHTML = (ok ? '<strong>Bravo !</strong> ' : '<strong>Pas tout à fait.</strong> ') + esc(it.e || '');
-    if (T.bonnes >= BUT) document.getElementById('te-suite-btn').textContent = 'Voir mon résultat ›';   // 3 bonnes : fini
+    if (T.bonnes >= BUT || T.erreurs > MAX_ERREURS) document.getElementById('te-suite-btn').textContent = 'Voir mon résultat ›';   // 3 bonnes ou 3 erreurs : fini
     document.getElementById('te-suite').style.display = 'flex';
   }
 
   function suite() {
     T.i++;
-    if (T.i < NB && T.bonnes < BUT) return question();   // dès 3 bonnes réponses : test réussi, on s'arrête
+    if (T.i < NB && T.bonnes < BUT && T.erreurs <= MAX_ERREURS) return question();   // dès 3 bonnes : réussi ; dès 3 erreurs : raté (Denis 14/12)
     const bonnes = T.bonnes, posees = T.i;
     window.scrollTo({ top: 0 });
     if (T.erreurs <= MAX_ERREURS) {
