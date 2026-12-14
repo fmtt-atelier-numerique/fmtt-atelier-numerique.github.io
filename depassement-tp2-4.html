@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité</title>
-  <script src="fermeture.js?v=7"></script>
+  <script src="fermeture.js?v=8"></script>
   <meta name="description" content="Dépassement TP 2.4 : un jeu sur les pictogrammes et les équipements de sécurité. Chaque partie rapporte des points à ta classe." />
   <meta property="og:title" content="Dépassement TP 2.4 : Les équipements et pictogrammes de sécurité" />
   <meta property="og:description" content="Tu as terminé le TP 2.4 ? Un jeu sur les pictogrammes et les équipements de sécurité, et chaque partie rapporte des points à ta classe !" />
@@ -606,6 +606,8 @@
     .contrat .bulle { border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; font-family: 'Open Sans', sans-serif; }
     .contrat .bulle::before, .contrat .bulle::after { content: none !important; display: none !important; }
     @media (max-width: 520px) { .contrat-photo { width: 96px; height: 64px; } }
+    /* Plus de mains de Jude autour de la tablette du classement (Denis 14/12) */
+    .tablette::before, .tablette::after, .final::before, .final::after { content: none !important; display: none !important; }
     /* Plus de bulles de Jude (Denis 14/12) : les anciennes bulles « .jude » deviennent une simple consigne, sans queue ni signature */
     .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
       font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }

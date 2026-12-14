@@ -236,7 +236,7 @@
     div.innerHTML = `
       <div class="f-centre">
         <h1>L’atelier est fermé</h1>
-        <p class="f-bulle"><span id="f-message">${message(raison(maintenant()))}</span> <span class="sig">— Jude</span></p>
+        <p class="f-bulle"><span id="f-message">${message(raison(maintenant()))}</span></p>
         <div class="f-minuteur">
           ${svgRoues()}
           <p class="f-reste">L’atelier rouvre dans</p>
