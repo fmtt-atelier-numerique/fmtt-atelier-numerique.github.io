@@ -47,7 +47,7 @@ const Direct = (function () {
       rejoindre: async code => { const j = lire('joueurs:' + code) || {}; j[uid] = Date.now(); ecrire('joueurs:' + code, j); },
       ecouterJoueurs: (code, cb) => ecouter('joueurs:' + code, j => cb(Object.keys(j || {}).length)),
       repondre: async (code, n, choix) => { const k = 'rep:' + code + ':' + n, r = lire(k) || {}; if (uid in r) return; r[uid] = choix; ecrire(k, r); },
-      ecouterReponses: (code, n, cb) => ecouter('rep:' + code + ':' + n, r => cb(Object.values(r || {})))
+      ecouterReponses: (code, n, cb) => ecouter('rep:' + code + ':' + n, r => cb(Object.entries(r || {}).map(([uid, choix]) => ({ uid, choix }))))
     };
   }
 
@@ -80,7 +80,7 @@ const Direct = (function () {
       // choix = 1 si l'iPad a bien répondu à SA question, 0 sinon (une question différente par iPad, 14/12)
       repondre: (code, n, choix) => F.setDoc(F.doc(db, 'parties', code, 'reponses', uid + '_' + n), { n, choix }),
       ecouterReponses: (code, n, cb) => F.onSnapshot(F.query(F.collection(db, 'parties', code, 'reponses'), F.where('n', '==', n)),
-        s => cb(s.docs.map(d => d.data().choix)))
+        s => cb(s.docs.map(d => ({ uid: d.id.split('_')[0], choix: d.data().choix }))))
     };
   }
 
