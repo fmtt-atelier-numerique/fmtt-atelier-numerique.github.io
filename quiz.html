@@ -177,7 +177,7 @@
   const CLE = 'fmtt-quiz-code';           // sessionStorage : pour revenir dans le quiz si la page se recharge
   function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
 
-  let code = '', stop = null, nVu = -2, monChoix = {}, ordres = {}, minuterie = null, dernier = null;
+  let code = '', stop = null, nVu = -2, monChoix = {}, ordres = {}, refusee = {}, minuterie = null, dernier = null;
 
 
   async function rejoindre(c) {
@@ -272,7 +272,7 @@
     if (monChoix[n] !== undefined) return;
     monChoix[n] = i; marquer(i);
     try { await Direct.repondre(code, n, i === bonne ? 1 : 0); }
-    catch (e) { console.error(e); $('q-envoye').textContent = 'Trop tard pour cette question.'; }
+    catch (e) { console.error(e); refusee[n] = true; $('q-envoye').textContent = 'Trop tard pour cette question.'; }
   }
 
   function correction(p) {
@@ -281,7 +281,10 @@
     const v = $('c-verdict'), ex = $('c-explication');
     ex.innerHTML = '';
     const rappel = document.createElement('span'); rappel.className = 'rappel'; rappel.textContent = q.q; ex.appendChild(rappel);
-    if (moi === q.a) { v.textContent = 'Bien joué !'; v.className = 'verdict ok'; }
+    if (refusee[p.n]) { v.textContent = 'Trop tard !'; v.className = 'verdict ko';
+      const b = document.createElement('b'); b.textContent = 'Ta réponse est arrivée après la fin du chrono. La bonne réponse : ' + q.o[q.a] + '.';
+      ex.appendChild(b); ex.appendChild(document.createElement('br')); }
+    else if (moi === q.a) { v.textContent = 'Bien joué !'; v.className = 'verdict ok'; }
     else { v.textContent = moi === undefined ? 'Pas de réponse cette fois.' : 'Pas cette fois.'; v.className = 'verdict ko';
       const b = document.createElement('b'); b.textContent = 'La bonne réponse : ' + q.o[q.a] + '.';
       ex.appendChild(b); ex.appendChild(document.createElement('br')); }
