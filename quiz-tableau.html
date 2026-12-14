@@ -84,7 +84,7 @@
     .compte b { color: var(--encre); font-size: 30px; }
     .chrono { font: 800 40px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 4px solid var(--brun); border-radius: 50%;
       width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; flex: none; }
-    .chrono.fin { color: var(--rouge); border-color: var(--rouge); }
+    .chrono.fin { color: var(--rouge); }   /* 5 dernières secondes : seul le chiffre change de couleur (Denis 14/12) */
     .question { font: 700 clamp(26px, 3vw, 46px)/1.25 'Montserrat', sans-serif; margin: 10px 0 14px; text-align: center; }
     .q-image { display: block; height: clamp(140px, 27vh, 380px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; margin: 0 auto 18px;
       background: var(--taupe-clair); border: 4px solid #fff; box-shadow: 0 6px 20px rgba(107,79,59,.18); }
@@ -246,7 +246,7 @@
 <script src="qrcode.js"></script>
 <script src="classement.js?v=25"></script>
 <script src="firebase-quiz.js?v=1"></script>
-<script src="quiz-direct.js?v=4"></script>
+<script src="quiz-direct.js?v=5"></script>
 <script src="quiz-musique.js?v=1"></script>
 <script>
 (function () {
@@ -375,7 +375,7 @@
           reserve: questions.map(q => ({ q: q.q, o: q.o, a: q.a, e: q.e, img: q.img })) });
       }
       if (!ok) throw new Error('code');
-      P = { code, tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, questions, total, n: -1, score: 0, joueurs: 0, bonnesTotal: 0, reponsesTotal: 0, bonus: 0, reponses: [] };
+      P = { code, tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, questions, total, actifs: new Set(), n: -1, score: 0, joueurs: 0, bonnesTotal: 0, reponsesTotal: 0, bonus: 0, reponses: [] };
       if (Direct.mode === 'essai') window.partieEssai = P;   // pour les vérifications en mode essai
       salleAttente();
     } catch (e) {
@@ -390,7 +390,7 @@
     $('att-titre').textContent = 'Quiz de la ' + P.classe;
     $('att-code').textContent = P.code;
     $('titre-barre').textContent = 'Quiz de la ' + P.classe;
-    const qr = qrcode(0, 'M'); qr.addData(SITE + 'quiz.html?code=' + P.code); qr.make();
+    const qr = qrcode(0, 'M'); qr.addData('FMTT-QUIZ:' + P.code);   // pas une adresse : seul le Scanner de l'app l'ouvre (pas l'appareil photo) qr.make();
     $('att-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
     if (stopJoueurs) stopJoueurs();
     stopJoueurs = Direct.ecouterJoueurs(P.code, n => {
@@ -405,12 +405,16 @@
 
   /* ── 3. Une question ── */
   function arreter() { QuizMusique.arreter(); if (stopJoueurs) stopJoueurs(); if (stopReponses) stopReponses(); stopJoueurs = stopReponses = null; clearInterval(minuterie); }
+  /* Qui joue vraiment ? (Denis 14/12 : 2 appareils, « 3 connectés ») : un appareil peut rejoindre deux fois
+     (Safari et l'app installée ont chacun leur numéro), ou rejoindre puis partir. Dès la 1re réponse,
+     après la 1re question, on attend seulement les appareils qui ont déjà répondu au moins une fois pendant ce quiz. */
+  const attendus = () => P.actifs.size ? Math.max(P.actifs.size, P.reponses.length) : P.joueurs;
   function afficherCompte() {
     const r = P.reponses.length;
-    $('q-compte').innerHTML = `<b>${r}</b> / ${P.joueurs} ${r > 1 ? 'réponses' : 'réponse'}`;
+    $('q-compte').innerHTML = `<b>${r}</b> / ${attendus()} ${r > 1 ? 'réponses' : 'réponse'}`;
   }
   function jauge() {
-    const max = Math.max(1, P.joueurs) * B.NB_QUESTIONS * B.PAR_BONNE + B.NB_QUESTIONS * B.BONUS;
+    const max = Math.max(1, attendus()) * B.NB_QUESTIONS * B.PAR_BONNE + B.NB_QUESTIONS * B.BONUS;
     $('j-total').textContent = pts(P.score);
     $('j-piste').style.width = Math.min(100, P.score / Math.min(B.MAX, max) * 100) + '%';
   }
@@ -432,8 +436,8 @@
     const n = P.n;
     stopReponses = Direct.ecouterReponses(P.code, n, liste => {
       if (P.n !== n || P.etatLocal !== 'question') return;
-      P.reponses = liste; afficherCompte();
-      if (P.joueurs > 0 && liste.length >= P.joueurs) setTimeout(() => { if (P.n === n && P.etatLocal === 'question') correction(); }, 800);
+      P.reponses = liste.map(x => x.choix); P.repondants = liste.map(x => x.uid); afficherCompte();
+      if (attendus() > 0 && liste.length >= attendus()) setTimeout(() => { if (P.n === n && P.etatLocal === 'question') correction(); }, 800);
     });
     QuizMusique.jouer();
     let reste = B.DUREE;
@@ -444,7 +448,8 @@
     minuterie = setInterval(() => {
       reste--; chrono.textContent = Math.max(0, reste); chrono.classList.toggle('fin', reste <= 5); if (reste === 5) QuizMusique.accelerer();
       barre.style.width = Math.max(0, reste / B.DUREE * 100) + '%';
-      if (reste <= 0) correction();
+      // Petit délai après 0 : les iPad reçoivent la question un peu après le tableau, leurs dernières réponses arrivent encore
+      if (reste === 0) { const m = P.n; setTimeout(() => { if (P && P.n === m) correction(); }, 2000); }
     }, 1000);
   }
   $('voir').onclick = () => correction();
@@ -456,7 +461,8 @@
     QuizMusique.arreter();
     // Chaque iPad envoie 1 (bonne réponse à SA question) ou 0
     const bonnes = P.reponses.filter(c => c === 1).length;
-    const joueurs = Math.max(P.joueurs, P.reponses.length);
+    const joueurs = attendus();
+    (P.repondants || []).forEach(u => P.actifs.add(u)); P.repondants = [];
     const g = B.points(bonnes, joueurs);
     P.score = Math.min(B.MAX, P.score + g.points);
     P.bonnesTotal += bonnes; P.reponsesTotal += joueurs; if (g.bonus) P.bonus++;
