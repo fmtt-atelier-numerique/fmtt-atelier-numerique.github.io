@@ -366,10 +366,11 @@ function statistiques() {
     const tp = String(l[1]), c = String(l[2]), jeu = String(l[3]);
     const pts = Number(l[4]) || 0;
     if (!tpValide(tp) || !c) continue;
-    const s = classes[c] || (classes[c] = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} });
+    const s = classes[c] || (classes[c] = { parties: 0, points: 0, record: 0, parfaites: 0, tp: {}, jeux: {}, semaines: {} });
     s.parties += 1;
     s.points += pts;
-    if (pts > s.record && jeu !== 'quiz') s.record = pts;   // quiz en direct (toute la classe) : pas un record de partie
+    if (pts > s.record && jeu !== 'quiz') s.record = pts;
+    if (pts >= 400 && jeu !== 'quiz') s.parfaites += 1;   // badge « Les sans-faute » (Denis 15/12)   // quiz en direct (toute la classe) : pas un record de partie
     const t = s.tp[tp] || (s.tp[tp] = { parties: 0, points: 0 });
     t.parties += 1; t.points += pts;
     const cleJeu = tp + '|' + jeu;

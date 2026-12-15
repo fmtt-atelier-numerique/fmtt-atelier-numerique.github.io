@@ -91,6 +91,7 @@ const Badges = (() => {
     Object.entries(s.jeux || {}).forEach(([k, v]) => { if (!/\|quiz$/.test(k)) { n += v.parties || 0; p += v.points || 0; } });
     return { n, m: n ? p / n : 0 };
   }
+  const parfaites = s => s.parfaites !== undefined ? s.parfaites : ((s.record || 0) >= 400 ? 1 : 0);
   const semainesJouees = s => Object.values(s.semaines || {}).filter(v => v > 0).length;
 
   const BADGES = [
@@ -119,10 +120,11 @@ const Badges = (() => {
       reste: (v, p, s) => { const x = moyenne(s); return x.n < MIN_PARTIES_QUALITE ? `Encore <b>${MIN_PARTIES_QUALITE - x.n} parties</b> avant de compter la moyenne` : `Moyenne : <b>${nb(v)} points</b> par partie. Objectif : ${nb(p)}`; } },
     { id: 'mots', picto: 'mots', nom: 'Les mots du cours', paliers: [25, 50, 100, 250], unite: 'parties',
       desc: () => `Les parties aux jeux du lexique`, valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0 },
-    // Badge commun à TOUTES les classes (Denis 15/12) : le total de points de tout l'atelier ; même niveau pour tout le monde
-    { id: 'atelier', picto: 'atelier', nom: 'L’atelier tout entier', paliers: [1000000, 2500000, 5000000, 10000000], unite: 'points',
-      desc: () => `Les points de toutes les classes ensemble : un objectif commun`,
-      valeur: (s, c, tous) => Object.entries(tous).filter(([x]) => TOUTES.includes(x)).reduce((t, [, v]) => t + (v.points || 0), 0) },
+    // Demande de Denis (15/12, remplace « L'atelier tout entier », qui n'était pas propre à la classe) :
+    // nombre de parties à 400 points de la classe (pas le quiz). « parfaites » vient du script Google ;
+    // tant que le nouveau script n'est pas collé, on compte 1 si le record de la classe est de 400.
+    { id: 'parfait', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 30], unite: 'parties à 400',
+      desc: () => `Les parties réussies avec 400 points`, valeur: s => parfaites(s) },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4],   // niveaux (Denis 15/12) : 1re de 1, 2, 3 puis 4 TP
       desc: () => `Être 1re du classement de plusieurs TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
       sansPiste: true,
@@ -148,5 +150,5 @@ const Badges = (() => {
     });
   }
 
-  return { BADGES, COULEURS_NIV, PICTOS, medaille, meilleureSuite, tpsPremiere, etat, TP_DU_COURS };
+  return { BADGES, COULEURS_NIV, PICTOS, medaille, parfaites, meilleureSuite, tpsPremiere, etat, TP_DU_COURS };
 })();

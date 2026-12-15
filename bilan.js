@@ -113,6 +113,7 @@ const Bilan = (() => {
     const t = copie(tous);
     const s = t[classe] = Object.assign(vide(), t[classe] || {});
     s.tp = s.tp || {}; s.jeux = s.jeux || {}; s.semaines = s.semaines || {};
+    if (points >= 400 && jeu !== 'quiz') s.parfaites = Badges.parfaites(s) + 1;
     s.parties++; s.points += points; s.record = Math.max(s.record || 0, points);
     const ctp = 'TP ' + tp, cj = ctp + '|' + jeu;
     (s.tp[ctp] = s.tp[ctp] || { parties: 0, points: 0 }).parties++; s.tp[ctp].points += points;

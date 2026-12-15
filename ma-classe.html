@@ -199,7 +199,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="badges.js?v=8"></script>
+<script src="badges.js?v=9"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -306,7 +306,7 @@ function demo() {
       const cle = jeux[Math.floor(Math.pow(hasard(), 1.6) * jeux.length)];
       const tp = cle.split('|')[0];
       const pts = Math.round(60 + hasard() * 340);
-      s.parties++; s.points += pts; s.record = Math.max(s.record, pts);
+      s.parties++; s.points += pts; s.record = Math.max(s.record, pts); if (pts >= 390) s.parfaites = (s.parfaites || 0) + 1;
       (s.tp[tp] = s.tp[tp] || { parties: 0, points: 0 }).parties++; s.tp[tp].points += pts;
       (s.jeux[cle] = s.jeux[cle] || { parties: 0, points: 0 }).parties++; s.jeux[cle].points += pts;
       const d = lundi(new Date()); d.setDate(d.getDate() - 7 * Math.floor(Math.pow(hasard(), 0.8) * 8));
@@ -321,7 +321,7 @@ function demo() {
 function additionner(liste) {
   const t = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} };
   liste.forEach(s => {
-    t.parties += s.parties; t.points += s.points; t.record = Math.max(t.record, s.record || 0);
+    t.parties += s.parties; t.points += s.points; t.record = Math.max(t.record, s.record || 0); t.parfaites = (t.parfaites || 0) + Badges.parfaites(s);
     ['tp', 'jeux'].forEach(k => Object.entries(s[k] || {}).forEach(([cle, v]) => {
       const x = t[k][cle] || (t[k][cle] = { parties: 0, points: 0 });
       x.parties += v.parties; x.points += v.points;
