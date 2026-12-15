@@ -54,7 +54,7 @@ const Bilan = (() => {
   .bl-rang b { color: #9be07a; font-size: 20px; }
   .bl-rang sup { font-size: .6em; }
   .bl-une { margin: 14px 0; display: flex; align-items: center; gap: 14px; background: #fff8ee; color: #2b2420; border-radius: 18px; padding: 10px 16px; }
-  .bl-une svg.med { width: 62px; height: 73px; flex: none; }
+  .bl-une svg.med { width: 66px; height: 66px; flex: none; }
   .bl-une .t1 { font-size: 13px; font-weight: 700; color: #4ea62e; text-transform: uppercase; letter-spacing: .08em; }
   .bl-une .t1.brun { color: #8a7565; }
   .bl-une .t2 { font-size: 20px; font-weight: 700; line-height: 1.2; }
@@ -69,7 +69,7 @@ const Bilan = (() => {
   @keyframes bl-tourne { 0% { transform: rotate(-20deg) scale(.7); } 60% { transform: rotate(8deg) scale(1.1); } 100% { transform: none; } }
   .bl-grille { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 2px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
   .bl-grille > div { color: #fff; }
-  .bl-grille svg.med { width: 50px; height: 59px; display: block; margin: 0 auto 4px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
+  .bl-grille svg.med { width: 56px; height: 56px; display: block; margin: 0 auto 4px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
   .bl-grille .off { opacity: .55; }
   .bl-grille .off svg.med { filter: none; }
   .bl-grille small { display: block; font-weight: 400; font-size: 12px; opacity: .85; margin-top: 1px; }
@@ -113,6 +113,7 @@ const Bilan = (() => {
     const t = copie(tous);
     const s = t[classe] = Object.assign(vide(), t[classe] || {});
     s.tp = s.tp || {}; s.jeux = s.jeux || {}; s.semaines = s.semaines || {};
+    if (points >= 400 && jeu !== 'quiz') s.parfaites = Badges.parfaites(s) + 1;
     s.parties++; s.points += points; s.record = Math.max(s.record || 0, points);
     const ctp = 'TP ' + tp, cj = ctp + '|' + jeu;
     (s.tp[ctp] = s.tp[ctp] || { parties: 0, points: 0 }).parties++; s.tp[ctp].points += points;
@@ -159,7 +160,7 @@ const Bilan = (() => {
     let une;
     if (neufs.length) {
       const e = neufs[0];
-      une = `<div class="bl-une neuf">${Badges.medaille(e.b.picto, e.couleur)}<div>
+      une = `<div class="bl-une neuf">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}<div>
         <div class="t1">${neufs.length > 1 ? neufs.length + ' nouveaux badges !' : 'Nouveau badge !'}</div>
         <div class="t2">${e.b.nom}${e.plusieurs ? ' · niveau ' + e.niveau : ''}</div>
         <div class="t3">${neufs.length > 1 ? 'Et aussi : ' + neufs.slice(1).map(x => x.b.nom).join(', ') + '.' : 'Ta partie l’a fait gagner à ta classe !'}</div></div></div>`;
@@ -169,14 +170,14 @@ const Bilan = (() => {
       if (proches.length) {
         const [e, ea] = proches[0];
         const avant = ea.niveau === e.niveau ? ea.avance : 0;
-        une = `<div class="bl-une">${Badges.medaille(e.b.picto, e.couleur)}<div style="flex:1;min-width:0">
+        une = `<div class="bl-une">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}<div style="flex:1;min-width:0">
           <div class="t1 brun">Prochain badge</div>
           <div class="t2">${e.b.nom}${e.plusieurs ? ' · niveau ' + (e.niveau + 1) : ''}</div>
           <div class="pis"><span style="width:${avant * 100}%"></span><i style="left:${avant * 100}%;width:0" data-w="${Math.max(0, e.avance - avant) * 100}%"></i></div>
           <div class="t3">${texteReste(e, sAp)}</div></div></div>`;
       } else une = `<div class="bl-une"><div><div class="t2">Tous les badges sont gagnés !</div><div class="t3">Bravo à toute la classe.</div></div></div>`;
     }
-    const grille = eAp.map((e, i) => `<div class="${e.niveau ? '' : 'off'} ${e.niveau > eAv[i].niveau ? 'neuf' : ''}">${Badges.medaille(e.b.picto, e.couleur)}${e.b.nom}
+    const grille = eAp.map((e, i) => `<div class="${e.niveau ? '' : 'off'} ${e.niveau > eAv[i].niveau ? 'neuf' : ''}">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}${e.b.nom}
       <small>${!e.niveau ? 'pas encore' : e.plusieurs ? 'niveau ' + e.niveau : 'gagné'}</small></div>`).join('');
     const place = rAp ? `<div class="bl-rang">Classement : <b>${ordinal(rAp)}${rAv && rAp < rAv ? ' ▲' : !rAv && compte ? ' ▲' : ''}</b>${rAv && rAp < rAv ? ` (avant : ${ordinal(rAv)})` : ''}</div>` : '';
     el.innerHTML = enTete(prof ? 'Exemple : la ' + classe : classe, place, prof) + une + `<div class="bl-grille">${grille}</div>` +

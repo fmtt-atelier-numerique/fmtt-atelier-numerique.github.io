@@ -157,7 +157,7 @@
     @media (max-width: 560px) { .badges { grid-template-columns: 1fr; } }
     .badge { background: #fff; border-radius: var(--coin); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start;
       box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .badge svg.med { width: 66px; height: 78px; flex-shrink: 0; }
+    .badge svg.med { width: 72px; height: 72px; flex-shrink: 0; }
     .badge .txt { flex: 1; min-width: 0; }
     .badge .nom-b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; }
     .badge .niv { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; color: var(--brun); margin-top: 1px; }
@@ -199,7 +199,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="badges.js?v=5"></script>
+<script src="badges.js?v=9"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -306,7 +306,7 @@ function demo() {
       const cle = jeux[Math.floor(Math.pow(hasard(), 1.6) * jeux.length)];
       const tp = cle.split('|')[0];
       const pts = Math.round(60 + hasard() * 340);
-      s.parties++; s.points += pts; s.record = Math.max(s.record, pts);
+      s.parties++; s.points += pts; s.record = Math.max(s.record, pts); if (pts >= 390) s.parfaites = (s.parfaites || 0) + 1;
       (s.tp[tp] = s.tp[tp] || { parties: 0, points: 0 }).parties++; s.tp[tp].points += pts;
       (s.jeux[cle] = s.jeux[cle] || { parties: 0, points: 0 }).parties++; s.jeux[cle].points += pts;
       const d = lundi(new Date()); d.setDate(d.getDate() - 7 * Math.floor(Math.pow(hasard(), 0.8) * 8));
@@ -321,7 +321,7 @@ function demo() {
 function additionner(liste) {
   const t = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} };
   liste.forEach(s => {
-    t.parties += s.parties; t.points += s.points; t.record = Math.max(t.record, s.record || 0);
+    t.parties += s.parties; t.points += s.points; t.record = Math.max(t.record, s.record || 0); t.parfaites = (t.parfaites || 0) + Badges.parfaites(s);
     ['tp', 'jeux'].forEach(k => Object.entries(s[k] || {}).forEach(([cle, v]) => {
       const x = t[k][cle] || (t[k][cle] = { parties: 0, points: 0 });
       x.parties += v.parties; x.points += v.points;
@@ -614,7 +614,7 @@ function blocBadges(c, s) {
     else if (b.sansPiste) bas = `<div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
     else if (b.reste && !plusieurs) bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
     else bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste ? b.reste(v, suivant, s, c, stats) : `<b>${nb(v)}</b> / ${nb(suivant)} ${b.unite} : encore <b>${nb(suivant - v)}</b> pour le niveau ${niveau + 1}`}</div>`;
-    return `<div class="badge${niveau ? '' : ' verrou'}">${medaille(b.picto, couleur)}
+    return `<div class="badge${niveau ? '' : ' verrou'}">${medaille(b.picto, couleur, niveau, paliers.length)}
       <div class="txt"><div class="nom-b">${b.nom}</div>
         ${plusieurs ? `<div class="niv">Niveau ${niveau} sur ${paliers.length}</div>` : ''}
         <div class="desc">${b.desc(plusieurs ? cible : 0)}</div>${bas}</div></div>`;

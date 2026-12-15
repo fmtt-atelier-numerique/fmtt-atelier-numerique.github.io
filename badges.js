@@ -14,7 +14,7 @@ const Badges = (() => {
   const TOUTES = [...CLASSES[1], ...CLASSES[2]];
   const nomTP = tp => { const t = TP_JEUX.find(x => 'TP ' + x.tp === tp); return t ? (t.onglet || tp) : tp; };
 
-  const COULEURS_NIV = ['#d9b98f', '#a8805f', '#6b4f3b', '#4ea62e'];
+  const COULEURS_NIV = ['#d9782b', '#b3c1cb', '#f2b632', '#5fd0ef'];   // bronze, argent, or, diamant
   const PICTOS = {
     explo: '<circle cx="0" cy="0" r="11" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M0 -8 L3.2 0 L0 8 L-3.2 0 Z" fill="#fff"/>',
     points: '<path d="M0 -11 L3.2 -3.6 L11 -3.4 L4.9 1.7 L7 9.4 L0 5 L-7 9.4 L-4.9 1.7 L-11 -3.4 L-3.2 -3.6 Z" fill="#fff"/>',
@@ -28,14 +28,33 @@ const Badges = (() => {
     atelier: '<path d="M-12 10 V-2 L0 -11 L12 -2 V10 Z" fill="#fff"/><rect x="-4" y="2" width="8" height="8" fill="rgba(0,0,0,.25)"/>',
     champion: '<path d="M-11 7 L-11 -7 L-5 -1 L0 -10 L5 -1 L11 -7 L11 7 Z" fill="#fff"/>'
   };
-  /* Médaille : deux rubans + disque. niveau 0 = pas encore gagné (gris) */
-  function medaille(picto, niveau) {
-    const c = niveau ? COULEURS_NIV[Math.min(niveau, 4) - 1] : '#e3d9d3';
-    const ruban = niveau ? '#cfc1b9' : '#efe8e4';
-    return `<svg class="med" viewBox="-33 -30 66 78" aria-hidden="true">
-    <path d="M-15 10 L-22 44 L-13 39 L-7 46 L-2 14 Z" fill="${ruban}"/><path d="M15 10 L22 44 L13 39 L7 46 L2 14 Z" fill="${ruban}"/>
-    <circle r="28" fill="${c}"/><circle r="22" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-    <g transform="scale(1.05)">${PICTOS[picto]}</g></svg>`;
+  /* Médaille « écrou de l'atelier » (choix de Denis 15/12, style C) :
+     écrou hexagonal à la couleur du niveau, anneau de progression (une part par niveau),
+     numéro du niveau dans la pastille. couleur 0 = pas encore gagné (gris).
+     niveau = niveau atteint, total = nombre de niveaux du badge (4, ou 3 pour le podium). */
+  const TEINTES = [['#f6b77a', '#d9782b', '#8f4510'], ['#f4f7f9', '#b3c1cb', '#6f808c'], ['#ffe27a', '#f2b632', '#a87308'], ['#e4fbff', '#5fd0ef', '#1a7fa6']];   // bronze, argent, or, diamant (Denis 15/12 : couleurs vives, le dernier niveau = diamant)
+  const GRIS = ['#ece5e0', '#d9cfc8', '#b9aca3'];
+  let uid = 0;
+  const hex = r => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i - Math.PI / 2; return (r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2); }).join(' ');
+  function medaille(picto, couleur, niveau, total) {
+    couleur = Math.min(couleur || 0, 4);
+    if (niveau === undefined) niveau = couleur ? 1 : 0;
+    total = total || 4;
+    const [cl, cm, cf] = couleur ? TEINTES[couleur - 1] : GRIS, id = 'bdg' + (uid++);
+    const fini = niveau >= total, R = 35, part = 2 * Math.PI / total, marge = total > 3 ? .12 : .1;
+    const arcs = Array.from({ length: total }, (_, i) => {
+      const a0 = -Math.PI / 2 + i * part + marge, a1 = a0 + part - 2 * marge;
+      return `<path d="M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${i < niveau ? (fini ? '#2fb6e0' : cm) : '#e3d9d3'}" stroke-width="4" stroke-linecap="round"/>`;
+    }).join('');
+    return `<svg class="med" viewBox="-40 -40 80 80" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cl}"/><stop offset=".6" stop-color="${cm}"/><stop offset="1" stop-color="${cf}"/></linearGradient></defs>
+    ${arcs}
+    <polygon points="${hex(29)}" fill="${cf}" transform="translate(0 2)"/><polygon points="${hex(29)}" fill="url(#${id})"/>
+    <polygon points="${hex(23)}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+    <polygon points="${hex(29)}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+    <g transform="scale(1.05)" style="filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.3))">${PICTOS[picto]}</g>
+    ${fini ? '<path d="M-19 -15 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z M17 14 l1.1 2.8 2.8 1.1 -2.8 1.1 -1.1 2.8 -1.1 -2.8 -2.8 -1.1 2.8 -1.1 Z" fill="#fff" opacity=".95"/>' : ''}
+    <circle cx="21" cy="-21" r="9" fill="${niveau ? (fini ? '#1a7fa6' : '#fff') : '#efe8e4'}" stroke="${niveau ? cf : '#d9cfc8'}" stroke-width="1.5"/>
+    <text x="21" y="-17.7" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9.5" fill="${fini ? '#fff' : niveau ? '#6b4f3b' : '#b9aca3'}">${niveau || '–'}</text></svg>`;
   }
 
   /* Plus longue suite de semaines où la classe a joué. Une semaine où AUCUNE classe
@@ -72,6 +91,7 @@ const Badges = (() => {
     Object.entries(s.jeux || {}).forEach(([k, v]) => { if (!/\|quiz$/.test(k)) { n += v.parties || 0; p += v.points || 0; } });
     return { n, m: n ? p / n : 0 };
   }
+  const parfaites = s => s.parfaites !== undefined ? s.parfaites : ((s.record || 0) >= 400 ? 1 : 0);
   const semainesJouees = s => Object.values(s.semaines || {}).filter(v => v > 0).length;
 
   const BADGES = [
@@ -100,10 +120,11 @@ const Badges = (() => {
       reste: (v, p, s) => { const x = moyenne(s); return x.n < MIN_PARTIES_QUALITE ? `Encore <b>${MIN_PARTIES_QUALITE - x.n} parties</b> avant de compter la moyenne` : `Moyenne : <b>${nb(v)} points</b> par partie. Objectif : ${nb(p)}`; } },
     { id: 'mots', picto: 'mots', nom: 'Les mots du cours', paliers: [25, 50, 100, 250], unite: 'parties',
       desc: () => `Les parties aux jeux du lexique`, valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0 },
-    // Badge commun à TOUTES les classes (Denis 15/12) : le total de points de tout l'atelier ; même niveau pour tout le monde
-    { id: 'atelier', picto: 'atelier', nom: 'L’atelier tout entier', paliers: [1000000, 2500000, 5000000, 10000000], unite: 'points',
-      desc: () => `Les points de toutes les classes ensemble : un objectif commun`,
-      valeur: (s, c, tous) => Object.entries(tous).filter(([x]) => TOUTES.includes(x)).reduce((t, [, v]) => t + (v.points || 0), 0) },
+    // Demande de Denis (15/12, remplace « L'atelier tout entier », qui n'était pas propre à la classe) :
+    // nombre de parties à 400 points de la classe (pas le quiz). « parfaites » vient du script Google ;
+    // tant que le nouveau script n'est pas collé, on compte 1 si le record de la classe est de 400.
+    { id: 'parfait', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 30], unite: 'parties à 400',
+      desc: () => `Les parties réussies avec 400 points`, valeur: s => parfaites(s) },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4],   // niveaux (Denis 15/12) : 1re de 1, 2, 3 puis 4 TP
       desc: () => `Être 1re du classement de plusieurs TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
       sansPiste: true,
@@ -129,5 +150,5 @@ const Badges = (() => {
     });
   }
 
-  return { BADGES, COULEURS_NIV, PICTOS, medaille, meilleureSuite, tpsPremiere, etat, TP_DU_COURS };
+  return { BADGES, COULEURS_NIV, PICTOS, medaille, parfaites, meilleureSuite, tpsPremiere, etat, TP_DU_COURS };
 })();
