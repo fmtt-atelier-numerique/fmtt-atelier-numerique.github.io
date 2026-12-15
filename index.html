@@ -177,7 +177,7 @@
     /* Fenêtre « Les jeux du lexique » (Denis 15/12) : même style que les fenêtres Règles / Proposer une idée */
     .jl-fond { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
     .jl-boite { background: var(--papier); border-radius: 22px; max-width: 520px; width: 100%; padding: 1.5rem; position: relative; margin: auto; font-family: 'Open Sans', sans-serif; color: #000; }
-    .jl-boite h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; margin: 0 48px 6px 0; }
+    .jl-boite h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; margin: 0 48px 16px 0; }
     .jl-boite > p { font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
     .jl-fermer { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: #f0eae6; font-size: 16px; cursor: pointer; color: #000; }
     .jl-liste { display: grid; gap: 10px; }
@@ -576,7 +576,6 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     fond.innerHTML = `<div class="jl-boite" role="dialog" aria-modal="true" aria-label="Les jeux du lexique">
         <button type="button" class="jl-fermer" aria-label="Fermer">✕</button>
         <h2>Les jeux du lexique</h2>
-        <p>Choisis un jeu pour retenir les mots de l’atelier. Pas de test d’entrée&nbsp;: tu joues tout de suite, et tes points comptent pour ta classe.</p>
         <div class="jl-liste">${JEUX_LEXIQUE.map(j => `<a class="act" data-envie="jeu" href="revisions.html#${j.id}">
           <span class="badge-act" aria-hidden="true">${ICONES.jeu}</span><span class="act-txt"><b>${j.nom}</b><small>${j.desc}</small></span><span class="fl" aria-hidden="true">›</span></a>`).join('')}</div>
       </div>`;
