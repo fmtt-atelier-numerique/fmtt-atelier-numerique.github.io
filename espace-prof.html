@@ -214,7 +214,7 @@
 <footer>Cours de FMTT - Mr. Van Damme</footer>
 
 <script src="qrcode.js"></script>
-<script src="mode-prof.js?v=3"></script>
+<script src="mode-prof.js?v=4"></script>
 <script>
 (function () {
   'use strict';
@@ -395,8 +395,22 @@
     if (e.origin === location.origin && e.data && 'fmttAfficheGrand' in e.data) afficheEnGrand(!!e.data.fmttAfficheGrand);
   });
   document.querySelectorAll('.tuile[data-partie]').forEach(t => { t.onclick = () => choisirPartie(t.dataset.partie); });
-  function partieChoisie() { try { return localStorage.getItem('fmtt-espace-partie') || 'affiche'; } catch (e) { return 'affiche'; } }
+  // espace-prof.html#affiche / #installer / #pdfs : ouvre directement cette partie (menu « Mode prof », Denis 15/12)
+  function partieChoisie() {
+    const h = location.hash.slice(1); if (document.getElementById('partie-' + h)) return h;
+    try { return localStorage.getItem('fmtt-espace-partie') || 'affiche'; } catch (e) { return 'affiche'; }
+  }
   choisirPartie(partieChoisie());
+  // Sur cette page, les liens du menu « Mode prof » changent seulement de partie (sans recharger)
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.menu-prof a[href^="espace-prof.html#"]');
+    if (!a || $('contenu').hidden) return;
+    e.preventDefault();
+    const nom = a.getAttribute('href').split('#')[1];
+    history.replaceState(null, '', '#' + nom); choisirPartie(nom);
+    a.parentNode.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   $('sortir').onclick = () => { try { localStorage.removeItem(MEMO); } catch (e) {} location.href = 'index.html'; };
 
