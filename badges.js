@@ -60,10 +60,10 @@ const Badges = (() => {
       desc: () => `Les points de toute la classe, tous jeux confondus`, valeur: s => s.points, unite: 'points' },
     { id: 'marathon', picto: 'marathon', nom: 'Le marathon', paliers: [250, 500, 1000, 2500],
       desc: () => `Les parties jouées par toute la classe`, valeur: s => s.parties, unite: 'parties' },
-    // (Denis 15/12) « Les explorateurs » et « Sans faute » retirés ; « La régularité » passe de 4 à 10 semaines d'affilée.
-    { id: 'regulier', picto: 'regulier', nom: 'La régularité', paliers: [10],
-      desc: () => `Jouer 10 semaines d’affilée (les congés ne comptent pas)`, valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
-      reste: (v, p) => `Meilleure suite : <b>${pluriel(v, 'semaine')}</b> sur ${p}` },
+    // (Denis 15/12) « Les explorateurs » et « Sans faute » retirés ; « La régularité » a 4 niveaux : 3, 5, 8 et 10 semaines d'affilée.
+    { id: 'regulier', picto: 'regulier', nom: 'La régularité', paliers: [3, 5, 8, 10], unite: 'semaines',   // niveaux (Denis 15/12)
+      desc: () => `Jouer plusieurs semaines d’affilée (les congés ne comptent pas)`, valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
+      reste: (v, p) => `Meilleure suite : <b>${pluriel(v, 'semaine')}</b> d’affilée sur ${p}` },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1],
       desc: () => `Être 1re du classement d’un TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
       sansPiste: true,
