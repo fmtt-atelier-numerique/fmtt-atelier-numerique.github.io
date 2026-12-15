@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Page de fin des jeux = « le tableau de l'atelier » (demande de Denis, 15/12/2026, modèle B)
+   Page de fin des jeux = « le tableau de l'atelier » (demande de Denis, 15/12/2026, modèle B, variante B3 : photo du TP)
    Remplace l'ancienne feuille « Bilan de partie ».
    À gauche : la partie (score qui monte, détail en cartes, conseil).
    À droite : la carte de la classe (place au classement avant / après la partie,
@@ -26,13 +26,18 @@ const Bilan = (() => {
   .bl { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; margin-top: 10px; font-family: 'Montserrat', sans-serif; color: #2b2420; }
   @media (max-width: 860px) { .bl { grid-template-columns: 1fr; } }
   .bl-carte { background: #fff; border: 2px solid #cfc1b9; border-radius: 0 26px 26px 26px; padding: 18px 22px; min-width: 0; }
-  .bl-eti { font-size: 15px; font-weight: 600; color: #8a7565; text-transform: uppercase; letter-spacing: .06em; }
-  .bl-score { font-size: 72px; font-weight: 700; color: #4ea62e; line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .bl-score small { font-size: 24px; color: #6b4f3b; }
-  .bl-pour { font-size: 17px; margin-top: 2px; }
-  .bl-lignes { margin-top: 14px; display: grid; gap: 8px; }
+  /* B3 (choix de Denis 15/12) : le score sur la photo du TP (img/tests), les badges posés sur un fond bois */
+  .bl-partie { padding-top: 0; overflow: hidden; }
+  .bl-photo { margin: 0 -22px 12px; height: 150px; background: #6b4f3b center 40% / cover no-repeat; position: relative; }
+  .bl-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,30,20,.78), rgba(43,30,20,.12)); }
+  .bl-photo-in { position: absolute; left: 22px; right: 22px; bottom: 14px; z-index: 1; color: #fff; }
+  .bl-eti { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bl-score { font-size: 60px; font-weight: 700; line-height: 1; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .bl-score small { font-size: 20px; }
+  .bl-lignes { display: grid; gap: 8px; }
   .bl-lignes.serre { grid-template-columns: 1fr 1fr; }
   .bl-ligne { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; column-gap: 10px; row-gap: 6px; background: #f8f4f2; border-radius: 14px; padding: 9px 14px; font-size: 16px; line-height: 1.25; }
+  .bl-ligne.sans, .bl-lignes.serre .bl-ligne.sans { grid-template-columns: 1fr auto; min-height: 46px; }
   .bl-lignes.serre .bl-ligne { font-size: 14.5px; padding: 8px 12px; grid-template-columns: 26px 1fr auto; }
   .bl-ico { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; background: #cfc1b9; }
   .bl-lignes.serre .bl-ico { width: 24px; height: 24px; font-size: 13px; }
@@ -42,13 +47,13 @@ const Bilan = (() => {
   .bl-barre span { display: block; height: 100%; width: 0; background: #4ea62e; transition: width 1s ease .3s; }
   .bl-conseil { margin-top: 12px; border-left: 5px solid #6b4f3b; padding: 9px 14px; background: #f8f4f2; border-radius: 0 12px 12px 0; font-family: 'Open Sans', sans-serif; font-size: 15px; line-height: 1.45; }
   .bl-conseil a { display: inline-block; margin-top: 4px; font-family: 'Montserrat', sans-serif; font-weight: 700; color: #6b4f3b; text-decoration: none; }
-  .bl-classe { background: #6b4f3b; color: #fff; border-color: #6b4f3b; display: flex; flex-direction: column; }
+  .bl-classe { background: linear-gradient(160deg, #8a6a50, #6b4f3b); color: #fff; border: 0; display: flex; flex-direction: column; }
   .bl-cl-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .bl-cl-nom { font-size: 30px; font-weight: 700; }
   .bl-rang { background: rgba(255,255,255,.14); border-radius: 99px; padding: 8px 16px; font-size: 16px; }
   .bl-rang b { color: #9be07a; font-size: 20px; }
   .bl-rang sup { font-size: .6em; }
-  .bl-une { margin: 14px 0; display: flex; align-items: center; gap: 14px; background: #f8f4f2; color: #2b2420; border-radius: 18px; padding: 10px 16px; }
+  .bl-une { margin: 14px 0; display: flex; align-items: center; gap: 14px; background: #fff8ee; color: #2b2420; border-radius: 18px; padding: 10px 16px; }
   .bl-une svg.med { width: 62px; height: 73px; flex: none; }
   .bl-une .t1 { font-size: 13px; font-weight: 700; color: #4ea62e; text-transform: uppercase; letter-spacing: .08em; }
   .bl-une .t1.brun { color: #8a7565; }
@@ -62,12 +67,13 @@ const Bilan = (() => {
   .bl-une.neuf svg.med { animation: bl-tourne 1.2s ease both .6s; }
   @keyframes bl-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes bl-tourne { 0% { transform: rotate(-20deg) scale(.7); } 60% { transform: rotate(8deg) scale(1.1); } 100% { transform: none; } }
-  .bl-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; }
-  .bl-grille > div { background: #f8f4f2; color: #2b2420; border-radius: 16px; padding: 8px 4px 9px; }
-  .bl-grille svg.med { width: 50px; height: 59px; display: block; margin: 0 auto 4px; }
-  .bl-grille .off { background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); }
+  .bl-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .bl-grille > div { color: #fff; }
+  .bl-grille svg.med { width: 64px; height: 75px; display: block; margin: 0 auto 4px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
+  .bl-grille .off { opacity: .55; }
+  .bl-grille .off svg.med { filter: none; }
   .bl-grille small { display: block; font-weight: 400; font-size: 12px; opacity: .85; margin-top: 1px; }
-  .bl-grille .neuf { box-shadow: 0 0 0 3px #9be07a; }
+  .bl-grille .neuf svg.med { filter: drop-shadow(0 0 10px #c9f0a8); animation: bl-tourne 1.2s ease both .6s; }
   .bl-etat { margin-top: auto; padding-top: 12px; font-size: 14px; font-family: 'Open Sans', sans-serif; color: rgba(255,255,255,.85); }
   .bl-etat b { color: #fff; }
   .bl-etat button { background: none; border: 0; color: #9be07a; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; }
@@ -140,7 +146,7 @@ const Bilan = (() => {
       const l = Object.entries(C.stats).filter(([c, s]) => TOUTES.includes(c) && s.points > 0).sort((a, b) => b[1].points - a[1].points);
       if (!l.length) { el.innerHTML = enTete(null) + `<p class="bl-vide">Mode prof : tes points ne comptent pour aucune classe.</p>` + etat(); return; }
       classe = l[0][0];
-      note = `Mode prof : tes points ne comptent pas. Exemple avec la ${classe}, 1<sup>re</sup> du classement.`;
+      note = `Mode prof : tes points ne comptent pour aucune classe. Exemple avec la ${classe}, 1<sup>re</sup> du classement.`;
     }
     const compte = !prof && C.envoi === 'ok' && C.points > 0;      // la partie est dans les totaux de la classe
     const avant = C.stats, apres = compte ? avecPartie(avant, classe, C.tp, C.jeu, C.points) : avant;
@@ -173,16 +179,16 @@ const Bilan = (() => {
     const grille = eAp.map((e, i) => `<div class="${e.niveau ? '' : 'off'} ${e.niveau > eAv[i].niveau ? 'neuf' : ''}">${Badges.medaille(e.b.picto, e.couleur)}${e.b.nom}
       <small>${!e.niveau ? 'pas encore' : e.plusieurs ? 'niveau ' + e.niveau : 'gagné'}</small></div>`).join('');
     const place = rAp ? `<div class="bl-rang">Classement : <b>${ordinal(rAp)}${rAv && rAp < rAv ? ' ▲' : !rAv && compte ? ' ▲' : ''}</b>${rAv && rAp < rAv ? ` (avant : ${ordinal(rAv)})` : ''}</div>` : '';
-    el.innerHTML = enTete(classe, place) + une + `<div class="bl-grille">${grille}</div>` +
+    el.innerHTML = enTete(prof ? 'Exemple : la ' + classe : classe, place, prof) + une + `<div class="bl-grille">${grille}</div>` +
       etat(note || `${gagnes} badge${gagnes > 1 ? 's' : ''} sur ${eAp.length}.`);
     requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('[data-w]').forEach(x => { x.style.width = x.dataset.w; })));
   }
-  const enTete = (classe, place = '') => `<div class="bl-cl-haut"><div class="bl-cl-nom">${classe ? 'La ' + classe : 'Mode prof'}</div>${place}</div>`;
+  const enTete = (classe, place = '', brut = false) => `<div class="bl-cl-haut"><div class="bl-cl-nom">${!classe ? 'Mode prof' : brut ? classe : 'La ' + classe}</div>${place}</div>`;
   function etat(extra = '') {
     const pq = C.classe === PROF.id ? PROF.nom : 'la ' + C.classe;
     const t = {
       attente: `Envoi des points pour ${pq}…`,
-      ok: C.classe === PROF.id ? `Points enregistrés (ils ne sont pas affichés au classement).` : `<b>+${nb(C.points)} points</b> envoyés pour ${pq} !`,
+      ok: C.classe === PROF.id ? '' : `<b>+${nb(C.points)} points</b> envoyés pour ${pq} !`,
       ko: `Les points n’ont pas pu être envoyés (pas de connexion ?). <button onclick="sendPoints()">Réessayer</button>`,
       zero: `Pas de points cette fois. Réessaie !`,
       test: `Version de test : ces points ne sont pas envoyés au classement.`
@@ -198,7 +204,7 @@ const Bilan = (() => {
     const lignes = o.lignes || [];
     const html = lignes.map(([nom, val]) => {
       const m = String(val).match(/^\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
-      if (!m) return `<div class="bl-ligne"><span class="bl-ico">•</span><span>${nom}</span><b>${val}</b></div>`;
+      if (!m) return `<div class="bl-ligne sans"><span>${nom}</span><b>${val}</b></div>`;   // pas de « a / b » : ni coche ni barre
       const r = Math.max(0, Math.min(1, parseFloat(m[1].replace(',', '.')) / parseFloat(m[2].replace(',', '.'))));
       return `<div class="bl-ligne"><span class="bl-ico ${r >= .7 ? 'ok' : 'ko'}">${r >= .7 ? '✓' : '!'}</span><span>${nom}</span><b>${val}</b>
         <div class="bl-barre"><span data-w="${r * 100}%"></span></div></div>`;
@@ -209,10 +215,13 @@ const Bilan = (() => {
     main.style.zoom = '';
     main.innerHTML = `
       <div class="bl">
-        <div class="bl-carte">
-          <div class="bl-eti">Ta partie · ${o.jeu.nom}</div>
-          <div class="bl-score"><span id="bl-pts">0</span> <small>/ ${MAX} points</small></div>
-          <div class="bl-pour">${C.classe === PROF.id ? 'Partie du prof (elle ne compte pour aucune classe).' : `Gagnés pour la ${C.classe} !`}</div>
+        <div class="bl-carte bl-partie">
+          <div class="bl-photo" style="background-image:url(img/tests/tp${String(o.tp).replace('.', '-')}.jpg?v=2)">
+            <div class="bl-photo-in">
+              <div class="bl-eti">Ta partie · ${o.jeu.nom}</div>
+              <div class="bl-score"><span id="bl-pts">0</span> <small>/ ${MAX} points</small></div>
+            </div>
+          </div>
           <div class="bl-lignes${lignes.length > 4 ? ' serre' : ''}">${html}</div>
           ${conseil || lienFiche ? `<div class="bl-conseil">${conseil}${lienFiche}</div>` : ''}
         </div>
