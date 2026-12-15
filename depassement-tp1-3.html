@@ -442,7 +442,8 @@
       box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
     .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
     .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
-    #classement-fenetre { padding-bottom: 60px; }   /* place pour les mains sous la tablette */
+    .modal.modal-classement.cl-manora { max-width: 860px; padding: 18px 22px 20px; background: #fff; }
+    .modal-classement .close { background: #f0eae6; color: #000; }
     /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
     .duo { display: grid; gap: 0 18px; }
     /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
@@ -657,13 +658,10 @@
 
   <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
   <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
-    <!-- même habillage que l'accueil : écran turquoise de la tablette de Jude, tenue par ses mains -->
-    <div class="modal modal-classement card tablette">
+    <!-- même design que le tableau des scores de l'accueil (Denis 15/12) -->
+    <div class="modal modal-classement card cl-manora">
       <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
-      <div class="row-between" style="margin:0 48px 12px 0;">
-        <span class="section-label">Tableau des scores</span>
-        <button class="link-btn" onclick="blocHub && blocHub.actualiser()">Actualiser</button>
-      </div>
+      <div class="cl-entete"><h2>Tableau des scores</h2><button class="cl-actualiser" onclick="blocHub && blocHub.actualiser()">Actualiser</button></div>
       <div id="board"></div>
     </div>
   </div>
@@ -693,7 +691,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=26"></script>
+<script src="classement.js?v=27"></script>
 <script src="regles.js?v=2"></script>
 <script src="badges.js?v=10"></script>
 <script src="bilan.js?v=6"></script>
@@ -806,7 +804,7 @@ function showHub(){
 let blocHub = null;
 function ouvrirClassement(){
   openModal('classement-fenetre');
-  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10 });   // recréé à chaque ouverture : la classe a pu changer
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10, badges: true, voirTout: true });   // recréé à chaque ouverture : la classe a pu changer
 }
 async function loadBoard(target = 'board', limite){
   const el = document.getElementById(target);

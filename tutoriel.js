@@ -73,8 +73,10 @@ const Tutoriel = (function () {
     /* ── Retour à l’accueil ── */
     { cible: '#scores .ecran h2', titre: 'Le tableau des scores',
       texte: 'Ici, les points de toutes les parties s’additionnent. Quelle classe sera la meilleure ?' },
-    { cible: '.lien-carnets', titre: 'Les badges de ta classe',
-      texte: 'Touche ici pour voir les <b>badges de ta classe</b>. Vous les gagnez ensemble : beaucoup de points, beaucoup de parties, jouer plusieurs semaines d’affilée, monter sur le podium, une bonne moyenne, les jeux du lexique, être la première classe d’un TP, des parties à 400 points… Chaque badge a plusieurs niveaux, et sa couleur change à chaque niveau. Ils s’affichent aussi à la fin de chaque jeu.' },
+    { cible: '#classements .cl-badges', titre: 'Les badges des classes',
+      texte: 'Les petits écrous sont les <b>badges</b> de chaque classe. Vous les gagnez ensemble : beaucoup de points, beaucoup de parties, jouer chaque semaine, une bonne moyenne, des parties à 400 points… Chaque badge a plusieurs niveaux : sa couleur change à chaque niveau.' },
+    { cible: () => document.querySelector('#classements .cl-row.moi') || document.querySelector('#classements .cl-row'), titre: 'Touche ta classe',
+      texte: '<b>Touche ta classe</b> dans le tableau pour voir ses badges en détail : le prochain défi et ce qu’il reste à faire. Les badges s’affichent aussi à la fin de chaque jeu.' },
     { cible: '#questions .rubrique', titre: 'Tu te demandes…',
       texte: 'Une question ? Les réponses sont ici. Touche une question pour l’ouvrir.' },
     { cible: '.pied .btn-idee', titre: 'Proposer une idée',

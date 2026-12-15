@@ -138,6 +138,35 @@ const Classement = (() => {
       .cl-row { display: grid; grid-template-columns: 34px 104px 1fr auto; align-items: center; gap: 10px;
         padding: 8px 10px; border-radius: 8px; background: #fff; border: 0.5px solid rgba(0,0,0,0.10); font-size: 14px; font-family: Montserrat, sans-serif; }
       .cl-row.moi { background: #fff; border: 2px solid #27a688; }
+      /* Badges dans le tableau des scores (Denis 15/12) : petits écrous des badges gagnés, la ligne mène aux badges de la classe */
+      .cl-list.avec-badges .cl-row { grid-template-columns: 34px 52px auto minmax(140px, 1fr) auto; }   /* Denis 15/12 : les scores prennent plus de place que les badges */
+      .cl-list.avec-badges .cl-pts { font-size: 17px; }
+      .cl-list.avec-badges .cl-barre { height: 14px; }
+      a.cl-row { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+      a.cl-row:active { background: #f0eae6; }
+      .cl-badges { display: flex; gap: 0; align-items: center; min-height: 24px; width: 216px; overflow: hidden; }
+      .cl-badges svg.med { width: 24px; height: 24px; flex-shrink: 0; }
+      .cl-fleche { color: #6b4f3b; font-size: 22px; line-height: 1; margin-left: 4px; }
+      .cl-astuce-haut { display: flex; align-items: center; gap: 8px; background: #f0eae6; color: #6b4f3b; border-radius: 10px;
+        padding: 9px 14px; margin: 0 0 10px; font: 700 15px Montserrat, sans-serif; }
+      .cl-astuce-haut::before { content: ''; width: 20px; height: 20px; flex-shrink: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4f3b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v6'/%3E%3Cpath d='M13 10a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 15a2 2 0 0 1 3.3-2.2L9 14.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+      .cl-voir { display: block; margin: 12px auto 0; min-height: 44px; padding: 8px 22px; border-radius: 99px; border: 2px solid #cfc1b9;
+        background: #fff; color: #6b4f3b; font: 700 15px Montserrat, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .cl-voir:active { background: #f0eae6; }
+      /* Même design que le tableau des scores de l'accueil (style Manora), pour la fenêtre de la coupe dans les jeux (Denis 15/12) */
+      .cl-manora { background: #fff; border: 2px solid #cfc1b9; border-radius: 0 22px 22px 22px; box-shadow: 0 1px 0 #f0eae6; color: #000; }
+      .cl-manora .cl-entete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 52px 10px 0; }
+      .cl-manora .cl-entete h2 { font: 700 22px Montserrat, sans-serif; color: #6b4f3b; margin: 0; }
+      .cl-manora .cl-actualiser { font: 700 14px Montserrat, sans-serif; color: #6b4f3b; background: #fff; border: 2px solid #cfc1b9; border-radius: 99px;
+        padding: 8px 16px; min-height: 40px; cursor: pointer; }
+      .cl-manora .cl-titre { color: #6f625a; }
+      .cl-manora .cl-row { background: #f8f4f2; border-color: #f0eae6; grid-template-columns: 34px 128px 1fr auto; }
+      .cl-manora .cl-list.avec-badges .cl-row { grid-template-columns: 34px 52px auto minmax(140px, 1fr) auto; }
+      .cl-manora .cl-row.moi { background: #fff; border: 2px solid #4ea62e; }
+      .cl-manora .cl-barre span { background: #4ea62e; }
+      .cl-manora .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+      .cl-manora .cl-note { color: #6f625a; }
       .cl-rang { text-align: center; font-weight: 700; color: #6f625a; font-size: 15px; }
       .cl-classe { font-weight: 700; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cl-barre { height: 10px; border-radius: 99px; background: rgba(0,0,0,0.06); overflow: hidden; }
@@ -181,7 +210,7 @@ const Classement = (() => {
     document.head.appendChild(s);
   }
 
-  function html(data, maClasse, limite) {
+  function html(data, maClasse, limite, o = {}) {
     styles();
     // Le compte « Mr Van Damme » n'apparaît jamais dans le tableau (demande de Denis) : seules les classes sont classées
     const lignes = Object.entries(data || {})
@@ -203,14 +232,17 @@ const Classement = (() => {
       const totalJour = lignes.reduce((s, [, v]) => s + (v.aujourdhui || 0), 0);
       // Seulement le total du jour, dans le titre du bloc, à la place de « Classement par TP » (demande de Denis 9/12 : pas par classe)
       if (avecJour) html.totalJour = totalJour;
-      out = '<div class="cl-list">' + montrees.map(([c, v]) => {
+      // o.badges (accueil, Denis 15/12) : une colonne de petits badges, et toucher la ligne ouvre les badges de la classe
+      out = `<div class="cl-list${o.badges ? ' avec-badges' : ''}">` + montrees.map(([c, v]) => {
         const rang = lignes.findIndex(([x]) => x === c);
-        return `<div class="cl-row ${c === maClasse ? 'moi' : ''}">
+        const balise = o.liens ? `a href="ma-classe.html#${encodeURIComponent(c)}" aria-label="Les badges de la ${c}"` : 'div';
+        return `<${balise} class="cl-row ${c === maClasse ? 'moi' : ''}" data-c="${c}">
           <span class="cl-rang">${medailles[rang] || (rang + 1)}</span>
           <span class="cl-classe">${nomClasse(c)}</span>
+          ${o.badges ? '<span class="cl-badges"></span>' : ''}
           <span class="cl-barre"><span style="width:${Math.max(4, Math.round(v.points / max * 100))}%"></span></span>
-          <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small></span>
-        </div>`;
+          <span class="cl-pts">${v.points.toLocaleString('fr-BE')} <small>pts</small>${o.liens ? '<span class="cl-fleche" aria-hidden="true">›</span>' : ''}</span>
+        </${o.liens ? 'a' : 'div'}>`;
       }).join('') + '</div>';
       if (maClasse && maClasse !== PROF.id && !lignes.some(([c]) => c === maClasse)) {
         out += `<p class="cl-note">${maClasse === PROF.id ? PROF.nom + " n'a" : 'La ' + maClasse + " n'a"} pas encore de points.</p>`;
@@ -218,6 +250,25 @@ const Classement = (() => {
     }
     if (!enLigne()) out += `<div class="cl-essai">Mode essai : ce classement n'est visible que sur cet appareil.</div>`;
     return out;
+  }
+
+  /* Badges de chaque classe dans le tableau des scores (Denis 15/12/2026) : badges.js + action « stats »
+     (les mêmes chiffres que la page des badges). Chargés après le classement : le tableau ne s'affiche pas moins vite.
+     Le dernier résultat est gardé : sans connexion, on montre les badges de la dernière visite. */
+  const CLE_BADGES = 'fmtt-badges-classes';
+  async function badgesDesLignes(zone) {
+    if (typeof Badges === 'undefined' || !enLigne()) return;
+    const remplir = stats => zone.querySelectorAll('.cl-row[data-c]').forEach(r => {
+      const c = r.dataset.c, s = stats[c], cell = r.querySelector('.cl-badges');
+      if (!s || !cell) return;
+      cell.innerHTML = Badges.etat(c, s, stats).filter(e => e.niveau)
+        .map(e => Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length).replace('<svg ', `<svg role="img" aria-label="${e.b.nom}" `)).join('');
+    });
+    try { const d = JSON.parse(localStorage.getItem(CLE_BADGES)); if (d) remplir(d); } catch (e) {}
+    try {
+      const r = await appel({ action: 'stats' });
+      if (r.classes) { remplir(r.classes); try { localStorage.setItem(CLE_BADGES, JSON.stringify(r.classes)); } catch (e) {} }
+    } catch (e) {}
   }
 
   /* Bloc du classement GÉNÉRAL seulement (top 10 + ta classe si elle est plus loin).
@@ -229,23 +280,34 @@ const Classement = (() => {
     async function afficher() {
       el.innerHTML = `
         <div class="cl-titre">
-          <span>Top ${limite} · total des points de tous les jeux</span>
+          <span>${o.voirTout ? 'Total' : 'Top ' + limite + ' · total'} des points de tous les jeux</span>
           <span class="cl-jour-total"></span>
         </div>
+        ${o.liens ? '<p class="cl-astuce-haut">Touche une classe pour voir ses badges en détail.</p>' : ''}
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       const zone = el.querySelector('.cl-tableau');
       // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
       // ne sert que s'il n'y a pas de connexion.
+      let toutes = false;
+      // o.voirTout (Denis 15/12) : bouton « Voir toutes les classes » sous le top 10
+      const montrer = (data, note = '') => {
+        const n = Object.entries(data || {}).filter(([c, v]) => c !== PROF.id && v && v.points > 0).length;
+        zone.innerHTML = html(data, maClasse, toutes ? 0 : limite, o) + note
+          + (o.voirTout && n > limite ? `<button class="cl-voir">${toutes ? 'Voir moins' : 'Voir toutes les classes (' + n + ')'}</button>` : '');
+        const btn = zone.querySelector('.cl-voir');
+        if (btn) btn.onclick = () => { toutes = !toutes; montrer(data, note); if (!toutes) el.scrollIntoView({ block: 'nearest' }); };
+        if (o.badges) badgesDesLignes(zone);
+      };
       try {
         html.totalJour = null;
-        zone.innerHTML = html(await lireGeneral(), maClasse, limite);
+        montrer(await lireGeneral());
         const t = html.totalJour;
         if (t !== null) el.querySelector('.cl-jour-total').innerHTML = `Aujourd’hui : <b>${t}</b> partie${t > 1 ? 's' : ''} jouée${t > 1 ? 's' : ''}`;
       } catch (e) {
         let dernier = null;
         try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e2) {}
         if (dernier) Object.values(dernier).forEach(v => { delete v.aujourdhui; });   // les parties du jour ne sont plus à jour
-        if (dernier) zone.innerHTML = html(dernier, maClasse, limite) + '<p class="cl-note">Pas de connexion : classement de ta dernière visite.</p>';
+        if (dernier) montrer(dernier, '<p class="cl-note">Pas de connexion : classement de ta dernière visite.</p>');
         else zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
       }
     }
