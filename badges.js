@@ -32,7 +32,7 @@ const Badges = (() => {
      écrou hexagonal à la couleur du niveau, anneau de progression (une part par niveau),
      numéro du niveau dans la pastille. couleur 0 = pas encore gagné (gris).
      niveau = niveau atteint, total = nombre de niveaux du badge (4, ou 3 pour le podium). */
-  const TEINTES = [['#e6cba3', '#c99f6c', '#8a6a46'], ['#c8996e', '#a8805f', '#6e4e33'], ['#8a6a50', '#6b4f3b', '#3f2d20'], ['#7cc95c', '#4ea62e', '#2f6b1c']];
+  const TEINTES = [['#f6b77a', '#d9782b', '#8f4510'], ['#f4f7f9', '#b3c1cb', '#6f808c'], ['#ffe27a', '#f2b632', '#a87308'], ['#8fe06a', '#4ea62e', '#2f6b1c']];   // bronze, argent, or, vert (test couleurs vives, Denis 15/12)
   const GRIS = ['#ece5e0', '#d9cfc8', '#b9aca3'];
   let uid = 0;
   const hex = r => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i - Math.PI / 2; return (r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2); }).join(' ');
@@ -44,7 +44,7 @@ const Badges = (() => {
     const fini = niveau >= total, R = 35, part = 2 * Math.PI / total, marge = total > 3 ? .12 : .1;
     const arcs = Array.from({ length: total }, (_, i) => {
       const a0 = -Math.PI / 2 + i * part + marge, a1 = a0 + part - 2 * marge;
-      return `<path d="M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${i < niveau ? (fini ? '#4ea62e' : '#a8805f') : '#e3d9d3'}" stroke-width="4" stroke-linecap="round"/>`;
+      return `<path d="M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${i < niveau ? (fini ? '#4ea62e' : cm) : '#e3d9d3'}" stroke-width="4" stroke-linecap="round"/>`;
     }).join('');
     return `<svg class="med" viewBox="-40 -40 80 80" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cl}"/><stop offset=".6" stop-color="${cm}"/><stop offset="1" stop-color="${cf}"/></linearGradient></defs>
     ${arcs}
