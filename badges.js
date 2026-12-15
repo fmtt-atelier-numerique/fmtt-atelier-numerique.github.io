@@ -117,9 +117,9 @@ const Badges = (() => {
     { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3], peutBaisser: true, sansPiste: true,
       but: 'Ta classe monte sur le podium du classement général.',
       valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r || r > 3 ? 0 : 4 - r; },
-      defiTexte: e => `être ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]} du classement`,
+      defiTexte: e => `la ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]} place du classement`,
       reste: (e, s, c, tous) => { const r = rangGeneral(c, tous); return r ? `Ta classe est ${ordinal(r)}.` : 'Pas encore de points.'; },
-      gagne: () => `Défi réussi : ta classe est 1<sup>re</sup> !` },
+      gagne: () => `Défi réussi : la 1<sup>re</sup> place du classement !` },
     { id: 'fideles', defi: 'semaines de jeu', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30],
       but: 'Ta classe joue pendant beaucoup de semaines.', valeur: s => semainesJouees(s), unite: ['semaine', 'semaines'] },
     { id: 'qualite', defi: 'points de moyenne', picto: 'qualite', nom: 'La qualité', paliers: [200, 250, 300, 350],
@@ -135,9 +135,9 @@ const Badges = (() => {
       but: 'Ta classe termine des parties avec 400 points.', valeur: s => parfaites(s), unite: ['partie sans faute', 'parties sans faute'] },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4], peutBaisser: true, sansPiste: true,   // 1re de 1, 2, 3 puis 4 TP (Denis 15/12)
       but: 'Ta classe est 1<sup>re</sup> au classement de plusieurs TP.', valeur: (s, c, tous) => tpsPremiere(c, tous).length,
-      defiTexte: e => `être 1<sup>re</sup> ${e.suivant > 1 ? `de ${e.suivant} TP` : `d’un TP`}`,
-      reste: (e, s, c, tous) => e.v ? `Déjà 1<sup>re</sup> ${listeTP(c, tous)}.` : `Pas encore de TP gagné.`,
-      gagne: (c, tous) => `Défi réussi : 1<sup>re</sup> ${listeTP(c, tous)} !` }
+      defiTexte: e => `la 1<sup>re</sup> place dans ${e.suivant > 1 ? e.suivant + ' TP' : 'un TP'}`,   // « 1re place » : Denis trouvait « être 1re » bizarre (15/12),
+      reste: (e, s, c, tous) => e.v ? `Déjà la 1<sup>re</sup> place ${listeTP(c, tous)}.` : `Pas encore de TP gagné.`,
+      gagne: (c, tous) => `Défi réussi : la 1<sup>re</sup> place ${listeTP(c, tous)} !` }
   ];
   BADGES.forEach(b => { b.desc = () => b.but; });   // ancien nom, gardé pour les pages pas encore mises à jour
 
