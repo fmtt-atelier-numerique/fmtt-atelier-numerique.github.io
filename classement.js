@@ -139,12 +139,18 @@ const Classement = (() => {
         padding: 8px 10px; border-radius: 8px; background: #fff; border: 0.5px solid rgba(0,0,0,0.10); font-size: 14px; font-family: Montserrat, sans-serif; }
       .cl-row.moi { background: #fff; border: 2px solid #27a688; }
       /* Badges dans le tableau des scores (Denis 15/12) : petits écrous des badges gagnés, la ligne mène aux badges de la classe */
-      .cl-list.avec-badges .cl-row { grid-template-columns: 34px 52px minmax(0, 1.25fr) minmax(60px, 1fr) auto; }
+      .cl-list.avec-badges .cl-row { grid-template-columns: 34px 52px auto minmax(140px, 1fr) auto; }   /* Denis 15/12 : les scores prennent plus de place que les badges */
+      .cl-list.avec-badges .cl-pts { font-size: 17px; }
+      .cl-list.avec-badges .cl-barre { height: 14px; }
       a.cl-row { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
       a.cl-row:active { background: #f0eae6; }
-      .cl-badges { display: flex; gap: 1px; align-items: center; min-height: 30px; overflow: hidden; }
-      .cl-badges svg.med { width: 30px; height: 30px; flex-shrink: 0; }
+      .cl-badges { display: flex; gap: 0; align-items: center; min-height: 24px; width: 216px; overflow: hidden; }
+      .cl-badges svg.med { width: 24px; height: 24px; flex-shrink: 0; }
       .cl-fleche { color: #6b4f3b; font-size: 22px; line-height: 1; margin-left: 4px; }
+      .cl-astuce-haut { display: flex; align-items: center; gap: 8px; background: #f0eae6; color: #6b4f3b; border-radius: 10px;
+        padding: 9px 14px; margin: 0 0 10px; font: 700 15px Montserrat, sans-serif; }
+      .cl-astuce-haut::before { content: ''; width: 20px; height: 20px; flex-shrink: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4f3b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v6'/%3E%3Cpath d='M13 10a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 15a2 2 0 0 1 3.3-2.2L9 14.5'/%3E%3C/svg%3E") center / contain no-repeat; }
       .cl-voir { display: block; margin: 12px auto 0; min-height: 44px; padding: 8px 22px; border-radius: 99px; border: 2px solid #cfc1b9;
         background: #fff; color: #6b4f3b; font: 700 15px Montserrat, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
       .cl-voir:active { background: #f0eae6; }
@@ -156,7 +162,7 @@ const Classement = (() => {
         padding: 8px 16px; min-height: 40px; cursor: pointer; }
       .cl-manora .cl-titre { color: #6f625a; }
       .cl-manora .cl-row { background: #f8f4f2; border-color: #f0eae6; grid-template-columns: 34px 128px 1fr auto; }
-      .cl-manora .cl-list.avec-badges .cl-row { grid-template-columns: 34px 52px minmax(0, 1.25fr) minmax(60px, 1fr) auto; }
+      .cl-manora .cl-list.avec-badges .cl-row { grid-template-columns: 34px 52px auto minmax(140px, 1fr) auto; }
       .cl-manora .cl-row.moi { background: #fff; border: 2px solid #4ea62e; }
       .cl-manora .cl-barre span { background: #4ea62e; }
       .cl-manora .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
@@ -277,6 +283,7 @@ const Classement = (() => {
           <span>${o.voirTout ? 'Total' : 'Top ' + limite + ' · total'} des points de tous les jeux</span>
           <span class="cl-jour-total"></span>
         </div>
+        ${o.liens ? '<p class="cl-astuce-haut">Touche une classe pour voir ses badges en détail.</p>' : ''}
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       const zone = el.querySelector('.cl-tableau');
       // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
