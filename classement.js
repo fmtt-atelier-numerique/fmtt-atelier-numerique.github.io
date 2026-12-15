@@ -256,19 +256,26 @@ const Classement = (() => {
      (les mêmes chiffres que la page des badges). Chargés après le classement : le tableau ne s'affiche pas moins vite.
      Le dernier résultat est gardé : sans connexion, on montre les badges de la dernière visite. */
   const CLE_BADGES = 'fmtt-badges-classes';
-  async function badgesDesLignes(zone) {
-    if (typeof Badges === 'undefined' || !enLigne()) return;
+  // La demande « stats » part EN MÊME TEMPS que celle du classement (Denis 15/12 : les badges arrivaient après les scores) ;
+  // une seule demande par affichage, même si on touche « Voir toutes les classes ».
+  function lireStats() {
+    if (typeof Badges === 'undefined' || !enLigne()) return Promise.resolve(null);
+    return appel({ action: 'stats' }).then(r => {
+      if (r.classes) try { localStorage.setItem(CLE_BADGES, JSON.stringify(r.classes)); } catch (e) {}
+      return r.classes || null;
+    }).catch(() => null);
+  }
+  function badgesDesLignes(zone, pStats) {
+    if (typeof Badges === 'undefined') return;
     const remplir = stats => zone.querySelectorAll('.cl-row[data-c]').forEach(r => {
       const c = r.dataset.c, s = stats[c], cell = r.querySelector('.cl-badges');
       if (!s || !cell) return;
       cell.innerHTML = Badges.etat(c, s, stats).filter(e => e.niveau)
         .map(e => Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length).replace('<svg ', `<svg role="img" aria-label="${e.b.nom}" `)).join('');
     });
+    // en attendant : les badges de la dernière visite (tout de suite)
     try { const d = JSON.parse(localStorage.getItem(CLE_BADGES)); if (d) remplir(d); } catch (e) {}
-    try {
-      const r = await appel({ action: 'stats' });
-      if (r.classes) { remplir(r.classes); try { localStorage.setItem(CLE_BADGES, JSON.stringify(r.classes)); } catch (e) {} }
-    } catch (e) {}
+    if (pStats) pStats.then(s => { if (s && zone.isConnected) remplir(s); });
   }
 
   /* Bloc du classement GÉNÉRAL seulement (top 10 + ta classe si elle est plus loin).
@@ -280,7 +287,7 @@ const Classement = (() => {
     async function afficher() {
       el.innerHTML = `
         <div class="cl-titre">
-          <span>${o.voirTout ? 'Total' : 'Top ' + limite + ' · total'} des points de tous les jeux</span>
+          <span></span>   <!-- plus de « Total des points de tous les jeux » (Denis 15/12) -->
           <span class="cl-jour-total"></span>
         </div>
         ${o.liens ? '<p class="cl-astuce-haut">Touche une classe pour voir ses badges en détail.</p>' : ''}
@@ -289,6 +296,7 @@ const Classement = (() => {
       // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
       // ne sert que s'il n'y a pas de connexion.
       let toutes = false;
+      const pStats = o.badges ? lireStats() : null;   // en parallèle du classement
       // o.voirTout (Denis 15/12) : bouton « Voir toutes les classes » sous le top 10
       const montrer = (data, note = '') => {
         const n = Object.entries(data || {}).filter(([c, v]) => c !== PROF.id && v && v.points > 0).length;
@@ -296,7 +304,7 @@ const Classement = (() => {
           + (o.voirTout && n > limite ? `<button class="cl-voir">${toutes ? 'Voir moins' : 'Voir toutes les classes (' + n + ')'}</button>` : '');
         const btn = zone.querySelector('.cl-voir');
         if (btn) btn.onclick = () => { toutes = !toutes; montrer(data, note); if (!toutes) el.scrollIntoView({ block: 'nearest' }); };
-        if (o.badges) badgesDesLignes(zone);
+        if (o.badges) badgesDesLignes(zone, pStats);
       };
       try {
         html.totalJour = null;
