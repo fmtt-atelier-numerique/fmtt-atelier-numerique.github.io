@@ -157,7 +157,7 @@
     @media (max-width: 560px) { .badges { grid-template-columns: 1fr; } }
     .badge { background: #fff; border-radius: var(--coin); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start;
       box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .badge svg.med { width: 66px; height: 78px; flex-shrink: 0; }
+    .badge svg.med { width: 72px; height: 72px; flex-shrink: 0; }
     .badge .txt { flex: 1; min-width: 0; }
     .badge .nom-b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; }
     .badge .niv { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; color: var(--brun); margin-top: 1px; }
@@ -199,7 +199,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="badges.js?v=5"></script>
+<script src="badges.js?v=6"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -614,7 +614,7 @@ function blocBadges(c, s) {
     else if (b.sansPiste) bas = `<div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
     else if (b.reste && !plusieurs) bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
     else bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste ? b.reste(v, suivant, s, c, stats) : `<b>${nb(v)}</b> / ${nb(suivant)} ${b.unite} : encore <b>${nb(suivant - v)}</b> pour le niveau ${niveau + 1}`}</div>`;
-    return `<div class="badge${niveau ? '' : ' verrou'}">${medaille(b.picto, couleur)}
+    return `<div class="badge${niveau ? '' : ' verrou'}">${medaille(b.picto, couleur, niveau, paliers.length)}
       <div class="txt"><div class="nom-b">${b.nom}</div>
         ${plusieurs ? `<div class="niv">Niveau ${niveau} sur ${paliers.length}</div>` : ''}
         <div class="desc">${b.desc(plusieurs ? cible : 0)}</div>${bas}</div></div>`;

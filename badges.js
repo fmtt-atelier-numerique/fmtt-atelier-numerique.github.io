@@ -28,14 +28,32 @@ const Badges = (() => {
     atelier: '<path d="M-12 10 V-2 L0 -11 L12 -2 V10 Z" fill="#fff"/><rect x="-4" y="2" width="8" height="8" fill="rgba(0,0,0,.25)"/>',
     champion: '<path d="M-11 7 L-11 -7 L-5 -1 L0 -10 L5 -1 L11 -7 L11 7 Z" fill="#fff"/>'
   };
-  /* Médaille : deux rubans + disque. niveau 0 = pas encore gagné (gris) */
-  function medaille(picto, niveau) {
-    const c = niveau ? COULEURS_NIV[Math.min(niveau, 4) - 1] : '#e3d9d3';
-    const ruban = niveau ? '#cfc1b9' : '#efe8e4';
-    return `<svg class="med" viewBox="-33 -30 66 78" aria-hidden="true">
-    <path d="M-15 10 L-22 44 L-13 39 L-7 46 L-2 14 Z" fill="${ruban}"/><path d="M15 10 L22 44 L13 39 L7 46 L2 14 Z" fill="${ruban}"/>
-    <circle r="28" fill="${c}"/><circle r="22" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-    <g transform="scale(1.05)">${PICTOS[picto]}</g></svg>`;
+  /* Médaille « écrou de l'atelier » (choix de Denis 15/12, style C) :
+     écrou hexagonal à la couleur du niveau, anneau de progression (une part par niveau),
+     numéro du niveau dans la pastille. couleur 0 = pas encore gagné (gris).
+     niveau = niveau atteint, total = nombre de niveaux du badge (4, ou 3 pour le podium). */
+  const TEINTES = [['#e6cba3', '#c99f6c', '#8a6a46'], ['#c8996e', '#a8805f', '#6e4e33'], ['#8a6a50', '#6b4f3b', '#3f2d20'], ['#7cc95c', '#4ea62e', '#2f6b1c']];
+  const GRIS = ['#ece5e0', '#d9cfc8', '#b9aca3'];
+  let uid = 0;
+  const hex = r => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i - Math.PI / 2; return (r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2); }).join(' ');
+  function medaille(picto, couleur, niveau, total) {
+    couleur = Math.min(couleur || 0, 4);
+    if (niveau === undefined) niveau = couleur ? 1 : 0;
+    total = total || 4;
+    const [cl, cm, cf] = couleur ? TEINTES[couleur - 1] : GRIS, id = 'bdg' + (uid++);
+    const fini = niveau >= total, R = 35, part = 2 * Math.PI / total, marge = total > 3 ? .12 : .1;
+    const arcs = Array.from({ length: total }, (_, i) => {
+      const a0 = -Math.PI / 2 + i * part + marge, a1 = a0 + part - 2 * marge;
+      return `<path d="M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${i < niveau ? (fini ? '#4ea62e' : '#a8805f') : '#e3d9d3'}" stroke-width="4" stroke-linecap="round"/>`;
+    }).join('');
+    return `<svg class="med" viewBox="-40 -40 80 80" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cl}"/><stop offset=".6" stop-color="${cm}"/><stop offset="1" stop-color="${cf}"/></linearGradient></defs>
+    ${arcs}
+    <polygon points="${hex(29)}" fill="${cf}" transform="translate(0 2)"/><polygon points="${hex(29)}" fill="url(#${id})"/>
+    <polygon points="${hex(23)}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+    <polygon points="${hex(29)}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+    <g transform="scale(1.05)" style="filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.3))">${PICTOS[picto]}</g>
+    <circle cx="21" cy="-21" r="9" fill="${niveau ? (fini ? '#2f6b1c' : '#fff') : '#efe8e4'}" stroke="${niveau ? cf : '#d9cfc8'}" stroke-width="1.5"/>
+    <text x="21" y="-17.7" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9.5" fill="${fini ? '#fff' : niveau ? '#6b4f3b' : '#b9aca3'}">${niveau || '–'}</text></svg>`;
   }
 
   /* Plus longue suite de semaines où la classe a joué. Une semaine où AUCUNE classe
