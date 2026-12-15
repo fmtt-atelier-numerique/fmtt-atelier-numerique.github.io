@@ -174,6 +174,16 @@
       color: #fff; background: var(--vert); padding: 5px 9px 4px; border-radius: 0 9px 9px 9px; white-space: nowrap; flex-shrink: 0; }
     .vue.parcourir .tp.est-nouveau { position: relative; border: 2px solid var(--vert) !important; border-radius: 0 14px 14px 14px; margin: 14px -10px 6px; padding: 14px 8px 8px; }
     .vue.parcourir .tp.est-nouveau .nouveau { position: absolute; top: -12px; left: -2px; }
+    /* Fenêtre « Les jeux du lexique » (Denis 15/12) : même style que les fenêtres Règles / Proposer une idée */
+    .jl-fond { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; }
+    .jl-boite { background: var(--papier); border-radius: 22px; max-width: 520px; width: 100%; padding: 1.5rem; position: relative; margin: auto; font-family: 'Open Sans', sans-serif; color: #000; }
+    .jl-boite h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; margin: 0 48px 6px 0; }
+    .jl-boite > p { font-size: 15px; line-height: 1.5; margin: 0 0 14px; }
+    .jl-fermer { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: #f0eae6; font-size: 16px; cursor: pointer; color: #000; }
+    .jl-liste { display: grid; gap: 10px; }
+    .jl-liste .act { background: #fff; min-height: 76px; }
+    .jl-liste .act-txt b { font-size: 17px; }
+    .jl-liste .act-txt small { font-size: 14px; }
     .etiq { display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px;
       margin-left: 6px; vertical-align: 2px; background: var(--brun); color: #fff; }
     .etiq.revise { background: #e6f2e0; color: #2f6b1a; }
@@ -197,13 +207,11 @@
     .vue.parcourir .act[data-envie="autoeval"] { grid-column: 2; }
     .vue.parcourir .act[data-envie="jeu"] { grid-column: 3; }
     .vue.parcourir .act[data-envie="rattraper"] { grid-column: 4; }
-    .vue.parcourir .act[data-envie="revision"]:nth-of-type(1) { grid-column: 3; }   /* Lexique : ses jeux dans les colonnes 3 et 4 */
-    .vue.parcourir .act[data-envie="revision"]:nth-of-type(2) { grid-column: 4; }
+    .vue.parcourir .act[data-envie="revision"] { grid-column: 4; }   /* Lexique : « Jouer » (colonne 3) + « Lexique illustré » à la place de Rattraper (Denis 15/12) */
     .vue.parcourir .act { min-height: 48px; padding: 4px 12px 4px 5px; gap: 10px; border-radius: 0 14px 14px 14px; }
     .vue.parcourir .badge-act { width: 36px; height: 36px; border-radius: 0 10px 10px 10px; }
     .vue.parcourir .badge-act svg { width: 22px; height: 22px; }
     .vue.parcourir .act-txt b { font-size: 15px; }
-    .vue.parcourir .act[data-envie="revision"] .act-txt b { font-size: 14px; line-height: 1.2; }
     .vue.parcourir .act-txt small, .vue.parcourir .act .fl { display: none; }
     /* Écran plus étroit : le titre au-dessus, les boutons en dessous (toujours alignés) ; téléphone : un bouton par ligne */
     @media (max-width: 900px) {
@@ -211,7 +219,7 @@
       .vue.parcourir .tp-titre { grid-column: 1 / -1; }
       .vue.parcourir .tp > .act { grid-row: 2; }
       .vue.parcourir .act[data-envie="autoeval"] { grid-column: 1; } .vue.parcourir .act[data-envie="jeu"] { grid-column: 2; } .vue.parcourir .act[data-envie="rattraper"] { grid-column: 3; }
-      .vue.parcourir .act[data-envie="revision"]:nth-of-type(1) { grid-column: 1; } .vue.parcourir .act[data-envie="revision"]:nth-of-type(2) { grid-column: 2; }
+      .vue.parcourir .act[data-envie="revision"] { grid-column: 3; }
     }
     @media (max-width: 560px) {
       .vue.parcourir .tp { grid-template-columns: 1fr; }
@@ -441,12 +449,11 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
         <div class="grille-tp">
           <article class="tp">
             <div class="tp-titre"><span class="num">Lexique</span><h4>Les mots de l’atelier</h4></div>
-            <a class="act" data-envie="revision" data-annee="1sec 2sec" href="revisions.html#paires">
-              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Le chrono des paires</b><small>Relie mot et définition</small></span><span class="fl" aria-hidden="true">›</span></a>
-            <a class="act" data-envie="revision" data-annee="1sec 2sec" href="revisions.html#pluie">
-              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>La pluie de mots</b><small>Attrape le bon mot</small></span><span class="fl" aria-hidden="true">›</span></a>
+            <!-- « Jouer » du lexique (Denis 15/12) : ouvre la fenêtre « Les jeux du lexique » (liste JEUX_LEXIQUE en bas de la page) -->
+            <a class="act" data-envie="jeu" data-annee="1sec 2sec" data-jeux-lexique href="revisions.html">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>Les jeux du lexique</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="revision" data-annee="1sec 2sec" href="lexique-illustre.html">
-              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Le lexique illustré</b><small>Tous les mots en photo</small></span><span class="fl" aria-hidden="true">›</span></a>
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Lexique illustré</b><small>Tous les mots en photo</small></span><span class="fl" aria-hidden="true">›</span></a>
           </article>
         </div>
       </div>
@@ -534,7 +541,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <script src="classement.js?v=26"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=11"></script>
+<script src="tutoriel.js?v=12"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
@@ -558,6 +565,29 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     const un = pourAnnee(a, '1sec'), deux = pourAnnee(a, '2sec');
     if (un !== deux) b.insertAdjacentHTML('beforeend', `<span class="etiq">${un ? '1re' : '2e'} seulement</span>`);
   });
+  // ── « Jouer » du lexique : fenêtre qui liste les jeux du lexique (Denis 15/12). Nouveau jeu du lexique = une ligne ici (id = revisions.html#id). ──
+  const JEUX_LEXIQUE = [
+    { id: 'paires', nom: 'Le chrono des paires', desc: 'Relie chaque mot à sa définition, le plus vite possible.' },
+    { id: 'pluie',  nom: 'La pluie de mots',     desc: 'Attrape le bon mot avant qu’il touche le sol.' }
+  ];
+  function ouvrirJeuxLexique() {
+    const fond = document.createElement('div');
+    fond.className = 'jl-fond';
+    fond.innerHTML = `<div class="jl-boite" role="dialog" aria-modal="true" aria-label="Les jeux du lexique">
+        <button type="button" class="jl-fermer" aria-label="Fermer">✕</button>
+        <h2>Les jeux du lexique</h2>
+        <p>Choisis un jeu pour retenir les mots de l’atelier. Pas de test d’entrée&nbsp;: tu joues tout de suite, et tes points comptent pour ta classe.</p>
+        <div class="jl-liste">${JEUX_LEXIQUE.map(j => `<a class="act" data-envie="jeu" href="revisions.html#${j.id}">
+          <span class="badge-act" aria-hidden="true">${ICONES.jeu}</span><span class="act-txt"><b>${j.nom}</b><small>${j.desc}</small></span><span class="fl" aria-hidden="true">›</span></a>`).join('')}</div>
+      </div>`;
+    const fermer = () => { fond.remove(); document.removeEventListener('keydown', echap); };
+    const echap = e => { if (e.key === 'Escape') fermer(); };
+    fond.addEventListener('click', e => { if (e.target === fond || e.target.closest('.jl-fermer')) fermer(); });
+    document.addEventListener('keydown', echap);
+    document.body.appendChild(fond);
+    fond.querySelector('.jl-fermer').focus();
+  }
+  document.querySelectorAll('[data-jeux-lexique]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ouvrirJeuxLexique(); }));
   // Fiches « Rattraper » déjà réussies sur cette tablette (≥ 4/5 au petit test) : étiquette « Révisé ✓ »
   let fichesRevisees = {};
   try { fichesRevisees = JSON.parse(localStorage.getItem('fmtt-rattraper')) || {}; } catch (e) {}
