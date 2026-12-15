@@ -127,11 +127,7 @@ const Bilan = (() => {
   }
 
   /* ── Carte de la classe ── */
-  function texteReste(e, s) {
-    const b = e.b;
-    if (b.reste) return b.reste(e.v, e.suivant, s);
-    return `Encore <b>${nb(e.suivant - e.v)} ${b.unite}</b> pour le niveau ${e.niveau + 1}`;
-  }
+  const texteReste = (e, s) => Badges.texte(e, s);   // textes courts communs (badges.js, Denis 15/12)
   function carteClasse() {
     const el = document.getElementById('bl-classe');
     if (!el || !C) return;
@@ -172,9 +168,9 @@ const Bilan = (() => {
         const avant = ea.niveau === e.niveau ? ea.avance : 0;
         une = `<div class="bl-une">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}<div style="flex:1;min-width:0">
           <div class="t1 brun">Prochain badge</div>
-          <div class="t2">${e.b.nom}${e.plusieurs ? ' · niveau ' + (e.niveau + 1) : ''}</div>
+          <div class="t2">${e.b.nom}</div>
           <div class="pis"><span style="width:${avant * 100}%"></span><i style="left:${avant * 100}%;width:0" data-w="${Math.max(0, e.avance - avant) * 100}%"></i></div>
-          <div class="t3">${texteReste(e, sAp)}</div></div></div>`;
+          <div class="t3">${Badges.defi(e)}. ${texteReste(e, sAp)}</div></div></div>`;
       } else une = `<div class="bl-une"><div><div class="t2">Tous les badges sont gagnés !</div><div class="t3">Bravo à toute la classe.</div></div></div>`;
     }
     const grille = eAp.map((e, i) => `<div class="${e.niveau ? '' : 'off'} ${e.niveau > eAv[i].niveau ? 'neuf' : ''}">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}${e.b.nom}
