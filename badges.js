@@ -25,6 +25,7 @@ const Badges = (() => {
     fideles: '<path d="M0 10 C-14 1 -12 -10 -5 -10 C-2 -10 0 -8 0 -6 C0 -8 2 -10 5 -10 C12 -10 14 1 0 10 Z" fill="#fff"/>',
     qualite: '<path d="M-11 -4 L-6 -10 H6 L11 -4 L0 10 Z" fill="#fff"/><path d="M-11 -4 H11 M-4 -10 L-2 -4 L0 10 L2 -4 L4 -10" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
     mots: '<path d="M-12 -8 C-7 -10 -3 -9 0 -6 C3 -9 7 -10 12 -8 V9 C7 7 3 8 0 10 C-3 8 -7 7 -12 9 Z" fill="#fff"/><path d="M0 -6 V10" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
+    atelier: '<path d="M-12 10 V-2 L0 -11 L12 -2 V10 Z" fill="#fff"/><rect x="-4" y="2" width="8" height="8" fill="rgba(0,0,0,.25)"/>',
     champion: '<path d="M-11 7 L-11 -7 L-5 -1 L0 -10 L5 -1 L11 -7 L11 7 Z" fill="#fff"/>'
   };
   /* Médaille : deux rubans + disque. niveau 0 = pas encore gagné (gris) */
@@ -99,6 +100,10 @@ const Badges = (() => {
       reste: (v, p, s) => { const x = moyenne(s); return x.n < MIN_PARTIES_QUALITE ? `Encore <b>${MIN_PARTIES_QUALITE - x.n} parties</b> avant de compter la moyenne` : `Moyenne : <b>${nb(v)} points</b> par partie. Objectif : ${nb(p)}`; } },
     { id: 'mots', picto: 'mots', nom: 'Les mots du cours', paliers: [25, 50, 100, 250], unite: 'parties',
       desc: () => `Les parties aux jeux du lexique`, valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0 },
+    // Badge commun à TOUTES les classes (Denis 15/12) : le total de points de tout l'atelier ; même niveau pour tout le monde
+    { id: 'atelier', picto: 'atelier', nom: 'L’atelier tout entier', paliers: [1000000, 2500000, 5000000, 10000000], unite: 'points',
+      desc: () => `Les points de toutes les classes ensemble : un objectif commun`,
+      valeur: (s, c, tous) => Object.entries(tous).filter(([x]) => TOUTES.includes(x)).reduce((t, [, v]) => t + (v.points || 0), 0) },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4],   // niveaux (Denis 15/12) : 1re de 1, 2, 3 puis 4 TP
       desc: () => `Être 1re du classement de plusieurs TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
       sansPiste: true,
