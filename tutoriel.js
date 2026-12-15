@@ -65,8 +65,8 @@ const Tutoriel = (function () {
     /* ── Retour à l’accueil ── */
     { cible: '#scores .ecran h2', titre: 'Le tableau des scores',
       texte: 'Ici, les points de toutes les parties s’additionnent. Quelle classe sera la meilleure ?' },
-    { cible: '.lien-carnets', titre: 'Les carnets de l’atelier',
-      texte: 'Les chiffres de ta classe et le classement de chaque TP.' },
+    { cible: '.lien-carnets', titre: 'Les badges de ta classe',
+      texte: 'Ici, tu vois les badges que ta classe a gagnés en jouant.' },
     { cible: '#questions .rubrique', titre: 'Tu te demandes…',
       texte: 'Une question ? Les réponses sont ici. Touche une question pour l’ouvrir.' },
     { cible: ['.pied .btn-idee', '.pied .btn-bug'], titre: 'Une idée ? Un bug ?',
