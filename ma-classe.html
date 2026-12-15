@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
-  <title>Les carnets de l'atelier - FMTT</title>
+  <title>Les badges des classes - FMTT</title>
   <script src="fermeture.js?v=9"></script>
   <script src="retour.js?v=2"></script>
-  <meta name="description" content="Les statistiques des mini-jeux : tout l'atelier ou ta classe. Parties jouées, points, records, jeux préférés et activité semaine après semaine." />
-  <meta property="og:title" content="Les carnets de l'atelier" />
-  <meta property="og:description" content="Les statistiques des mini-jeux : tout l'atelier ou ta classe. Parties jouées, points, records, jeux préférés et activité semaine après semaine." />
+  <meta name="description" content="Les badges gagnés par ta classe en jouant aux jeux de l'atelier." />
+  <meta property="og:title" content="Les badges des classes" />
+  <meta property="og:description" content="Les badges gagnés par ta classe en jouant aux jeux de l'atelier." />
   <meta property="og:site_name" content="FMTT" />
   <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
   <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
@@ -186,20 +186,20 @@
 </header>
 
 <main class="page">
-  <span class="bande">Statistiques</span>
-  <h1>Les carnets de l’atelier</h1>
-  <p class="chapeau"><b>Regarde</b> les chiffres de tout l’atelier, ou <b>choisis</b> ta classe pour ouvrir son carnet.</p>
+  <span class="bande" id="bande">Badges</span>
+  <h1 id="titre">Les badges des classes</h1>
+  <p class="chapeau" id="chapeau"><b>Choisis</b> ta classe pour voir ses badges.</p>
 
   <div class="choix" id="choix" aria-label="Choisir tout l’atelier ou une classe"></div>
   <div id="essai"></div>
 
-  <div id="contenu"><p class="note" style="margin-top:1.4rem">Chargement des statistiques…</p></div>
+  <div id="contenu"><p class="note" style="margin-top:1.4rem">Chargement…</p></div>
 
   <footer>Cours de FMTT - Mr. Van Damme</footer>
 </main>
 
-<script src="classement.js?v=25"></script>
-<script src="mode-prof.js?v=3"></script>
+<script src="classement.js?v=26"></script>
+<script src="mode-prof.js?v=4"></script>
 <script src="signalement.js?v=2"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -211,6 +211,9 @@
      ni dans « le plus difficile ».
    ► Aperçu avec des chiffres inventés : ajouter ?demo à l'adresse.
    ► Lien direct : ma-classe.html#tout (tout l'atelier) ou ma-classe.html#2B (une classe).
+   ► Demande de Denis (15/12/2026) : les ÉLÈVES ne voient plus que les BADGES de leur classe
+     (lien sous le tableau des scores de l'accueil). Les statistiques (tout l'atelier, chiffres,
+     classements par TP, graphiques…) ne s'affichent qu'en MODE PROF (tuile « Statistiques » de l'espace prof).
    ═══════════════════════════════════════════════════════════════ */
 /* Jeux retirés du site (« un seul jeu par TP », décision de Denis du 9/12/2026) : ajouter « cache: true ».
    Ils disparaissent des listes de jeux du carnet, mais leurs points restent comptés
@@ -248,6 +251,13 @@ const NB_SEMAINES = 10;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const TOUTES = [...CLASSES[1], ...CLASSES[2]];
 const TOUT = 'tout';
+const VUE_PROF = typeof ModeProf !== 'undefined' && ModeProf.actif();   // statistiques seulement pour le prof (Denis 15/12)
+if (VUE_PROF) {
+  document.getElementById('bande').textContent = 'Statistiques';
+  document.getElementById('titre').textContent = 'Les statistiques de l’atelier';
+  document.getElementById('chapeau').innerHTML = '<b>Regarde</b> les chiffres de tout l’atelier, ou <b>choisis</b> une classe pour ouvrir son carnet.';
+  document.title = 'Statistiques - FMTT';
+}
 
 const nb = n => Math.round(n).toLocaleString('fr-BE');
 const pluriel = (n, mot) => `${nb(n)} ${mot}${n > 1 ? 's' : ''}`;
@@ -325,17 +335,19 @@ try { vue = localStorage.getItem('fmtt-classe'); } catch (e) {}
 const ancre = decodeURIComponent(location.hash.slice(1)).toUpperCase();
 if (ancre === 'TOUT') vue = TOUT; else if (TOUTES.includes(ancre)) vue = ancre;
 if (vue !== TOUT && !TOUTES.includes(vue)) vue = TOUT;      // le compte prof n'a pas de carnet : on montre tout l'atelier
+if (!VUE_PROF && vue === TOUT) vue = null;                      // élève : pas de vue « tout l'atelier », il choisit sa classe
 
 function choisir(v, monter) {
   vue = v;
-  history.replaceState(null, '', '#' + v);
+  if (!VUE_PROF && !TOUTES.includes(v)) vue = null;
+  history.replaceState(null, '', vue ? '#' + vue : location.pathname + location.search);
   dessinerChoix(); afficher();
   if (monter) document.getElementById('choix').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function dessinerChoix() {
   const el = document.getElementById('choix');
-  el.innerHTML = `<div class="choix-ligne"><button class="tout" data-c="${TOUT}" aria-pressed="${vue === TOUT}">Tout l’atelier</button></div>
-    <div class="choix-sep"></div>` +
+  el.innerHTML = (VUE_PROF ? `<div class="choix-ligne"><button class="tout" data-c="${TOUT}" aria-pressed="${vue === TOUT}">Tout l’atelier</button></div>
+    <div class="choix-sep"></div>` : '') +
     [1, 2].map(a => `<div class="choix-ligne"><span class="choix-annee">${ordinal(a)}</span>` +
     CLASSES[a].map(c => `<button data-c="${c}" aria-pressed="${c === vue}">${c}</button>`).join('') + '</div>').join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => choisir(b.dataset.c));
@@ -722,9 +734,17 @@ function vueClasse(c) {
   return { html, brancher: () => { semaines.brancher(); parTP.brancher(); } };
 }
 
+/* ── Vue élève : seulement les badges de la classe (Denis 15/12/2026) ── */
+function vueBadges(c) {
+  if (!c) return { html: `<p class="vide-msg" style="margin-top:1.4rem"><b>Touche</b> ta classe ci-dessus pour voir ses badges.</p>` };
+  const vide = { parties: 0, points: 0, record: 0, tp: {}, jeux: {}, semaines: {} };
+  return { html: blocBadges(c, stats[c] || vide) +
+    `<p class="note">Les badges se mettent à jour environ une minute après chaque partie.</p>` };
+}
+
 function afficher() {
   if (!stats) return;
-  const v = vue === TOUT ? vueTout() : vueClasse(vue);
+  const v = !VUE_PROF ? vueBadges(vue) : vue === TOUT ? vueTout() : vueClasse(vue);
   document.getElementById('contenu').innerHTML = v.html;
   if (v.brancher) v.brancher();
 }
@@ -735,7 +755,7 @@ if (DEMO) document.getElementById('essai').innerHTML = '<p class="essai">Aperçu
 // chiffres. On recharge pour avoir les points à jour (bug du 11/12/2026).
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 chargerStats().then(data => { stats = data || {}; afficher(); }).catch(() => {
-  document.getElementById('contenu').innerHTML = '<p class="vide-msg" style="margin-top:1.4rem">Statistiques indisponibles pour l’instant (pas de connexion ?). Réessaie un peu plus tard.</p>';
+  document.getElementById('contenu').innerHTML = `<p class="vide-msg" style="margin-top:1.4rem">${VUE_PROF ? 'Statistiques' : 'Badges'} indisponibles pour l’instant (pas de connexion ?). Réessaie un peu plus tard.</p>`;
 });
 </script>
 </body>

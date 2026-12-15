@@ -221,7 +221,7 @@ const Classement = (() => {
   }
 
   /* Bloc du classement GÉNÉRAL seulement (top 10 + ta classe si elle est plus loin).
-     Décision de Denis (06/12/2026) : le classement de chaque TP est seulement dans les carnets (ma-classe.html).
+     Décision de Denis (06/12/2026) : le classement de chaque TP est seulement dans les carnets (ma-classe.html), visibles en mode prof depuis le 15/12.
      o.limite = nb de classes montrées (10 par défaut) */
   function bloc(el, maClasse, o = {}) {
     styles();
@@ -277,7 +277,7 @@ const Classement = (() => {
         <h2>Gagner des points</h2>
         <div>Chaque TP a <strong>un jeu</strong>. Avant de jouer, tu réussis un petit test de 5 questions.</div>
         <p>Plus tu réussis la partie, plus tu gagnes de points : jusqu'à <strong>400 points</strong> par partie. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
-        <p>Le classement additionne les points de <strong>tous les TP</strong>. Le classement de chaque TP est dans les <strong>carnets de l'atelier</strong>.</p>
+        <p>Le classement additionne les points de <strong>tous les TP</strong>.</p>
       </div>`;
     const fermer = () => bg.remove();
     bg.addEventListener('click', e => { if (e.target === bg) fermer(); });
