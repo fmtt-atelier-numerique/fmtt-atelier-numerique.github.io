@@ -151,23 +151,32 @@
     .bravo { background: #e6f2e0; color: #2f6b1a; border-radius: var(--coin); padding: 14px 18px; font-weight: 600; }
 
 
-    /* ── Badges de la classe (Denis 14/12/2026) ── */
-    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    /* ── Badges de la classe (Denis 14/12/2026 ; cartes refaites le 15/12 au soir : textes courts, panneau de couleur) ── */
+    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 900px) { .badges { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .badges { grid-template-columns: 1fr; } }
-    .badge { background: #fff; border-radius: var(--coin); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start;
-      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .badge svg.med { width: 72px; height: 72px; flex-shrink: 0; }
-    .badge .txt { flex: 1; min-width: 0; }
-    .badge .nom-b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; }
-    .badge .niv { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; color: var(--brun); margin-top: 1px; }
-    .badge .desc { font-size: 14px; color: var(--encre-douce); line-height: 1.35; margin-top: 3px; }
-    .badge .piste { margin-top: 8px; height: 8px; }
-    .badge .piste span { background: var(--vert); }
-    .badge .reste { font-size: 13px; color: var(--encre-douce); margin-top: 4px; line-height: 1.3; }
+    .badge { --teinte: #f3eeeb; --fonce: #9a8b82; background: #fff; border-radius: var(--coin); display: flex; overflow: hidden;
+      box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.07); }
+    .badge.n1 { --teinte: #fbe6d4; --fonce: #8f4510; }
+    .badge.n2 { --teinte: #edf1f4; --fonce: #56656f; }
+    .badge.n3 { --teinte: #fdf1c9; --fonce: #8a5d00; }
+    .badge.n4 { --teinte: #dcf5fc; --fonce: #13668a; }
+    .badge .pan { width: 104px; flex-shrink: 0; background: var(--teinte); display: flex; align-items: center; justify-content: center; }
+    .badge svg.med { width: 84px; height: 84px; }
+    .badge .txt { flex: 1; min-width: 0; padding: 14px 16px 14px 14px; display: flex; flex-direction: column; }
+    .badge .haut { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge .nom-b { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.2; }
+    .badge .pastille { font: 700 12px 'Montserrat', sans-serif; color: var(--fonce); background: var(--teinte); border-radius: 99px; padding: 3px 10px; }
+    .badge .but { font-size: 15px; color: var(--encre-douce); line-height: 1.3; margin-top: 4px; }
+    .badge .piste { margin-top: auto; height: 10px; border-radius: 99px; }
+    .badge .piste span { background: var(--vert); border-radius: 99px; }
+    .badge .reste { font-size: 14px; color: var(--encre-douce); margin-top: 6px; line-height: 1.3; }
     .badge .reste b { color: var(--encre); }
-    .badge .fini { font: 700 13px 'Montserrat', sans-serif; color: #2f7a17; margin-top: 6px; }
+    .badge .sans-piste { margin-top: auto; }
+    .badge .fini { font: 700 14px 'Montserrat', sans-serif; color: #2f7a17; margin-top: auto; }
+    .badge .baisse { display: inline-block; font: 600 11px 'Montserrat', sans-serif; color: var(--brun); border: 1.5px solid var(--taupe); border-radius: 99px; padding: 1px 8px; margin-top: 6px; }
     .badge.verrou .nom-b { color: var(--encre-douce); }
+    .badge.verrou svg.med { opacity: .85; }
     .badges-resume { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); margin: -.4rem 0 .9rem; }
 
     .vide-msg { padding: 18px; text-align: center; color: var(--encre-douce); border: 2px dashed var(--taupe); border-radius: var(--coin); }
@@ -199,7 +208,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="badges.js?v=9"></script>
+<script src="badges.js?v=10"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -596,28 +605,17 @@ const { BADGES, medaille } = Badges;
 const tpsPremiere = c => Badges.tpsPremiere(c, stats);
 
 function blocBadges(c, s) {
-  let gagnes = 0;
-  const cartes = BADGES.map(b => {
-    const paliers = typeof b.paliers === 'function' ? b.paliers() : b.paliers;
-    const v = b.valeur(s, c, stats);
-    const niveau = paliers.filter(p => v >= p).length;
-    if (niveau) gagnes++;
-    const plusieurs = paliers.length > 1;
-    // couleur : niveau 1-4 pour les badges à paliers ; les autres, une fois gagnés, sont verts
-    const couleur = !niveau ? 0 : plusieurs ? niveau + Math.max(0, 4 - paliers.length) : 4;   // moins de 4 niveaux (podium) : le dernier reste vert
-    const suivant = paliers[niveau];
-    const cible = suivant !== undefined ? suivant : paliers[paliers.length - 1];
-    const base = niveau ? paliers[niveau - 1] : 0;
-    const pc = suivant === undefined ? 100 : Math.max(3, Math.min(100, (v - (plusieurs ? base : 0)) / (suivant - (plusieurs ? base : 0)) * 100));
+  const etats = Badges.etat(c, s, stats);
+  const gagnes = etats.filter(e => e.niveau).length;
+  const cartes = etats.map(e => {
+    const b = e.b, ligne = Badges.texte(e, s, c, stats);
     let bas;
-    if (suivant === undefined) bas = b.gagne ? `<div class="reste">${b.gagne(c, stats)}</div>` : `<div class="fini">${plusieurs ? 'Tous les niveaux sont gagnés !' : 'Badge gagné !'}</div>`;
-    else if (b.sansPiste) bas = `<div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
-    else if (b.reste && !plusieurs) bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
-    else bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste ? b.reste(v, suivant, s, c, stats) : `<b>${nb(v)}</b> / ${nb(suivant)} ${b.unite} : encore <b>${nb(suivant - v)}</b> pour le niveau ${niveau + 1}`}</div>`;
-    return `<div class="badge${niveau ? '' : ' verrou'}">${medaille(b.picto, couleur, niveau, paliers.length)}
-      <div class="txt"><div class="nom-b">${b.nom}</div>
-        ${plusieurs ? `<div class="niv">Niveau ${niveau} sur ${paliers.length}</div>` : ''}
-        <div class="desc">${b.desc(plusieurs ? cible : 0)}</div>${bas}</div></div>`;
+    if (e.suivant === undefined) bas = `<div class="${b.gagne ? 'reste sans-piste' : 'fini'}">${ligne}</div>`;
+    else if (b.sansPiste) bas = `<div class="reste sans-piste">${ligne}</div>`;
+    else bas = `<div class="piste"><span style="width:${Math.max(3, e.avance * 100)}%"></span></div><div class="reste">${ligne}</div>`;
+    return `<div class="badge n${e.couleur}${e.niveau ? '' : ' verrou'}"><div class="pan">${medaille(b.picto, e.couleur, e.niveau, e.paliers.length)}</div>
+      <div class="txt"><div class="haut"><span class="nom-b">${b.nom}</span><span class="pastille">${Badges.nomNiveau(e)}</span></div>
+        <div class="but">${b.but}</div>${bas}${b.peutBaisser ? '<span class="baisse" style="align-self:flex-start">Peut baisser</span>' : ''}</div></div>`;
   });
   return `<h2>Les badges de la ${c}</h2>
     <p class="badges-resume">${gagnes ? `${gagnes} badge${gagnes > 1 ? 's' : ''} sur ${BADGES.length}` : `Pas encore de badge : à vous de jouer !`}</p>

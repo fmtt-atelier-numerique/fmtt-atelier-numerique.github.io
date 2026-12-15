@@ -127,11 +127,7 @@ const Bilan = (() => {
   }
 
   /* ── Carte de la classe ── */
-  function texteReste(e, s) {
-    const b = e.b;
-    if (b.reste) return b.reste(e.v, e.suivant, s);
-    return `Encore <b>${nb(e.suivant - e.v)} ${b.unite}</b> pour le niveau ${e.niveau + 1}`;
-  }
+  const texteReste = (e, s) => Badges.texte(e, s);   // textes courts communs (badges.js, Denis 15/12)
   function carteClasse() {
     const el = document.getElementById('bl-classe');
     if (!el || !C) return;
@@ -162,7 +158,7 @@ const Bilan = (() => {
       const e = neufs[0];
       une = `<div class="bl-une neuf">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}<div>
         <div class="t1">${neufs.length > 1 ? neufs.length + ' nouveaux badges !' : 'Nouveau badge !'}</div>
-        <div class="t2">${e.b.nom}${e.plusieurs ? ' · niveau ' + e.niveau : ''}</div>
+        <div class="t2">${e.b.nom} · ${Badges.nomNiveau(e).toLowerCase()}</div>
         <div class="t3">${neufs.length > 1 ? 'Et aussi : ' + neufs.slice(1).map(x => x.b.nom).join(', ') + '.' : 'Ta partie l’a fait gagner à ta classe !'}</div></div></div>`;
     } else {
       // le badge le plus proche de son prochain niveau (sauf « Les champions », qui ne se mesure pas)
@@ -172,13 +168,13 @@ const Bilan = (() => {
         const avant = ea.niveau === e.niveau ? ea.avance : 0;
         une = `<div class="bl-une">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}<div style="flex:1;min-width:0">
           <div class="t1 brun">Prochain badge</div>
-          <div class="t2">${e.b.nom}${e.plusieurs ? ' · niveau ' + (e.niveau + 1) : ''}</div>
+          <div class="t2">${e.b.nom} · ${Badges.nomProchain(e).toLowerCase()}</div>
           <div class="pis"><span style="width:${avant * 100}%"></span><i style="left:${avant * 100}%;width:0" data-w="${Math.max(0, e.avance - avant) * 100}%"></i></div>
           <div class="t3">${texteReste(e, sAp)}</div></div></div>`;
       } else une = `<div class="bl-une"><div><div class="t2">Tous les badges sont gagnés !</div><div class="t3">Bravo à toute la classe.</div></div></div>`;
     }
     const grille = eAp.map((e, i) => `<div class="${e.niveau ? '' : 'off'} ${e.niveau > eAv[i].niveau ? 'neuf' : ''}">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}${e.b.nom}
-      <small>${!e.niveau ? 'pas encore' : e.plusieurs ? 'niveau ' + e.niveau : 'gagné'}</small></div>`).join('');
+      <small>${Badges.nomNiveau(e).toLowerCase()}</small></div>`).join('');
     const place = rAp ? `<div class="bl-rang">Classement : <b>${ordinal(rAp)}${rAv && rAp < rAv ? ' ▲' : !rAv && compte ? ' ▲' : ''}</b>${rAv && rAp < rAv ? ` (avant : ${ordinal(rAv)})` : ''}</div>` : '';
     el.innerHTML = enTete(prof ? 'Exemple : la ' + classe : classe, place, prof) + une + `<div class="bl-grille">${grille}</div>` +
       etat(note || `${gagnes} badge${gagnes > 1 ? 's' : ''} sur ${eAp.length}.`);
