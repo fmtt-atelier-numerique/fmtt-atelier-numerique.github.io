@@ -54,7 +54,7 @@ const Tutoriel = (function () {
     { cible: () => [...document.querySelectorAll('#atelier .voir-manuel')].find(visible), titre: 'Le petit livre',
       texte: 'Il ouvre les pages du manuel pour ce TP.' },
     { cible: () => { const n = [...document.querySelectorAll('#atelier .num')].find(x => x.textContent.trim() === 'Lexique'); return n && n.closest('article'); },
-      titre: 'Les jeux du lexique', texte: 'Deux jeux pour retenir les mots du cours : <b>Le chrono des paires</b> (relie le mot et sa définition) et <b>La pluie de mots</b> (attrape le bon mot). Ici, pas de test d’entrée.' },
+      titre: 'Les jeux du lexique', texte: 'Ici aussi, tu peux jouer ! Touche <b>Jouer</b> : une fenêtre montre les jeux pour retenir les mots du cours (<b>Le chrono des paires</b>, <b>La pluie de mots</b>). Pas de test d’entrée. À côté, <b>Lexique illustré</b> montre tous les mots en photo.' },
 
     /* ── Dans un jeu (maquette) ── */
     { jeu: 'classe', cible: '#tu-m-classes', titre: 'Dans un jeu : ta classe',
