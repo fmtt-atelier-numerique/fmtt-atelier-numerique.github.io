@@ -102,5 +102,5 @@ const Regles = (function () {
     requestAnimationFrame(() => requestAnimationFrame(() => voile.classList.add('montree')));
   }
 
-  return { definir, lancement, ouvrir };
+  return { definir, lancement, ouvrir, fiche: () => (CFG && CFG.fiche) || null };   // fiche : pour le bouton de la page de fin (bilan.js)
 })();

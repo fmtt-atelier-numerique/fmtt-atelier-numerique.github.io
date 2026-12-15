@@ -74,7 +74,7 @@ const Tutoriel = (function () {
     { cible: '#scores .ecran h2', titre: 'Le tableau des scores',
       texte: 'Ici, les points de toutes les parties s’additionnent. Quelle classe sera la meilleure ?' },
     { cible: '.lien-carnets', titre: 'Les badges de ta classe',
-      texte: 'Touche ici pour voir les <b>badges de ta classe</b>. Vous les gagnez ensemble : beaucoup de points, beaucoup de parties, jouer au jeu de chaque TP, une partie sans faute, jouer chaque semaine, être la première classe d’un TP… Chaque badge a plusieurs niveaux.' },
+      texte: 'Touche ici pour voir les <b>badges de ta classe</b>. Vous les gagnez ensemble : beaucoup de points, beaucoup de parties, jouer plusieurs semaines d’affilée, monter sur le podium, une bonne moyenne, les jeux du lexique, être la première classe d’un TP, un objectif commun à tout l’atelier… Chaque badge a plusieurs niveaux, et sa couleur change à chaque niveau. Ils s’affichent aussi à la fin de chaque jeu.' },
     { cible: '#questions .rubrique', titre: 'Tu te demandes…',
       texte: 'Une question ? Les réponses sont ici. Touche une question pour l’ouvrir.' },
     { cible: '.pied .btn-idee', titre: 'Proposer une idée',

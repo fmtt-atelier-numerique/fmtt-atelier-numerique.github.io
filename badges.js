@@ -1,0 +1,133 @@
+/* ═══════════════════════════════════════════════════════════════
+   Badges des classes — communs au carnet (ma-classe.html) et à la fin des jeux (bilan.js)
+   Tout est calculé avec les totaux de l'action « stats » du script Google :
+   rien de nouveau n'est envoyé ni enregistré.
+   ► Paliers : changer les nombres de BADGES ci-dessous (Denis : certaines classes
+     ont déjà 100 000 points le 14/12, d'où des paliers hauts).
+   ► Couleurs des niveaux : bois clair, caramel, brun, vert (style de l'application).
+   ► « tous » = les statistiques de toutes les classes ({ classe: { points, parties, record, tp, jeux, semaines } }).
+   Demande de Denis (15/12/2026) : les badges apparaissent aussi à la fin de chaque jeu.
+   ═══════════════════════════════════════════════════════════════ */
+const Badges = (() => {
+  const nb = n => Math.round(n).toLocaleString('fr-BE');
+  const pluriel = (n, mot) => `${nb(n)} ${mot}${n > 1 ? 's' : ''}`;
+  const TOUTES = [...CLASSES[1], ...CLASSES[2]];
+  const nomTP = tp => { const t = TP_JEUX.find(x => 'TP ' + x.tp === tp); return t ? (t.onglet || tp) : tp; };
+
+  const COULEURS_NIV = ['#d9b98f', '#a8805f', '#6b4f3b', '#4ea62e'];
+  const PICTOS = {
+    explo: '<circle cx="0" cy="0" r="11" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M0 -8 L3.2 0 L0 8 L-3.2 0 Z" fill="#fff"/>',
+    points: '<path d="M0 -11 L3.2 -3.6 L11 -3.4 L4.9 1.7 L7 9.4 L0 5 L-7 9.4 L-4.9 1.7 L-11 -3.4 L-3.2 -3.6 Z" fill="#fff"/>',
+    marathon: '<path d="M-7 11 V-11" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M-6 -10 H9 L5.5 -4.5 L9 1 H-6 Z" fill="#fff"/>',
+    parfait: '<path d="M-9 0 L-3 7 L10 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+    regulier: '<rect x="-10" y="-8" width="20" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M-10 -2 H10 M-5 -11 V-6 M5 -11 V-6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-4 4 L-1 7 L5 1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    podium: '<rect x="-12" y="-1" width="8" height="11" fill="#fff"/><rect x="-4" y="-9" width="8" height="19" fill="#fff"/><rect x="4" y="3" width="8" height="7" fill="#fff"/>',
+    fideles: '<path d="M0 10 C-14 1 -12 -10 -5 -10 C-2 -10 0 -8 0 -6 C0 -8 2 -10 5 -10 C12 -10 14 1 0 10 Z" fill="#fff"/>',
+    qualite: '<path d="M-11 -4 L-6 -10 H6 L11 -4 L0 10 Z" fill="#fff"/><path d="M-11 -4 H11 M-4 -10 L-2 -4 L0 10 L2 -4 L4 -10" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
+    mots: '<path d="M-12 -8 C-7 -10 -3 -9 0 -6 C3 -9 7 -10 12 -8 V9 C7 7 3 8 0 10 C-3 8 -7 7 -12 9 Z" fill="#fff"/><path d="M0 -6 V10" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
+    atelier: '<path d="M-12 10 V-2 L0 -11 L12 -2 V10 Z" fill="#fff"/><rect x="-4" y="2" width="8" height="8" fill="rgba(0,0,0,.25)"/>',
+    champion: '<path d="M-11 7 L-11 -7 L-5 -1 L0 -10 L5 -1 L11 -7 L11 7 Z" fill="#fff"/>'
+  };
+  /* Médaille : deux rubans + disque. niveau 0 = pas encore gagné (gris) */
+  function medaille(picto, niveau) {
+    const c = niveau ? COULEURS_NIV[Math.min(niveau, 4) - 1] : '#e3d9d3';
+    const ruban = niveau ? '#cfc1b9' : '#efe8e4';
+    return `<svg class="med" viewBox="-33 -30 66 78" aria-hidden="true">
+    <path d="M-15 10 L-22 44 L-13 39 L-7 46 L-2 14 Z" fill="${ruban}"/><path d="M15 10 L22 44 L13 39 L7 46 L2 14 Z" fill="${ruban}"/>
+    <circle r="28" fill="${c}"/><circle r="22" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+    <g transform="scale(1.05)">${PICTOS[picto]}</g></svg>`;
+  }
+
+  /* Plus longue suite de semaines où la classe a joué. Une semaine où AUCUNE classe
+     n'a joué (congé, atelier fermé) ne casse pas la suite. */
+  function meilleureSuite(s, tous) {
+    const toutes = {};
+    Object.values(tous).forEach(x => Object.entries(x.semaines || {}).forEach(([k, v]) => { toutes[k] = (toutes[k] || 0) + v; }));
+    const cles = Object.keys(toutes).filter(k => toutes[k] > 0).sort();
+    let suite = 0, meilleure = 0;
+    cles.forEach(k => { if ((s.semaines || {})[k]) { suite++; meilleure = Math.max(meilleure, suite); } else suite = 0; });
+    return meilleure;
+  }
+
+  const TP_DU_COURS = () => TP_JEUX.filter(t => !t.onglet);   // sans le lexique
+
+  /* TP où la classe c est 1re */
+  function tpsPremiere(c, tous) {
+    return TP_JEUX.map(t => 'TP ' + t.tp).filter(tp => {
+      const r = Object.entries(tous).filter(([x]) => TOUTES.includes(x)).map(([x, s]) => [x, ((s.tp || {})[tp] || {}).points || 0])
+        .filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
+      return r.length && r[0][0] === c;
+    });
+  }
+
+  /* Place au classement général (points de tous les TP) ; 0 = pas encore de points */
+  function rangGeneral(c, tous) {
+    const l = Object.entries(tous).filter(([x, v]) => TOUTES.includes(x) && (v.points || 0) > 0).sort((a, b) => b[1].points - a[1].points);
+    return l.findIndex(([x]) => x === c) + 1;
+  }
+  /* Moyenne de points par partie, sans le quiz en direct (une partie de quiz = toute la classe, jusqu'à 3000 pts) */
+  const MIN_PARTIES_QUALITE = 20;
+  function moyenne(s) {
+    let n = 0, p = 0;
+    Object.entries(s.jeux || {}).forEach(([k, v]) => { if (!/\|quiz$/.test(k)) { n += v.parties || 0; p += v.points || 0; } });
+    return { n, m: n ? p / n : 0 };
+  }
+  const semainesJouees = s => Object.values(s.semaines || {}).filter(v => v > 0).length;
+
+  const BADGES = [
+    { id: 'points', picto: 'points', nom: 'Les bâtisseurs', paliers: [50000, 100000, 250000, 500000],
+      desc: () => `Les points de toute la classe, tous jeux confondus`, valeur: s => s.points, unite: 'points' },
+    { id: 'marathon', picto: 'marathon', nom: 'Le marathon', paliers: [250, 500, 1000, 2500],
+      desc: () => `Les parties jouées par toute la classe`, valeur: s => s.parties, unite: 'parties' },
+    // (Denis 15/12) « Les explorateurs » et « Sans faute » retirés ; « La régularité » a 4 niveaux : 3, 5, 8 et 10 semaines d'affilée.
+    { id: 'regulier', picto: 'regulier', nom: 'La régularité', paliers: [3, 5, 8, 10], unite: 'semaines',   // niveaux (Denis 15/12)
+      desc: () => `Jouer plusieurs semaines d’affilée (les congés ne comptent pas)`, valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
+      reste: (v, p) => `Meilleure suite : <b>${pluriel(v, 'semaine')}</b> d’affilée sur ${p}` },
+    // Nouveaux badges (Denis 15/12)
+    { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3],
+      // 3 niveaux (Denis 15/12) : 1 = 3e, 2 = 2e, 3 = 1re du classement général ; baisse si la classe recule
+      desc: () => `La place au classement général : 3<sup>e</sup>, 2<sup>e</sup>, puis 1<sup>re</sup>`,
+      valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r || r > 3 ? 0 : 4 - r; },
+      sansPiste: true,
+      reste: (v, p, s, c, tous) => { const r = rangGeneral(c, tous); const vise = ['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][v];
+        return (r ? `Ta classe est ${r}<sup>${r === 1 ? 're' : 'e'}</sup>. ` : 'Pas encore de points. ') + `Prochain niveau : être ${vise}. Ce badge baisse si la classe recule.`; },
+      gagne: () => `1<sup>re</sup> du classement général ! Attention : ce badge baisse si une autre classe passe devant.` },
+    { id: 'fideles', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30], unite: 'semaines',
+      desc: () => `Le nombre de semaines où la classe a joué`, valeur: s => semainesJouees(s) },
+    { id: 'qualite', picto: 'qualite', nom: 'La qualité', paliers: [200, 250, 300, 350], unite: 'points de moyenne',
+      desc: () => `La moyenne de points par partie (à partir de ${MIN_PARTIES_QUALITE} parties)`,
+      valeur: s => { const x = moyenne(s); return x.n >= MIN_PARTIES_QUALITE ? Math.floor(x.m) : 0; },
+      reste: (v, p, s) => { const x = moyenne(s); return x.n < MIN_PARTIES_QUALITE ? `Encore <b>${MIN_PARTIES_QUALITE - x.n} parties</b> avant de compter la moyenne` : `Moyenne : <b>${nb(v)} points</b> par partie. Objectif : ${nb(p)}`; } },
+    { id: 'mots', picto: 'mots', nom: 'Les mots du cours', paliers: [25, 50, 100, 250], unite: 'parties',
+      desc: () => `Les parties aux jeux du lexique`, valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0 },
+    // Badge commun à TOUTES les classes (Denis 15/12) : le total de points de tout l'atelier ; même niveau pour tout le monde
+    { id: 'atelier', picto: 'atelier', nom: 'L’atelier tout entier', paliers: [1000000, 2500000, 5000000, 10000000], unite: 'points',
+      desc: () => `Les points de toutes les classes ensemble : un objectif commun`,
+      valeur: (s, c, tous) => Object.entries(tous).filter(([x]) => TOUTES.includes(x)).reduce((t, [, v]) => t + (v.points || 0), 0) },
+    { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4],   // niveaux (Denis 15/12) : 1re de 1, 2, 3 puis 4 TP
+      desc: () => `Être 1re du classement de plusieurs TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
+      sansPiste: true,
+      reste: (v, p, s, c, tous) => (v ? `1<sup>re</sup> au ${tpsPremiere(c, tous).map(tp => nomTP(tp)).join(', ')}. ` : `Aucun TP pour l’instant. `)
+        + `Niveau ${v + 1} : 1<sup>re</sup> de ${p} TP. Ce badge baisse si une autre classe passe devant.`,
+      gagne: (c, tous) => `1<sup>re</sup> au ${tpsPremiere(c, tous).map(tp => nomTP(tp)).join(', ')}. Attention : ce badge se perd si une autre classe passe devant !` }
+  ];
+
+  /* État de chaque badge pour la classe c : niveau gagné, prochain palier, avancement (0 à 1) */
+  function etat(c, s, tous) {
+    return BADGES.map(b => {
+      const paliers = typeof b.paliers === 'function' ? b.paliers() : b.paliers;
+      const v = b.valeur(s, c, tous);
+      const niveau = paliers.filter(p => v >= p).length;
+      const plusieurs = paliers.length > 1;
+      const suivant = paliers[niveau];
+      const base = niveau && plusieurs ? paliers[niveau - 1] : 0;
+      const avance = suivant === undefined ? 1 : Math.max(0, Math.min(1, (v - base) / (suivant - base)));
+      // couleur : niveau 1-4 pour les badges à paliers ; les autres, une fois gagnés, sont verts
+      // (moins de 4 niveaux : on saute les premières couleurs, le dernier niveau est toujours vert)
+      const couleur = !niveau ? 0 : plusieurs ? niveau + Math.max(0, 4 - paliers.length) : 4;
+      return { b, paliers, v, niveau, plusieurs, suivant, avance, couleur };
+    });
+  }
+
+  return { BADGES, COULEURS_NIV, PICTOS, medaille, meilleureSuite, tpsPremiere, etat, TP_DU_COURS };
+})();
