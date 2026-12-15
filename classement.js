@@ -174,8 +174,9 @@ const Classement = (() => {
       .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
       .cl-pts { font-weight: 700; color: #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .cl-pts small { font-weight: 500; color: #8e8e93; font-size: 11px; }
-      .cl-titre .cl-jour-total { color: #6f625a; font-weight: 500; }
-      .cl-titre .cl-jour-total b { color: #000; }
+      .cl-jour-total { color: #6f625a; font: 500 14px 'Open Sans', sans-serif; white-space: nowrap; }
+      .cl-droite { display: inline-flex; align-items: center; gap: 14px; margin-left: auto; }
+      .cl-jour-total b { color: #000; font-weight: 700; }
       .cl-vide { padding: 14px; text-align: center; color: #8e8e93; font-size: 13px;
         border: 1.5px dashed rgba(0,0,0,0.14); border-radius: 8px; }
       .cl-note { font-size: 12px; color: #8e8e93; margin-top: 8px; }
@@ -286,13 +287,12 @@ const Classement = (() => {
     const limite = o.limite || 10;
     async function afficher() {
       el.innerHTML = `
-        <div class="cl-titre">
-          <span></span>   <!-- plus de « Total des points de tous les jeux » (Denis 15/12) -->
-          <span class="cl-jour-total"></span>
-        </div>
         ${o.liens ? '<p class="cl-astuce-haut">Touche une classe pour voir ses badges en détail.</p>' : ''}
         <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
       const zone = el.querySelector('.cl-tableau');
+      // « Aujourd'hui : N parties jouées » sur la ligne du titre, à gauche d'« Actualiser » (Denis 15/12) : élément .cl-jour-total de la page
+      const jour = (el.closest('.ecran, .cl-manora') || document).querySelector('.cl-jour-total');
+      if (jour) jour.innerHTML = '';
       // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
       // ne sert que s'il n'y a pas de connexion.
       let toutes = false;
@@ -310,7 +310,7 @@ const Classement = (() => {
         html.totalJour = null;
         montrer(await lireGeneral());
         const t = html.totalJour;
-        if (t !== null) el.querySelector('.cl-jour-total').innerHTML = `Aujourd’hui : <b>${t}</b> partie${t > 1 ? 's' : ''} jouée${t > 1 ? 's' : ''}`;
+        if (t !== null && jour) jour.innerHTML = `Aujourd’hui : <b>${t}</b> partie${t > 1 ? 's' : ''} jouée${t > 1 ? 's' : ''}`;
       } catch (e) {
         let dernier = null;
         try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e2) {}

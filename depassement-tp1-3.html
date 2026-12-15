@@ -661,7 +661,7 @@
     <!-- même design que le tableau des scores de l'accueil (Denis 15/12) -->
     <div class="modal modal-classement card cl-manora">
       <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
-      <div class="cl-entete"><h2>Tableau des scores</h2><button class="cl-actualiser" onclick="blocHub && blocHub.actualiser()">Actualiser</button></div>
+      <div class="cl-entete"><h2>Tableau des scores</h2><span class="cl-droite"><span class="cl-jour-total"></span><button class="cl-actualiser" onclick="blocHub && blocHub.actualiser()">Actualiser</button></span></div>
       <div id="board"></div>
     </div>
   </div>
@@ -691,7 +691,7 @@
 
   <main id="main"></main>
 
-<script src="classement.js?v=28"></script>
+<script src="classement.js?v=29"></script>
 <script src="regles.js?v=2"></script>
 <script src="badges.js?v=11"></script>
 <script src="bilan.js?v=6"></script>
