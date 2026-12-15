@@ -199,7 +199,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="mode-prof.js?v=4"></script>
+<script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -213,7 +213,7 @@
    ► Lien direct : ma-classe.html#tout (tout l'atelier) ou ma-classe.html#2B (une classe).
    ► Demande de Denis (15/12/2026) : les ÉLÈVES ne voient plus que les BADGES de leur classe
      (lien sous le tableau des scores de l'accueil). Les statistiques (tout l'atelier, chiffres,
-     classements par TP, graphiques…) ne s'affichent qu'en MODE PROF (tuile « Statistiques » de l'espace prof).
+     classements par TP, graphiques…) ne s'affichent qu'en MODE PROF (tuile « Statistiques » de l'espace prof, adresse ma-classe.html?stats).
    ═══════════════════════════════════════════════════════════════ */
 /* Jeux retirés du site (« un seul jeu par TP », décision de Denis du 9/12/2026) : ajouter « cache: true ».
    Ils disparaissent des listes de jeux du carnet, mais leurs points restent comptés
@@ -251,7 +251,9 @@ const NB_SEMAINES = 10;
 const DEMO = new URLSearchParams(location.search).has('demo');
 const TOUTES = [...CLASSES[1], ...CLASSES[2]];
 const TOUT = 'tout';
-const VUE_PROF = typeof ModeProf !== 'undefined' && ModeProf.actif();   // statistiques seulement pour le prof (Denis 15/12)
+// Statistiques seulement depuis les outils prof (ma-classe.html?stats) ET en mode prof (Denis 15/12).
+// Le lien « Les badges de ta classe » de l'accueil montre toujours seulement les badges, même en mode prof.
+const VUE_PROF = new URLSearchParams(location.search).has('stats') && typeof ModeProf !== 'undefined' && ModeProf.actif();
 if (VUE_PROF) {
   document.getElementById('bande').textContent = 'Statistiques';
   document.getElementById('titre').textContent = 'Les statistiques de l’atelier';

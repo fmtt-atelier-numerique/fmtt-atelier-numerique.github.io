@@ -30,7 +30,7 @@ const ModeProf = (() => {
     ['espace-prof.html#installer', 'Installer le site'],
     ['espace-prof.html#pdfs', 'PDF du manuel'],
     ['quiz-tableau.html', 'Quiz en direct'],
-    ['ma-classe.html#tout', 'Statistiques']
+    ['ma-classe.html?stats#tout', 'Statistiques']
   ];
   // Un seul bouton « Prof » qui ouvre un petit menu (Denis 14/12 : les deux boutons rendaient la barre trop large)
   function styles() {
