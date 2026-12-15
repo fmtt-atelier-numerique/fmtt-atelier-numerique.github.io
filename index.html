@@ -243,6 +243,7 @@
     .ecran .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
     .ecran .cl-aide-btn { color: var(--brun); }
     .ecran .cl-note { color: var(--encre-douce); }
+    .cl-astuce { text-align: center; color: var(--encre-douce); font-size: 15px; margin-top: 14px; }
     .lien-carnets { display: flex; align-items: center; gap: 14px; margin: 48px auto 0; max-width: 520px; background: #fff;
       border-radius: var(--coin); border-left: 5px solid var(--brun); padding: 14px 18px; min-height: 64px; color: var(--encre);
       text-decoration: none; box-shadow: 0 1px 0 var(--taupe-clair); -webkit-tap-highlight-color: transparent; }
@@ -481,11 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
       <h2><span>Tableau des scores <span id="cl-aide"></span></span><a href="#scores" onclick="blocClassement.actualiser();return false;">Actualiser</a></h2>
       <div id="classements"></div>
     </div>
-    <a class="lien-carnets" href="ma-classe.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/></svg>
-      <span><b>Les badges de ta classe</b><small>Les badges gagnés par ta classe en jouant</small></span>
-      <span class="fleche" aria-hidden="true">›</span>
-    </a>
+    <p class="cl-astuce">Touche une classe pour voir ses badges.</p>
   </section>
 
   <!-- 6. Questions fréquentes -->
@@ -538,15 +535,16 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
   </div>
 </div>
 
-<script src="classement.js?v=26"></script>
+<script src="classement.js?v=27"></script>
+<script src="badges.js?v=10"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=12"></script>
+<script src="tutoriel.js?v=13"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
   try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}
-  const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true });
+  const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true, badges: true, liens: true, voirTout: true });
   document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
 
   // ── Trouve ton activité : une seule vue (Parcourir), plus de filtres depuis le 2026-12-09 ──
