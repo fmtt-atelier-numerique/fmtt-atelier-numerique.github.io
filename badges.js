@@ -84,12 +84,12 @@ const Badges = (() => {
       desc: () => `Jouer plusieurs semaines d’affilée (les congés ne comptent pas)`, valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
       reste: (v, p) => `Meilleure suite : <b>${pluriel(v, 'semaine')}</b> d’affilée sur ${p}` },
     // Nouveaux badges (Denis 15/12)
-    { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3, 4],
-      // niveau 1 = dans les 5 premières, 2 = 3e, 3 = 2e, 4 = 1re du classement général ; se perd si la classe recule
-      desc: () => `La place au classement général : 5<sup>e</sup>, 3<sup>e</sup>, 2<sup>e</sup>, 1<sup>re</sup>`,
-      valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r ? 0 : r === 1 ? 4 : r === 2 ? 3 : r === 3 ? 2 : r <= 5 ? 1 : 0; },
+    { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3],
+      // 3 niveaux (Denis 15/12) : 1 = 3e, 2 = 2e, 3 = 1re du classement général ; baisse si la classe recule
+      desc: () => `La place au classement général : 3<sup>e</sup>, 2<sup>e</sup>, puis 1<sup>re</sup>`,
+      valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r || r > 3 ? 0 : 4 - r; },
       sansPiste: true,
-      reste: (v, p, s, c, tous) => { const r = rangGeneral(c, tous); const vise = ['5<sup>e</sup>', '3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][v];
+      reste: (v, p, s, c, tous) => { const r = rangGeneral(c, tous); const vise = ['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][v];
         return (r ? `Ta classe est ${r}<sup>${r === 1 ? 're' : 'e'}</sup>. ` : 'Pas encore de points. ') + `Prochain niveau : être ${vise}. Ce badge baisse si la classe recule.`; },
       gagne: () => `1<sup>re</sup> du classement général ! Attention : ce badge baisse si une autre classe passe devant.` },
     { id: 'fideles', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30], unite: 'semaines',
@@ -123,7 +123,8 @@ const Badges = (() => {
       const base = niveau && plusieurs ? paliers[niveau - 1] : 0;
       const avance = suivant === undefined ? 1 : Math.max(0, Math.min(1, (v - base) / (suivant - base)));
       // couleur : niveau 1-4 pour les badges à paliers ; les autres, une fois gagnés, sont verts
-      const couleur = !niveau ? 0 : plusieurs ? niveau : 4;
+      // (moins de 4 niveaux : on saute les premières couleurs, le dernier niveau est toujours vert)
+      const couleur = !niveau ? 0 : plusieurs ? niveau + Math.max(0, 4 - paliers.length) : 4;
       return { b, paliers, v, niveau, plusieurs, suivant, avance, couleur };
     });
   }

@@ -199,7 +199,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="badges.js?v=4"></script>
+<script src="badges.js?v=5"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -604,7 +604,7 @@ function blocBadges(c, s) {
     if (niveau) gagnes++;
     const plusieurs = paliers.length > 1;
     // couleur : niveau 1-4 pour les badges à paliers ; les autres, une fois gagnés, sont verts
-    const couleur = !niveau ? 0 : plusieurs ? niveau : 4;
+    const couleur = !niveau ? 0 : plusieurs ? niveau + Math.max(0, 4 - paliers.length) : 4;   // moins de 4 niveaux (podium) : le dernier reste vert
     const suivant = paliers[niveau];
     const cible = suivant !== undefined ? suivant : paliers[paliers.length - 1];
     const base = niveau ? paliers[niveau - 1] : 0;
