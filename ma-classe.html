@@ -199,7 +199,7 @@
 </main>
 
 <script src="classement.js?v=26"></script>
-<script src="badges.js?v=2"></script>
+<script src="badges.js?v=3"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -611,9 +611,9 @@ function blocBadges(c, s) {
     const pc = suivant === undefined ? 100 : Math.max(3, Math.min(100, (v - (plusieurs ? base : 0)) / (suivant - (plusieurs ? base : 0)) * 100));
     let bas;
     if (suivant === undefined) bas = b.gagne ? `<div class="reste">${b.gagne(c, stats)}</div>` : `<div class="fini">${plusieurs ? 'Tous les niveaux sont gagnés !' : 'Badge gagné !'}</div>`;
-    else if (b.sansPiste) bas = `<div class="reste">${b.reste(v, suivant, s)}</div>`;
-    else if (b.reste && !plusieurs) bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste(v, suivant, s)}</div>`;
-    else bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste ? b.reste(v, suivant, s) : `<b>${nb(v)}</b> / ${nb(suivant)} ${b.unite} : encore <b>${nb(suivant - v)}</b> pour le niveau ${niveau + 1}`}</div>`;
+    else if (b.sansPiste) bas = `<div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
+    else if (b.reste && !plusieurs) bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste(v, suivant, s, c, stats)}</div>`;
+    else bas = `<div class="piste"><span style="width:${pc}%"></span></div><div class="reste">${b.reste ? b.reste(v, suivant, s, c, stats) : `<b>${nb(v)}</b> / ${nb(suivant)} ${b.unite} : encore <b>${nb(suivant - v)}</b> pour le niveau ${niveau + 1}`}</div>`;
     return `<div class="badge${niveau ? '' : ' verrou'}">${medaille(b.picto, couleur)}
       <div class="txt"><div class="nom-b">${b.nom}</div>
         ${plusieurs ? `<div class="niv">Niveau ${niveau} sur ${paliers.length}</div>` : ''}

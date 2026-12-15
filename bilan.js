@@ -67,9 +67,9 @@ const Bilan = (() => {
   .bl-une.neuf svg.med { animation: bl-tourne 1.2s ease both .6s; }
   @keyframes bl-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes bl-tourne { 0% { transform: rotate(-20deg) scale(.7); } 60% { transform: rotate(8deg) scale(1.1); } 100% { transform: none; } }
-  .bl-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .bl-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 4px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; }
   .bl-grille > div { color: #fff; }
-  .bl-grille svg.med { width: 64px; height: 75px; display: block; margin: 0 auto 4px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
+  .bl-grille svg.med { width: 54px; height: 63px; display: block; margin: 0 auto 4px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
   .bl-grille .off { opacity: .55; }
   .bl-grille .off svg.med { filter: none; }
   .bl-grille small { display: block; font-weight: 400; font-size: 12px; opacity: .85; margin-top: 1px; }
@@ -128,7 +128,7 @@ const Bilan = (() => {
   /* ── Carte de la classe ── */
   function texteReste(e, s) {
     const b = e.b;
-    if (b.reste && !e.plusieurs) return b.reste(e.v, e.suivant, s);
+    if (b.reste) return b.reste(e.v, e.suivant, s);
     return `Encore <b>${nb(e.suivant - e.v)} ${b.unite}</b> pour le niveau ${e.niveau + 1}`;
   }
   function carteClasse() {

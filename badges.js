@@ -21,6 +21,10 @@ const Badges = (() => {
     marathon: '<path d="M-7 11 V-11" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M-6 -10 H9 L5.5 -4.5 L9 1 H-6 Z" fill="#fff"/>',
     parfait: '<path d="M-9 0 L-3 7 L10 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
     regulier: '<rect x="-10" y="-8" width="20" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M-10 -2 H10 M-5 -11 V-6 M5 -11 V-6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-4 4 L-1 7 L5 1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    podium: '<rect x="-12" y="-1" width="8" height="11" fill="#fff"/><rect x="-4" y="-9" width="8" height="19" fill="#fff"/><rect x="4" y="3" width="8" height="7" fill="#fff"/>',
+    fideles: '<path d="M0 10 C-14 1 -12 -10 -5 -10 C-2 -10 0 -8 0 -6 C0 -8 2 -10 5 -10 C12 -10 14 1 0 10 Z" fill="#fff"/>',
+    qualite: '<path d="M-11 -4 L-6 -10 H6 L11 -4 L0 10 Z" fill="#fff"/><path d="M-11 -4 H11 M-4 -10 L-2 -4 L0 10 L2 -4 L4 -10" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
+    mots: '<path d="M-12 -8 C-7 -10 -3 -9 0 -6 C3 -9 7 -10 12 -8 V9 C7 7 3 8 0 10 C-3 8 -7 7 -12 9 Z" fill="#fff"/><path d="M0 -6 V10" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
     champion: '<path d="M-11 7 L-11 -7 L-5 -1 L0 -10 L5 -1 L11 -7 L11 7 Z" fill="#fff"/>'
   };
   /* Médaille : deux rubans + disque. niveau 0 = pas encore gagné (gris) */
@@ -55,6 +59,20 @@ const Badges = (() => {
     });
   }
 
+  /* Place au classement général (points de tous les TP) ; 0 = pas encore de points */
+  function rangGeneral(c, tous) {
+    const l = Object.entries(tous).filter(([x, v]) => TOUTES.includes(x) && (v.points || 0) > 0).sort((a, b) => b[1].points - a[1].points);
+    return l.findIndex(([x]) => x === c) + 1;
+  }
+  /* Moyenne de points par partie, sans le quiz en direct (une partie de quiz = toute la classe, jusqu'à 3000 pts) */
+  const MIN_PARTIES_QUALITE = 20;
+  function moyenne(s) {
+    let n = 0, p = 0;
+    Object.entries(s.jeux || {}).forEach(([k, v]) => { if (!/\|quiz$/.test(k)) { n += v.parties || 0; p += v.points || 0; } });
+    return { n, m: n ? p / n : 0 };
+  }
+  const semainesJouees = s => Object.values(s.semaines || {}).filter(v => v > 0).length;
+
   const BADGES = [
     { id: 'points', picto: 'points', nom: 'Les bâtisseurs', paliers: [50000, 100000, 250000, 500000],
       desc: () => `Les points de toute la classe, tous jeux confondus`, valeur: s => s.points, unite: 'points' },
@@ -64,10 +82,28 @@ const Badges = (() => {
     { id: 'regulier', picto: 'regulier', nom: 'La régularité', paliers: [3, 5, 8, 10], unite: 'semaines',   // niveaux (Denis 15/12)
       desc: () => `Jouer plusieurs semaines d’affilée (les congés ne comptent pas)`, valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
       reste: (v, p) => `Meilleure suite : <b>${pluriel(v, 'semaine')}</b> d’affilée sur ${p}` },
-    { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1],
-      desc: () => `Être 1re du classement d’un TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
+    // Nouveaux badges (Denis 15/12)
+    { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3, 4],
+      // niveau 1 = dans les 5 premières, 2 = 3e, 3 = 2e, 4 = 1re du classement général ; se perd si la classe recule
+      desc: () => `La place au classement général : 5<sup>e</sup>, 3<sup>e</sup>, 2<sup>e</sup>, 1<sup>re</sup>`,
+      valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r ? 0 : r === 1 ? 4 : r === 2 ? 3 : r === 3 ? 2 : r <= 5 ? 1 : 0; },
       sansPiste: true,
-      reste: () => `Aucun TP pour l’instant. Ce badge se perd si une autre classe passe devant.`,
+      reste: (v, p, s, c, tous) => { const r = rangGeneral(c, tous); const vise = ['5<sup>e</sup>', '3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][v];
+        return (r ? `Ta classe est ${r}<sup>${r === 1 ? 're' : 'e'}</sup>. ` : 'Pas encore de points. ') + `Prochain niveau : être ${vise}. Ce badge baisse si la classe recule.`; },
+      gagne: () => `1<sup>re</sup> du classement général ! Attention : ce badge baisse si une autre classe passe devant.` },
+    { id: 'fideles', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30], unite: 'semaines',
+      desc: () => `Le nombre de semaines où la classe a joué`, valeur: s => semainesJouees(s) },
+    { id: 'qualite', picto: 'qualite', nom: 'La qualité', paliers: [200, 250, 300, 350], unite: 'points de moyenne',
+      desc: () => `La moyenne de points par partie (à partir de ${MIN_PARTIES_QUALITE} parties)`,
+      valeur: s => { const x = moyenne(s); return x.n >= MIN_PARTIES_QUALITE ? Math.floor(x.m) : 0; },
+      reste: (v, p, s) => { const x = moyenne(s); return x.n < MIN_PARTIES_QUALITE ? `Encore <b>${MIN_PARTIES_QUALITE - x.n} parties</b> avant de compter la moyenne` : `Moyenne : <b>${nb(v)} points</b> par partie. Objectif : ${nb(p)}`; } },
+    { id: 'mots', picto: 'mots', nom: 'Les mots du cours', paliers: [25, 50, 100, 250], unite: 'parties',
+      desc: () => `Les parties aux jeux du lexique`, valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0 },
+    { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4],   // niveaux (Denis 15/12) : 1re de 1, 2, 3 puis 4 TP
+      desc: () => `Être 1re du classement de plusieurs TP`, valeur: (s, c, tous) => tpsPremiere(c, tous).length,
+      sansPiste: true,
+      reste: (v, p, s, c, tous) => (v ? `1<sup>re</sup> au ${tpsPremiere(c, tous).map(tp => nomTP(tp)).join(', ')}. ` : `Aucun TP pour l’instant. `)
+        + `Niveau ${v + 1} : 1<sup>re</sup> de ${p} TP. Ce badge baisse si une autre classe passe devant.`,
       gagne: (c, tous) => `1<sup>re</sup> au ${tpsPremiere(c, tous).map(tp => nomTP(tp)).join(', ')}. Attention : ce badge se perd si une autre classe passe devant !` }
   ];
 
