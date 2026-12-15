@@ -106,36 +106,36 @@ const Badges = (() => {
      unite = [singulier, pluriel]. */
   const BADGES = [
     { id: 'points', picto: 'points', nom: 'Les bâtisseurs', paliers: [50000, 100000, 250000, 500000],
-      but: 'Gagner des points', valeur: s => s.points, unite: ['point', 'points'] },
+      but: 'Les points gagnés par toute la classe, tous jeux confondus', valeur: s => s.points, unite: ['point', 'points'] },
     { id: 'marathon', picto: 'marathon', nom: 'Le marathon', paliers: [250, 500, 1000, 2500],
-      but: 'Jouer beaucoup de parties', valeur: s => s.parties, unite: ['partie', 'parties'] },
+      but: 'Les parties jouées par toute la classe', valeur: s => s.parties, unite: ['partie', 'parties'] },
     // (Denis 15/12) 4 niveaux : 3, 5, 8 et 10 semaines d'affilée ; une semaine où personne n'a joué (congé) ne casse pas la suite.
     { id: 'regulier', picto: 'regulier', nom: 'La régularité', paliers: [3, 5, 8, 10],
-      but: 'Jouer chaque semaine, sans s’arrêter', valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
+      but: 'Jouer plusieurs semaines d’affilée (les congés ne comptent pas)', valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
       unite: ['semaine d’affilée', 'semaines d’affilée'] },
     // 3 niveaux (Denis 15/12) : 1 = 3e, 2 = 2e, 3 = 1re du classement général ; baisse si la classe recule
     { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3], peutBaisser: true, sansPiste: true,
-      but: 'Monter sur le podium de l’atelier',
+      but: 'La place de la classe au classement général : 3<sup>e</sup>, 2<sup>e</sup>, puis 1<sup>re</sup>',
       valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r || r > 3 ? 0 : 4 - r; },
       reste: (e, s, c, tous) => { const r = rangGeneral(c, tous);
         return (r ? `Ta classe est <b>${ordinal(r)}</b>. ` : 'Pas encore de points. ') + `Pour ${prochain(e)} : être ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]}.`; },
       gagne: () => `Ta classe est <b>1<sup>re</sup></b> de l’atelier !` },
     { id: 'fideles', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30],
-      but: 'Jouer pendant beaucoup de semaines', valeur: s => semainesJouees(s), unite: ['semaine', 'semaines'] },
+      but: 'Le nombre de semaines où la classe a joué', valeur: s => semainesJouees(s), unite: ['semaine', 'semaines'] },
     { id: 'qualite', picto: 'qualite', nom: 'La qualité', paliers: [200, 250, 300, 350],
-      but: 'Faire de bons scores',
+      but: `La moyenne de points par partie (à partir de ${MIN_PARTIES_QUALITE} parties)`,
       valeur: s => { const x = moyenne(s); return x.n >= MIN_PARTIES_QUALITE ? Math.floor(x.m) : 0; },
       reste: (e, s) => { const x = moyenne(s);
         return x.n < MIN_PARTIES_QUALITE ? `Encore <b>${pluriel(MIN_PARTIES_QUALITE - x.n, 'partie')}</b> avant de compter la moyenne.`
-          : `Moyenne : <b>${nb(e.v)} points</b>. Il faut ${nb(e.suivant)} pour ${prochain(e)}.`; } },
+          : `Moyenne : <b>${nb(e.v)} points</b> par partie · il faut ${nb(e.suivant)} pour ${prochain(e)}`; } },
     { id: 'mots', picto: 'mots', nom: 'Les mots du cours', paliers: [25, 50, 100, 250],
-      but: 'Jouer aux jeux du lexique', valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0, unite: ['partie', 'parties'] },
+      but: 'Les parties jouées aux jeux du lexique', valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0, unite: ['partie', 'parties'] },
     // (Denis 15/12, remplace « L'atelier tout entier ») : parties à 400 points de la classe (pas le quiz).
     // « parfaites » vient du script Google ; sans le nouveau script, on compte 1 si le record de la classe est de 400.
     { id: 'parfait', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 30],
-      but: 'Faire des parties à 400 points', valeur: s => parfaites(s), unite: ['partie à 400', 'parties à 400'] },
+      but: 'Les parties terminées avec 400 points (sans faute)', valeur: s => parfaites(s), unite: ['partie à 400', 'parties à 400'] },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4], peutBaisser: true, sansPiste: true,   // 1re de 1, 2, 3 puis 4 TP (Denis 15/12)
-      but: 'Être 1<sup>re</sup> de plusieurs TP', valeur: (s, c, tous) => tpsPremiere(c, tous).length,
+      but: 'Être 1<sup>re</sup> du classement de plusieurs TP', valeur: (s, c, tous) => tpsPremiere(c, tous).length,
       reste: (e, s, c, tous) => (e.v ? `1<sup>re</sup> ${listeTP(c, tous)}. ` : '') + `Pour ${prochain(e)} : être 1<sup>re</sup> ${e.suivant > 1 ? `de ${e.suivant} TP` : `d’un TP`}.`,
       gagne: (c, tous) => `1<sup>re</sup> ${listeTP(c, tous)} !` }
   ];
@@ -164,7 +164,8 @@ const Badges = (() => {
     if (e.suivant === undefined) return b.gagne ? b.gagne(c, tous) : 'Tous les niveaux sont gagnés !';
     if (b.reste) return b.reste(e, s, c, tous);
     const n = e.suivant - e.v;
-    return `Encore <b>${nb(n)} ${b.unite[n > 1 ? 1 : 0]}</b> pour ${prochain(e)}`;
+    if (b.id === 'regulier') return `Meilleure suite : <b>${nb(e.v)} ${b.unite[e.v > 1 ? 1 : 0]}</b> · encore ${nb(n)} pour ${prochain(e)}`;
+    return `<b>${nb(e.v)}</b> / ${nb(e.suivant)} ${b.unite[1]} · encore <b>${nb(n)}</b> pour ${prochain(e)}`;
   }
   const nomNiveau = e => e.niveau ? NOMS_NIV[e.couleur - 1] : 'Pas encore';
   const nomProchain = e => NOMS_NIV[couleurDe(e.niveau + 1, e.paliers.length) - 1];
