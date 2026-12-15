@@ -30,6 +30,8 @@
     .barre-in { margin: 0 auto; padding: 8px 1.4rem; display: flex; align-items: center; gap: 12px; min-height: 60px; max-width: 1600px; }
     .retour { font: 700 15px 'Montserrat', sans-serif; color: var(--brun); text-decoration: none; padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
     .titre-barre { font: 700 16px 'Montserrat', sans-serif; color: var(--encre-douce); margin-left: auto; }
+    .code-barre { font: 700 20px 'Montserrat', sans-serif; color: var(--brun); background: #fff; border: 3px solid var(--brun); border-radius: 99px; padding: 4px 18px; }
+    .code-barre b { font-size: 30px; font-weight: 800; letter-spacing: .08em; }
     .petit-btn { font: 600 14px 'Montserrat', sans-serif; color: var(--brun); background: none; border: 2px solid var(--brun); border-radius: 99px;
       padding: 8px 16px; min-height: 44px; cursor: pointer; }
     main { flex: 1; width: 100%; max-width: 1600px; margin: 0 auto; padding: 1.4rem 1.8rem 1.6rem; display: flex; flex-direction: column; }
@@ -154,6 +156,8 @@
   <div class="barre-in">
     <a class="retour" href="espace-prof.html" id="retour">‹ Espace prof</a>
     <span class="titre-barre" id="titre-barre">Quiz de la classe en direct</span>
+    <!-- Denis 14/12 : le code reste affiché pendant tout le quiz (pour un élève qui arrive en retard) -->
+    <span class="code-barre" id="code-barre" hidden>Code : <b id="code-barre-n"></b></span>
     <button class="petit-btn" type="button" id="musique" aria-pressed="true">Musique : oui</button>
     <button class="petit-btn" type="button" id="plein">Plein écran</button>
   </div>
@@ -260,7 +264,9 @@
   if (Direct.mode === 'essai') $('essai').hidden = false;
   $('r-pts').textContent = B.PAR_BONNE; $('r-bonus').textContent = B.BONUS;
 
-  function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
+  function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; });
+    $('code-barre').hidden = id !== 'e-question';   // pendant les questions (dans la salle d'attente, le code est déjà en grand)
+    if (P) $('code-barre-n').textContent = P.code; }
 
   /* ── Réservé au mode prof : le code prof doit déjà être tapé sur cet appareil ── */
   async function empreinte(code) {
@@ -368,7 +374,7 @@
       let code = '', ok = false;
       for (let essai = 0; essai < 8 && !ok; essai++) {
         code = String(1000 + Math.floor(Math.random() * 9000));
-        ok = await Direct.creer(code, { etat: 'attente', tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, n: -1, total, score: 0,
+        ok = await Direct.creer(code, { vivant: Date.now(), etat: 'attente', tp: tpChoisi.tp, nomTp: tpChoisi.nom, classe: classeChoisie, n: -1, total, score: 0,
           // Une question différente par iPad (Denis 14/12) : chaque iPad tire sa suite dans cette réserve et se corrige lui-même
           reserve: questions.map(q => ({ q: q.q, o: q.o, a: q.a, e: q.e, img: q.img })) });
       }
@@ -387,7 +393,7 @@
     $('att-tp').textContent = 'TP ' + P.tp + ' · ' + P.nomTp;
     $('att-titre').textContent = 'Quiz de la ' + P.classe;
     $('att-code').textContent = P.code;
-    $('titre-barre').textContent = 'Quiz de la ' + P.classe + ' · code ' + P.code;
+    $('titre-barre').textContent = 'Quiz de la ' + P.classe;
     if (stopJoueurs) stopJoueurs();
     stopJoueurs = Direct.ecouterJoueurs(P.code, n => {
       P.joueurs = n; $('att-n').textContent = n; $('att-n-txt').textContent = n > 1 ? 'iPad connectés' : 'iPad connecté';
@@ -400,6 +406,8 @@
   $('commencer').onclick = () => questionSuivante();
 
   /* ── 3. Une question ── */
+  // Signe de vie toutes les minutes : un élève ne revient tout seul que dans un quiz dont le tableau est encore ouvert
+  setInterval(() => { if (P && P.code && P.etatLocal !== 'fin') Direct.maj(P.code, { vivant: Date.now() }).catch(() => {}); }, 60000);
   function arreter() { QuizMusique.arreter(); if (stopJoueurs) stopJoueurs(); if (stopReponses) stopReponses(); stopJoueurs = stopReponses = null; clearInterval(minuterie); }
   /* Qui joue vraiment ? (Denis 14/12 : 2 appareils, « 3 connectés ») : un appareil peut rejoindre deux fois
      (Safari et l'app installée ont chacun leur numéro), ou rejoindre puis partir. Dès la 1re réponse,

@@ -164,7 +164,7 @@
 </main>
 <footer>Cours de FMTT - Mr. Van Damme</footer>
 
-<script src="mode-prof.js?v=2"></script>
+<script src="mode-prof.js?v=3"></script>
 <script src="firebase-quiz.js?v=1"></script>
 <script src="quiz-direct.js?v=5"></script>
 <script>
@@ -175,7 +175,15 @@
   const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const nb = n => Math.round(n).toLocaleString('fr-BE');
   const pts = n => nb(n) + (Math.abs(n) > 1 ? ' points' : ' point');
-  const CLE = 'fmtt-quiz-code';           // sessionStorage : pour revenir dans le quiz si la page se recharge
+  // Denis 14/12 : si l'élève quitte sans le vouloir (accueil, app fermée), il revient tout seul dans le quiz tant qu'il est en cours.
+  // localStorage (garde aussi après fermeture de l'app) ; même appareil = même compte anonyme, donc pas compté deux fois.
+  const CLE = 'fmtt-quiz-code';
+  const garder = c => { try { localStorage.setItem(CLE, JSON.stringify({ c, t: Date.now() })); } catch (e) {} };
+  const oublier = () => { try { localStorage.removeItem(CLE); } catch (e) {} };
+  const memo = {   // réponses déjà données, par question (pour ne pas répondre deux fois après un retour)
+    lire: () => { try { return JSON.parse(localStorage.getItem('fmtt-quiz-choix:' + code)) || {}; } catch (e) { return {}; } },
+    ecrire: () => { try { localStorage.setItem('fmtt-quiz-choix:' + code, JSON.stringify(monChoix)); } catch (e) {} }
+  };
   function montrer(id) { document.querySelectorAll('.ecran').forEach(e => { e.hidden = e.id !== id; }); }
 
   let code = '', stop = null, nVu = -2, monChoix = {}, ordres = {}, refusee = {}, minuterie = null, dernier = null;
@@ -191,8 +199,8 @@
       await Direct.pret();
       if (!(await Direct.existe(c))) { $('erreur').textContent = 'Ce code ne marche pas. Regarde bien le tableau.'; return; }
       try { await Direct.rejoindre(c); } catch (e) { /* déjà dans ce quiz (page rechargée) */ }
-      if (code !== c) { suite = null; monChoix = {}; ordres = {}; nVu = -2; }
-      code = c; try { sessionStorage.setItem(CLE, c); } catch (e) {}
+      if (code !== c) { suite = null; ordres = {}; nVu = -2; }
+      code = c; monChoix = memo.lire(); garder(c);
       if (stop) stop();
       $('erreur').textContent = '';
       stop = Direct.ecouterPartie(c, afficher);
@@ -204,7 +212,7 @@
 
   function afficher(p) {
     if (!p || p.etat === 'annule') {
-      try { sessionStorage.removeItem(CLE); } catch (e) {}
+      oublier();
       if (stop) { stop(); stop = null; }
       montrer('e-code'); $('classe-barre').textContent = '';
       if (p && p.etat === 'annule') $('erreur').textContent = 'Le quiz est terminé.';
@@ -222,7 +230,7 @@
       correction(p);
     } else if (p.etat === 'fin') {
       clearInterval(minuterie);
-      try { sessionStorage.removeItem(CLE); } catch (e) {}
+      oublier();
       $('fin-tp').textContent = 'TP ' + p.tp + ' · ' + p.nomTp;
       $('fin-titre').textContent = 'Bravo à toute la ' + p.classe + ' !';
       $('fin-score').textContent = pts(p.score || 0);
@@ -236,8 +244,8 @@
   function maQuestion(p) {
     if (!suite) {
       const cle = 'fmtt-quiz-suite:' + code;
-      try { suite = JSON.parse(sessionStorage.getItem(cle)); } catch (e) {}
-      if (!suite || suite.length < p.total) { suite = melange(p.reserve.map((_, i) => i)); try { sessionStorage.setItem(cle, JSON.stringify(suite)); } catch (e) {} }
+      try { suite = JSON.parse(localStorage.getItem(cle)); } catch (e) {}
+      if (!suite || suite.length < p.total) { suite = melange(p.reserve.map((_, i) => i)); try { localStorage.setItem(cle, JSON.stringify(suite)); } catch (e) {} }
     }
     return p.reserve[suite[p.n % suite.length]];
   }
@@ -274,7 +282,7 @@
   }
   async function choisir(n, i, bonne) {
     if (monChoix[n] !== undefined) return;
-    monChoix[n] = i; marquer(i);
+    monChoix[n] = i; memo.ecrire(); marquer(i);
     try { await Direct.repondre(code, n, i === bonne ? 1 : 0); }
     catch (e) { console.error(e); refusee[n] = true; $('q-envoye').textContent = 'Trop tard pour cette question.'; }
   }
@@ -299,11 +307,21 @@
     montrer('e-correction');
   }
 
-  // Arrivée par le QR code du tableau (quiz.html?code=1234) ou page rechargée pendant le quiz
+  // Retour automatique : code retenu il y a moins de 2 h et quiz toujours en cours → on y retourne sans rien taper.
+  // Sinon le champ reste vide (Denis 14/12 : pas de code déjà écrit).
+  async function reprendre() {
+    let r = null; try { r = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+    const arrive = /[?&]reprise/.test(location.search);
+    if (!r || !/^\d{4}$/.test(r.c) || Date.now() - r.t > 2 * 3600e3) { oublier(); if (arrive) location.replace('index.html'); return; }
+    try {
+      await Direct.pret();
+      const p = await new Promise(res => { const st = Direct.ecouterPartie(r.c, d => { res(d); setTimeout(st, 0); }); });
+      if (p && ['attente', 'question', 'correction'].includes(p.etat) && Date.now() - (p.vivant || 0) < 5 * 60e3) { rejoindre(r.c); return; }
+    } catch (e) { console.error(e); }
+    oublier(); if (arrive) location.replace('index.html');
+  }
   const m = location.search.match(/[?&]code=(\d{4})/);
-  let repris = ''; try { repris = sessionStorage.getItem(CLE) || ''; } catch (e) {}
-  const depart = m ? m[1] : repris;
-  if (depart) { $('code').value = depart; rejoindre(depart); }
+  if (m) rejoindre(m[1]); else reprendre();
 })();
 </script>
 </body>

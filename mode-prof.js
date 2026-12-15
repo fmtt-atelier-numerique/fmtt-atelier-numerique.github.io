@@ -2,7 +2,7 @@
    Mode prof — commun au site (demande de Denis 9/12/2026)
    Le code prof tapé une fois n'importe où (écran fermé, espace prof, jeux)
    n'est plus redemandé ailleurs sur cet appareil.
-   Bouton brun « Outils prof » (vers l'espace prof, 11/12) + bouton rouge « Mode prof · Se déconnecter » : il se place dans l'élément
+   Un seul bouton rouge « Mode prof ▾ » (14/12) qui ouvre un menu : « Outils prof » (espace prof) + « Se déconnecter ». Il se place dans l'élément
    <span data-mode-prof></span> de la page, seulement si le mode prof est actif.
    Il efface tout ce que le code a retenu sur l'appareil :
      fmtt-acces-prof (ouverture hors horaires, fermeture.js),
@@ -24,34 +24,40 @@ const ModeProf = (() => {
     } catch (e) {}
     location.reload();
   }
+  // Un seul bouton « Prof » qui ouvre un petit menu (Denis 14/12 : les deux boutons rendaient la barre trop large)
   function styles() {
     if (document.getElementById('mp-styles')) return;
     const s = document.createElement('style');
     s.id = 'mp-styles';
-    s.textContent = `.btn-deco { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #fff; background: #c62828;
+    s.textContent = `[data-mode-prof] { position: relative; display: inline-flex; align-items: center; }
+    .btn-prof { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #fff; background: #c62828;
       border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
-    .btn-deco:hover, .btn-deco:focus-visible { background: #a31f1f; }
-    [data-mode-prof] { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
-    .btn-outils { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #fff; background: #6b4f3b; text-decoration: none;
-      border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; }
-    .btn-outils:hover, .btn-outils:focus-visible { background: #553e2e; }`;
+    .btn-prof:hover, .btn-prof:focus-visible { background: #a31f1f; }
+    .menu-prof { position: absolute; top: calc(100% + 6px); left: 0; z-index: 1000; background: #fff; border: 2px solid #cfc1b9; border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(60,40,25,.18); padding: 6px; display: flex; flex-direction: column; gap: 4px; min-width: 190px; }
+    .menu-prof[hidden] { display: none; }
+    .menu-prof a, .menu-prof button { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; text-align: left; text-decoration: none;
+      border: 0; background: none; border-radius: 10px; padding: 11px 12px; cursor: pointer; color: #6b4f3b; white-space: nowrap; }
+    .menu-prof a:hover, .menu-prof button:hover { background: #f8f4f2; }
+    .menu-prof .btn-deco { color: #c62828; }`;
     document.head.appendChild(s);
   }
   function placer() {
     if (!actif()) return;
     styles();
     document.querySelectorAll('[data-mode-prof]').forEach(zone => {
-      if (zone.querySelector('.btn-deco')) return;
-      // « Outils prof » (demande de Denis, 11/12) : mène à l'espace prof, sauf si on y est déjà
-      if (!/espace-prof\.html$/.test(location.pathname)) {
-        const o = document.createElement('a');
-        o.className = 'btn-outils'; o.href = 'espace-prof.html'; o.textContent = 'Outils prof';
-        zone.appendChild(o);
-      }
+      if (zone.querySelector('.btn-prof')) return;
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn-deco'; b.textContent = 'Mode prof · Se déconnecter';
-      b.onclick = deconnecter;
-      zone.appendChild(b);
+      b.type = 'button'; b.className = 'btn-prof'; b.textContent = 'Mode prof ▾'; b.setAttribute('aria-expanded', 'false');
+      const m = document.createElement('div'); m.className = 'menu-prof'; m.hidden = true;
+      if (!/espace-prof\.html$/.test(location.pathname)) {
+        const o = document.createElement('a'); o.href = 'espace-prof.html'; o.textContent = 'Outils prof'; m.appendChild(o);
+      }
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'btn-deco'; d.textContent = 'Se déconnecter';
+      d.onclick = deconnecter; m.appendChild(d);
+      b.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); };
+      document.addEventListener('click', e => { if (!zone.contains(e.target)) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+      zone.appendChild(b); zone.appendChild(m);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placer); else placer();
