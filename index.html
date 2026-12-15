@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
   <title>FMTT - Atelier numérique</title>
+  <script>/* Quiz en direct (Denis 14/12) : un élève qui a quitté le quiz sans le vouloir y retourne tout seul (quiz.html vérifie qu'il est encore en cours) */
+    try { var qz = JSON.parse(localStorage.getItem('fmtt-quiz-code')); if (qz && Date.now() - qz.t < 2 * 3600e3) location.replace('quiz.html?reprise'); } catch (e) {}</script>
   <script src="fermeture.js?v=9"></script>
   <script src="retour.js?v=2"></script>
   <meta name="description" content="L’atelier numérique du cours de FMTT : auto-évaluations, mini-jeux et fiches pour rattraper un TP, pour la 1re et la 2e secondaire — Mr. Van Damme" />
@@ -291,7 +293,7 @@
     <nav aria-label="Parties de la page">
       <a href="#trouver">Activités</a>
       <a href="lexique-illustre.html">Lexique</a><!-- lexique illustré (demande de Denis 13/12 : à côté d’Activités) -->
-      <a href="quiz.html?v=2">Quiz en direct</a><!-- quiz coopératif : code à taper (plus de QR) (Denis 14/12, 23 h 50) -->
+      <a href="quiz.html?v=3">Quiz en direct</a><!-- quiz coopératif : code à taper (plus de QR) (Denis 14/12, 23 h 50) -->
       <a href="#scores">Scores</a>
       <a href="#questions">Questions</a>
       <!-- Tutoriel guidé (demande de Denis, 2026-12-11) : tutoriel.js ; adresse directe index.html#tutoriel -->
@@ -531,7 +533,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 
 <script src="classement.js?v=25"></script>
 <script src="signalement.js?v=2"></script>
-<script src="mode-prof.js?v=2"></script>
+<script src="mode-prof.js?v=3"></script>
 <script src="tutoriel.js?v=7"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
