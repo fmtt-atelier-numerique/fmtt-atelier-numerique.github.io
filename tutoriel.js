@@ -78,11 +78,11 @@ const Tutoriel = (function () {
     { cible: () => document.querySelector('#classements .cl-row.moi') || document.querySelector('#classements .cl-row'), titre: 'Touche ta classe',
       texte: '<b>Touche ta classe</b> dans le tableau pour voir ses badges en détail : le prochain défi et ce qu’il reste à faire. Les badges s’affichent aussi à la fin de chaque jeu.' },
     { cible: '.pied .btn-idee', titre: 'Proposer une idée',
-      texte: 'Tu as une idée de jeu ou d’activité ? Touche <b>Propose-la</b> : une fenêtre s’ouvre, écris ton idée et envoie-la à ton prof.' },
+      texte: 'Tu as une idée de jeu ou d’activité ? Touche <b>Proposer une idée</b>, en bas de la page : une fenêtre s’ouvre, écris ton idée et envoie-la à ton prof.' },
+    { cible: '.pied .btn-faq', titre: 'FAQ',
+      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions), en bas de la page : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
     { cible: '.pied .btn-bug', titre: 'Signaler un bug',
       texte: 'Quelque chose ne marche pas ? Explique le problème ici. Tu trouves aussi l’<b>insecte</b> dans chaque jeu.' },
-    { cible: '.pied .lien-faq', titre: 'Foire aux questions',
-      texte: 'Une question sur l’application ? Touche <b>Foire aux questions</b>, en bas de la page : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
     { titre: 'Tu es prêt !', fin: true,
       texte: 'Tu sais tout. Bon travail à l’atelier ! Tu peux revoir ce tutoriel avec le bouton <b>Tutoriel</b>, en haut.' }
   ];

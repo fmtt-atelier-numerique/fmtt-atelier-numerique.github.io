@@ -250,7 +250,7 @@
     .lien-carnets .fleche { margin-left: auto; font-size: 28px; color: var(--brun); line-height: 1; }
     .lien-carnets:active { background: var(--taupe-clair); }
 
-    /* ── 7. Questions fréquentes : fenêtre (Denis 16/12), comme « Proposer une idée » ; ouverte par le lien « Foire aux questions » du pied de page (colonne « Aide ») ── */
+    /* ── 7. Questions fréquentes : fenêtre (Denis 16/12), comme « Proposer une idée » ; ouverte par le bouton « FAQ » du pied de page ── */
     .faq-boite { max-width: 600px; }
     #scores .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
     .faq details { background: #fff; border-radius: var(--coin); margin-bottom: 8px; box-shadow: 0 1px 0 var(--taupe-clair); }
@@ -264,27 +264,19 @@
 
     /* ── 8. Pied de page ── */
     .pied { margin-top: 3.4rem; background: var(--brun); color: #fff; }
-    .pied-in { max-width: 1320px; margin: 0 auto; padding: 2rem 1.4rem; display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 2rem; align-items: start; }
-    .pied .col-bug { justify-self: end; }
-    .pied h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: .4rem; }
-    .pied p { font-size: 15px; opacity: .9; }
-    .pied .btn-bug { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
-      color: #fff; background: transparent; border: 2px solid rgba(255,255,255,.6); border-radius: var(--coin); padding: 10px 18px; min-height: 44px; cursor: pointer; }
-    .pied .btn-bug svg { width: 20px; height: 20px; }
-    .pied .btn-bug:hover, .pied .btn-bug:focus-visible { background: rgba(255,255,255,.12); border-color: #fff; }
+    .pied-in { max-width: 1320px; margin: 0 auto; padding: 1.6rem 1.4rem 2rem; }
+    .pied-boutons { display: flex; justify-content: space-around; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .pied .btn-pied { display: inline-flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; min-height: 52px; padding: 12px 26px;
+      border-radius: 0 26px 26px 26px; cursor: pointer; border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; -webkit-tap-highlight-color: transparent; }
+    .pied .btn-pied svg { width: 22px; height: 22px; }
+    .pied .btn-pied:hover, .pied .btn-pied:focus-visible { background: rgba(255,255,255,.12); border-color: #fff; }
     .faq .rep button { font: inherit; font-weight: 600; color: var(--brun); background: none; border: 0; border-bottom: 2px solid var(--taupe); cursor: pointer; padding: 0; }
-    .pied .btn-idee { display: inline-block; margin-top: 14px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
-      color: var(--brun); background: var(--papier); text-decoration: none; border: 0; cursor: pointer; min-height: 44px; border-radius: var(--coin); padding: 12px 20px; -webkit-tap-highlight-color: transparent; }
-    .pied .liens { font-family: 'Montserrat', sans-serif; font-size: 14px; }
-    .pied .liens b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
-    .pied .liens a { display: block; color: #fff; text-decoration: none; padding: 4px 0; }
     .pied .signature { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.25); padding-top: 1rem;
       font-family: 'Montserrat', sans-serif; font-size: 13px; opacity: .8; text-align: center; }
     /* Accès prof : lien discret à droite de la signature */
     .pied .signature { position: relative; }
     .pied .acces-prof { position: absolute; right: 0; top: 1rem; color: #fff; opacity: .45; font-size: 12px; text-decoration: none; padding: 0 0 8px 12px; }
     .pied .acces-prof:hover, .pied .acces-prof:focus-visible { opacity: .9; }
-    @media (max-width: 640px) { .pied-in { grid-template-columns: 1fr; } .pied .col-bug { justify-self: start; } }
 
   </style>
 </head>
@@ -511,25 +503,11 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <!-- Pied de page : une div (pas une balise footer), sinon signalement.js ajoute un 2e bouton « bug » tout seul -->
 <div class="pied" role="contentinfo">
   <div class="pied-in">
-    <div>
-      <h2>Une idée pour l’atelier ?</h2>
-      <button class="btn-idee" type="button" onclick="Signalement.idee()">Propose-la ›</button><!-- Denis 16/12 : plus de phrase sous le titre -->
-    </div>
-    <div class="liens">
-      <b>Sur cette page</b>
-      <a href="#trouver">Trouve ton activité</a>
-      <a href="lexique-illustre.html">Le lexique illustré</a>
-      <a href="#scores">Les scores</a>
-      <a href="ma-classe.html">Les badges des classes</a>
-    </div>
-    <!-- Colonne « Aide » (Denis 16/12) : FAQ (fenêtre) + tutoriel -->
-    <div class="liens">
-      <b>Aide</b>
-      <a class="lien-faq" href="#questions" data-faq>Foire aux questions</a>
-      <a href="#tutoriel" onclick="Tutoriel.demarrer();return false;">Le tutoriel</a>
-    </div>
-    <div class="col-bug">
-      <button class="btn-bug" type="button" onclick="Signalement.ouvrir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9"/><path d="M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/><path d="M12 20v-9M6 13H2M22 13h-4M3 21c0-2.1 1.7-3.9 3.8-4M21 21c0-2.1-1.7-3.9-3.8-4M3 5c0 2.1 1.6 3.8 3.5 4M21 5c0 2.1-1.6 3.8-3.5 4"/></svg> Signaler un bug</button>
+    <!-- Pied de page simplifié (Denis 16/12, variante B « trois boutons » écartés) : idée, FAQ (fenêtre), bug -->
+    <div class="pied-boutons">
+      <button class="btn-pied btn-idee" type="button" onclick="Signalement.idee()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg> Proposer une idée</button>
+      <button class="btn-pied btn-faq lien-faq" type="button" data-faq><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 18h.01"/></svg> FAQ</button>
+      <button class="btn-pied btn-bug" type="button" onclick="Signalement.ouvrir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9"/><path d="M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/><path d="M12 20v-9M6 13H2M22 13h-4M3 21c0-2.1 1.7-3.9 3.8-4M21 21c0-2.1-1.7-3.9-3.8-4M3 5c0 2.1 1.6 3.8 3.5 4M21 5c0 2.1-1.6 3.8-3.5 4"/></svg> Signaler un bug</button>
     </div>
     <p class="signature">Cours de FMTT - Mr. Van Damme<a class="acces-prof" href="espace-prof.html">Accès prof</a></p>
   </div>
@@ -539,7 +517,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <script src="badges.js?v=11"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=18"></script>
+<script src="tutoriel.js?v=19"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
