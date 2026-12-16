@@ -263,20 +263,16 @@
     .faq .rep a { color: var(--brun); font-weight: 600; }
 
     /* ── 8. Pied de page ── */
-    .pied { margin-top: 3.4rem; background: var(--brun); color: #fff; }
-    .pied-in { max-width: 1320px; margin: 0 auto; padding: 1.6rem 1.4rem 2rem; }
-    .pied-boutons { display: flex; justify-content: space-around; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 1.6rem; }
-    .pied .btn-pied { display: inline-flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; min-height: 52px; padding: 12px 26px;
-      border-radius: 0 26px 26px 26px; cursor: pointer; border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; -webkit-tap-highlight-color: transparent; }
-    .pied .btn-pied svg { width: 22px; height: 22px; }
+    .pied { margin-top: 3rem; background: var(--brun); color: #fff; }
+    .pied-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; }
+    .pied-boutons { display: flex; justify-content: space-around; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .pied .btn-pied { display: inline-flex; align-items: center; gap: 7px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; min-height: 40px; padding: 6px 16px;
+      border-radius: 0 20px 20px 20px; cursor: pointer; border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: rgba(255,255,255,.92); -webkit-tap-highlight-color: transparent; }
+    .pied .btn-pied svg { width: 17px; height: 17px; }
     .pied .btn-pied:hover, .pied .btn-pied:focus-visible { background: rgba(255,255,255,.12); border-color: #fff; }
-    .faq .rep button { font: inherit; font-weight: 600; color: var(--brun); background: none; border: 0; border-bottom: 2px solid var(--taupe); cursor: pointer; padding: 0; }
-    .pied .signature { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.25); padding-top: 1rem;
-      font-family: 'Montserrat', sans-serif; font-size: 13px; opacity: .8; text-align: center; }
-    /* Accès prof : lien discret à droite de la signature */
-    .pied .signature { position: relative; }
-    .pied .acces-prof { position: absolute; right: 0; top: 1rem; color: #fff; opacity: .45; font-size: 12px; text-decoration: none; padding: 0 0 8px 12px; }
+    .pied .acces-prof { color: #fff; opacity: .45; font-family: 'Montserrat', sans-serif; font-size: 12px; text-decoration: none; padding: 10px 0 10px 8px; }
     .pied .acces-prof:hover, .pied .acces-prof:focus-visible { opacity: .9; }
+    .faq .rep button { font: inherit; font-weight: 600; color: var(--brun); background: none; border: 0; border-bottom: 2px solid var(--taupe); cursor: pointer; padding: 0; }
 
   </style>
 </head>
@@ -503,13 +499,13 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <!-- Pied de page : une div (pas une balise footer), sinon signalement.js ajoute un 2e bouton « bug » tout seul -->
 <div class="pied" role="contentinfo">
   <div class="pied-in">
-    <!-- Pied de page simplifié (Denis 16/12, variante B « trois boutons » écartés) : idée, FAQ (fenêtre), bug -->
+    <!-- Pied de page simplifié (Denis 16/12, variante B, petite et discrète, sans signature) : idée, FAQ (fenêtre), bug + Accès prof sur la même ligne -->
     <div class="pied-boutons">
       <button class="btn-pied btn-idee" type="button" onclick="Signalement.idee()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg> Proposer une idée</button>
       <button class="btn-pied btn-faq lien-faq" type="button" data-faq><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 18h.01"/></svg> FAQ</button>
       <button class="btn-pied btn-bug" type="button" onclick="Signalement.ouvrir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9"/><path d="M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/><path d="M12 20v-9M6 13H2M22 13h-4M3 21c0-2.1 1.7-3.9 3.8-4M21 21c0-2.1-1.7-3.9-3.8-4M3 5c0 2.1 1.6 3.8 3.5 4M21 5c0 2.1-1.6 3.8-3.5 4"/></svg> Signaler un bug</button>
+      <a class="acces-prof" href="espace-prof.html">Accès prof</a>
     </div>
-    <p class="signature">Cours de FMTT - Mr. Van Damme<a class="acces-prof" href="espace-prof.html">Accès prof</a></p>
   </div>
 </div>
 
