@@ -188,7 +188,7 @@
     .vue.parcourir .chantier { padding: 10px 20px; margin: 1rem 0 8px; font-size: 17px; }
     .vue.parcourir .grille-tp { display: block; background: #fff; border-radius: var(--coin); padding: 2px 14px;
       box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 178px 120px 128px 186px;
+    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 182px 122px 120px 150px;
       column-gap: 8px; align-items: center; padding: 8px 0; }
     .vue.parcourir .grille-tp > .tp:not([hidden]) ~ .tp:not([hidden]) { border-top: 1px solid var(--taupe-clair); }  /* trait entre deux lignes visibles */
     .vue.parcourir .tp > * { grid-row: 1; }
@@ -208,6 +208,8 @@
     .vue.parcourir .badge-act svg { width: 22px; height: 22px; }
     .vue.parcourir .act { padding-right: 8px; }
     .vue.parcourir .act-txt b { font-size: 15px; white-space: nowrap; }
+    .vue.parcourir .act[data-envie="revision"] .act-txt b { white-space: normal; line-height: 1.15; }   /* « Lexique illustré » sur 2 lignes : la colonne Rattraper reste étroite (Denis 16/12) */
+    .vue.parcourir .act .etiq { display: block; width: max-content; margin: 2px 0 0; }   /* « Révisé ✓ » sous le mot, pour ne pas élargir la case */
     .vue.parcourir .act-txt small, .vue.parcourir .act .fl { display: none; }
     /* Écran plus étroit : le titre au-dessus, les boutons en dessous (toujours alignés) ; téléphone : un bouton par ligne */
     @media (max-width: 900px) {
