@@ -11,7 +11,7 @@ Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN (Fédérati
 
 - **Ne jamais publier (push) sans avoir montré l'aperçu local à Denis et obtenu son accord.** Pour publier, suivre la recette (skill) « publier-site-fmtt ».
 - **Un seul push en fin de session (depuis le 2026-12-06).** Quand une modification est finie et vue en aperçu, ne pas la publier : l'ajouter (une ligne) à `notes/a-publier.md`, liste commune à toutes les conversations. Quand Denis dit « publie », on publie **tout** ce qui est dans la liste d'un coup, puis on la vide. À la fin d'une tâche, rappeler en une phrase ce qui attend dans la liste.
-- **Ne jamais mentionner le nom de l'école** sur le site. Signature : « Cours de FMTT - Mr. Van Damme » en pied de page, rien en haut de page.
+- **Ne jamais mentionner le nom de l'école** sur le site. Pas de signature sur l’accueil (depuis le 2026-12-16, choix de Denis : pied de page = logo « L’atelier numérique », liens « Proposer une idée », « FAQ », « Signaler un bug » et « Accès prof », sur une ligne), rien en haut de page.
 - **Ne jamais copier de texte, d'image ou de corrigé du manuel** dans le dépôt (public). Seule exception : les dessins de Jude autorisés (voir `notes/design.md`).
 - **Ne jamais écrire le code professeur en clair** : seulement son empreinte SHA-256.
 - **Aucune donnée personnelle d'élève** n'est envoyée : seulement la classe et les points.

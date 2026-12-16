@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    Tutoriel guidé de l'accueil (demande de Denis, 2026-12-11)
-   Bouton « Tutoriel » dans la barre du haut (à côté de « Questions ») ou adresse index.html#tutoriel.
+   Bouton « Tutoriel » dans la barre du haut (à droite du menu) ou adresse index.html#tutoriel.
    Une bulle + une flèche montrent chaque partie ; la page défile toute seule jusqu'à elle.
    La partie « Dans un jeu » montre une petite maquette de page de jeu (choix de la classe,
    test d'entrée, jeu, aide, points) : rien n'est joué ni envoyé.
@@ -77,10 +77,10 @@ const Tutoriel = (function () {
       texte: 'Les petits écrous sont les <b>badges</b> de chaque classe. Vous les gagnez ensemble : beaucoup de points, beaucoup de parties, jouer chaque semaine, une bonne moyenne, des parties à 400 points… Chaque badge a plusieurs niveaux : sa couleur change à chaque niveau.' },
     { cible: () => document.querySelector('#classements .cl-row.moi') || document.querySelector('#classements .cl-row'), titre: 'Touche ta classe',
       texte: '<b>Touche ta classe</b> dans le tableau pour voir ses badges en détail : le prochain défi et ce qu’il reste à faire. Les badges s’affichent aussi à la fin de chaque jeu.' },
-    { cible: '#questions .rubrique', titre: 'Tu te demandes…',
-      texte: 'Une question ? Les réponses sont ici. Touche une question pour l’ouvrir.' },
     { cible: '.pied .btn-idee', titre: 'Proposer une idée',
-      texte: 'Tu as une idée de jeu ou d’activité ? Touche ici : une fenêtre s’ouvre, écris ton idée et envoie-la à ton prof.' },
+      texte: 'Tu as une idée de jeu ou d’activité ? Touche <b>Proposer une idée</b>, en bas de la page : une fenêtre s’ouvre, écris ton idée et envoie-la à ton prof.' },
+    { cible: '.pied .btn-faq', titre: 'FAQ',
+      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions), en bas de la page : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
     { cible: '.pied .btn-bug', titre: 'Signaler un bug',
       texte: 'Quelque chose ne marche pas ? Explique le problème ici. Tu trouves aussi l’<b>insecte</b> dans chaque jeu.' },
     { titre: 'Tu es prêt !', fin: true,
