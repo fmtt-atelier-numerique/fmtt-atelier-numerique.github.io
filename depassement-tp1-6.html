@@ -281,6 +281,18 @@
     .classbar strong { color: var(--ink); }
     .link-btn { color: var(--brun); }
 
+    /* Une seule barre fine en haut (Denis 16/12) : titre, « Tu joues pour… Changer » et boutons sur une ligne,
+       pour que tout le jeu tienne sur l'écran de l'iPad sans réduire la zone de jeu (« html » : passe avant les règles « écran peu haut ») */
+    html header { padding: 5px 8px; margin-top: 6px; gap: 8px; border-radius: 0 16px 16px 16px; }
+    html header .back, html header .help-btn { width: 40px; height: 40px; }
+    html header .head-text { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+    html header .eyebrow { flex-shrink: 0; }
+    html header h1 { font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+    html header .classbar { margin: 0; padding: 0; max-width: none; flex-shrink: 0; gap: 4px; white-space: nowrap; color: rgba(255,255,255,.85); }
+    html header .classbar strong { color: #fff; }
+    html header .classbar .link-btn { color: #fff; padding: 8px 4px; }
+    html header .menu-prof { left: auto; right: 0; }
+
     /* Cartes = encadrés du manuel */
     .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
     .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
@@ -535,8 +547,13 @@
   <header>
     <a class="back" href="index.html" aria-label="Retour à l'atelier">←</a>
     <div class="head-text">
-      <div class="eyebrow">Dépassement TP 1.6</div>
+      <div class="eyebrow">TP 1.6</div>
       <h1>Utilisation du pied à coulisse</h1>
+    </div>
+    <div class="classbar" id="classbar" style="display:none;">
+      <span>Tu joues pour <strong id="classname"></strong></span>
+      <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+      <span data-mode-prof></span>
     </div>
     <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
@@ -544,11 +561,6 @@
     </button>
     <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
   </header>
-  <div class="classbar" id="classbar" style="display:none;">
-    <span>Tu joues pour <strong id="classname"></strong></span>
-    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
-    <span data-mode-prof style="margin-left:auto;"></span>
-  </div>
 
   <div class="phases" id="phases" style="display:none;">
     <div class="phase" id="ph0">1. Quiz</div>
@@ -1695,6 +1707,7 @@ const ZOOM_MAX = 1.5;
 function zoomerEcran(){
   main.style.zoom = '';
   if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  if (main.querySelector('.bl-btns')) return;   // page de fin (bilan.js) : déjà faite pour l'écran, pas d'agrandissement (sinon colonnes coupées)
   const haut = main.getBoundingClientRect().top + window.scrollY;
   const h = main.getBoundingClientRect().height;
   if (!h) return;
