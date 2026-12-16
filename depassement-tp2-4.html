@@ -280,6 +280,18 @@
     .classbar strong { color: var(--ink); }
     .link-btn { color: var(--brun); }
 
+    /* Une seule barre fine en haut (Denis 16/12) : titre, « Tu joues pour… Changer » et boutons sur une ligne,
+       pour que tout le jeu tienne sur l'écran de l'iPad sans réduire la zone de jeu (« html » : passe avant les règles « écran peu haut ») */
+    html header { padding: 5px 8px; margin-top: 6px; gap: 8px; border-radius: 0 16px 16px 16px; }
+    html header .back, html header .help-btn { width: 40px; height: 40px; }
+    html header .head-text { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+    html header .eyebrow { flex-shrink: 0; }
+    html header h1 { font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+    html header .classbar { margin: 0; padding: 0; max-width: none; flex-shrink: 0; gap: 4px; white-space: nowrap; color: rgba(255,255,255,.85); }
+    html header .classbar strong { color: #fff; }
+    html header .classbar .link-btn { color: #fff; padding: 8px 4px; }
+    html header .menu-prof { left: auto; right: 0; }
+
     /* Cartes = encadrés du manuel */
     .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
     .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
@@ -590,6 +602,14 @@
     .msg4 { position: absolute; left: 8px; bottom: 8px; max-width: 46%; display: none; font-size: 14px; background: #fff; border: 2px solid var(--taupe); border-radius: 12px; padding: 8px 12px; }
     .msg4.show { display: block; } .msg4.ok { border-color: var(--green); background: var(--green-soft); } .msg4.ko { border-color: var(--red); background: var(--red-soft); }
     .rush .step-title { margin-right: 0; }
+    /* Une seule ligne de jeu (Denis 16/12) : onglets des manches + jauge + points + Pause */
+    body:has(#phases4) #phases, body:has(#phases4) #scorebar { display: none !important; }
+    .rush .phases-jeu { display: grid; margin: 0; padding: 0; flex: 1; min-width: 0; max-width: none; }
+    .rush .phases-jeu .phase { padding: 6px 6px; }
+    .rush .jauge4 { margin: 0; font-size: 12px; white-space: nowrap; }
+    .rush .jauge4 .barre { width: 150px; }
+    .rush .ligne-haut .pts { white-space: nowrap; }
+    @media (max-width: 900px) { .rush .ligne-haut { flex-wrap: wrap; } .rush .phases-jeu { flex: 1 1 100%; } .rush .jauge4 { margin-right: auto; } }   /* iPad debout : les onglets sur leur propre ligne */
     .jauge4 { display: flex; align-items: center; gap: 8px; font: 700 13px 'Montserrat', sans-serif; color: var(--brun); margin: 0 auto; }
     .jauge4 .barre { width: 180px; height: 14px; border: 2px solid var(--brun); } .jauge4 .barre i { width: 0; background: #e0a21b; } .jauge4 .barre i.urgent { background: var(--red); }
     .pose4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
@@ -627,8 +647,8 @@
       <div class="class-year">2e secondaire</div>
       <div class="class-grid" id="grid2"></div>
       <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
-      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
-      <div id="codebox" style="display:none;margin-top:8px;">
+      <!-- Plus de lien « Accès prof » ici (Denis 16/12) : le prof se connecte une fois via « Accès prof » en bas de l'accueil -->
+      <div id="codebox" hidden style="display:none;margin-top:8px;">
         <div class="answer-row" style="margin-top:0;">
           <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
         </div>
@@ -651,19 +671,19 @@
   <header>
     <a class="back" href="index.html" aria-label="Retour à l'atelier">←</a>
     <div class="head-text">
-      <div class="eyebrow">Dépassement TP 2.4</div>
+      <div class="eyebrow">TP 2.4</div>
       <h1>Les équipements et pictogrammes de sécurité</h1>
+    </div>
+    <div class="classbar" id="classbar" style="display:none;">
+      <span>Tu joues pour <strong id="classname"></strong></span>
+      <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+      <span data-mode-prof></span>
     </div>
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
     </button>
     <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
   </header>
-  <div class="classbar" id="classbar" style="display:none;">
-    <span>Tu joues pour <strong id="classname"></strong></span>
-    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
-    <span data-mode-prof style="margin-left:auto;"></span>
-  </div>
 
   <div class="phases" id="phases" style="display:none;"></div>
   <div class="scorebar" id="scorebar" style="display:none;"></div>
@@ -705,15 +725,14 @@ function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; 
 /* ════════════════ CLASSE ════════════════ */
 let maClasse = null, codeProf = '';
 try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
-let choixClasse = maClasse;
+let choixClasse = (maClasse === PROF.id && !codeProf) ? null : maClasse;   // « MVD » sans code = choisir une classe
 function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
 function buildClassGrid(){
   [1, 2].forEach(an => {
     document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
       `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
   });
-  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
-  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  $('#codebox').style.display = 'none';   // le code n'est plus tapé ici (Denis 16/12)
   if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
   $('#goBtn').disabled = !choixClasse;
 }
@@ -849,11 +868,32 @@ function setPhase(p, noms, sansDefiler){
     el.classList.toggle('active', i === p);
     el.classList.toggle('done', i < p);
   });
+  copierOnglets4();
   const sb = $('#scorebar');
   if (!on || !ptsCourant) sb.style.display = 'none';
   else { sb.style.display = 'block'; sb.textContent = ptsCourant() + ' pts'; }
   if (p >= 0 && !sansDefiler) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+/* Une seule ligne de jeu (Denis 16/12) : dans le Rush, les onglets des manches sont recopiés dans la ligne du haut de la carte
+   (à côté de la jauge, des points et de Pause) ; la barre d'onglets et le « 0 pts » du dessus sont alors cachés (CSS :has). */
+function copierOnglets4(){
+  const copie = document.getElementById('phases4'), bar = $('#phases');
+  if (!copie || !bar) return;
+  copie.innerHTML = bar.innerHTML.replace(/ id="ph\d+"/g, '');
+  copie.style.gridTemplateColumns = bar.style.gridTemplateColumns;
+}
+/* La carte prend toute la hauteur libre de l'écran (Denis 16/12 : rien ne doit être coupé en bas, consigne comprise) */
+function calerCarte4(){
+  const c = document.getElementById('carte4'); if (!c) return;
+  const card = c.closest('.card'), cs = getComputedStyle(card), ms = getComputedStyle(main);
+  const bas = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth) + parseFloat(ms.paddingBottom) + 4;
+  const dispo = window.innerHeight - (c.getBoundingClientRect().top + window.scrollY) - bas;
+  c.style.width = 'min(100%, ' + Math.max(320, Math.floor(dispo * VB4[2] / VB4[3])) + 'px)';
+}
+window.addEventListener('resize', calerCarte4);
+window.addEventListener('orientationchange', () => setTimeout(calerCarte4, 300));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(calerCarte4);
 
 /* ════════════════ NOS PICTOGRAMMES (dessinés pour le site, comme sur la fiche Rattraper du TP 2.4) ════════════════ */
 const BL = '#1f5aa6', VE = '#1f8a3c', RO = '#c8102e', B = 'fill="#fff"';
@@ -1423,7 +1463,7 @@ function lancerManche(){
   setPhase(j4.manche);
   main.innerHTML = `
     <div class="card rush">
-      <div class="ligne-haut"><span class="step-title">L’atelier</span>
+      <div class="ligne-haut"><div class="phases phases-jeu" id="phases4"></div>
         <span class="jauge4" title="Mr. Van Damme débordé"><span>Mr. Van Damme débordé</span><span class="barre"><i id="jauge4"></i></span></span>
         <span class="combo" id="combo4" hidden></span><span class="pts" id="pts4">${pts4()} pts</span><button class="btn btn-ghost pause4" onclick="pause4()">Pause</button></div>
       <div class="barre barre-temps"><i id="rush-temps"></i></div>
@@ -1436,6 +1476,8 @@ function lancerManche(){
         <div id="pause4" class="pause4-ecran" hidden><p>Pause</p><button class="btn btn-accent" onclick="pause4()">Reprendre</button></div>
       </div>
     </div>`;
+  copierOnglets4();
+  calerCarte4();
   redessiner4();
   const t = setInterval(tickRush, TICK4); timers.push(t);
   if (!j4.anim) j4.anim = requestAnimationFrame(anim4);
@@ -1940,6 +1982,7 @@ const ZOOM_MAX = 1.5;
 function zoomerEcran(){
   main.style.zoom = '';
   if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  if (main.querySelector('.bl-btns')) return;   // page de fin (bilan.js) : déjà faite pour l'écran, pas d'agrandissement (sinon colonnes coupées)
   const haut = main.getBoundingClientRect().top + window.scrollY;
   const h = main.getBoundingClientRect().height;
   if (!h) return;

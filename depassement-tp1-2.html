@@ -281,6 +281,18 @@
     .classbar strong { color: var(--ink); }
     .link-btn { color: var(--brun); }
 
+    /* Une seule barre fine en haut (Denis 16/12) : titre, « Tu joues pour… Changer » et boutons sur une ligne,
+       pour que tout le jeu tienne sur l'écran de l'iPad sans réduire la zone de jeu (« html » : passe avant les règles « écran peu haut ») */
+    html header { padding: 5px 8px; margin-top: 6px; gap: 8px; border-radius: 0 16px 16px 16px; }
+    html header .back, html header .help-btn { width: 40px; height: 40px; }
+    html header .head-text { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+    html header .eyebrow { flex-shrink: 0; }
+    html header h1 { font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+    html header .classbar { margin: 0; padding: 0; max-width: none; flex-shrink: 0; gap: 4px; white-space: nowrap; color: rgba(255,255,255,.85); }
+    html header .classbar strong { color: #fff; }
+    html header .classbar .link-btn { color: #fff; padding: 8px 4px; }
+    html header .menu-prof { left: auto; right: 0; }
+
     /* Cartes = encadrés du manuel */
     .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
     .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
@@ -564,8 +576,8 @@
       <div class="class-year">2e secondaire</div>
       <div class="class-grid" id="grid2"></div>
       <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
-      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
-      <div id="codebox" style="display:none;margin-top:8px;">
+      <!-- Plus de lien « Accès prof » ici (Denis 16/12) : le prof se connecte une fois via « Accès prof » en bas de l'accueil -->
+      <div id="codebox" hidden style="display:none;margin-top:8px;">
         <div class="answer-row" style="margin-top:0;">
           <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
         </div>
@@ -590,8 +602,13 @@
   <header>
     <a class="back" href="index.html" aria-label="Retour à l'atelier">←</a>
     <div class="head-text">
-      <div class="eyebrow">Dépassement TP 1.2</div>
+      <div class="eyebrow">TP 1.2</div>
       <h1>Respect des conventions</h1>
+    </div>
+    <div class="classbar" id="classbar" style="display:none;">
+      <span>Tu joues pour <strong id="classname"></strong></span>
+      <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+      <span data-mode-prof></span>
     </div>
     <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
     <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
@@ -599,11 +616,6 @@
     </button>
     <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
   </header>
-  <div class="classbar" id="classbar" style="display:none;">
-    <span>Tu joues pour <strong id="classname"></strong></span>
-    <button class="link-btn" onclick="openModal('welcome')">Changer</button>
-    <span data-mode-prof style="margin-left:auto;"></span>
-  </div>
 
   <div class="phases" id="phases" style="display:none;">
     <div class="phase" id="ph0">1. Quiz</div>
@@ -644,15 +656,14 @@ function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; 
 /* ════════════════ CLASSE ════════════════ */
 let maClasse = null, codeProf = '';
 try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
-let choixClasse = maClasse;
+let choixClasse = (maClasse === PROF.id && !codeProf) ? null : maClasse;   // « MVD » sans code = choisir une classe
 function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
 function buildClassGrid(){
   [1, 2].forEach(an => {
     document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
       `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
   });
-  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
-  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  $('#codebox').style.display = 'none';   // le code n'est plus tapé ici (Denis 16/12)
   if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
   $('#goBtn').disabled = !choixClasse;
 }
@@ -1998,6 +2009,7 @@ const ZOOM_MAX = 1.5;
 function zoomerEcran(){
   main.style.zoom = '';
   if (typeof jeuCourant === 'undefined' || !jeuCourant) return;
+  if (main.querySelector('.bl-btns')) return;   // page de fin (bilan.js) : déjà faite pour l'écran, pas d'agrandissement (sinon colonnes coupées)
   const haut = main.getBoundingClientRect().top + window.scrollY;
   const h = main.getBoundingClientRect().height;
   if (!h) return;
