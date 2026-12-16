@@ -250,7 +250,7 @@
     .lien-carnets .fleche { margin-left: auto; font-size: 28px; color: var(--brun); line-height: 1; }
     .lien-carnets:active { background: var(--taupe-clair); }
 
-    /* ── 7. Questions fréquentes : fenêtre (Denis 16/12), comme « Proposer une idée » ; ouverte par « Questions » (barre du haut) et « Questions fréquentes » (pied de page) ── */
+    /* ── 7. Questions fréquentes : fenêtre (Denis 16/12), comme « Proposer une idée » ; ouverte par « FAQ » (barre du haut) et « Foire aux questions » (pied de page) ── */
     .faq-boite { max-width: 600px; }
     #scores .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
     .faq details { background: #fff; border-radius: var(--coin); margin-bottom: 8px; box-shadow: 0 1px 0 var(--taupe-clair); }
@@ -302,7 +302,7 @@
       <a href="lexique-illustre.html">Lexique</a><!-- lexique illustré (demande de Denis 13/12 : à côté d’Activités) -->
       <a href="quiz.html?v=3">Quiz en direct</a><!-- quiz coopératif : code à taper (plus de QR) (Denis 14/12, 23 h 50) -->
       <a href="#scores">Scores</a>
-      <a href="#questions" data-faq>Questions</a>
+      <a href="#questions" data-faq>FAQ</a>
       <!-- Tutoriel guidé (demande de Denis, 2026-12-11) : tutoriel.js ; adresse directe index.html#tutoriel -->
       <a class="lien-tuto" href="#tutoriel" onclick="Tutoriel.demarrer();return false;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Tutoriel</a>
     </nav>
@@ -522,7 +522,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
       <a href="#trouver">Trouve ton activité</a>
       <a href="lexique-illustre.html">Le lexique illustré</a>
       <a href="#scores">Les scores</a>
-      <a href="#questions" data-faq>Questions fréquentes</a>
+      <a href="#questions" data-faq>Foire aux questions</a>
       <a href="ma-classe.html">Les badges des classes</a>
     </div>
     <div class="col-bug">
@@ -536,7 +536,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <script src="badges.js?v=11"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=15"></script>
+<script src="tutoriel.js?v=16"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
@@ -587,9 +587,9 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     if (document.querySelector('.faq-fond')) return;
     const fond = document.createElement('div');
     fond.className = 'jl-fond faq-fond';
-    fond.innerHTML = `<div class="jl-boite faq faq-boite" role="dialog" aria-modal="true" aria-label="Tu te demandes…">
+    fond.innerHTML = `<div class="jl-boite faq faq-boite" role="dialog" aria-modal="true" aria-label="Foire aux questions">
         <button type="button" class="jl-fermer" aria-label="Fermer">✕</button>
-        <h2>Tu te demandes…</h2>
+        <h2>Foire aux questions</h2>
       </div>`;
     fond.firstElementChild.appendChild(document.getElementById('faq-modele').content.cloneNode(true));
     const fermer = () => { fond.remove(); document.removeEventListener('keydown', echap); };

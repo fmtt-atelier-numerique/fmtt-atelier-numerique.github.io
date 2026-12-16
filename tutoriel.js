@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    Tutoriel guidé de l'accueil (demande de Denis, 2026-12-11)
-   Bouton « Tutoriel » dans la barre du haut (à côté de « Questions ») ou adresse index.html#tutoriel.
+   Bouton « Tutoriel » dans la barre du haut (à côté de « FAQ ») ou adresse index.html#tutoriel.
    Une bulle + une flèche montrent chaque partie ; la page défile toute seule jusqu'à elle.
    La partie « Dans un jeu » montre une petite maquette de page de jeu (choix de la classe,
    test d'entrée, jeu, aide, points) : rien n'est joué ni envoyé.
@@ -35,8 +35,8 @@ const Tutoriel = (function () {
       texte: 'Ton prof lance un quiz au tableau. Touche <b>Quiz en direct</b> et tape le <b>code à 4 chiffres</b> du tableau. Chaque iPad a ses propres questions. Pas de nom, pas de classement entre vous : chaque bonne réponse fait gagner des points à toute la classe.' },
     { cible: '.barre nav a[href="#scores"]', haut: true, titre: 'Scores',
       texte: 'Le classement des classes. Plus bas, je te le montre en détail.' },
-    { cible: '.barre nav a[href="#questions"]', haut: true, titre: 'Questions',
-      texte: 'Une question sur l’application ? Touche <b>Questions</b> : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
+    { cible: '.barre nav a[href="#questions"]', haut: true, titre: 'FAQ',
+      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions) : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
     { cible: '.btn-scan', haut: true, titre: 'Scanner',
       texte: 'Un QR code dans ton manuel ? Touche <b>Scanner</b> et montre-le à la caméra. Il ouvre une page de l’application ou une vidéo du cours.' },
     { cible: '.bandeau', haut: true, titre: 'Les photos',
