@@ -633,8 +633,8 @@
       <div class="class-year">2e secondaire</div>
       <div class="class-grid" id="grid2"></div>
       <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
-      <button type="button" class="lien-prof" id="profBtn" onclick="pickClass(PROF.id)">Accès prof</button>
-      <div id="codebox" style="display:none;margin-top:8px;">
+      <!-- Plus de lien « Accès prof » ici (Denis 16/12) : le prof se connecte une fois via « Accès prof » en bas de l'accueil -->
+      <div id="codebox" hidden style="display:none;margin-top:8px;">
         <div class="answer-row" style="margin-top:0;">
           <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
         </div>
@@ -708,15 +708,14 @@ function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; 
 /* ════════════════ CLASSE ════════════════ */
 let maClasse = null, codeProf = '';
 try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
-let choixClasse = maClasse;
+let choixClasse = (maClasse === PROF.id && !codeProf) ? null : maClasse;   // « MVD » sans code = choisir une classe
 function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
 function buildClassGrid(){
   [1, 2].forEach(an => {
     document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
       `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
   });
-  $('#profBtn').classList.toggle('sel', choixClasse === PROF.id);
-  $('#codebox').style.display = choixClasse === PROF.id ? 'block' : 'none';
+  $('#codebox').style.display = 'none';   // le code n'est plus tapé ici (Denis 16/12)
   if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
   $('#goBtn').disabled = !choixClasse;
 }
