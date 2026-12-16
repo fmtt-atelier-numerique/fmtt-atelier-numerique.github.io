@@ -145,17 +145,13 @@
     .act:hover, .act:focus-visible { border-color: var(--brun); }
     .act:active { background: var(--taupe-clair); }
     .act[hidden], .tp[hidden], .bloc-chantier[hidden], .en-ecriture[hidden] { display: none; }
-    /* Icône livre à côté du titre d'un TP : il y a des pages du manuel à voir (visionneuse protégée m/, pages chiffrées).
-       Pour un autre TP : copier ce lien a.voir-manuel à la fin de son .tp-titre (adresse donnée par Claude). */
-    .voir-manuel { flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
-      background: var(--papier); border: 2px solid var(--taupe-clair); border-radius: 0 12px 12px 12px; color: var(--brun); -webkit-tap-highlight-color: transparent; }
-    .voir-manuel svg { width: 22px; height: 22px; }
-    .voir-manuel:hover, .voir-manuel:focus-visible { border-color: var(--brun); }
-    .voir-manuel:active { background: var(--taupe-clair); }
+    /* Case « Manuel » (Denis 16/12 : les élèves ne trouvaient pas l'icône livre seule à côté du titre) : ouvre les pages du manuel du TP (visionneuse protégée m/, pages chiffrées).
+       Pour un autre TP : copier ce lien a.act data-envie="manuel" dans sa carte (adresse donnée par Claude). Chaque sorte de case a sa colonne. */
     .badge-act { width: 42px; height: 42px; flex-shrink: 0; border-radius: 0 12px 12px 12px; background: var(--brun); color: #fff;
       display: flex; align-items: center; justify-content: center; }
     .badge-act svg { width: 26px; height: 26px; }
     .act[data-envie="autoeval"] .badge-act { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .act[data-envie="manuel"] .badge-act { background: var(--taupe); color: var(--brun); }
     .act[data-envie="rattraper"] .badge-act { background: #a8805f; color: #fff; }   /* Rattraper : caramel (choix de Denis 2026-12-06) ; Jouer et Réviser restent brun plein */
     .act-txt { flex: 1; min-width: 0; }
     .act-txt b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.25; }
@@ -192,27 +188,36 @@
     .vue.parcourir .chantier { padding: 10px 20px; margin: 1rem 0 8px; font-size: 17px; }
     .vue.parcourir .grille-tp { display: block; background: #fff; border-radius: var(--coin); padding: 2px 14px;
       box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
-    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 200px 200px 200px;
+    .vue.parcourir .tp { background: none; box-shadow: none; border-radius: 0; display: grid; grid-template-columns: 1fr 182px 122px 120px 150px;
       column-gap: 8px; align-items: center; padding: 8px 0; }
     .vue.parcourir .grille-tp > .tp:not([hidden]) ~ .tp:not([hidden]) { border-top: 1px solid var(--taupe-clair); }  /* trait entre deux lignes visibles */
     .vue.parcourir .tp > * { grid-row: 1; }
     .vue.parcourir .tp-titre { grid-column: 1; min-width: 0; padding: 0; }
+    /* Colonnes (Denis 16/12) : M'auto-évaluer | Manuel | Jouer | Rattraper. Les noms des TP tiennent sur une ligne : le titre prend aussi les colonnes vides qui le suivent. */
+    @media (min-width: 901px) {
+      .vue.parcourir .tp:not(:has(.act[data-envie="autoeval"])) .tp-titre { grid-column: 1 / 3; }
+      .vue.parcourir .tp:not(:has(.act[data-envie="autoeval"], .act[data-envie="manuel"])) .tp-titre { grid-column: 1 / 4; }
+    }
     .vue.parcourir .act[data-envie="autoeval"] { grid-column: 2; }
-    .vue.parcourir .act[data-envie="jeu"] { grid-column: 3; }
-    .vue.parcourir .act[data-envie="rattraper"] { grid-column: 4; }
-    .vue.parcourir .act[data-envie="revision"] { grid-column: 4; }   /* Lexique : « Jouer » (colonne 3) + « Lexique illustré » à la place de Rattraper (Denis 15/12) */
+    .vue.parcourir .act[data-envie="manuel"] { grid-column: 3; }
+    .vue.parcourir .act[data-envie="jeu"] { grid-column: 4; }
+    .vue.parcourir .act[data-envie="rattraper"] { grid-column: 5; }
+    .vue.parcourir .act[data-envie="revision"] { grid-column: 5; }   /* Lexique : « Jouer » (colonne Jouer) + « Lexique illustré » à la place de Rattraper (Denis 15/12) */
     .vue.parcourir .act { min-height: 48px; padding: 4px 12px 4px 5px; gap: 10px; border-radius: 0 14px 14px 14px; }
     .vue.parcourir .badge-act { width: 36px; height: 36px; border-radius: 0 10px 10px 10px; }
     .vue.parcourir .badge-act svg { width: 22px; height: 22px; }
-    .vue.parcourir .act-txt b { font-size: 15px; }
+    .vue.parcourir .act { padding-right: 8px; }
+    .vue.parcourir .act-txt b { font-size: 15px; white-space: nowrap; }
+    .vue.parcourir .act[data-envie="revision"] .act-txt b { white-space: normal; line-height: 1.15; }   /* « Lexique illustré » sur 2 lignes : la colonne Rattraper reste étroite (Denis 16/12) */
+    .vue.parcourir .act .etiq { display: block; width: max-content; margin: 2px 0 0; }   /* « Révisé ✓ » sous le mot, pour ne pas élargir la case */
     .vue.parcourir .act-txt small, .vue.parcourir .act .fl { display: none; }
     /* Écran plus étroit : le titre au-dessus, les boutons en dessous (toujours alignés) ; téléphone : un bouton par ligne */
     @media (max-width: 900px) {
-      .vue.parcourir .tp { grid-template-columns: repeat(3, 1fr); row-gap: 6px; }
+      .vue.parcourir .tp { grid-template-columns: repeat(4, 1fr); row-gap: 6px; }
       .vue.parcourir .tp-titre { grid-column: 1 / -1; }
       .vue.parcourir .tp > .act { grid-row: 2; }
-      .vue.parcourir .act[data-envie="autoeval"] { grid-column: 1; } .vue.parcourir .act[data-envie="jeu"] { grid-column: 2; } .vue.parcourir .act[data-envie="rattraper"] { grid-column: 3; }
-      .vue.parcourir .act[data-envie="revision"] { grid-column: 3; }
+      .vue.parcourir .act[data-envie="autoeval"] { grid-column: 1; } .vue.parcourir .act[data-envie="manuel"] { grid-column: 2; } .vue.parcourir .act[data-envie="jeu"] { grid-column: 3; } .vue.parcourir .act[data-envie="rattraper"] { grid-column: 4; }
+      .vue.parcourir .act[data-envie="revision"] { grid-column: 4; }
     }
     @media (max-width: 560px) {
       .vue.parcourir .tp { grid-template-columns: 1fr; }
@@ -318,7 +323,7 @@
 <div class="page">
 
   <!-- 3. Trouve ton activité : une seule liste, TP par TP (plus de cases filtres depuis le 2026-12-09).
-       Pour ajouter une activité à un TP déjà présent : copier un bouton a.act dans sa carte (data-envie = autoeval / jeu / rattraper).
+       Pour ajouter une activité à un TP déjà présent : copier un bouton a.act dans sa carte (data-envie = autoeval / manuel / jeu / rattraper).
        Pour un nouveau TP : copier toute une carte article.tp sous la bonne bande de chantier (dans l'ordre du manuel).
        Ne pas créer de carte pour un TP sans activité ; une activité réservée à une année : data-annee="1sec" ou "2sec" sur ses boutons.
        Bandeau « Nouveau » (choix de Denis 2026-12-13) : UNE SEULE ligne de TP marquée, la dernière publiée (jeu + fiche Rattraper ensemble).
@@ -377,14 +382,18 @@
         <div class="chantier">Chantier II : Réparer la coque</div>
         <div class="grille-tp">
           <article class="tp">
-            <div class="tp-titre"><span class="num">TP 2.3</span><h4>La gestion de l’établi et du poste de travail</h4><a class="voir-manuel" href="m/#Jx02wDwZZzvE.1fvLz739rJw2k8ycbDe1Bg" aria-label="Voir les pages du manuel" title="Voir les pages du manuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></a></div>
+            <div class="tp-titre"><span class="num">TP 2.3</span><h4>La gestion de l’établi et du poste de travail</h4></div>
+            <a class="act" data-envie="manuel" data-annee="1sec 2sec" href="m/#Jx02wDwZZzvE.1fvLz739rJw2k8ycbDe1Bg">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Manuel</b><small>Les pages du TP</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="jeu" data-annee="1sec 2sec" href="depassement-tp2-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>Le grand rangement</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.3" href="rattraper-tp2-3.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Rattraper</b><small>Fiche, danger ou pas, petit test</small></span><span class="fl" aria-hidden="true">›</span></a>
           </article>
-          <article class="tp" data-nouveau="2026-12-13">
-            <div class="tp-titre"><span class="num">TP 2.4</span><h4>Les équipements et pictogrammes de sécurité</h4><a class="voir-manuel" href="m/#5tVJRAEenzyf.lHoHaCzQIwu0shJAZsYW3A" aria-label="Voir les pages du manuel" title="Voir les pages du manuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></a></div>
+          <article class="tp">
+            <div class="tp-titre"><span class="num">TP 2.4</span><h4>Les équipements et pictogrammes de sécurité</h4></div>
+            <a class="act" data-envie="manuel" data-annee="1sec 2sec" href="m/#5tVJRAEenzyf.lHoHaCzQIwu0shJAZsYW3A">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Manuel</b><small>Les pages du TP</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="jeu" data-annee="1sec 2sec" href="depassement-tp2-4.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>Rush à l’atelier</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.4" href="rattraper-tp2-4.html">
@@ -480,7 +489,7 @@
 <script src="badges.js?v=11"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=19"></script>
+<script src="tutoriel.js?v=20"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
@@ -493,6 +502,7 @@
     autoeval: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="23" rx="2"/><path d="M12 5v-1h8v1"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4M19 14h2M19 22h2"/></svg>',
     jeu: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11h14a6 6 0 0 1 6 6v1a5 5 0 0 1-9 3l-1-1h-6l-1 1a5 5 0 0 1-9-3v-1a6 6 0 0 1 6-6z"/><path d="M10 15v5M7.5 17.5h5"/><circle cx="21" cy="16" r="1"/><circle cx="24" cy="19" r="1"/></svg>',
     revision: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="15" height="19" rx="2" transform="rotate(-8 12 18)"/><rect x="12" y="5" width="15" height="19" rx="2"/><path d="M16 11h7M16 15h7M16 19h4"/></svg>',
+    manuel: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c4-2 9-2 13 1.5 4-3.5 9-3.5 13-1.5v17c-4-2-9-2-13 1.5-4-3.5-9-3.5-13-1.5z"/><path d="M16 9.5v17"/></svg>',
     rattraper: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M6 5v5h5"/><path d="M16 11v5l3.5 2.5"/></svg>'
   };
   const acts = [...document.querySelectorAll('#atelier a.act')];
