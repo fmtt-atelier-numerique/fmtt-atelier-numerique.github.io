@@ -616,6 +616,7 @@
 
 <script src="classement.js?v=29"></script>
 <script src="badges.js?v=11"></script>
+<script src="bilan.js?v=7"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
 <script>
@@ -677,7 +678,7 @@ async function confirmClass(){
 
 /* ════════════════ LANCER UN JEU ════════════════ */
 let jeuCourant = null;
-function lancer(i){ jeuCourant = JEUX[i].id; JEUX[i].start(); }
+function lancer(i){ main.classList.remove('bilan-ecran'); jeuCourant = JEUX[i].id; JEUX[i].start(); }
 
 /* ════════════════ ACCUEIL DES JEUX ════════════════ */
 /* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
@@ -689,6 +690,7 @@ const JEUX = [
   { id: 'pluie',  nom: 'La pluie de mots',     tag: 'jeu', diff: '★★★', desc: 'Attrape le bon mot avant qu\'il s\'écrase au sol !', start: () => startPluie() }
 ];
 function showHub(){
+  main.classList.remove('bilan-ecran');
   stopTimers();
   setPhase(-1);
   jeuCourant = null;
@@ -724,72 +726,34 @@ async function loadBoard(target = 'board', limite){
 
 /* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
 let envoi = null;
+/* Page de fin = la même que les jeux des TP (bilan.js : photo, score, badges de la classe), demande de Denis du 16/12/2026.
+   Une photo par jeu du lexique (img/tests/lexique-<jeu>.jpg) ; maximum : 300 pour les paires (3 × 100), 400 pour la pluie. */
+const FIN_LEXIQUE = {
+  paires: { photo: 'img/tests/lexique-paires.jpg?v=1', max: 300 },
+  pluie:  { photo: 'img/tests/lexique-pluie.jpg?v=1',  max: 400 }   // 20 mots × 20 points
+};
 function finish(jeu, points, lignes, message){
   stopTimers();
   setPhase(-1);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   envoi = { jeu: jeu.id, points, fait: false };
-  const prof = maClasse === PROF.id;
-  /* Bilan = page « Contrat d'apprentissage » du manuel : feuille de papier, plaque de titre,
-     Jude en médaillon avec sa bulle, texte sur des lignes, réponses en vert */
-  main.innerHTML = `
-    <div class="contrat">
-      <div class="contrat-titre">Bilan de partie</div>
-      <div class="contrat-jude">
-        <div class="bulle">${message}</div>
-      </div>
-      <div class="contrat-texte">
-        <p>Je soussigné${prof ? '' : '(e)'}, <span class="vert">${prof ? PROF.nom : 'élève de ' + pourQui()}</span>, déclare avoir joué à <span class="vert">« ${jeu.nom} »</span> et gagné${prof ? '' : ' pour ma classe'} :</p>
-        <p class="vert contrat-score">${points} points</p>
-        <p>Le détail de ma partie :</p>
-        ${lignes.map(([a, b]) => `<div class="contrat-ligne"><span>${a}</span><span class="vert">${b}</span></div>`).join('')}
-      </div>
-    </div>
-    <div class="apres-contrat">
-      <div class="send" id="send">Envoi des points pour ${pourQui()}…</div>
-      <div class="btn-row">
-        <button class="btn btn-ghost" onclick="showHub()">Autres jeux</button>
-        <button class="btn btn-accent" onclick="lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))">Rejouer</button>
-      </div>
-    </div>
-    <!-- Plus de classement en fin de partie (Denis, 13/12) : il reste dans le tableau des scores de l'accueil et les carnets. -->`;
+  jeuCourant = null;   // pas d'agrandissement automatique sur la page de fin
+  Bilan.afficher(main, Object.assign({ tp: TP, jeu, points, lignes, message, classe: maClasse,
+    rejouer: `lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))`, autre: 'showHub()',
+    fiche: { href: 'lexique-illustre.html', texte: 'Revoir le lexique illustré' } }, FIN_LEXIQUE[jeu.id]));
   sendPoints();
 }
 async function sendPoints(){
-  const el = $('#send');
   if (!envoi || envoi.fait) return;
-  if (MODE_TEST) {   // version de test : rien n'est envoyé
-    envoi.fait = true;
-    el.className = 'send';
-    el.innerHTML = `Version de test : ces <strong>${envoi.points} points</strong> ne sont pas envoyés au classement.`;
-    loadBoard('board2', 8);
-    return;
-  }
-  if (envoi.points <= 0) {
-    envoi.fait = true;
-    el.className = 'send';
-    el.textContent = 'Pas de points cette fois. Réessaie !';
-    loadBoard('board2', 8);
-    return;
-  }
-  el.className = 'send';
-  el.textContent = `Envoi des points pour ${pourQui()}…`;
+  if (MODE_TEST) { envoi.fait = true; Bilan.envoi('test'); return; }   // version de test : rien n'est envoyé
+  if (envoi.points <= 0) { envoi.fait = true; Bilan.envoi('zero'); return; }
+  Bilan.envoi('attente');
   try {
-    const data = await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
     envoi.fait = true;
-    // classement GÉNÉRAL (tous les TP ; celui-ci vient d'être reçu), classes seulement : le compte prof n'y figure jamais
-    let general = null;
-    try { general = await Classement.lireGeneral({ [TP]: data }); } catch (e) {}
-    const lignes = Object.entries(general || {}).filter(([c, v]) => c !== PROF.id && v.points > 0).sort((a, b) => b[1].points - a[1].points);
-    const rang = lignes.findIndex(([c]) => c === maClasse) + 1;
-    el.className = 'send ok';
-    el.innerHTML = `<strong>+${envoi.points} points</strong> pour ${pourQui()} ! `
-      + (maClasse === PROF.id ? `(Tes points ne sont pas affichés dans le classement.)` : rang ? `Ta classe est <strong>${rang === 1 ? '1re' : rang + 'e'}</strong> sur ${lignes.length} au classement général.` : '');
-    if ($('#board2')) $('#board2').innerHTML = general ? Classement.html(general, maClasse, 10) : '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+    Bilan.envoi('ok');   // la carte de la classe ajoute la partie : nouveau badge, place au classement
   } catch (e) {
-    el.className = 'send ko';
-    el.innerHTML = `Les points n'ont pas pu être envoyés (pas de connexion ?). <button class="link-btn" onclick="sendPoints()">Réessayer</button>`;
-    loadBoard('board2', 8);
+    Bilan.envoi('ko');   // bouton « Réessayer » dans la carte de la classe
   }
 }
 
@@ -1310,11 +1274,13 @@ function suitePluie(ms){
 function finPluie(){
   const total = Q.attrapes * PLUIE.pts;
   const lignes = [['Mots attrapés', `${Q.attrapes} / ${Q.cibles.length}`], ['Vies restantes', `${Q.vies} / ${PLUIE.vies}`]];
-  Q.rates.slice(0, 5).forEach(r => lignes.push([r.k.img ? image(r.k.img, 30) : esc(r.k.def), esc(r.k.mot) + (r.pris ? ` (pas ${esc(r.pris.mot)})` : '')]));
+  // les mots ratés (5 au plus) sous le conseil : les longues définitions ne tiennent pas dans les cartes de la page de fin
+  const aRevoir = [...new Set(Q.rates.map(r => r.k.mot))].slice(0, 5);
   finish(JEUX[1], total, lignes,
-    total >= 360 ? 'Quels réflexes ! Aucun mot ne t\'échappe.'
+    (total >= 360 ? 'Quels réflexes ! Aucun mot ne t\'échappe.'
     : total >= 200 ? 'Bravo ! Les derniers mots tombent vite : lis la définition dès qu\'elle apparaît.'
-    : 'Lis d\'abord toute la définition, puis cherche le mot : toucher au hasard fait perdre des vies !');
+    : 'Lis d\'abord toute la définition, puis cherche le mot : toucher au hasard fait perdre des vies !')
+    + (aRevoir.length ? `<br>Mots à revoir : ${aRevoir.map(m => `<b>${esc(m)}</b>`).join(', ')}.` : ''));
 }
 
 /* ════════════════ DÉMARRAGE ════════════════ */

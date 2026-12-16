@@ -14,12 +14,15 @@
        Bilan.afficher(main, { tp: TP, jeu, points, lignes, message, classe: maClasse, rejouer: "lancer(0)" });
        Bilan.envoi('attente' | 'ok' | 'ko' | 'zero' | 'test')   // depuis sendPoints()
    ► lignes = [['Manche 1', '120 / 120'], …] : « a / b » donne une barre et une coche.
+   ► Options (jeux du lexique, Denis 16/12) : photo: 'img/…jpg' (sinon la photo du TP), max: 300 (sinon 400),
+     autre: "showHub()" (sinon le bouton « Autre jeu » mène à l'accueil),
+     fiche: { href, texte } (sinon la fiche Rattraper du TP, montrée sous 200 points).
    ═══════════════════════════════════════════════════════════════ */
 const Bilan = (() => {
   const nb = n => Math.round(n).toLocaleString('fr-BE');
   const TOUTES = [...CLASSES[1], ...CLASSES[2]];
   const ordinal = n => n ? `${n}<sup>${n === 1 ? 're' : 'e'}</sup>` : '–';
-  const MAX = 400;   // un seul jeu par TP, 400 points maximum (Denis 9/12)
+  const MAX = 400;   // un seul jeu par TP, 400 points maximum (Denis 9/12) ; un jeu du lexique peut donner un autre maximum (o.max)
 
   const CSS = `
   main.bilan-ecran { max-width: none !important; }
@@ -197,7 +200,9 @@ const Bilan = (() => {
   function afficher(main, o) {
     styles();
     C = { tp: o.tp, jeu: o.jeu.id, points: Math.max(0, Math.round(o.points)), classe: o.classe, envoi: 'attente', stats: undefined };
-    const fiche = typeof Regles !== 'undefined' && Regles.fiche ? Regles.fiche() : null;
+    const fiche = o.fiche ? o.fiche.href : typeof Regles !== 'undefined' && Regles.fiche ? Regles.fiche() : null;
+    const max = o.max || MAX;
+    const photo = o.photo || `img/tests/tp${String(o.tp).replace('.', '-')}.jpg?v=2`;
     const lignes = o.lignes || [];
     const html = lignes.map(([nom, val]) => {
       const m = String(val).match(/^\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
@@ -207,16 +212,16 @@ const Bilan = (() => {
         <div class="bl-barre"><span data-w="${r * 100}%"></span></div></div>`;
     }).join('');
     const conseil = o.message || '';
-    const lienFiche = fiche && C.points < 200 ? `<br><a href="${fiche}">Revoir la fiche du TP ›</a>` : '';
+    const lienFiche = fiche && C.points < max / 2 ? `<br><a href="${fiche}">${o.fiche ? o.fiche.texte : 'Revoir la fiche du TP'} ›</a>` : '';
     main.classList.add('bilan-ecran');
     main.style.zoom = '';
     main.innerHTML = `
       <div class="bl">
         <div class="bl-carte bl-partie">
-          <div class="bl-photo" style="background-image:url(img/tests/tp${String(o.tp).replace('.', '-')}.jpg?v=2)">
+          <div class="bl-photo" style="background-image:url(${photo})">
             <div class="bl-photo-in">
               <div class="bl-eti">Ta partie · ${o.jeu.nom}</div>
-              <div class="bl-score"><span id="bl-pts">0</span> <small>/ ${MAX} points</small></div>
+              <div class="bl-score"><span id="bl-pts">0</span> <small>/ ${max} points</small></div>
             </div>
           </div>
           <div class="bl-lignes${lignes.length > 4 ? ' serre' : ''}">${html}</div>
@@ -226,7 +231,7 @@ const Bilan = (() => {
       </div>
       <div class="bl-btns">
         <button class="btn bl-b" onclick="${o.rejouer}">Rejouer</button>
-        <a class="btn bl-t" href="index.html">Autre jeu</a>
+        ${o.autre ? `<button class="btn bl-t" onclick="${o.autre}">Autre jeu</button>` : '<a class="btn bl-t" href="index.html">Autre jeu</a>'}
         <a class="btn bl-t" href="ma-classe.html${C.classe && C.classe !== PROF.id ? '#' + C.classe : ''}">Les badges de ta classe</a>
       </div>`;
     // le score monte de 0 jusqu'aux points gagnés
