@@ -61,9 +61,6 @@
     /* Grand écran (PC) : on utilise la largeur au lieu de laisser du vide sur les côtés */
     .consigne-jude { max-width: none; }
     #scores .ecran { max-width: 1000px; margin-left: auto; margin-right: auto; }
-    @media (min-width: 1000px) {
-      .faq .liste { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: start; }
-    }
     b { font-weight: 700; }
 
     /* ── 1. Barre du haut (collante) ── */
@@ -253,8 +250,9 @@
     .lien-carnets .fleche { margin-left: auto; font-size: 28px; color: var(--brun); line-height: 1; }
     .lien-carnets:active { background: var(--taupe-clair); }
 
-    /* ── 7. Questions fréquentes ── */
-    .faq .rubrique, #scores .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
+    /* ── 7. Questions fréquentes : fenêtre (Denis 16/12), comme « Proposer une idée » ; ouverte par « Questions » (barre du haut) et « Questions fréquentes » (pied de page) ── */
+    .faq-boite { max-width: 600px; }
+    #scores .rubrique { margin-bottom: 1.1rem; }  /* pas de petite phrase sous ce titre : un peu d’air avant les questions */
     .faq details { background: #fff; border-radius: var(--coin); margin-bottom: 8px; box-shadow: 0 1px 0 var(--taupe-clair); }
     .faq summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
       font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
@@ -304,7 +302,7 @@
       <a href="lexique-illustre.html">Lexique</a><!-- lexique illustré (demande de Denis 13/12 : à côté d’Activités) -->
       <a href="quiz.html?v=3">Quiz en direct</a><!-- quiz coopératif : code à taper (plus de QR) (Denis 14/12, 23 h 50) -->
       <a href="#scores">Scores</a>
-      <a href="#questions">Questions</a>
+      <a href="#questions" data-faq>Questions</a>
       <!-- Tutoriel guidé (demande de Denis, 2026-12-11) : tutoriel.js ; adresse directe index.html#tutoriel -->
       <a class="lien-tuto" href="#tutoriel" onclick="Tutoriel.demarrer();return false;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Tutoriel</a>
     </nav>
@@ -484,9 +482,9 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     </div>
   </section>
 
-  <!-- 6. Questions fréquentes -->
-  <section class="partie etroit faq" id="questions">
-    <h2 class="rubrique">Tu te demandes…</h2>
+  <!-- 6. Questions fréquentes (Denis 16/12) : plus une partie de la page, mais une fenêtre ouverte par « Questions » (barre du haut / pied de page) ou index.html#questions.
+       Nouvelle question = un <details> de plus ici. -->
+  <template id="faq-modele">
     <div class="liste">
     <details>
       <summary>M’auto-évaluer, Jouer, Rattraper : c’est quoi la différence ?</summary>
@@ -507,7 +505,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
       <div class="rep">Cette application a été créée par <b>Mr. Van Damme</b>, à partir du manuel <b>Manora</b> (Roguiman Éditions). Les photos sont de <b>vraies photos</b>, prises sur <b>Pexels</b>, <b>Pixabay</b> et <b>Unsplash</b>. L’application a été codée avec l’aide de <b>Claude Code</b>.</div>
     </details>
     </div>
-  </section>
+  </template>
 </div>
 
 <!-- 7. Pied de page -->
@@ -524,7 +522,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
       <a href="#trouver">Trouve ton activité</a>
       <a href="lexique-illustre.html">Le lexique illustré</a>
       <a href="#scores">Les scores</a>
-      <a href="#questions">Questions fréquentes</a>
+      <a href="#questions" data-faq>Questions fréquentes</a>
       <a href="ma-classe.html">Les badges des classes</a>
     </div>
     <div class="col-bug">
@@ -538,7 +536,7 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
 <script src="badges.js?v=11"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=14"></script>
+<script src="tutoriel.js?v=15"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
@@ -584,6 +582,26 @@ document.addEventListener('DOMContentLoaded', function () {   /* la liste des TP
     fond.querySelector('.jl-fermer').focus();
   }
   document.querySelectorAll('[data-jeux-lexique]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ouvrirJeuxLexique(); }));
+  // ── Questions fréquentes : fenêtre (Denis 16/12), même style que « Les jeux du lexique » / « Proposer une idée » ──
+  function ouvrirQuestions() {
+    if (document.querySelector('.faq-fond')) return;
+    const fond = document.createElement('div');
+    fond.className = 'jl-fond faq-fond';
+    fond.innerHTML = `<div class="jl-boite faq faq-boite" role="dialog" aria-modal="true" aria-label="Tu te demandes…">
+        <button type="button" class="jl-fermer" aria-label="Fermer">✕</button>
+        <h2>Tu te demandes…</h2>
+      </div>`;
+    fond.firstElementChild.appendChild(document.getElementById('faq-modele').content.cloneNode(true));
+    const fermer = () => { fond.remove(); document.removeEventListener('keydown', echap); };
+    const echap = e => { if (e.key === 'Escape') fermer(); };
+    fond.addEventListener('click', e => { if (e.target === fond || e.target.closest('.jl-fermer')) fermer(); });
+    document.addEventListener('keydown', echap);
+    document.body.appendChild(fond);
+    fond.querySelector('.jl-fermer').focus();
+  }
+  window.ouvrirQuestions = ouvrirQuestions;
+  document.querySelectorAll('[data-faq]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ouvrirQuestions(); }));
+  if (location.hash === '#questions') { history.replaceState(null, '', location.pathname + location.search); ouvrirQuestions(); }
   // Fiches « Rattraper » déjà réussies sur cette tablette (≥ 4/5 au petit test) : étiquette « Révisé ✓ »
   let fichesRevisees = {};
   try { fichesRevisees = JSON.parse(localStorage.getItem('fmtt-rattraper')) || {}; } catch (e) {}
