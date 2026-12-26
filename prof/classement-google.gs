@@ -122,13 +122,8 @@ function ajouter(p) {
 
 /* ═══════════════════════════════════════════════════════════════
    Boîte à idées des élèves (page idees.html, lien « Une idée ? » de l'accueil)
-   Chaque idée est notée dans l'onglet « Idées » de cette feuille
-   (copie de secours) puis envoyée dans la base Notion « Idées des élèves ».
-
-   ► La clé Notion n'est JAMAIS écrite ici : elle est rangée dans
-     ⚙️ Paramètres du projet › Propriétés du script › NOTION_TOKEN.
+   Chaque idée est notée dans l'onglet « Idées » de cette feuille.
    ═══════════════════════════════════════════════════════════════ */
-const NOTION_BASE = '42706c6a91f5817ea076cb801fff8323';   // base « Boîte à idées » (Auteur = Élève)
 const TYPES_IDEE = ['Jeu', 'Amélioration du site', 'Autre'];
 const IDEE_MAX_CAR = 300;
 const IDEES_PAR_10_MIN = 15;    // pour tout le site, par tranche de 10 minutes
@@ -141,8 +136,6 @@ function doPost(e) {
     const p = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (p.action === 'idee') res = ajouterIdee(p);
     else if (p.action === 'bug') res = ajouterBug(p);            // voir « Signalements de bugs » en bas
-    else if (p.action === 'lireBugs') res = lireBugs(p);
-    else if (p.action === 'marquerBugs') res = marquerBugs(p);
     else res = { ok: false, erreur: 'action inconnue' };
   } catch (err) {
     res = { ok: false, erreur: String(err) };
@@ -176,26 +169,23 @@ function ajouterIdee(p) {
   const cleDoublon = 'idee-' + empreinte(normaliser(propre)).slice(0, 32);
   if (!raison && cache.get(cleDoublon)) raison = 'doublon (même texte déjà reçu aujourd\'hui)';
   cache.put(cleDoublon, '1', 21600);
-  // Idée écartée : elle ne va PAS dans Notion (choix de Mr Van Damme). Seule trace : une ligne
-  // dans l'onglet « Idées » de cette feuille, avec la raison, au cas où il faudrait vérifier.
-  const envoyee = raison ? false : envoyerANotion(type, classe, propre, 'Nouvelle', '');
+  // Idée écartée : elle est notée quand même, avec la raison, au cas où il faudrait vérifier.
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName('Idées');
   if (!sh) {
     sh = ss.insertSheet('Idées');
-    sh.appendRow(['Date', 'Classe', 'Type', 'Idée', 'Tri automatique', 'Dans Notion']);
+    sh.appendRow(['Date', 'Classe', 'Type', 'Idée', 'Tri automatique']);
     sh.setFrozenRows(1);
   }
   // L'apostrophe devant le texte empêche une « formule » tapée par un élève de s'exécuter.
-  sh.appendRow([new Date(), classe || '—', type, "'" + propre, raison ? 'écartée : ' + raison : 'gardée', raison ? '—' : (envoyee ? 'oui' : 'NON')]);
+  sh.appendRow([new Date(), classe || '—', type, "'" + propre, raison ? 'écartée : ' + raison : 'gardée']);
   return { ok: true };
 }
 
 /* ── Tri automatique des idées ────────────────────────────────────
    Renvoie la raison si l'idée est à écarter, sinon '' (idée gardée).
-   Les idées écartées ne vont pas dans Notion : elles restent seulement
-   dans l'onglet « Idées » de la feuille (colonne « Tri automatique »). */
+   Le résultat est écrit dans la colonne « Tri automatique » de l'onglet « Idées ». */
 
 // Mots grossiers ou insultes : comparés MOT PAR MOT (« con » n'attrape pas « construire »).
 const MOTS_GROSSIERS = ['con', 'cons', 'conne', 'connes', 'pute', 'putes', 'putain', 'pd', 'pede', 'tg', 'ftg', 'fdp', 'ntm', 'nique', 'niquer', 'nik',
@@ -253,48 +243,6 @@ function testerTri() {
    'le jeu des paires est nul, il faudrait plus de temps',
    'c nul', 'sqdfgh jklmpo azerty', 'lol lol lol lol lol', 't con', 'Mr Van Damme est un connard', 'merdeeee ce site'
   ].forEach(function (t) { console.log((trierIdee(t) || 'GARDÉE') + '  ←  ' + t); });
-}
-
-// Colonnes de la « Boîte à idées » : Idée, Statut (Idée), Auteur (Élève), Type (Jeu → Mini-jeu)
-function proprietesNotion(type, texte) {
-  const p = {
-    'Idée': { title: [{ text: { content: texte } }] },
-    'Statut': { status: { name: 'Idée' } },
-    'Auteur': { select: { name: 'Élève' } }
-  };
-  const types = { 'Jeu': 'Mini-jeu', 'Amélioration du site': 'Amélioration du site' };
-  if (types[type]) p['Type'] = { select: { name: types[type] } };
-  return p;
-}
-
-function envoyerANotion(type, classe, texte, statut, note) {
-  const cle = PropertiesService.getScriptProperties().getProperty('NOTION_TOKEN');
-  if (!cle) return false;
-  try {
-    const rep = UrlFetchApp.fetch('https://api.notion.com/v1/pages', {
-      method: 'post',
-      contentType: 'application/json',
-      headers: { Authorization: 'Bearer ' + cle, 'Notion-Version': '2022-06-28' },
-      muteHttpExceptions: true,
-      payload: JSON.stringify({
-        parent: { database_id: NOTION_BASE },
-        properties: proprietesNotion(type, texte)
-        // (la classe n'est plus envoyée : la Boîte à idées n'a pas de colonne Classe)
-      })
-    });
-    if (rep.getResponseCode() !== 200) console.log('Notion a refusé : ' + rep.getContentText());
-    return rep.getResponseCode() === 200;
-  } catch (err) {
-    console.log('Notion injoignable : ' + err);
-    return false;
-  }
-}
-
-/* ► À lancer UNE fois à la main (bouton ▶ Exécuter) après avoir mis la clé :
-     Google demande l'autorisation, puis une idée « Test » apparaît dans Notion. */
-function testerNotion() {
-  const ok = envoyerANotion('Autre', '1A', 'Test de Mr Van Damme : tu peux supprimer cette ligne.');
-  console.log(ok ? 'Ça marche : regarde dans Notion.' : 'Notion a refusé : vérifie la clé et la connexion de la base (voir le journal).');
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -389,22 +337,16 @@ function statistiques() {
 /* ═══════════════════════════════════════════════════════════════
    Signalements de bugs (bouton « Signaler un bug » de toutes les pages)
    Chaque signalement devient une ligne de l'onglet « Signalements » :
-   N° | Date | Classe | Page | Jeu | Écran | Appareil | Genre | Message | Navigateur | Bug (Notion)
+   N° | Date | Classe | Page | Jeu | Écran | Appareil | Genre | Message | Navigateur
 
-   Rien ne part vers Notion ici. C'est Claude qui lit cet onglet, regroupe les
-   messages qui parlent du même problème dans la base Notion « 🐞 Bugs répertoriés »,
-   puis écrit le nom du bug dans la dernière colonne.
-
-   ► Seul Claude peut LIRE les signalements, avec une clé secrète rangée dans
-     ⚙️ Paramètres du projet › Propriétés du script › CLE_LECTURE
-     (créée par la fonction creerCleBugs ci-dessous). Jamais écrite ici.
+   Rien ne sort de cette feuille : Mr Van Damme lit l'onglet quand il le souhaite.
    ═══════════════════════════════════════════════════════════════ */
 const GENRES_BUG = ['Un bouton ne marche pas', 'L\'affichage est bizarre', 'Mes points ne comptent pas', 'Autre'];
 const APPAREILS_BUG = ['iPad', 'Téléphone', 'Ordinateur', 'Autre'];
 const BUG_MAX_CAR = 400;
 const BUGS_PAR_CLASSE = 5;      // par tranche de 10 minutes
 const BUGS_PAR_JOUR = 60;       // pour tout le site
-const COLONNES_BUG = ['N°', 'Date', 'Classe', 'Page', 'Jeu', 'Écran', 'Appareil', 'Genre', 'Message', 'Navigateur', 'Bug (Notion)'];
+const COLONNES_BUG = ['N°', 'Date', 'Classe', 'Page', 'Jeu', 'Écran', 'Appareil', 'Genre', 'Message', 'Navigateur'];
 
 function feuilleBugs() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -452,61 +394,10 @@ function ajouterBug(p) {
     sh.appendRow([
       numero, new Date(), classe,
       texteBug(p.page, 60), texteBug(p.jeu, 30), texteBug(p.ecran, 80),
-      appareil, genre, texteBug(message, BUG_MAX_CAR), texteBug(p.navigateur, 60), ''
+      appareil, genre, texteBug(message, BUG_MAX_CAR), texteBug(p.navigateur, 60)
     ]);
   } finally {
     lock.releaseLock();
   }
   return { ok: true };
-}
-
-function cleBugsValide(p) {
-  const cle = PropertiesService.getScriptProperties().getProperty('CLE_LECTURE');
-  return !!cle && String(p.cle || '') === cle;
-}
-
-/* Réservé à Claude → les signalements pas encore triés (ou tous, avec tous: true) */
-function lireBugs(p) {
-  if (!cleBugsValide(p)) return { ok: false, erreur: 'refusé' };
-  const lignes = feuilleBugs().getDataRange().getDisplayValues();
-  const res = [];
-  for (let i = 1; i < lignes.length; i++) {
-    if (!p.tous && lignes[i][10]) continue;
-    const o = {};
-    COLONNES_BUG.forEach(function (c, j) { o[c] = lignes[i][j]; });
-    res.push(o);
-  }
-  return { ok: true, signalements: res };
-}
-
-/* Réservé à Claude. p.groupes = { "nom du bug dans Notion": [n°, n°, …], … } */
-function marquerBugs(p) {
-  if (!cleBugsValide(p)) return { ok: false, erreur: 'refusé' };
-  const sh = feuilleBugs();
-  const lignes = sh.getDataRange().getValues();
-  let n = 0;
-  Object.keys(p.groupes || {}).forEach(function (nom) {
-    const numeros = (p.groupes[nom] || []).map(Number);
-    for (let i = 1; i < lignes.length; i++) {
-      if (numeros.indexOf(Number(lignes[i][0])) >= 0) {
-        sh.getRange(i + 1, 11).setValue(texteBug(nom, 120));
-        n++;
-      }
-    }
-  });
-  return { ok: true, marques: n };
-}
-
-/* ► À lancer UNE fois à la main (choisir creerCleBugs puis ▶ Exécuter) :
-     crée l'onglet « Signalements » et la clé secrète, affichée dans le journal d'exécution.
-     Copier cette clé et la donner à Claude (à personne d'autre). */
-function creerCleBugs() {
-  const props = PropertiesService.getScriptProperties();
-  let cle = props.getProperty('CLE_LECTURE');
-  if (!cle) {
-    cle = Utilities.getUuid() + Utilities.getUuid();
-    props.setProperty('CLE_LECTURE', cle);
-  }
-  feuilleBugs();
-  console.log('Clé de lecture pour Claude : ' + cle);
 }

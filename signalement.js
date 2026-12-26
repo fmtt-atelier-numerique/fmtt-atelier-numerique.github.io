@@ -5,7 +5,7 @@
    - dans l'en-tête des pages de jeux (à côté du QR et du « ? ») ;
    - en bas de l'accueil (pied de page).
    Le signalement part dans la feuille Google du classement (onglet « Signalements »)
-   (script : prof/classement-google.gs). Claude les trie ensuite dans Notion.
+   (script : prof/classement-google.gs).
    Envoyé : genre de problème, message, page, jeu, appareil, classe choisie.
    Jamais de nom d'élève.
 
@@ -185,7 +185,7 @@ const SIGNALEMENT_URL = (typeof CLASSEMENT_URL === 'string') ? CLASSEMENT_URL : 
   }
 
   /* ── Fenêtre « Proposer une idée » : l'idée part vers le script Google (action « idee »),
-        qui la trie puis la range dans Notion. Seuls le type et le texte sont envoyés. ── */
+        qui la trie puis la range dans la feuille Google. Seuls le type et le texte sont envoyés. ── */
   function ouvrirIdee() {
     styles();
     const TYPES = ['Jeu', 'Amélioration du site', 'Autre'];
