@@ -160,11 +160,8 @@ function ajouterIdee(p) {
   if (TYPES_IDEE.indexOf(type) < 0 || (classe && CLASSES.indexOf(classe) < 0) || texte.length < 5) {
     return { ok: false, erreur: 'refusé' };
   }
-  if (!estProf && !atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
+  if (!atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
   const cache = CacheService.getScriptCache();
-  // Numéro de la partie (envoyé par le site) : si la tablette renvoie la même partie
-  // parce que la réponse a tardé, on ne l'écrit pas deux fois.
-  const id = String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
   const cle10 = 'idees-10min';
   const cleJour = 'idees-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
   const n10 = Number(cache.get(cle10) || 0);
@@ -437,11 +434,8 @@ function ajouterBug(p) {
   if (GENRES_BUG.indexOf(genre) < 0 || (classe && classe !== PROF && CLASSES.indexOf(classe) < 0) || message.length < 5) {
     return { ok: false, erreur: 'refusé' };
   }
-  if (!estProf && !atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
+  if (!atelierOuvert()) return { ok: false, erreur: 'atelier fermé' };
   const cache = CacheService.getScriptCache();
-  // Numéro de la partie (envoyé par le site) : si la tablette renvoie la même partie
-  // parce que la réponse a tardé, on ne l'écrit pas deux fois.
-  const id = String(p.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
   const cleClasse = 'bugs-' + (classe || 'sans-classe');
   const cleJour = 'bugs-jour-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd');
   const nClasse = Number(cache.get(cleClasse) || 0);
