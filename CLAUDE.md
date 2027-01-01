@@ -2,7 +2,7 @@
 
 Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN (Fédération Wallonie-Bruxelles, 1re et 2e secondaire).
 
-- **Adresse en ligne :** https://fmtt-atelier-numerique.github.io/ (ancienne adresse https://mrvandamme.github.io/FMTTN-outils/ = simple redirection, dépôt `MrVanDamme/FMTTN-outils`).
+- **Adresse en ligne :** https://fmtt-atelier-numerique.github.io/. L’ancienne adresse (`MrVanDamme/FMTTN-outils`) n’existe plus : Denis a supprimé ce dépôt le 2027-01-01.
 - **Hébergement :** GitHub Pages, branche `main` : tout ce qui est poussé sur `main` est publié en 1-2 minutes.
 - **Dépôt :** `fmtt-atelier-numerique/fmtt-atelier-numerique.github.io`. Ne pas renommer le dépôt ni l'organisation sans accord : leur nom est l'adresse donnée aux élèves.
 - **Historique :** en nov. 2026, on est reparti de zéro (anciennes pages dans le commit `e30ad9c`). Le site s'appelait « Techlab » ; il s'appelle désormais « FMTT - Mr. Van Damme ».
@@ -43,11 +43,11 @@ Depuis le 2026-12-06, chaque sujet a son **skill** (dans `~/.claude/skills/`) : 
 |---|---|---|---|
 | Base de données et classement | `/fmtt-base-de-donnees` | `notes/base-de-donnees.md` | Scores, classement, compte prof, protection des données |
 | Design du site | `/fmtt-design` | `notes/design.md` | DA Manora, accueil, icônes, image de partage |
-| Boîte à idées | `/fmtt-idees` | `notes/boite-a-idees.md` | Uniquement les idées de jeux de Denis : juger si elles sont pertinentes avant « Jeux en construction » ; chaque idée notée va aussitôt dans la base Notion « Boîte à idées » |
+| Boîte à idées | `/fmtt-idees` | `notes/boite-a-idees.md` | Uniquement les idées de jeux de Denis : juger si elles sont pertinentes avant « Jeux en construction » ; les idées des élèves sont dans l'onglet « Idées » de la feuille Google, à lire quand Denis le demande |
 | Jeux en construction | `/fmtt-jeux-construction` | `notes/jeux-en-construction.md` + `notes/regles-des-jeux.md` | Jeux pas encore en ligne (ex. L'atelier de Jude) |
 | Jeux en place | `/fmtt-jeux-en-place` | `notes/jeux-en-place.md` + `notes/regles-des-jeux.md` | Liste des jeux publiés, modifications, journal |
-| Débogage | `/fmtt-debogage` | `notes/debogage.md` | Méthode, pièges connus, journal des bugs |
+| Débogage | `/fmtt-debogage` | `notes/debogage.md` | Méthode, pièges connus, journal des bugs ; les signalements des élèves sont dans l'onglet « Signalements » de la feuille Google, à lire quand Denis le demande |
 | Contenu pédagogique | `/fmtt-contenu-pedagogique` | `notes/contenu-pedagogique.md` | Manuel Manora, S2, référentiel, cartes de vocabulaire |
-| Architecture : Notion et site | `/fmtt-architecture` | `notes/architecture.md` | Organisation des dossiers et fichiers du site, bases Notion et ce qui les remplit |
+| Architecture du site | `/fmtt-architecture` | `notes/architecture.md` | Organisation des dossiers et fichiers du site |
 
 Si une demande ne correspond pas au sujet de la conversation, le dire à Denis et proposer la bonne conversation.
