@@ -9,7 +9,7 @@
      l'adresse du script Google (elle finit par /exec).
      Tant que c'est vide : « mode essai », les points restent sur l'appareil.
    ═══════════════════════════════════════════════════════════════ */
-const CLASSEMENT_URL = 'https://script.google.com/macros/s/AKfycbwefrYT7fIY7mPlubYXYT_eqUbwyet4_pwjjRR9XTo01VCUbssPtAowZJYB9d7ibkLoQw/exec';
+const CLASSEMENT_URL = 'https://script.google.com/macros/s/AKfycbyZR3-Ji20bRbBrYoDoWy4AuYgqrZ1ECEx29d2OpRQ5cqpqhMCvA8Rtn-IVZVTt1dkraQ/exec';
 
 const CLASSES = {
   1: ['1A', '1B', '1C', '1D', '1E', '1F', '1G', '1H'],
