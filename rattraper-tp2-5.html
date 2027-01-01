@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
+  <title>Rattraper le TP 2.5 : les outils - FMTT</title>
+  <script src="fermeture.js?v=9"></script>
+  <meta name="description" content="Fiche de rattrapage du TP 2.5 : le nom et l’usage des outils de l’atelier, et leur histoire. Avec un petit test." />
+  <meta property="og:title" content="Rattraper le TP 2.5 : les outils" />
+  <meta property="og:description" content="Fiche de rattrapage du TP 2.5 : le nom et l’usage des outils de l’atelier, et leur histoire. Avec un petit test." />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/rattraper-tp2-5.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    /* ═══ Fiche « Rattraper » — même modèle pour toutes les fiches (copier ce bloc <style> tel quel) ═══ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --papier: #f8f4f2; --encre: #000; --encre-douce: #6f625a; --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --vert: #4ea62e; --rouge: #b8453a; --coin: 0 22px 22px 22px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--papier); color: var(--encre); font-family: 'Open Sans', sans-serif; font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; }
+    b { font-weight: 700; }
+    .barre { position: sticky; top: 0; z-index: 50; background: rgba(248,244,242,.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--taupe-clair); }
+    .barre-in { max-width: 1320px; margin: 0 auto; padding: 10px 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .retour { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: var(--brun); text-decoration: none;
+      padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .barre-in .aller-test { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; background: var(--brun);
+      border-radius: var(--coin); padding: 10px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .page { max-width: 1320px; margin: 0 auto; padding: 1.8rem 1.4rem 3rem; }
+
+    /* En-tête de la fiche : bande taupe comme les titres de TP du manuel */
+    .bande-tp { display: inline-block; background: var(--taupe); border-radius: 0 26px 26px 0; margin-left: -1.4rem;
+      padding: 12px 28px 12px 1.4rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .02em; }
+    h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 1rem 0 .6rem; }
+    .chapeau { color: var(--encre-douce); font-size: 17px; }
+    .etat-revise { display: inline-block; margin-top: .8rem; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      background: #e6f2e0; color: #2f6b1a; border-radius: 99px; padding: 5px 12px; }
+    .etat-revise[hidden] { display: none; }
+    /* Image du TP à droite du titre (demande de Denis, 10/12 : la même que le test d'entrée). Hauteur limitée : la carte mentale reste dans le 1er écran iPad. */
+    .fiche-tete { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .fiche-tete > div { min-width: 0; }
+    .fiche-image { height: 150px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; flex-shrink: 0; background: var(--taupe); }
+    @media (max-width: 760px) { .fiche-image { display: none; } }
+
+    h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; gap: 12px; margin: 2.6rem 0 1rem; }
+    h2::after { content: ''; flex: 1; height: 3px; background: var(--taupe); border-radius: 2px; }
+    h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--brun); color: #fff; font-size: 16px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; }
+    h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; margin: 1.4rem 0 .5rem; color: var(--brun); }
+
+    /* L'essentiel : carte mentale (les liens sont tracés par le script « carte mentale » en bas de page) */
+    .cm { position: relative; display: grid; gap: 16px 76px; grid-template-columns: 1fr 1fr 1fr; align-items: center;
+      grid-template-areas: "hg h hd" "g centre d" "bg b bd";
+      background: var(--taupe-clair); border-radius: var(--coin); padding: 16px 20px; }
+    .cm-liens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .cm-noeud { position: relative; z-index: 1; background: #fff; border-radius: var(--coin); padding: 8px 12px 9px;
+      box-shadow: 0 1px 0 var(--taupe), 0 6px 16px rgba(107,79,59,.08); font-size: 14.5px; line-height: 1.35; }
+    .cm-noeud .cm-titre { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px;
+      color: var(--brun); margin-bottom: 2px; }
+    .cm-noeud .cm-titre svg { width: 30px; height: 30px; flex-shrink: 0; }
+    .cm-noeud ul { list-style: none; }
+    .cm-noeud li { padding: 1px 0 1px 16px; position: relative; }
+    .cm-noeud li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 0 3px 3px 3px; background: var(--taupe); }
+    .cm-noeud .fl { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--brun); }
+    .cm-centre { background: var(--brun); color: #fff; text-align: center; padding: 14px 14px; border-radius: 26px; }
+    .cm-centre .cm-titre { color: #fff; justify-content: center; font-size: 22px; line-height: 1.2; margin-bottom: 0; }
+    .cm-centre p { font-size: 14.5px; }
+    .cm-action { box-shadow: inset 0 5px 0 var(--vert), 0 6px 16px rgba(107,79,59,.08); padding-top: 10px; }
+    .cm-action .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .06em; color: #fff; background: var(--vert); border-radius: 0 9px 9px 9px; padding: 1px 8px; margin-bottom: 1px; }
+    .cm-danger .cm-titre { color: var(--rouge); }
+    .cm-loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
+    .cm-loin .cm-quand { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--encre-douce); margin-bottom: 2px; }
+    .cm-regle .cm-chaine { display: flex; flex-direction: column; gap: 3px; }
+    .cm-regle .cm-chaine i { font-style: normal; color: var(--encre-douce); }
+    .cm-regle .cm-chaine > span { background: var(--papier); border-radius: 0 12px 12px 12px; padding: 2px 10px; }
+    .cm-lien-texte { position: absolute; z-index: 2; transform: translate(-50%, -50%); background: var(--papier); border: 2px dashed var(--taupe);
+      border-radius: 14px; padding: 3px 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12.5px; line-height: 1.25; color: var(--brun); text-align: center; width: 104px; }
+    .cm-aide { margin: -6px 0 8px; }
+    @media (max-width: 820px) {
+      .cm { grid-template-columns: 1fr; grid-template-areas: "centre" "h" "hg" "hd" "g" "d" "bg" "b" "bd"; gap: 12px; }
+      .cm-liens, .cm-lien-texte { display: none; }
+      .cm-noeud:not(.cm-centre) { margin-left: 18px; }
+    }
+    .formule { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; background: #fff; border: 2px solid var(--taupe);
+      border-radius: 10px; padding: 2px 10px; white-space: nowrap; }
+
+    /* Bulle de Jude (signée, sans dessin) */
+    .bulle { background: #fff; border: 2.5px solid #000; border-radius: 26px; padding: 14px 20px; font-family: 'Andika', sans-serif; font-size: 17px;
+      margin: 1.2rem 0; position: relative; }
+    .bulle .signe { display: block; text-align: right; font-weight: 700; margin-top: 4px; }
+
+    /* Vocabulaire */
+    .mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .mot { overflow: hidden; background: #fff; border-radius: var(--coin); padding: 12px 16px; box-shadow: 0 1px 0 var(--taupe-clair), 0 4px 12px rgba(107,79,59,.06); }
+    .mot > img { display: block; width: calc(100% + 32px); margin: -12px -16px 10px; aspect-ratio: 3 / 2; object-fit: cover; }
+    .mot > b { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); }
+    .mot span { font-size: 15px; }
+    .mot.loin { background: var(--papier); border: 2px dashed var(--taupe); box-shadow: none; }
+    .mot.loin i { display: block; font-style: normal; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-douce); }
+
+    /* Encadré blanc pour les exemples et les outils interactifs */
+    .carte { background: #fff; border-radius: var(--coin); padding: 18px 20px; box-shadow: 0 1px 0 var(--taupe-clair), 0 6px 18px rgba(107,79,59,.06); }
+    .carte + .carte { margin-top: 12px; }
+    .consigne { margin-bottom: 10px; }
+    figure { margin: 0; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+    figcaption { font-size: 14px; color: var(--encre-douce); text-align: center; margin-top: 6px; }
+
+    /* ── Petit test ── */
+    .test { background: var(--taupe-clair); border-radius: var(--coin); padding: 20px; }
+    .test-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--brun); }
+    .points { display: flex; gap: 6px; }
+    .points span { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--taupe); }
+    .points span.ok { background: var(--vert); border-color: var(--vert); }
+    .points span.ko { background: var(--rouge); border-color: var(--rouge); }
+    .points span.ici { border-color: var(--brun); }
+    .question { background: #fff; border-radius: var(--coin); padding: 18px 18px 16px; }
+    .question .enonce { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 14px; }
+    .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .reponses { grid-template-columns: 1fr; } }
+    .reponses button { font: inherit; font-size: 16px; text-align: left; color: var(--encre); background: var(--papier); cursor: pointer;
+      border: 2px solid var(--taupe-clair); border-radius: var(--coin); padding: 14px 16px; min-height: 56px; -webkit-tap-highlight-color: transparent; }
+    .reponses button:hover:not(:disabled), .reponses button:focus-visible { border-color: var(--taupe); }
+    .reponses button:disabled { cursor: default; }
+    .reponses button.bonne { background: #e6f2e0; border-color: var(--vert); box-shadow: inset 6px 0 0 var(--vert); }
+    .reponses button.fausse { background: #f6e3e0; border-color: var(--rouge); box-shadow: inset 6px 0 0 var(--rouge); }
+    .explication { margin-top: 14px; padding: 12px 16px; border-radius: var(--coin); background: var(--papier); font-size: 16px; }
+    .explication b.ok { color: #2f6b1a; } .explication b.ko { color: var(--rouge); }
+    .bouton { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: var(--brun); border: 0; cursor: pointer;
+      border-radius: var(--coin); padding: 12px 22px; min-height: 48px; margin-top: 14px; }
+    .bouton.clair { background: #fff; color: var(--brun); border: 2px solid var(--brun); }
+    .resultat { text-align: center; padding: 10px 6px 4px; }
+    .resultat .score { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 44px; color: var(--brun); line-height: 1.1; }
+    .resultat p { margin-top: 6px; }
+    .resultat .bouton { margin: 14px 6px 0; }
+
+    footer { margin-top: 3rem; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--encre-douce); }
+
+
+    /* ── Propre à cette fiche : la ligne du temps et le choix de l’outil ── */
+    .page { padding-top: .8rem; }   /* la carte mentale tient dans le premier écran */
+    .cm { padding: 10px 20px; gap: 9px 76px; }
+    .mots h3 { grid-column: 1 / -1; margin: .8rem 0 0; }
+    .mots { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); }
+    .temps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .temps > div { background: #fff; border-top: 12px solid var(--c); border-radius: 0 0 16px 16px; padding: 12px 14px; font-size: 15px; line-height: 1.4; }
+    .temps > div > b:first-child { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); font-size: 16px; line-height: 1.25; }
+    .temps i { font-style: normal; display: block; font-size: 13px; color: var(--encre-douce); margin: 2px 0 6px; }
+    .tri-ligne { display: grid; grid-template-columns: 1fr 230px 230px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--taupe-clair); }
+    .tri-ligne:last-child { border-bottom: 0; }
+    .tri-ligne .objet { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 16px; }
+    .tri-ligne button { font: 600 15px 'Montserrat', sans-serif; padding: 10px 14px; min-height: 46px; cursor: pointer; border-radius: var(--coin);
+      border: 2px solid var(--taupe); background: var(--papier); color: var(--encre); }
+    .tri-ligne button.bonne { background: #e6f2e0; border-color: var(--vert); }
+    .tri-ligne button.fausse { background: #f6e3e0; border-color: var(--rouge); }
+    .tri-ligne button:disabled { cursor: default; }
+    .tri-ligne .pourquoi { grid-column: 1 / -1; font-size: 14px; color: var(--encre-douce); }
+    .tri-bilan { margin-top: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--brun); }
+    @media (max-width: 760px) { .temps { grid-template-columns: 1fr; } .tri-ligne { grid-template-columns: 1fr 1fr; } .tri-ligne .objet { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="retour" href="index.html#atelier" id="retour">‹ Retour à l’atelier</a>
+    <a class="aller-test" href="#test-titre">Teste-toi ›</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="fiche-tete">
+    <div>
+    <span class="bande-tp">Rattraper · Chantier II · TP 2.5</span>
+    <h1>Les outils</h1>
+    <p class="chapeau">Tu étais absent ou tu as oublié ? <b>Lis</b>, <b>choisis</b> le bon outil, puis <b>teste-toi</b>.</p>
+    <span class="etat-revise" id="etat-revise" hidden>Révisé ✓</span>
+    </div>
+    <img class="fiche-image" src="img/tests/tp2-5.jpg" alt="">
+  </div>
+
+  <h2><span class="n">1</span>L’essentiel</h2>
+  <p class="consigne cm-aide">Pars du <b>centre</b>, puis suis chaque branche.</p>
+  <div class="cm" id="carte-mentale" role="group" aria-label="Carte mentale : Le bon outil">
+    <svg class="cm-liens" id="cm-liens" aria-hidden="true"></svg>
+
+    <div class="cm-noeud cm-centre" style="grid-area: centre" data-cm="centre">
+      <div class="cm-titre">Le bon outil</div>
+    </div>
+
+    <div class="cm-noeud" style="grid-area: hg" data-cm="n0" data-vers="centre">
+      <div class="cm-titre">Couper</div>
+      <ul><li>un fil : <b>pince coupante</b></li><li>une barre : <b>scie à métaux</b></li><li>une tôle : <b>cisaille à métaux</b></li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: h" data-cm="n1" data-vers="centre">
+      <div class="cm-titre">Un outil = un usage</div>
+      <ul><li>je connais son <b>nom</b></li><li>je sais <b>à quoi il sert</b></li><li>le mauvais outil <b>abîme</b> ou <b>blesse</b></li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: hd" data-cm="n2" data-vers="centre">
+      <div class="cm-titre">Serrer</div>
+      <ul><li>un écrou : <b>clé plate</b>, <b>clé à molette</b></li><li>un tuyau : <b>clé anglaise</b></li><li>des vis : <b>visseuse</b></li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: g" data-cm="n3" data-vers="centre">
+      <div class="cm-titre">Tenir et arracher</div>
+      <ul><li>tenir, plier : <b>pince plate</b></li><li>un peu de tout : <b>pince universelle</b></li><li>arracher un clou : <b>tenaille</b></li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: d" data-cm="n4" data-vers="centre">
+      <div class="cm-titre">Assembler</div>
+      <ul><li>un clou : <b>marteau</b></li><li>un rivet : <b>pince à rivet</b></li><li>de l’étain : <b>poste à souder</b></li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: bg" data-cm="n5" data-vers="centre">
+      <div class="cm-titre">Marquer et percer</div>
+      <ul><li>tracer : <b>pointe à tracer</b></li><li>un creux : <b>poinçon</b></li><li>percer : une <b>mèche</b> par matière</li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: b" data-cm="n6" data-vers="centre">
+      <div class="cm-titre">Ranger</div>
+      <ul><li>chaque outil a <b>sa place</b></li><li>sa <b>forme dessinée</b> au mur</li><li>on voit s’il en <b>manque</b> un</li></ul>
+    </div>
+    <div class="cm-noeud" style="grid-area: bd" data-cm="n7" data-vers="centre">
+      <div class="cm-titre">Depuis toujours</div>
+      <ul><li>d’abord en <b>pierre</b>, puis en <b>métal</b></li><li>aujourd’hui : <b>électriques</b>, <b>numériques</b></li></ul>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span>Les 22 outils du TP</h2>
+  <div class="mots">
+    <h3>Couper et limer</h3>
+    <div class="mot"><img src="img/lexique/pince-coupante.jpg" alt="" loading="lazy"><b>Pince coupante</b><span>Coupe les fils de métal.</span></div>
+    <div class="mot"><img src="img/lexique/scie-a-metaux.jpg" alt="" loading="lazy"><b>Scie à métaux</b><span>Coupe les barres et les tubes de métal.</span></div>
+    <div class="mot"><img src="img/lexique/cisaille.jpg" alt="" loading="lazy"><b>Cisaille à métaux</b><span>Découpe la tôle fine, comme des ciseaux.</span></div>
+    <div class="mot"><img src="img/lexique/pince-a-denuder.jpg" alt="" loading="lazy"><b>Pince à dénuder</b><span>Enlève la gaine (le plastique) d’un fil électrique.</span></div>
+    <div class="mot"><img src="img/lexique/lime.jpg" alt="" loading="lazy"><b>Lime</b><span>Use le métal et rend les bords doux.</span></div>
+    <h3>Tenir, plier et arracher</h3>
+    <div class="mot"><img src="img/tp2-5/pince-plate.jpg" alt="" loading="lazy"><b>Pince plate</b><span>Tient et plie les petites pièces.</span></div>
+    <div class="mot"><img src="img/lexique/pince-universelle.jpg" alt="" loading="lazy"><b>Pince universelle</b><span>Tient, tord et coupe.</span></div>
+    <div class="mot"><img src="img/lexique/tenaille.jpg" alt="" loading="lazy"><b>Tenaille</b><span>Arrache les clous.</span></div>
+    <h3>Serrer et desserrer</h3>
+    <div class="mot"><img src="img/lexique/cle-plate.jpg" alt="" loading="lazy"><b>Clé plate</b><span>Serre un écrou d’une seule taille.</span></div>
+    <div class="mot"><img src="img/lexique/cle-a-molette.jpg" alt="" loading="lazy"><b>Clé à molette</b><span>Sa mâchoire se règle à la taille de l’écrou.</span></div>
+    <div class="mot"><img src="img/tp2-5/cle-anglaise.jpg" alt="" loading="lazy"><b>Clé anglaise</b><span>Attrape et fait tourner les tuyaux.</span></div>
+    <div class="mot"><img src="img/tp2-5/cle-dynamometrique.jpg" alt="" loading="lazy"><b>Clé dynamométrique</b><span>Serre à une force précise.</span></div>
+    <div class="mot"><img src="img/lexique/visseuse.jpg" alt="" loading="lazy"><b>Visseuse</b><span>Visse et dévisse très vite.</span></div>
+    <h3>Assembler</h3>
+    <div class="mot"><img src="img/tp2-5/marteau.jpg" alt="" loading="lazy"><b>Marteau de charpentier</b><span>Enfonce les clous. L’autre côté les arrache.</span></div>
+    <div class="mot"><img src="img/lexique/rivet.jpg" alt="" loading="lazy"><b>Rivet</b><span>Petite pièce qui fixe deux tôles ensemble.</span></div>
+    <div class="mot"><img src="img/lexique/pince-a-riveter.jpg" alt="" loading="lazy"><b>Pince à rivet</b><span>Pose les rivets.</span></div>
+    <div class="mot"><img src="img/tp2-5/poste-a-souder.jpg" alt="" loading="lazy"><b>Poste à souder</b><span>Fait fondre l’étain pour fixer des fils.</span></div>
+    <h3>Marquer et percer</h3>
+    <div class="mot"><img src="img/lexique/pointe-a-tracer.jpg" alt="" loading="lazy"><b>Pointe à tracer</b><span>Trace une ligne sur le métal.</span></div>
+    <div class="mot"><img src="img/tp2-5/poincon.jpg" alt="" loading="lazy"><b>Poinçon</b><span>Marque un petit creux avant de percer.</span></div>
+    <div class="mot"><img src="img/tp2-5/meche-metal.jpg" alt="" loading="lazy"><b>Mèche à métal</b><span>Perce le métal.</span></div>
+    <div class="mot"><img src="img/tp2-5/meche-bois.jpg" alt="" loading="lazy"><b>Mèche à bois</b><span>Perce le bois. Petite pointe au centre.</span></div>
+    <div class="mot"><img src="img/tp2-5/meche-beton.jpg" alt="" loading="lazy"><b>Mèche à béton</b><span>Perce le béton. Bout très dur.</span></div>
+  </div>
+
+  <h2><span class="n">3</span>Les outils à travers le temps</h2>
+  <p class="consigne">Les humains <b>améliorent</b> leurs outils depuis toujours. Voici un objet inventé à chaque époque.</p>
+  <div class="temps">
+    <div style="--c:#8a7565"><b>Préhistoire</b><i>avant −3000</i>Le <b>silex taillé</b> : une pierre qui coupe.</div>
+    <div style="--c:#b07a3c"><b>Antiquité</b><i>de −3000 à 476</i>Le <b>calame</b> : un roseau taillé pour écrire.</div>
+    <div style="--c:#6f8f4e"><b>Moyen Âge</b><i>de 476 à 1492</i>Le <b>rouet</b> : une roue pour fabriquer du fil.</div>
+    <div style="--c:#4f8a93"><b>Temps modernes</b><i>de 1492 à 1789</i>La <b>machine à calculer</b> de Pascal (1642).</div>
+    <div style="--c:#6b4f3b"><b>Époque contemporaine</b><i>depuis 1789</i>L’<b>ampoule électrique</b>, puis les outils électriques et numériques.</div>
+  </div>
+
+  <h2><span class="n">4</span>Quel outil choisis-tu ?</h2>
+  <div class="carte">
+    <p class="consigne"><b>Lis</b> le travail à faire, puis <b>touche</b> le bon outil.</p>
+    <div id="tri"></div>
+    <p class="tri-bilan" id="tri-bilan" aria-live="polite"></p>
+    <button type="button" class="bouton clair" id="tri-rejouer" hidden>Recommencer avec d’autres travaux</button>
+  </div>
+
+  <h2 id="test-titre"><span class="n">5</span>Teste-toi</h2>
+  <p class="consigne">5 questions, tirées au hasard. Pas de points pour la classe : c’est juste pour toi. Tu peux recommencer autant que tu veux.</p>
+  <section class="test" id="test" aria-live="polite"></section>
+
+  <footer>Cours de FMTT - Mr. Van Damme</footer>
+</main>
+
+<script>
+  /* ═══ Identité de la fiche ═══ */
+  const FICHE = { tp: '2.5' };
+
+  const hasard = t => t[Math.floor(Math.random() * t.length)];
+  const autres = (liste, bon, n) => melanger(liste.filter(x => x !== bon)).slice(0, n);
+  /* [travail à faire, bon outil, mauvais outils possibles, explication] : les mauvais outils ne conviennent jamais */
+  const TRAVAUX = [
+    ['Couper un fil de fer.', 'Pince coupante', ['Pince plate', 'Lime', 'Pince à rivet', 'Clé plate'], 'La pince coupante coupe les fils de métal.'],
+    ['Couper une barre d’acier.', 'Scie à métaux', ['Pince plate', 'Pince à dénuder', 'Lime', 'Poinçon'], 'Les dents de la scie à métaux coupent les barres et les tubes.'],
+    ['Découper une tôle fine.', 'Cisaille à métaux', ['Pince plate', 'Pointe à tracer', 'Marteau de charpentier', 'Clé anglaise'], 'La cisaille découpe la tôle fine, comme des ciseaux.'],
+    ['Enlever la gaine d’un fil électrique.', 'Pince à dénuder', ['Tenaille', 'Pince plate', 'Lime', 'Pince à rivet'], 'Elle enlève le plastique sans couper le métal.'],
+    ['Plier une petite patte de métal.', 'Pince plate', ['Pince à dénuder', 'Lime', 'Pince à rivet', 'Visseuse'], 'Ses deux becs plats tiennent et plient les petites pièces.'],
+    ['Arracher un vieux clou.', 'Tenaille', ['Clé plate', 'Visseuse', 'Poinçon', 'Pince à dénuder'], 'La tenaille serre la tête du clou et fait levier.'],
+    ['Enfoncer un clou.', 'Marteau de charpentier', ['Visseuse', 'Tenaille', 'Clé à molette', 'Lime'], 'Le marteau frappe la tête du clou.'],
+    ['Serrer un écrou de taille inconnue.', 'Clé à molette', ['Clé plate', 'Pince à rivet', 'Visseuse', 'Poinçon'], 'Sa mâchoire se règle à la taille de l’écrou.'],
+    ['Dévisser un gros tuyau.', 'Clé anglaise', ['Clé plate', 'Visseuse', 'Pince plate', 'Clé dynamométrique'], 'Ses grandes mâchoires attrapent le tuyau.'],
+    ['Serrer un boulon à une force précise.', 'Clé dynamométrique', ['Clé plate', 'Clé à molette', 'Visseuse', 'Clé anglaise'], 'Elle montre la force avec laquelle on serre.'],
+    ['Enlever vingt vis, rapidement.', 'Visseuse', ['Marteau de charpentier', 'Clé plate', 'Mèche à bois', 'Tenaille'], 'La visseuse fait tourner les vis très vite.'],
+    ['Poser un rivet.', 'Pince à rivet', ['Pince à dénuder', 'Clé plate', 'Lime', 'Poinçon'], 'La pince à rivet tire sur la tige du rivet.'],
+    ['Fixer un fil sur un circuit électronique.', 'Poste à souder', ['Pince à dénuder', 'Visseuse', 'Marteau de charpentier', 'Pince à rivet'], 'Il fait fondre l’étain, qui tient le fil en refroidissant.'],
+    ['Percer une plaque d’acier.', 'Mèche à métal', ['Mèche à bois', 'Mèche à béton', 'Poinçon', 'Lime'], 'Chaque matière a sa mèche.'],
+    ['Percer une planche.', 'Mèche à bois', ['Mèche à métal', 'Mèche à béton', 'Poinçon', 'Lime'], 'Sa petite pointe au centre guide le trou dans le bois.'],
+    ['Percer un mur en béton.', 'Mèche à béton', ['Mèche à bois', 'Mèche à métal', 'Poinçon', 'Visseuse'], 'Son bout très dur perce le béton et la pierre.'],
+    ['Marquer un creux avant de percer.', 'Poinçon', ['Pointe à tracer', 'Mèche à métal', 'Lime', 'Rivet'], 'Dans le petit creux, la mèche ne glisse pas.'],
+    ['Tracer une ligne sur du métal.', 'Pointe à tracer', ['Poinçon', 'Lime', 'Scie à métaux', 'Mèche à métal'], 'Sa pointe raye le métal.'],
+    ['Rendre doux un bord coupant.', 'Lime', ['Scie à métaux', 'Pointe à tracer', 'Cisaille à métaux', 'Marteau de charpentier'], 'La lime use un peu le métal : le bord ne coupe plus.']
+  ];
+  const EPOQUES = [['Le silex taillé', 'La Préhistoire'], ['Le calame (roseau pour écrire)', 'L’Antiquité'], ['Le rouet', 'Le Moyen Âge'], ['La machine à calculer de Pascal', 'Les Temps modernes'], ['L’ampoule électrique', 'L’époque contemporaine']];
+  const BANQUE = [
+    ...TRAVAUX.map(([t, bon, faux, expl]) => () => ({ q: `Quel outil choisis-tu pour ce travail ? ${t}`, bonne: bon, faux: melanger(faux.slice()).slice(0, 3), expl })),
+    () => { const [o, e] = hasard(EPOQUES); return { q: `${o} : à quelle époque cet objet est-il apparu ?`, bonne: e, faux: autres(EPOQUES.map(x => x[1]), e, 3), expl: `Cet objet apparaît pendant cette époque : ${e.charAt(0).toLowerCase() + e.slice(1)}.` }; },
+    () => ({ q: 'Quel est le plus ancien de ces objets ?', bonne: 'Le silex taillé', faux: ['Le rouet', 'L’ampoule électrique', 'La machine à calculer de Pascal'], expl: 'Le silex taillé date de la Préhistoire.' }),
+    () => ({ q: 'Quelle est la différence entre une clé plate et une clé à molette ?', bonne: 'La clé à molette se règle, la clé plate non', faux: ['La clé plate est électrique', 'La clé à molette sert à couper', 'Il n’y a aucune différence'], expl: 'La clé plate va sur une seule taille d’écrou. La clé à molette s’adapte.' }),
+    () => ({ q: 'Pourquoi dessine-t-on la forme des outils au mur de l’atelier ?', bonne: 'Pour les ranger et voir s’il en manque un', faux: ['Pour décorer le mur', 'Pour apprendre à dessiner', 'Pour cacher des trous'], expl: 'Chaque outil a sa place : on le retrouve vite.' }),
+    () => ({ q: 'Qu’est-ce qu’un rivet ?', bonne: 'Une petite pièce qui fixe deux tôles', faux: ['Une pince', 'Une sorte de mèche', 'Un outil pour mesurer'], expl: 'On place le rivet dans un trou, puis on le serre avec la pince à rivet.' })
+  ];
+
+  /* ═══ Moteur du petit test — commun à toutes les fiches ═══ */
+  const NB_QUESTIONS = 5, SEUIL_REVISE = 4, CLE = 'fmtt-rattraper';
+  const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+  const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zone = document.getElementById('test');
+  let serie = [], rang = 0, resultats = [];
+
+  function lireRevises() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+  function afficherEtat() { document.getElementById('etat-revise').hidden = !lireRevises()[FICHE.tp]; }
+
+  function nouvellePartie() {
+    serie = melanger(BANQUE.slice()).slice(0, NB_QUESTIONS).map(f => f());
+    rang = 0; resultats = [];
+    montrerQuestion();
+  }
+  function enteteTest() {
+    const pts = serie.map((_, i) => `<span class="${resultats[i] === true ? 'ok' : resultats[i] === false ? 'ko' : i === rang ? 'ici' : ''}"></span>`).join('');
+    return `<div class="test-haut"><span>Question ${Math.min(rang + 1, serie.length)} sur ${serie.length}</span><span class="points" aria-hidden="true">${pts}</span></div>`;
+  }
+  function montrerQuestion() {
+    const Q = serie[rang];
+    const choix = melanger([Q.bonne, ...Q.faux.slice(0, 3)]);
+    zone.innerHTML = enteteTest() + `<div class="question">${Q.dessin ? '<div class="q-dessin">' + Q.dessin + '</div>' : ''}<p class="enonce">${echapper(Q.q)}</p><div class="reponses">` +
+      choix.map(c => `<button type="button">${echapper(c)}</button>`).join('') + `</div><div id="suite"></div></div>`;
+    zone.querySelectorAll('.reponses button').forEach(b => b.addEventListener('click', () => repondre(b, Q)));
+  }
+  function repondre(bouton, Q) {
+    const juste = bouton.textContent === Q.bonne;
+    resultats[rang] = juste;
+    zone.querySelectorAll('.reponses button').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === Q.bonne) b.classList.add('bonne');
+    });
+    if (!juste) bouton.classList.add('fausse');
+    zone.querySelector('.test-haut').outerHTML = enteteTest();
+    const dernier = rang === serie.length - 1;
+    document.getElementById('suite').innerHTML =
+      `<div class="explication">${juste ? '<b class="ok">Bravo !</b>' : '<b class="ko">Pas tout à fait.</b>'} ${echapper(Q.expl)}</div>` +
+      `<button type="button" class="bouton" id="suivant">${dernier ? 'Voir mon résultat ›' : 'Question suivante ›'}</button>`;
+    document.getElementById('suivant').addEventListener('click', () => { rang++; dernier ? montrerResultat() : montrerQuestion(); });
+  }
+  function montrerResultat() {
+    const score = resultats.filter(Boolean).length;
+    const reussi = score >= SEUIL_REVISE;
+    if (reussi) {
+      const r = lireRevises(); r[FICHE.tp] = new Date().toISOString().slice(0, 10);
+      try { localStorage.setItem(CLE, JSON.stringify(r)); } catch (e) {}
+      afficherEtat();
+    }
+    const message = score === serie.length ? 'Parfait ! Tu maîtrises ce TP.'
+      : reussi ? 'Très bien ! Ce TP est noté « Révisé » sur ta tablette.'
+      : score >= 2 ? '<b>Relis</b> l’essentiel, puis <b>réessaie</b> : il en faut 4 sur 5.'
+      : '<b>Relis</b> calmement la fiche depuis le début, puis <b>réessaie</b>.';
+    zone.innerHTML = `<div class="question resultat"><div class="score">${score} / ${serie.length}</div><p>${message}</p>` +
+      `<button type="button" class="bouton" id="rejouer">Recommencer avec d’autres questions</button>` +
+      (reussi ? '' : `<a class="bouton clair" href="#haut-fiche" style="display:inline-block;text-decoration:none">Relire l’essentiel</a>`) + `</div>`;
+    document.getElementById('rejouer').addEventListener('click', nouvellePartie);
+  }
+
+  /* ═══ Propre à cette fiche : « Quel outil choisis-tu ? » ═══ */
+  const zoneTri = document.getElementById('tri'), bilanTri = document.getElementById('tri-bilan'), rejouerTri = document.getElementById('tri-rejouer');
+  function nouveauTri() {
+    const travaux = melanger(TRAVAUX.slice()).slice(0, 6);
+    let faits = 0, justes = 0;
+    bilanTri.textContent = ''; rejouerTri.hidden = true;
+    zoneTri.innerHTML = travaux.map(([texte, bon, faux, pq]) => `<div class="tri-ligne" data-t="${bon}"><span class="objet">${texte}</span>` +
+      melanger([bon, hasard(faux)]).map(o => `<button type="button" data-r="${o}">${o}</button>`).join('') + `<span class="pourquoi" hidden>${pq}</span></div>`).join('');
+    zoneTri.querySelectorAll('.tri-ligne').forEach(l => l.querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => {
+      const ok = bt.dataset.r === l.dataset.t;
+      l.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.r === l.dataset.t) x.classList.add('bonne'); });
+      if (!ok) bt.classList.add('fausse');
+      l.querySelector('.pourquoi').hidden = false;
+      faits++; if (ok) justes++;
+      if (faits === travaux.length) {
+        bilanTri.textContent = `${justes} sur ${travaux.length} bien choisis. ` + (justes === travaux.length ? 'Parfait !' : 'Regarde les cases vertes : ce sont les bonnes réponses.');
+        rejouerTri.hidden = false;
+      }
+    })));
+  }
+  rejouerTri.addEventListener('click', nouveauTri);
+
+  /* ═══ Carte mentale de « L'essentiel » : icônes + traits entre les bulles (retracés si la taille change) ═══ */
+  (function () {
+    const cm = document.getElementById('carte-mentale'), svg = document.getElementById('cm-liens');
+    // icône : dessin de la fiche (icone) ou pictogramme (picto), si la fiche en a
+    const dessine = typeof icone === 'function' ? icone : typeof picto === 'function' ? picto : null;
+    if (dessine) cm.querySelectorAll('[data-icone]').forEach(t => t.insertAdjacentHTML('afterbegin', dessine(t.dataset.icone)));
+    const noeud = id => cm.querySelector(`[data-cm="${id}"]`);
+    function centre(el) { const r = el.getBoundingClientRect(), c = cm.getBoundingClientRect();
+      return [r.left - c.left + r.width / 2, r.top - c.top + r.height / 2]; }
+    function trait(a, b, pointille) {
+      const [x1, y1] = centre(a), [x2, y2] = centre(b);
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${pointille ? '#a8968b' : '#6b4f3b'}" stroke-width="${pointille ? 3 : 5}" stroke-linecap="round"${pointille ? ' stroke-dasharray="2 9"' : ''}/>`;
+    }
+    function tracer() {
+      cm.querySelectorAll('.cm-lien-texte').forEach(e => e.remove());
+      if (getComputedStyle(svg).display === 'none') return;
+      let g = '';
+      cm.querySelectorAll('[data-vers]').forEach(n => g += trait(n, noeud(n.dataset.vers), n.dataset.pointille));
+      cm.querySelectorAll('[data-cm-lien]').forEach(l => {
+        const [a, b] = l.dataset.cmLien.split(' ').map(noeud);
+        g += trait(a, b, true);
+        const [x1, y1] = centre(a), [x2, y2] = centre(b);
+        // l'étiquette se pose au milieu de l'espace vide entre les deux bulles
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), c = cm.getBoundingClientRect();
+        const cote = ra.right < rb.left || rb.right < ra.left;
+        const mx = cote ? (Math.min(ra.right, rb.right) + Math.max(ra.left, rb.left)) / 2 - c.left : (x1 + x2) / 2;
+        const my = cote ? (Math.max(ra.top, rb.top) + Math.min(ra.bottom, rb.bottom)) / 2 - c.top : (y1 + y2) / 2;
+        cm.insertAdjacentHTML('beforeend', `<span class="cm-lien-texte" style="left:${mx}px;top:${my}px">${l.dataset.texte}</span>`);
+      });
+      svg.innerHTML = g;
+    }
+    tracer();
+    window.addEventListener('resize', tracer);
+    if (document.fonts) document.fonts.ready.then(tracer);
+  })();
+
+  document.querySelector('main').id = 'haut-fiche';
+  afficherEtat();
+  nouveauTri();
+  nouvellePartie();
+</script>
+<script src="classement.js?v=30"></script><!-- donne l’adresse d’envoi au bouton « Signaler un bug » -->
+<script src="signalement.js?v=2"></script>
+<script>
+  // Arrivé depuis l’aide « ? » d’un jeu : le bouton du haut ramène au jeu (pas à l’accueil)
+  (function () { const r = document.referrer, b = document.getElementById("retour");
+    if (b && r.startsWith(location.origin) && /^(depassement|jeux|apercu)-/.test(r.split("/").pop())) { b.href = r; b.textContent = "‹ Retour au jeu"; } })();
+</script>
+</body>
+</html>
+
