@@ -115,11 +115,11 @@ const Badges = (() => {
       unite: ['semaine d’affilée', 'semaines d’affilée'] },
     // 3 niveaux (Denis 15/12) : 1 = 3e, 2 = 2e, 3 = 1re du classement général ; baisse si la classe recule
     { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3], peutBaisser: true, sansPiste: true,
-      but: 'Ta classe monte sur le podium du classement général.',
+      but: 'Ta classe est dans les 3 premières de l’année.',
       valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r || r > 3 ? 0 : 4 - r; },
-      defiTexte: e => `la ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]} place du classement`,
-      reste: (e, s, c, tous) => { const r = rangGeneral(c, tous); return r ? `Ta classe est ${ordinal(r)}.` : 'Pas encore de points.'; },
-      gagne: () => `Défi réussi : la 1<sup>re</sup> place du classement !` },
+      defiTexte: e => `la ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]} place de l’année`,
+      reste: (e, s, c, tous) => { const r = rangGeneral(c, tous); return r ? `Ta classe est ${ordinal(r)} sur toute l’année.` : 'Pas encore de points.'; },
+      gagne: () => `Défi réussi : la 1<sup>re</sup> place de l’année !` },
     { id: 'fideles', defi: 'semaines de jeu', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30],
       but: 'Ta classe joue pendant beaucoup de semaines.', valeur: s => semainesJouees(s), unite: ['semaine', 'semaines'] },
     { id: 'qualite', defi: 'points de moyenne', picto: 'qualite', nom: 'La qualité', paliers: [200, 250, 300, 350],
@@ -134,8 +134,8 @@ const Badges = (() => {
     { id: 'parfait', defi: 'parties sans faute', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 30],
       but: 'Ta classe termine des parties avec 400 points.', valeur: s => parfaites(s), unite: ['partie sans faute', 'parties sans faute'] },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4], peutBaisser: true, sansPiste: true,   // 1re de 1, 2, 3 puis 4 TP (Denis 15/12)
-      but: 'Ta classe est 1<sup>re</sup> au classement de plusieurs TP.', valeur: (s, c, tous) => tpsPremiere(c, tous).length,
-      defiTexte: e => `la 1<sup>re</sup> place dans ${e.suivant > 1 ? e.suivant + ' TP' : 'un TP'}`,   // « 1re place » : Denis trouvait « être 1re » bizarre (15/12),
+      but: 'Ta classe a le plus de points de l’année dans plusieurs TP.', valeur: (s, c, tous) => tpsPremiere(c, tous).length,
+      defiTexte: e => `la 1<sup>re</sup> place de l’année dans ${e.suivant > 1 ? e.suivant + ' TP' : 'un TP'}`,   // « 1re place » : Denis trouvait « être 1re » bizarre (15/12),
       reste: (e, s, c, tous) => e.v ? `Déjà la 1<sup>re</sup> place ${listeTP(c, tous)}.` : `Pas encore de TP gagné.`,
       gagne: (c, tous) => `Défi réussi : la 1<sup>re</sup> place ${listeTP(c, tous)} !` }
   ];
@@ -158,6 +158,12 @@ const Badges = (() => {
     });
   }
 
+  /* Total des niveaux gagnés (statistiques du prof) : 1 par niveau */
+  const niveaux = (c, s, tous) => etat(c, s, tous).reduce((t, e) => t + e.niveau, 0);
+  /* Classes rangées par niveaux de badges ; égalité = points de toute l'année → [[classe, niveaux, points], …] */
+  const classement = tous => TOUTES.filter(c => tous[c] && tous[c].parties > 0).map(c => [c, niveaux(c, tous[c], tous), tous[c].points || 0])
+    .sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+
   /* Style « prochain défi » (choix de Denis 15/12 au soir) :
      ligne du haut = « Prochain défi : 100 000 points », ligne du bas = « Déjà 89 937, encore 10 063 ! » */
   function defi(e) {
@@ -174,5 +180,5 @@ const Badges = (() => {
   const nomNiveau = e => e.niveau ? NOMS_NIV[e.couleur - 1] : 'Pas encore';
   const nomProchain = e => NOMS_NIV[couleurDe(e.niveau + 1, e.paliers.length) - 1];
 
-  return { BADGES, COULEURS_NIV, NOMS_NIV, PICTOS, medaille, parfaites, meilleureSuite, tpsPremiere, etat, defi, texte, nomNiveau, nomProchain, TP_DU_COURS };
+  return { BADGES, COULEURS_NIV, NOMS_NIV, PICTOS, medaille, parfaites, meilleureSuite, tpsPremiere, etat, niveaux, classement, defi, texte, nomNiveau, nomProchain, TP_DU_COURS };
 })();

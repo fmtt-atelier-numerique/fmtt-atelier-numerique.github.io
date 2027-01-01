@@ -37,6 +37,20 @@ function ouvertA(d) {
   const h = Number(Utilities.formatDate(d, 'Europe/Brussels', 'H')) + Number(Utilities.formatDate(d, 'Europe/Brussels', 'm')) / 60;
   return h >= OUVERTURE && h < FERMETURE;
 }
+/* Période en cours : elle commence juste après les dernières vacances (un congé d'au moins 5 jours de la liste CONGES).
+   Le classement des classes repart à zéro à chaque période, sans rien effacer dans « Parties » :
+   on envoie au site les points gagnés AVANT la période, et le site les retire du total. */
+function periodeEnCours() {
+  const jour = aujourdhui();
+  const plus = function (j, n) { return new Date(Date.parse(j + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); };
+  const finies = CONGES.filter(function (c) { return c[1] < jour && plus(c[0], 4) <= c[1]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+  if (!finies.length) return null;
+  const debut = plus(finies[finies.length - 1][1], 1);
+  let rentree = debut;             // premier jour d'école : ni week-end, ni congé
+  while ([0, 6].indexOf(new Date(rentree + 'T12:00:00Z').getUTCDay()) >= 0 ||
+         CONGES.some(function (c) { return rentree >= c[0] && rentree <= c[1]; })) rentree = plus(rentree, 1);
+  return { debut: debut, rentree: rentree };
+}
 function atelierOuvert() {
   const d = new Date();
   return ouvertA(d) || ouvertA(new Date(d.getTime() - TOLERANCE_MIN * 60000));
@@ -265,9 +279,11 @@ function totaux() {
   const n = sh.getLastRow() - 1;
   const t = totauxEnCache(cache);
   const jour = aujourdhui();
-  if (t && t.lignes === n && t.jour === jour) return t;
+  if (t && t.lignes === n && t.jour === jour && t.periode !== undefined) return t;
   const lignes = n > 0 ? sh.getRange(2, 1, n, 5).getValues() : [];   // colonnes Date, TP, Classe, Jeu, Points
   const tps = {}, duJour = {};
+  const periode = periodeEnCours(), avant = {};
+  const debut = periode && Utilities.parseDate(periode.debut, 'Europe/Brussels', 'yyyy-MM-dd');
   for (let i = 0; i < lignes.length; i++) {
     const tp = String(lignes[i][1]), c = String(lignes[i][2]);
     if (!tpValide(tp) || !c) continue;
@@ -276,9 +292,14 @@ function totaux() {
     v.points += Number(lignes[i][4]) || 0;
     v.parties += 1;
     const d = lignes[i][0];
+    if (debut && d instanceof Date && d < debut) {
+      const a = (avant[tp] = avant[tp] || {});
+      a[c] = (a[c] || 0) + (Number(lignes[i][4]) || 0);
+    }
     if (d instanceof Date && Utilities.formatDate(d, 'Europe/Brussels', 'yyyy-MM-dd') === jour) duJour[c] = (duJour[c] || 0) + 1;
   }
-  const res = { lignes: n, jour: jour, tps: tps, aujourdhui: duJour };
+  if (periode) periode.avant = avant;
+  const res = { lignes: n, jour: jour, tps: tps, aujourdhui: duJour, periode: periode };
   rangerTotaux(cache, res);
   return res;
 }
@@ -287,7 +308,7 @@ function totaux() {
 function aujourdhui() { return Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd'); }
 
 /* Tous les TP en une seule réponse (accueil : classement général + parties du jour par classe) */
-function tous() { const t = totaux(); return { ok: true, tps: t.tps, aujourdhui: t.aujourdhui || {} }; }
+function tous() { const t = totaux(); return { ok: true, tps: t.tps, aujourdhui: t.aujourdhui || {}, periode: t.periode }; }
 
 function lire(tp) {
   if (!tpValide(tp)) return { ok: false, erreur: 'TP inconnu' };
@@ -329,7 +350,7 @@ function statistiques() {
       s.semaines[sem] = (s.semaines[sem] || 0) + 1;
     }
   }
-  const res = { ok: true, classes: classes };
+  const res = { ok: true, classes: classes, periode: totaux().periode };
   try { cache.put('stats', JSON.stringify(res), 60); } catch (e) {}   // trop gros pour le cache : tant pis
   return res;
 }

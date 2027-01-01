@@ -172,7 +172,7 @@
 
 <footer>Cours de FMTT - Mr. Van Damme</footer>
 
-<script src="classement.js?v=30"></script>
+<script src="classement.js?v=31"></script>
 <script src="mode-prof.js?v=5"></script>
 <script>
 (function () {
@@ -256,8 +256,8 @@
     if (cl.enCours) return;
     cl.enCours = true;
     try {
-      const d = cle === 'general' ? await Classement.lireGeneral() : await Classement.lire(cle);
-      if (cl.cle === cle) { cl.data = d; cl.erreur = false; }
+      const d = await Classement.lirePeriode(cle === 'general' ? '' : cle);
+      if (cl.cle === cle) { cl.data = d.data; cl.periode = d.periode; cl.erreur = false; }
     } catch (e) { if (cl.cle === cle) cl.erreur = true; }
     cl.enCours = false; cl.quand = Date.now();
     if (cl.cle === cle) dessiner();
@@ -269,7 +269,8 @@
     const b = document.createElement('div'); b.className = 'classement';
     const h = document.createElement('h4'); h.textContent = cle === 'general' ? 'Le classement des classes' : 'Le classement du ' + t.num;
     const sous = document.createElement('p'); sous.className = 'sous';
-    sous.textContent = cle === 'general' ? 'Total des points de tous les jeux' : 'Points gagnés au jeu « ' + t.jeu + ' »';
+    sous.textContent = (cle === 'general' ? 'Points de tous les jeux' : 'Points gagnés au jeu « ' + t.jeu + ' »')
+      + (cl.periode ? ', depuis la rentrée du ' + Classement.dateRentree(cl.periode) : '');
     b.append(h, sous);
     const lignes = Object.entries(cl.data || {}).filter(([c, v]) => c !== PROF.id && v && v.points > 0)
       .sort((x, y) => y[1].points - x[1].points).slice(0, 8);

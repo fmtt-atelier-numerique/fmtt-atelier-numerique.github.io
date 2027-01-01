@@ -72,7 +72,7 @@ const Tutoriel = (function () {
 
     /* ── Retour à l’accueil ── */
     { cible: '#scores .ecran h2', titre: 'Le tableau des scores',
-      texte: 'Ici, les points de toutes les parties s’additionnent. Quelle classe sera la meilleure ?' },
+      texte: 'Ici, les points de toutes les parties s’additionnent. Le tableau repart à zéro à chaque rentrée : toutes les classes ont leur chance. Touche le petit <b>i</b> pour relire l’explication.' },
     { cible: '#classements .cl-badges', titre: 'Les badges des classes',
       texte: 'Les petits écrous sont les <b>badges</b> de chaque classe. Vous les gagnez ensemble : beaucoup de points, beaucoup de parties, jouer chaque semaine, une bonne moyenne, des parties à 400 points… Chaque badge a plusieurs niveaux : sa couleur change à chaque niveau.' },
     { cible: () => document.querySelector('#classements .cl-row.moi') || document.querySelector('#classements .cl-row'), titre: 'Touche ta classe',
