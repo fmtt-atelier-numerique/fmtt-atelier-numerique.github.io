@@ -2,7 +2,7 @@
 
 Site pédagogique de Mr. Van Damme (Denis), professeur de FMTT/FMTTN (Fédération Wallonie-Bruxelles, 1re et 2e secondaire).
 
-- **Adresse en ligne :** https://fmtt-atelier-numerique.github.io/ (ancienne adresse https://mrvandamme.github.io/FMTTN-outils/ = simple redirection, dépôt `MrVanDamme/FMTTN-outils`).
+- **Adresse en ligne :** https://fmtt-atelier-numerique.github.io/. L’ancienne adresse (`MrVanDamme/FMTTN-outils`) n’existe plus : Denis a supprimé ce dépôt le 2027-01-01.
 - **Hébergement :** GitHub Pages, branche `main` : tout ce qui est poussé sur `main` est publié en 1-2 minutes.
 - **Dépôt :** `fmtt-atelier-numerique/fmtt-atelier-numerique.github.io`. Ne pas renommer le dépôt ni l'organisation sans accord : leur nom est l'adresse donnée aux élèves.
 - **Historique :** en nov. 2026, on est reparti de zéro (anciennes pages dans le commit `e30ad9c`). Le site s'appelait « Techlab » ; il s'appelle désormais « FMTT - Mr. Van Damme ».
