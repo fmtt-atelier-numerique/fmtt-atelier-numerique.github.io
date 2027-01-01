@@ -37,8 +37,6 @@ const Tutoriel = (function () {
       texte: 'Le classement des classes. Plus bas, je te le montre en détail.' },
     { cible: '.btn-scan', haut: true, titre: 'Scanner',
       texte: 'Un QR code dans ton manuel ? Touche <b>Scanner</b> et montre-le à la caméra. Il ouvre une page de l’application ou une vidéo du cours.' },
-    { cible: '.bandeau', haut: true, titre: 'Les photos',
-      texte: 'Les photos changent toutes seules : ce sont les TP de l’année.' },
     { cible: '#atelier .bloc-chantier .chantier', titre: 'Les chantiers',
       texte: 'Les TP sont rangés par chantier, dans l’ordre de ton manuel.' },
     { cible: dansTp('.tp-titre'), titre: 'Trouve ton TP',
@@ -68,7 +66,7 @@ const Tutoriel = (function () {
     { jeu: 'jeu', cible: ['#tu-m-coupe', '#tu-m-bug'], titre: 'La coupe et l’insecte',
       texte: 'La <b>coupe</b> montre le classement des classes. L’<b>insecte</b> sert à signaler un bug.' },
     { jeu: 'fin', cible: '#tu-m-fin', titre: 'Tes points',
-      texte: 'À la fin, tu vois tes points : jusqu’à <b>400</b> par partie. Plus tu réussis, plus tu en gagnes. Ils s’ajoutent au total de ta classe.' },
+      texte: 'À la fin, tu vois tes points : jusqu’à <b>400</b> par partie. Plus tu réussis, plus tu en gagnes. Ils s’ajoutent au total de ta classe. À droite, tu vois sa place et ses badges.' },
 
     /* ── Retour à l’accueil ── */
     { cible: '#scores .ecran h2', titre: 'Le tableau des scores',
@@ -80,7 +78,7 @@ const Tutoriel = (function () {
     { cible: '.pied .btn-idee', titre: 'Proposer une idée',
       texte: 'Tu as une idée de jeu ou d’activité ? Touche <b>Proposer une idée</b>, en bas de la page : une fenêtre s’ouvre, écris ton idée et envoie-la à ton prof.' },
     { cible: '.pied .btn-faq', titre: 'FAQ',
-      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions), en bas de la page : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
+      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions), en bas de la page : une fenêtre s’ouvre avec les réponses. Tu y trouves aussi les <b>crédits</b> : qui a fait les images des jeux.' },
     { cible: '.pied .btn-bug', titre: 'Signaler un bug',
       texte: 'Quelque chose ne marche pas ? Explique le problème ici. Tu trouves aussi l’<b>insecte</b> dans chaque jeu.' },
     { titre: 'Tu es prêt !', fin: true,
@@ -165,10 +163,6 @@ const Tutoriel = (function () {
   .tu-m-capture { padding: 6px; } .tu-m-capture img { display: block; width: 100%; border-radius: 12px; }
   .tu-m-tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tu-m-tuiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: #f0eae6; }
-  .tu-m-fin { text-align: center; font-family: 'Open Sans', sans-serif; font-size: 14px; }
-  .tu-m-fin .score { font-family: 'Montserrat', sans-serif; font-size: 34px; font-weight: 700; color: #4ea62e; margin: 6px 0; }
-  .tu-m-fin .vert { color: #4ea62e; font-weight: 700; }
-  .tu-m-envoi { margin-top: 10px; font-size: 13px; font-weight: 700; color: #2f6b1a; background: #e6f2e0; border-radius: 99px; padding: 6px 14px; display: inline-block; }
   @media (prefers-reduced-motion: reduce) { .tu-trou, .tu-bulle, .tu-barre i { transition: none; } .tu-trou::after { animation: none; }
     .tu-fleche path.trait { animation: none; stroke-dashoffset: 0; } .tu-fleche path.pointe { animation: none; opacity: 1; } .tu-maquette.ouverte { animation: none; } }
   `;
@@ -189,15 +183,12 @@ const Tutoriel = (function () {
           <div class="tu-m-q">Sur le plan, 1 cm représente 20 m. Un pilier de 3 cm mesure en vrai…</div>
           <div class="tu-m-opt ok">60 m</div><div class="tu-m-opt">23 m</div><div class="tu-m-opt">6 m</div></div></div></div>`,
     jeu: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
-      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><img src="img/tutoriel/jeu-tp1-1.jpg?v=1" alt="Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan."></div>`,
+      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><img src="img/tutoriel/jeu-tp1-1.jpg?v=2" alt="Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan."></div>`,
     fin: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
-      <div class="tu-m-carte tu-m-fin" id="tu-m-fin"><h4>Bilan de partie</h4>
-        <div>Je soussigné(e), <span class="vert">élève de la 1B</span>, déclare avoir joué à <span class="vert">« Les montagnes russes de Funland »</span> et gagné pour ma classe :</div>
-        <div class="score">320 points</div>
-        <div class="tu-m-envoi">Points envoyés à la 1B</div></div>`
+      <div class="tu-m-carte tu-m-capture" id="tu-m-fin"><img src="img/tutoriel/fin-tp1-1.jpg?v=1" alt="La page de fin : ton score, la place de ta classe et ses badges."></div>`
   };
 
-  /* Capture du jeu : img/tutoriel/jeu-tp1-1.jpg (vrai écran du jeu des montagnes russes, 11/12) */
+  /* Capture du jeu : img/tutoriel/jeu-tp1-1.jpg et fin-tp1-1.jpg (vrais écrans du jeu et de la page de fin, 1/1/2027) */
   let el = null, i = 0, liste = [], jeton = 0;
 
   function construire() {
