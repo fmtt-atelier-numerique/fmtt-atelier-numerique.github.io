@@ -358,7 +358,7 @@ const Classement = (() => {
         <h2>Nouvelle période !</h2>
         <ul>
           <li><b>Le classement repart à zéro</b>Toutes les classes ont de nouveau leur chance.</li>
-          <li><b>Les badges restent</b>Ta classe garde tous ses badges et continue à en gagner.</li>
+          <li><b>Ce qui compte, ce sont les badges</b>Ta classe les garde toute l’année. Chaque partie jouée l’aide à en gagner d’autres.</li>
         </ul>
         <button class="cl-ok">C’est parti !</button>
       </div>`;
