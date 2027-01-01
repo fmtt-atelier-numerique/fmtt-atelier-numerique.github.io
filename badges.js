@@ -139,7 +139,7 @@ const Badges = (() => {
       but: 'Ta classe joue aux jeux du lexique.', valeur: s => ((s.tp || {})['TP 0.1'] || {}).parties || 0, unite: ['partie', 'parties'] },
     // (Denis 15/12, remplace « L'atelier tout entier ») : parties à 400 points de la classe (pas le quiz).
     // « parfaites » vient du script Google ; sans le nouveau script, on compte 1 si le record de la classe est de 400.
-    { id: 'parfait', defi: 'parties sans faute', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 30],
+    { id: 'parfait', defi: 'parties sans faute', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 100],
       but: 'Ta classe termine des parties avec 400 points.', valeur: s => parfaites(s), unite: ['partie sans faute', 'parties sans faute'] },
     // (Denis 1/1/2027) 2 badges liés aux périodes (le classement repart à zéro à chaque rentrée). Un niveau gagné ne se perd pas.
     { id: 'podiumperiode', picto: 'medaille', nom: 'Podium de période', paliers: [1, 2, 3, 4], sansPiste: true,
