@@ -233,9 +233,8 @@ const Classement = (() => {
       .cl-annonce ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
       .cl-annonce li { background: #fff; border-radius: 14px; padding: 11px 14px; line-height: 1.4; }
       .cl-annonce li b { display: block; font-family: Montserrat, sans-serif; color: #6b4f3b; }
-      .cl-bravo { text-align: center; margin: 0 0 12px; }
-      .cl-bravo p { font: 700 19px Montserrat, sans-serif; color: #6b4f3b; margin: 0 0 10px; }
-      .cl-bravo > small { display: block; margin-top: 6px; font-size: 14px; color: #6f625a; }
+      .cl-passe { text-align: center; margin: 0 0 12px; }
+      .cl-passe p { font: 700 19px Montserrat, sans-serif; color: #6b4f3b; margin: 0 0 10px; }
       .cl-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; max-width: 380px; margin: 0 auto; }
       .cl-podium b { display: block; font: 700 21px Montserrat, sans-serif; color: #000; }
       .cl-podium small { display: block; font-size: 13px; color: #6f625a; margin-bottom: 4px; }
@@ -365,19 +364,19 @@ const Classement = (() => {
   /* La même fenêtre se rouvre avec le petit « i » à côté de la date de la rentrée, pour les élèves qui ont raté le message (Denis, 1/1/2027) */
   function fenetrePeriode() {
     styles();
-    // Félicitations aux 3 premières classes de la période qui vient de finir (Denis, 1/1/2027)
+    // Podium : les 3 premières classes de la période qui vient de finir (Denis, 1/1/2027)
     const p = finies[finies.length - 1] || {};
     const t = [...CLASSES[1], ...CLASSES[2]].filter(c => p[c] > 0).sort((a, b) => p[b] - p[a]).slice(0, 3);
     const marche = i => `<div class="m${i + 1}"><b>${t[i]}</b><small>${p[t[i]].toLocaleString('fr-BE')} pts</small><span>${i + 1}</span></div>`;
-    const bravo = t.length < 3 ? '' : `<div class="cl-bravo"><p>Bravo à la ${t[0]}, la ${t[1]} et la ${t[2]} !</p>
-        <div class="cl-podium">${marche(1)}${marche(0)}${marche(2)}</div><small>Le podium de la période passée</small></div>`;
+    const passe = t.length < 3 ? '' : `<div class="cl-passe"><p>Le podium de la période passée</p>
+        <div class="cl-podium">${marche(1)}${marche(0)}${marche(2)}</div></div>`;
     const bg = document.createElement('div');
     bg.className = 'cl-aide-bg';
     bg.innerHTML = `
       <div class="cl-aide cl-annonce" role="dialog" aria-modal="true" aria-label="Nouvelle période">
         <button class="cl-aide-close" aria-label="Fermer">✕</button>
         <h2>Nouvelle période !</h2>
-        ${bravo}
+        ${passe}
         <ul>
           <li><b>Le classement repart à zéro</b>Toutes les classes ont de nouveau leur chance.</li>
           <li><b>Ce qui compte, ce sont les badges</b>Ils ne repartent pas à zéro. Joue pour en faire gagner d’autres à ta classe.</li>
