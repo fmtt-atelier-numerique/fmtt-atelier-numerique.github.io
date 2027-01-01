@@ -459,7 +459,7 @@
     </details>
     <details>
       <summary>Comment mes points comptent pour ma classe ?</summary>
-      <div class="rep">Au début d’une partie, tu <b>choisis</b> ta classe : à la fin, tes points s’ajoutent à son total dans le tableau des scores.</div>
+      <div class="rep">Au début d’une partie, tu <b>choisis</b> ta classe : à la fin, tes points s’ajoutent à son total dans le tableau des scores. Ce tableau repart à zéro à chaque rentrée. Les <b>badges</b> de ta classe restent toute l’année.</div>
     </details>
     <details>
       <summary>Comment installer l’application sur mon iPad ?</summary>
@@ -492,16 +492,16 @@
   </div>
 </div>
 
-<script src="classement.js?v=30"></script>
-<script src="badges.js?v=11"></script>
+<script src="classement.js?v=31"></script>
+<script src="badges.js?v=12"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
-<script src="tutoriel.js?v=20"></script>
+<script src="tutoriel.js?v=21"></script>
 <script>
   // Tableau des scores (comme l'accueil actuel)
   let maClasseAccueil = null;
   try { maClasseAccueil = localStorage.getItem('fmtt-classe'); } catch (e) {}
-  const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true, badges: true, liens: true, voirTout: true });
+  const blocClassement = Classement.bloc(document.getElementById('classements'), maClasseAccueil, { limite: 10, lienJouer: true, badges: true, liens: true, voirTout: true, annonce: true });
   document.getElementById('cl-aide').innerHTML = Classement.boutonAide();
 
   // ── Trouve ton activité : une seule vue (Parcourir), plus de filtres depuis le 2026-12-09 ──

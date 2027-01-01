@@ -34,6 +34,25 @@ const TP_JEUX = [
   { tp: '2.5', nom: 'Les outils', lien: 'depassement-tp2-5.html' },
   { tp: '0.1', nom: 'Lexique : tous les mots du cours', lien: 'revisions.html', onglet: 'Lexique' }
 ];
+/* Classement de la période (demande de Denis, 1/1/2027) : il repart à zéro à chaque rentrée (après des vacances).
+   AUCUN point n'est effacé dans la feuille Google : points de la période = total de l'année − points déjà gagnés avant la rentrée.
+   Ces points « d'avant » sont calculés par le script Google (champ « periode », d'après ses dates de congés).
+   DEPART = les mêmes chiffres relevés le 1/1/2027 (atelier fermé) : ils servent pour la rentrée de janvier tant que
+   Denis n'a pas recollé le script. Après « fin », ils ne servent plus : sans le nouveau script, le tableau montre toute l'année. */
+const DEPART = {
+  debut: '2027-01-02', rentree: '2027-01-04', fin: '2027-03-07',
+  // total de chaque classe pour chaque période terminée (ici : novembre-décembre), pour les badges « Podium de période » et « La progression »
+  finies: [{ '1A': 27155, '1B': 1402, '1C': 113760, '1D': 4865, '1E': 34221, '1F': 69073, '1G': 76604, '1H': 42443, '2A': 68922, '2B': 62831, '2C': 10607, '2D': 37356, '2E': 15332, '2F': 19605, '2G': 35131, '2H': 27924, '2I': 5819 }],
+  avant: {
+    '0.1': { '1A': 864, '1C': 17675, '1F': 2090, '1H': 11536, '2A': 24289, '2B': 11112, '2C': 750, '2D': 1293, '2E': 1559, '2F': 1308, '2G': 5259, '2H': 2982, '2I': 1001 },
+    '1.1': { '1A': 769, '1B': 95, '1C': 812, '1E': 1802, '1F': 52710, '1H': 156, '2C': 7373, '2D': 6817, '2E': 1108, '2F': 554, '2G': 613, '2H': 2583 },
+    '1.2': { '1A': 6651, '1B': 200, '1C': 20193, '1D': 116, '1E': 932, '1F': 9257, '1G': 1119, '1H': 3152, '2A': 5047, '2B': 19836, '2C': 822, '2D': 1309, '2E': 3098, '2F': 854, '2G': 9964, '2H': 20649, '2I': 4622 },
+    '1.3': { '1A': 826, '1C': 464, '1D': 319, '1E': 18271, '1G': 17544, '1H': 1196, '2A': 675, '2B': 2222, '2C': 244, '2D': 7298, '2E': 200, '2F': 194, '2H': 600 },
+    '1.6': { '1A': 8820, '1B': 310, '1C': 72380, '1D': 60, '1E': 12916, '1F': 5016, '1G': 51240, '1H': 17810, '2A': 10697, '2B': 27388, '2C': 902, '2D': 1172, '2E': 945, '2F': 12843, '2G': 9992, '2H': 1110, '2I': 196 },
+    '2.3': { '1A': 5895, '1C': 812, '1D': 255, '1E': 300, '1G': 2746, '1H': 3379, '2A': 24524, '2B': 1995, '2C': 71, '2D': 11454, '2E': 1842, '2F': 1282, '2G': 5473 },
+    '2.4': { '1A': 3330, '1B': 797, '1C': 1424, '1D': 4115, '1G': 3955, '1H': 5214, '2A': 3690, '2B': 278, '2C': 445, '2D': 8013, '2E': 6580, '2F': 2570, '2G': 3830 }
+  }
+};
 const nomOnglet = t => t.onglet || 'TP ' + t.tp;
 
 const Classement = (() => {
@@ -63,15 +82,48 @@ const Classement = (() => {
     return r.classes || {};
   }
 
+  /* ── Période : { debut, rentree, avant: { '1.6': { '1A': points } } } ou null (pas de remise à zéro connue) ── */
+  const jourBelge = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Brussels' });   // AAAA-MM-JJ
+  let finies = DEPART.finies;
+  function periodeDe(r) {
+    if (r && r.periode) {
+      if (r.periode.finies) finies = r.periode.finies;
+      const avant = {};
+      Object.entries(r.periode.avant || {}).forEach(([tp, c]) => { avant[tp.replace('TP ', '')] = c; });
+      return { debut: r.periode.debut, rentree: r.periode.rentree, avant };
+    }
+    const j = jourBelge();
+    return enLigne() && j >= DEPART.debut && j <= DEPART.fin ? DEPART : null;
+  }
+  /* Points d'une classe gagnés avant la rentrée, pour les TP donnés (tous si rien) */
+  const pointsAvant = (per, c, tps) => (tps || Object.keys(per.avant)).reduce((t, tp) => t + ((per.avant[tp] || {})[c] || 0), 0);
+  function moinsAvant(data, per, tps) {
+    const res = {};
+    Object.entries(data || {}).forEach(([c, v]) => { res[c] = Object.assign({}, v, { points: Math.max(0, (v.points || 0) - pointsAvant(per, c, tps)) }); });
+    return res;
+  }
+  /* « 4 janvier » */
+  const dateRentree = per => { const [a, m, j] = per.rentree.split('-').map(Number); return (j === 1 ? '1er' : j) + ' ' + new Date(a, m - 1, j).toLocaleDateString('fr-BE', { month: 'long' }); };
+
+  /* Classement de la période (ou de toute l'année si aucune période n'est connue), pour un TP ou pour tous.
+     → { data, periode } */
+  async function lirePeriode(tp) {
+    if (!tp) { const data = await lireGeneral(); return { data: lireGeneral.periode ? moinsAvant(data, lireGeneral.periode, TP_JEUX.map(t => t.tp)) : data, periode: lireGeneral.periode }; }
+    if (!enLigne()) return { data: await lire(tp), periode: null };
+    const r = await appel({ action: 'tous' }), per = periodeDe(r), data = (r.tps || {})['TP ' + tp] || {};
+    return { data: per ? moinsAvant(data, per, [tp]) : data, periode: per };
+  }
+
   /* Classement général : somme de tous les TP de TP_JEUX.
      deja = { '1.6': données } : scores d'un TP déjà reçus (ex. juste après l'envoi des points), pas relus */
-  const CLE_DERNIER = 'fmtt-classement-general';   // dernier classement reçu : montré seulement s'il n'y a pas de connexion
+  const CLE_DERNIER = 'fmtt-classement-general-2';   // dernier classement reçu : montré seulement s'il n'y a pas de connexion
   async function lireGeneral(deja = {}) {
-    let tous = null, duJour = null;
+    let tous = null, duJour = null, rep = null;
     if (enLigne()) {
       // Une seule demande pour tous les TP (script Google du 9/12/2026) ; ancien script : une demande par TP
       try {
         const r = await appel({ action: 'tous' });
+        rep = r;
         if (r.tps) { tous = TP_JEUX.map(t => deja[t.tp] || r.tps['TP ' + t.tp] || {}); duJour = r.aujourdhui || null; }
       } catch (e) { if (!e.refus) throw e; }
     }
@@ -87,7 +139,8 @@ const Classement = (() => {
       total[c] = total[c] || { points: 0, parties: 0 };
       total[c].aujourdhui = duJour[c] || 0;
     });
-    if (enLigne()) try { localStorage.setItem(CLE_DERNIER, JSON.stringify(total)); } catch (e) {}
+    const per = lireGeneral.periode = periodeDe(rep);
+    if (enLigne()) try { localStorage.setItem(CLE_DERNIER, JSON.stringify({ total, periode: per })); } catch (e) {}
     return total;
   }
 
@@ -145,7 +198,7 @@ const Classement = (() => {
       .cl-list.avec-badges .cl-barre { height: 14px; }
       a.cl-row { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
       a.cl-row:active { background: #f0eae6; }
-      .cl-badges { display: flex; gap: 0; align-items: center; min-height: 24px; width: 216px; overflow: hidden; }
+      .cl-badges { display: flex; gap: 0; align-items: center; min-height: 24px; width: 264px; overflow: hidden; }
       .cl-badges svg.med { width: 24px; height: 24px; flex-shrink: 0; }
       .cl-fleche { color: #6b4f3b; font-size: 22px; line-height: 1; margin-left: 4px; }
       .cl-astuce-haut { display: flex; align-items: center; gap: 8px; background: #f0eae6; color: #6b4f3b; border-radius: 10px;
@@ -168,6 +221,29 @@ const Classement = (() => {
       .cl-manora .cl-barre span { background: #4ea62e; }
       .cl-manora .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
       .cl-manora .cl-note { color: #6f625a; }
+      .cl-info { font: 400 15px/1.45 'Open Sans', sans-serif; color: #6f625a; margin: 0 0 10px; }
+      .cl-info b { color: #000; }
+      .cl-i { width: 28px; height: 28px; margin-left: 6px; border: 2px solid #6b4f3b; border-radius: 50%; background: #fff; color: #6b4f3b; position: relative;
+        font: 700 15px/1 Montserrat, sans-serif; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+      .cl-i::after { content: ''; position: absolute; inset: -9px; }   /* zone tactile 44 px */
+      .cl-neuf { text-align: center; padding: 26px 18px; border: 2px dashed #cfc1b9; border-radius: 0 18px 18px 18px; color: #6f625a; font: 400 16px/1.5 'Open Sans', sans-serif; }
+      .cl-neuf b { display: block; font: 700 20px Montserrat, sans-serif; color: #6b4f3b; margin-bottom: 4px; }
+      .cl-annonce { max-width: 520px; border-radius: 0 22px 22px 22px; padding: 22px 24px; font-size: 17px; }
+      .cl-annonce h2 { color: #6b4f3b; margin-right: 48px; }
+      .cl-annonce ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .cl-annonce li { background: #fff; border-radius: 14px; padding: 11px 14px; line-height: 1.4; }
+      .cl-annonce li b { display: block; font-family: Montserrat, sans-serif; color: #6b4f3b; }
+      .cl-passe { text-align: center; margin: 0 0 12px; }
+      .cl-passe p { font: 700 19px Montserrat, sans-serif; color: #6b4f3b; margin: 0 0 10px; }
+      .cl-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; max-width: 380px; margin: 0 auto; }
+      .cl-podium b { display: block; font: 700 21px Montserrat, sans-serif; color: #000; }
+      .cl-podium small { display: block; font-size: 13px; color: #6f625a; margin-bottom: 4px; }
+      .cl-podium span { display: flex; align-items: center; justify-content: center; border-radius: 10px 10px 0 0; color: #fff; font: 700 24px Montserrat, sans-serif; }
+      .cl-podium .m1 span { height: 74px; background: #d9a400; }
+      .cl-podium .m2 span { height: 54px; background: #7f8d98; }
+      .cl-podium .m3 span { height: 40px; background: #b0622a; }
+      .cl-annonce .cl-ok { display: block; width: 100%; margin-top: 16px; min-height: 52px; border: 0; border-radius: 99px; background: #4ea62e; color: #fff;
+        font: 700 17px Montserrat, sans-serif; cursor: pointer; }
       .cl-rang { text-align: center; font-weight: 700; color: #6f625a; font-size: 15px; }
       .cl-classe { font-weight: 700; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .cl-barre { height: 10px; border-radius: 99px; background: rgba(0,0,0,0.06); overflow: hidden; }
@@ -220,7 +296,8 @@ const Classement = (() => {
       .sort((a, b) => b[1].points - a[1].points);
     let out = '';
     if (!lignes.length) {
-      out = `<div class="cl-vide">Pas encore de points. Joue pour faire gagner ta classe !</div>`;
+      out = o.periode ? `<div class="cl-neuf"><b>Le tableau repart à zéro !</b>Personne n’a encore joué depuis la rentrée. Joue une partie et ta classe passe en tête.</div>`
+        : `<div class="cl-vide">Pas encore de points. Joue pour faire gagner ta classe !</div>`;
     } else {
       const max = lignes[0][1].points;
       const medailles = ['🥇', '🥈', '🥉'];
@@ -230,10 +307,6 @@ const Classement = (() => {
         const idx = lignes.findIndex(([c]) => c === maClasse);
         if (idx >= limite) montrees.push(lignes[idx]);
       }
-      const avecJour = montrees.some(([, v]) => v.aujourdhui !== undefined);
-      const totalJour = lignes.reduce((s, [, v]) => s + (v.aujourdhui || 0), 0);
-      // Seulement le total du jour, dans le titre du bloc, à la place de « Classement par TP » (demande de Denis 9/12 : pas par classe)
-      if (avecJour) html.totalJour = totalJour;
       // o.badges (accueil, Denis 15/12) : une colonne de petits badges, et toucher la ligne ouvre les badges de la classe
       out = `<div class="cl-list${o.badges ? ' avec-badges' : ''}">` + montrees.map(([c, v]) => {
         const rang = lignes.findIndex(([x]) => x === c);
@@ -247,7 +320,7 @@ const Classement = (() => {
         </${o.liens ? 'a' : 'div'}>`;
       }).join('') + '</div>';
       if (maClasse && maClasse !== PROF.id && !lignes.some(([c]) => c === maClasse)) {
-        out += `<p class="cl-note">${maClasse === PROF.id ? PROF.nom + " n'a" : 'La ' + maClasse + " n'a"} pas encore de points.</p>`;
+        out += `<p class="cl-note">${maClasse === PROF.id ? PROF.nom + " n'a" : 'La ' + maClasse + " n'a"} pas encore de points${o.periode ? ' depuis la rentrée' : ''}.</p>`;
       }
     }
     if (!enLigne()) out += `<div class="cl-essai">Mode essai : ce classement n'est visible que sur cet appareil.</div>`;
@@ -263,21 +336,57 @@ const Classement = (() => {
   function lireStats() {
     if (typeof Badges === 'undefined' || !enLigne()) return Promise.resolve(null);
     return appel({ action: 'stats' }).then(r => {
+      periodeDe(r);
       if (r.classes) try { localStorage.setItem(CLE_BADGES, JSON.stringify(r.classes)); } catch (e) {}
       return r.classes || null;
     }).catch(() => null);
   }
-  function badgesDesLignes(zone, pStats) {
+  function badgesDesLignes(zone, stats) {
     if (typeof Badges === 'undefined') return;
-    const remplir = stats => zone.querySelectorAll('.cl-row[data-c]').forEach(r => {
+    zone.querySelectorAll('.cl-row[data-c]').forEach(r => {
       const c = r.dataset.c, s = stats[c], cell = r.querySelector('.cl-badges');
       if (!s || !cell) return;
       cell.innerHTML = Badges.etat(c, s, stats).filter(e => e.niveau)
         .map(e => Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length).replace('<svg ', `<svg role="img" aria-label="${e.b.nom}" `)).join('');
     });
-    // en attendant : les badges de la dernière visite (tout de suite)
-    try { const d = JSON.parse(localStorage.getItem(CLE_BADGES)); if (d) remplir(d); } catch (e) {}
-    if (pStats) pStats.then(s => { if (s && zone.isConnected) remplir(s); });
+  }
+
+  /* Message de rentrée (Denis, 1/1/2027) : une seule fois par appareil et par période, pendant les 3 semaines qui suivent la rentrée,
+     et jamais par-dessus une autre fenêtre (tutoriel, FAQ, idée…) : il viendra alors à la visite suivante. */
+  const CLE_ANNONCE = 'fmtt-periode-vue';
+  function annonce(per) {
+    try { if (localStorage.getItem(CLE_ANNONCE) === per.debut) return; } catch (e) { return; }
+    if ((new Date(jourBelge()) - new Date(per.rentree)) / 86400000 > 21) return;
+    if (document.querySelector('[role="dialog"], .tu-voile') || location.hash === '#tutoriel') return;
+    try { localStorage.setItem(CLE_ANNONCE, per.debut); } catch (e) {}
+    fenetrePeriode();
+  }
+  /* La même fenêtre se rouvre avec le petit « i » à côté de la date de la rentrée, pour les élèves qui ont raté le message (Denis, 1/1/2027) */
+  function fenetrePeriode() {
+    styles();
+    // Podium : les 3 premières classes de la période qui vient de finir (Denis, 1/1/2027)
+    const p = finies[finies.length - 1] || {};
+    const t = [...CLASSES[1], ...CLASSES[2]].filter(c => p[c] > 0).sort((a, b) => p[b] - p[a]).slice(0, 3);
+    const marche = i => `<div class="m${i + 1}"><b>${t[i]}</b><small>${p[t[i]].toLocaleString('fr-BE')} pts</small><span>${i + 1}</span></div>`;
+    const passe = t.length < 3 ? '' : `<div class="cl-passe"><p>Le podium de la période passée</p>
+        <div class="cl-podium">${marche(1)}${marche(0)}${marche(2)}</div></div>`;
+    const bg = document.createElement('div');
+    bg.className = 'cl-aide-bg';
+    bg.innerHTML = `
+      <div class="cl-aide cl-annonce" role="dialog" aria-modal="true" aria-label="Nouvelle période">
+        <button class="cl-aide-close" aria-label="Fermer">✕</button>
+        <h2>Nouvelle période !</h2>
+        ${passe}
+        <ul>
+          <li><b>Le classement repart à zéro</b>Toutes les classes ont de nouveau leur chance.</li>
+          <li><b>Ce qui compte, ce sont les badges</b>Ils ne repartent pas à zéro. Joue pour en faire gagner d’autres à ta classe.</li>
+        </ul>
+        <button class="cl-ok">C’est parti !</button>
+      </div>`;
+    const fermer = () => bg.remove();
+    bg.addEventListener('click', e => { if (e.target === bg) fermer(); });
+    bg.querySelector('.cl-aide-close').onclick = bg.querySelector('.cl-ok').onclick = fermer;
+    document.body.appendChild(bg);
   }
 
   /* Bloc du classement GÉNÉRAL seulement (top 10 + ta classe si elle est plus loin).
@@ -286,37 +395,44 @@ const Classement = (() => {
   function bloc(el, maClasse, o = {}) {
     styles();
     const limite = o.limite || 10;
+    let toutes = false;
     async function afficher() {
-      el.innerHTML = `
-        ${o.liens ? '<p class="cl-astuce-haut">Touche une classe pour voir ses badges en détail.</p>' : ''}
-        <div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>`;
+      el.innerHTML = '<div class="cl-tableau"><p class="cl-note">Chargement du classement…</p></div>';
       const zone = el.querySelector('.cl-tableau');
       // « Aujourd'hui : N parties jouées » sur la ligne du titre, à gauche d'« Actualiser » (Denis 15/12) : élément .cl-jour-total de la page
       const jour = (el.closest('.ecran, .cl-manora') || document).querySelector('.cl-jour-total');
       if (jour) jour.innerHTML = '';
       // Toujours le classement à jour (demande de Denis 9/12). Le classement de la dernière visite
       // ne sert que s'il n'y a pas de connexion.
-      let toutes = false;
       const pStats = o.badges ? lireStats() : null;   // en parallèle du classement
+      let stats = null;                                // badges de toutes les classes : ceux de la dernière visite, puis les nouveaux
+      try { stats = JSON.parse(localStorage.getItem(CLE_BADGES)); } catch (e) {}
       // o.voirTout (Denis 15/12) : bouton « Voir toutes les classes » sous le top 10
-      const montrer = (data, note = '') => {
+      const montrer = (annee, per, note = '') => {
+        const data = per ? moinsAvant(annee, per, TP_JEUX.map(t => t.tp)) : annee;
         const n = Object.entries(data || {}).filter(([c, v]) => c !== PROF.id && v && v.points > 0).length;
-        zone.innerHTML = html(data, maClasse, toutes ? 0 : limite, o) + note
+        zone.innerHTML = (per ? `<p class="cl-info">Les points gagnés depuis la rentrée du <b>${dateRentree(per)}</b>. <button type="button" class="cl-i" aria-label="Pourquoi le classement est-il reparti à zéro ?">i</button></p>` : '')
+          + (o.liens && n ? '<p class="cl-astuce-haut">Touche une classe pour voir ses badges en détail.</p>' : '')
+          + html(data, maClasse, toutes ? 0 : limite, Object.assign({ periode: per }, o)) + note
           + (o.voirTout && n > limite ? `<button class="cl-voir">${toutes ? 'Voir moins' : 'Voir toutes les classes (' + n + ')'}</button>` : '');
+        const info = zone.querySelector('.cl-i');
+        if (info) info.onclick = fenetrePeriode;
         const btn = zone.querySelector('.cl-voir');
-        if (btn) btn.onclick = () => { toutes = !toutes; montrer(data, note); if (!toutes) el.scrollIntoView({ block: 'nearest' }); };
-        if (o.badges) badgesDesLignes(zone, pStats);
+        if (btn) btn.onclick = () => { toutes = !toutes; montrer(annee, per, note); if (!toutes) el.scrollIntoView({ block: 'nearest' }); };
+        if (o.badges && stats) badgesDesLignes(zone, stats);
       };
+      const suivreBadges = (...a) => { if (pStats) pStats.then(s => { if (s && zone.isConnected) { stats = s; montrer(...a); } }); };
       try {
-        html.totalJour = null;
-        montrer(await lireGeneral());
-        const t = html.totalJour;
+        const annee = await lireGeneral(), per = lireGeneral.periode;
+        montrer(annee, per); suivreBadges(annee, per);
+        const t = Object.entries(annee).some(([, v]) => v.aujourdhui !== undefined)
+          ? Object.entries(annee).reduce((s, [c, v]) => s + (c === PROF.id ? 0 : v.aujourdhui || 0), 0) : null;
         if (t !== null && jour) jour.innerHTML = `Aujourd’hui : <b>${t}</b> partie${t > 1 ? 's' : ''} jouée${t > 1 ? 's' : ''}`;
+        if (o.annonce && per) annonce(per);
       } catch (e) {
         let dernier = null;
         try { dernier = enLigne() && JSON.parse(localStorage.getItem(CLE_DERNIER)); } catch (e2) {}
-        if (dernier) Object.values(dernier).forEach(v => { delete v.aujourdhui; });   // les parties du jour ne sont plus à jour
-        if (dernier) montrer(dernier, '<p class="cl-note">Pas de connexion : classement de ta dernière visite.</p>');
+        if (dernier) montrer(dernier.total, dernier.periode, '<p class="cl-note">Pas de connexion : classement de ta dernière visite.</p>');
         else zone.innerHTML = '<p class="cl-note">Classement indisponible pour l\'instant (pas de connexion ?).</p>';
       }
     }
@@ -348,7 +464,8 @@ const Classement = (() => {
         <h2>Gagner des points</h2>
         <div>Chaque TP a <strong>un jeu</strong>. Avant de jouer, tu réussis un petit test de 5 questions.</div>
         <p>Plus tu réussis la partie, plus tu gagnes de points : jusqu'à <strong>400 points</strong> par partie. Tous tes points s'ajoutent au total de <strong>ta classe</strong>.</p>
-        <p>Le classement additionne les points de <strong>tous les TP</strong>.</p>
+        <p>Le classement additionne les points de <strong>tous les TP</strong>. Il repart à zéro <strong>à chaque rentrée</strong>.</p>
+        <p>Les <strong>badges</strong> de ta classe restent toute l’année.</p>
       </div>`;
     const fermer = () => bg.remove();
     bg.addEventListener('click', e => { if (e.target === bg) fermer(); });
@@ -356,5 +473,5 @@ const Classement = (() => {
     document.body.appendChild(bg);
   }
 
-  return { lire, lireGeneral, envoyer, html, bloc, enLigne, codeProfValide, boutonAide, aide };
+  return { lire, lireGeneral, lirePeriode, periodeDe, periodesFinies: () => finies, pointsAvant, dateRentree, envoyer, html, bloc, enLigne, codeProfValide, boutonAide, aide };
 })();

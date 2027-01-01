@@ -70,7 +70,7 @@ const Bilan = (() => {
   .bl-une.neuf svg.med { animation: bl-tourne 1.2s ease both .6s; }
   @keyframes bl-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes bl-tourne { 0% { transform: rotate(-20deg) scale(.7); } 60% { transform: rotate(8deg) scale(1.1); } 100% { transform: none; } }
-  .bl-grille { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 2px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+  .bl-grille { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 2px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
   .bl-grille > div { color: #fff; }
   .bl-grille svg.med { width: 56px; height: 56px; display: block; margin: 0 auto 4px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
   .bl-grille .off { opacity: .55; }
@@ -93,6 +93,7 @@ const Bilan = (() => {
   }
 
   /* ── Données ── */
+  let periode = null;      // période en cours (classement remis à zéro à chaque rentrée), voir classement.js
   let C = null;            // la partie en cours de bilan
   async function chargerStats() {
     if (new URLSearchParams(location.search).has('demo-bilan')) return demo();   // aperçu avec des chiffres inventés
@@ -103,6 +104,7 @@ const Bilan = (() => {
       const rep = await fetch(CLASSEMENT_URL.trim() + '?action=stats', { signal: ctrl.signal, cache: 'no-store' });
       const json = await rep.json();
       if (!json.ok || !json.classes) throw new Error(json.erreur || 'pas de statistiques');
+      periode = Classement.periodeDe(json);
       return json.classes;
     } finally { clearTimeout(minuterie); }
   }
@@ -124,13 +126,16 @@ const Bilan = (() => {
     const k = cleSemaine(lundi(new Date())); s.semaines[k] = (s.semaines[k] || 0) + 1;
     return t;
   }
+  /* Place au classement de la période : la même que dans le tableau des scores (les badges, eux, suivent toute l'année) */
   function rang(tous, classe) {
-    const l = Object.entries(tous).filter(([c, s]) => TOUTES.includes(c) && (s.points || 0) > 0).sort((a, b) => b[1].points - a[1].points);
+    const tps = TP_JEUX.map(t => t.tp);
+    const pts = (c, s) => tps.reduce((t, tp) => t + (((s.tp || {})['TP ' + tp] || {}).points || 0), 0) - (periode ? Classement.pointsAvant(periode, c, tps) : 0);
+    const l = Object.entries(tous).filter(([c]) => TOUTES.includes(c)).map(([c, s]) => [c, pts(c, s)]).filter(([, p]) => p > 0).sort((a, b) => b[1] - a[1]);
     return l.findIndex(([c]) => c === classe) + 1;
   }
 
   /* ── Carte de la classe ── */
-  const texteReste = (e, s) => Badges.texte(e, s);   // textes courts communs (badges.js, Denis 15/12)
+  const texteReste = (e, s, c, tous) => Badges.texte(e, s, c, tous);   // textes courts communs (badges.js, Denis 15/12)
   function carteClasse() {
     const el = document.getElementById('bl-classe');
     if (!el || !C) return;
@@ -146,7 +151,7 @@ const Bilan = (() => {
       const l = Object.entries(C.stats).filter(([c, s]) => TOUTES.includes(c) && s.points > 0).sort((a, b) => b[1].points - a[1].points);
       if (!l.length) { el.innerHTML = enTete(null) + `<p class="bl-vide">Mode prof : tes points ne comptent pour aucune classe.</p>` + etat(); return; }
       classe = l[0][0];
-      note = `Mode prof : tes points ne comptent pour aucune classe. Exemple avec la ${classe}, 1<sup>re</sup> du classement.`;
+      note = `Mode prof : tes points ne comptent pour aucune classe. Exemple avec la ${classe}, 1<sup>re</sup> sur toute l’année.`;
     }
     const compte = !prof && C.envoi === 'ok' && C.points > 0;      // la partie est dans les totaux de la classe
     const avant = C.stats, apres = compte ? avecPartie(avant, classe, C.tp, C.jeu, C.points) : avant;
@@ -173,12 +178,12 @@ const Bilan = (() => {
           <div class="t1 brun">Prochain badge</div>
           <div class="t2">${e.b.nom}</div>
           <div class="pis"><span style="width:${avant * 100}%"></span><i style="left:${avant * 100}%;width:0" data-w="${Math.max(0, e.avance - avant) * 100}%"></i></div>
-          <div class="t3">${Badges.defi(e)}. ${texteReste(e, sAp)}</div></div></div>`;
+          <div class="t3">${Badges.defi(e)}. ${texteReste(e, sAp, classe, apres)}</div></div></div>`;
       } else une = `<div class="bl-une"><div><div class="t2">Tous les badges sont gagnés !</div><div class="t3">Bravo à toute la classe.</div></div></div>`;
     }
     const grille = eAp.map((e, i) => `<div class="${e.niveau ? '' : 'off'} ${e.niveau > eAv[i].niveau ? 'neuf' : ''}">${Badges.medaille(e.b.picto, e.couleur, e.niveau, e.paliers.length)}${e.b.nom}
       <small>${!e.niveau ? 'pas encore' : e.plusieurs ? 'niveau ' + e.niveau : 'gagné'}</small></div>`).join('');
-    const place = rAp ? `<div class="bl-rang">Classement : <b>${ordinal(rAp)}${rAv && rAp < rAv ? ' ▲' : !rAv && compte ? ' ▲' : ''}</b>${rAv && rAp < rAv ? ` (avant : ${ordinal(rAv)})` : ''}</div>` : '';
+    const place = rAp ? `<div class="bl-rang">${periode ? 'Depuis la rentrée' : 'Classement'} : <b>${ordinal(rAp)}${rAv && rAp < rAv ? ' ▲' : !rAv && compte ? ' ▲' : ''}</b>${rAv && rAp < rAv ? ` (avant : ${ordinal(rAv)})` : ''}</div>` : '';
     el.innerHTML = enTete(prof ? 'Exemple : la ' + classe : classe, place, prof) + une + `<div class="bl-grille">${grille}</div>` +
       etat(note || `${gagnes} badge${gagnes > 1 ? 's' : ''} sur ${eAp.length}.`);
     requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('[data-w]').forEach(x => { x.style.width = x.dataset.w; })));
