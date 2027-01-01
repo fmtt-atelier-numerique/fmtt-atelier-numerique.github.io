@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>html { touch-action: manipulation; }</style><script>document.addEventListener('gesturestart', function (e) { e.preventDefault(); });</script><!-- pas de zoom sur iPad (Denis, 13/12) -->
+  <title>Dépassement TP 2.5 : Les outils</title>
+  <script src="fermeture.js?v=9"></script>
+  <script src="retour.js?v=2"></script>
+  <meta name="description" content="Dépassement TP 2.5 : une course dans l’atelier pour reconnaître les outils et leur usage. Chaque partie rapporte des points à ta classe." />
+  <meta property="og:title" content="Dépassement TP 2.5 : Les outils" />
+  <meta property="og:description" content="Tu as terminé le TP 2.5 ? Évade-toi de l’atelier en attrapant le bon outil : chaque partie rapporte des points à ta classe !" />
+  <meta property="og:site_name" content="FMTT" />
+  <meta property="og:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:secure_url" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jude et le titre « Atelier numérique » sur fond brun" />
+  <meta property="og:url" content="https://fmtt-atelier-numerique.github.io/depassement-tp1-2.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fmtt-atelier-numerique.github.io/partage-atelier-2.jpg" />
+
+  <!-- Icône et nom quand on ajoute le site à l'écran d'accueil (iPad, téléphone) -->
+  <meta name="apple-mobile-web-app-title" content="FMTT" />
+  <meta name="application-name" content="FMTT" />
+  <meta name="theme-color" content="#6b4f3b" />
+  <link rel="apple-touch-icon" href="icone-180.png" />
+  <link rel="icon" type="image/png" href="icone-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* iPad : pas de zoom quand on tape vite deux fois sur un bouton (le zoom à deux doigts reste possible) */
+    html, button, a, input, select, label, [onclick] { touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf9f7;
+      --white: #ffffff;
+      --ink: #1d1d1f;
+      --ink-soft: #48484a;
+      --ink-muted: #8e8e93;
+      --accent: #5856d6;
+      --accent-soft: rgba(88,86,214,0.08);
+      --accent-mid: rgba(88,86,214,0.18);
+      --green: #1f9d55;
+      --green-soft: #e8f6ee;
+      --red: #d93025;
+      --red-soft: #fdecea;
+      --amber: #b26a00;
+      --amber-soft: #fff4e0;
+      --gold: #e0a100;
+      --border: rgba(0,0,0,0.07);
+      --border-strong: rgba(0,0,0,0.14);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+    /* ── HEADER ── */
+    header { max-width: 1320px; margin: 0 auto; padding: 1.25rem 1.4rem 0; display: flex; align-items: center; gap: 12px; }
+    .back {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px;
+      background: var(--white); border: 0.5px solid var(--border); color: var(--ink-soft); text-decoration: none; font-size: 20px; flex-shrink: 0;
+    }
+    .head-text { flex: 1; min-width: 0; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.1; letter-spacing: -0.3px; }
+    .help-btn {
+      width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid var(--border-strong); background: var(--white);
+      font-size: 18px; font-weight: 600; color: var(--accent); cursor: pointer; flex-shrink: 0;
+    }
+    .classbar { max-width: 1320px; margin: 10px auto 0; padding: 0 1.4rem; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+    .classbar strong { color: var(--accent); }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; padding: 10px 4px; text-decoration: underline; }
+
+    /* ── PHASES (parcours) ── */
+    .phases { max-width: 1320px; margin: 0.75rem auto 0; padding: 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .phase {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .phase.done { color: var(--green); }
+    .phase.done::before { content: '✓ '; }
+    .scorebar { max-width: 1320px; margin: 8px auto 0; padding: 0 1.4rem; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+    /* ── MAIN ── */
+    main { max-width: 1320px; margin: 0 auto; padding: 0.75rem 1.4rem 1rem; }  /* bas réduit (3rem → 1rem) : les jeux doivent tenir sur l’écran de l’iPad */
+    .card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-md); }
+    .card + .card { margin-top: 12px; }
+    .step-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.15; }
+    .step-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 1rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .count, .q-count { font-size: 12px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    .pts-pill { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+
+    .jude { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 1rem; font-size: 14px; color: var(--ink-soft); }
+    .jude .face { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .jude strong { color: var(--ink); }
+    .target { font-size: 30px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .btn { min-height: 48px; padding: 12px 18px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border: 0.5px solid var(--border-strong); }
+    .btn[disabled] { opacity: 0.4; cursor: default; }
+    .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+    .hint { font-size: 13px; color: var(--ink-muted); }
+
+    /* ── HUB ── */
+    .games { display: grid; gap: 10px; }
+    .game {
+      display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+      background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+      padding: 14px 16px; cursor: pointer; min-height: 84px; color: var(--ink);
+    }
+    .game:active { transform: scale(0.99); }
+    .game .g-emoji { font-size: 30px; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .game .g-name { font-weight: 700; font-size: 16px; }
+    .game .g-desc { font-size: 13px; color: var(--ink-muted); }
+    .game .g-diff, .level .lv-diff { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 3px; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .game .g-go { margin-left: auto; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .game .g-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+    .g-tag.classique { color: var(--accent); background: var(--accent-soft); }
+    .g-tag.jeu { color: #8a5a00; background: var(--amber-soft); }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: var(--white); font-size: 13px; font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* ── PARCOURS : niveaux, quiz, légende, ordre ── */
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .level { text-align: left; background: var(--white); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 1.1rem; cursor: pointer; min-height: 120px; color: var(--ink); }
+    .level:active { transform: scale(0.98); }
+    .level .lv-emoji { font-size: 26px; }
+    .level .lv-name { font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .level .lv-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .level.l1 { border-color: #9fd8b6; }
+    .level.l2 { border-color: #b9b8f0; }
+    .q-text { font-size: 18px; font-weight: 600; margin: 6px 0 14px; line-height: 1.35; }
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; min-height: 52px; padding: 12px 14px; font-size: 15px; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; color: var(--ink); }
+    .opt.good { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; min-height: 48px; }
+    .chip { min-height: 44px; padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--white); border: 1.5px solid var(--border-strong); cursor: pointer; color: var(--ink); }
+    .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; font-size: 14px; color: var(--ink-muted); }
+    .slot.filled { border-style: solid; color: var(--ink); font-weight: 500; }
+    .slot.good { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .slot.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+    .num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
+    .order-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 15px; text-align: left; cursor: pointer; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--ink); }
+    .order-item.good { background: var(--green-soft); border-color: var(--green); }
+    .order-item.bad { background: var(--red-soft); border-color: var(--red); }
+    .order-empty { border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 14px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+    .pool { display: grid; gap: 8px; }
+    .label-small { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 6px; }
+
+    /* ── VERNIER ── */
+    .svg-wrap { background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 6px; }
+    .svg-wrap svg { width: 100%; margin: 0 auto; height: auto; display: block; }   /* plus de largeur maximale : l’ajusteur en bas de page règle la taille pour remplir l’écran */
+    .svg-wrap.drag svg { touch-action: none; cursor: grab; }
+    .ctrls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .ctrl { min-height: 52px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .ctrl:active { background: var(--accent-soft); }
+    .ctrl[disabled] { opacity: 0.4; }
+
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-soft); color: #14663a; }
+    .feedback.ko { background: var(--amber-soft); color: #7a4a00; }
+
+    /* ── LECTURE EXPRESS ── */
+    .timer { height: 12px; border-radius: 99px; background: rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 10px; }
+    .timer span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.1s linear; }
+    .timer.urgent span { background: var(--red); }
+    .mult { font-size: 14px; font-weight: 700; color: #fff; background: var(--gold); padding: 6px 12px; border-radius: 99px; }
+    .mult.x1 { background: var(--ink-muted); }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .choice { min-height: 64px; font-size: 22px; font-weight: 700; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+    .choice.good { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .choice.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .countdown { font-family: 'Instrument Serif', Georgia, serif; font-size: 96px; text-align: center; color: var(--accent); padding: 2rem 0; }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s; }
+
+    /* ── MISSION RÉPARATION ── */
+    .ship { display: flex; gap: 6px; margin-bottom: 12px; }
+    .ship span { flex: 1; text-align: center; font-size: 18px; padding: 6px 0; border-radius: var(--radius-sm); background: var(--bg); border: 0.5px solid var(--border); }
+    .ship span.on { background: var(--green-soft); border-color: var(--green); }
+    .ship span.cur { border-color: var(--accent); border-width: 1.5px; }
+    .piece-wrap { display: flex; gap: 14px; align-items: center; }
+    .piece-wrap svg { width: 46%; max-width: 260px; flex-shrink: 0; background: var(--bg); border-radius: var(--radius); border: 0.5px solid var(--border); }
+    .piece-name { font-size: 18px; font-weight: 700; }
+    .answer-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .answer-row input {
+      flex: 1; min-width: 140px; min-height: 52px; font-size: 22px; font-weight: 600; text-align: center;
+      border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px; font-family: inherit; color: var(--ink); background: var(--white);
+    }
+    .answer-row input:focus { outline: none; border-color: var(--accent); }
+    .unit { font-size: 18px; font-weight: 600; color: var(--ink-soft); }
+
+    /* ── RÉSULTAT ── */
+    .final { text-align: center; }
+    .big-score { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin: 6px 0; }
+    .detail { margin: 1rem auto 0; max-width: 380px; text-align: left; font-size: 14px; }
+    .detail div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .send { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+    .send.ok { background: var(--green-soft); color: #14663a; }
+    .send.ko { background: var(--red-soft); color: var(--red); }
+
+    /* ── MODALES ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,0.45); z-index: 50; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 16px; max-width: 540px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 1.5rem; position: relative; }
+    .modal h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 6px; }
+    .modal h3 { font-size: 15px; margin: 1rem 0 4px; }
+    .modal p { font-size: 14px; color: var(--ink-soft); }
+    .modal .close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--bg); font-size: 16px; cursor: pointer; color: var(--ink-soft); }
+    .w-emoji { font-size: 44px; text-align: center; }
+    .tip { background: var(--amber-soft); color: #7a4a00; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; margin-top: 8px; }
+    .class-year { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px; }
+    .class-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .class-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong); background: var(--white); font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .class-btn.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 560px) {
+      h1 { font-size: 23px; }
+      .levels { grid-template-columns: 1fr; }
+      .slots { grid-template-columns: 1fr; }
+      .phase { font-size: 11px; padding: 7px 2px; }
+      .q-text { font-size: 17px; }
+      .piece-wrap { flex-direction: column; align-items: stretch; }
+      .piece-wrap svg { width: 100%; max-width: none; }
+      .class-grid { grid-template-columns: repeat(4, 1fr); }
+      .choice { font-size: 20px; }
+      .ctrl { font-size: 14px; }
+    }
+
+    /* ═════════ STYLE MANORA (papier, bandes brunes, bulles de Jude) ═════════ */
+    :root {
+      --bg: #f8f4f2; --white: #ffffff;
+      --ink: #000000; --ink-soft: #4e433c; --ink-muted: #8a7c73;
+      --brun: #6b4f3b; --taupe: #cfc1b9; --taupe-clair: #f0eae6;
+      --accent: #6b4f3b; --accent-soft: #f0eae6; --accent-mid: #cfc1b9;
+      --green: #4ea62e; --green-soft: #e7f3e0;
+      --red: #b5452b; --red-soft: #f6e3dc;
+      --amber: #8a5a00; --amber-soft: #f6ead2;
+      --gold: #d9a400;
+      --jude: #27a688; --ecran: #93cfcf; --metal: #86a4ac;
+      --border: rgba(43,36,32,0.10); --border-strong: rgba(43,36,32,0.22);
+      --shadow-md: none;
+    }
+    body { font-family: 'Open Sans', sans-serif; font-size: 16px; }
+
+    /* En-tête = bande brune du manuel */
+    header { background: var(--brun); color: #fff; border-radius: 0 22px 22px 22px; padding: 12px 14px; margin-top: 1.25rem;
+      max-width: calc(1320px - 2.8rem); }
+    @media (max-width: 800px) { header { margin-left: 1.25rem; margin-right: 1.25rem; } }
+    header .eyebrow { color: rgba(255,255,255,.75); font-family: 'Montserrat', sans-serif; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    header h1 { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 20px; color: #fff; letter-spacing: 0; }
+    header .back, header .help-btn { background: rgba(255,255,255,.14); border: 0; color: #fff; }
+    .classbar { margin-top: 12px; font-family: 'Montserrat', sans-serif; }
+    .classbar strong { color: var(--ink); }
+    .link-btn { color: var(--brun); }
+
+    /* Une seule barre fine en haut (Denis 16/12) : titre, « Tu joues pour… Changer » et boutons sur une ligne,
+       pour que tout le jeu tienne sur l'écran de l'iPad sans réduire la zone de jeu (« html » : passe avant les règles « écran peu haut ») */
+    html header { padding: 5px 8px; margin-top: 6px; gap: 8px; border-radius: 0 16px 16px 16px; }
+    html header .back, html header .help-btn { width: 40px; height: 40px; }
+    html header .head-text { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
+    html header .eyebrow { flex-shrink: 0; }
+    html header h1 { font-size: 17px; overflow: hidden; text-overflow: ellipsis; }
+    html header .classbar { margin: 0; padding: 0; max-width: none; flex-shrink: 0; gap: 4px; white-space: nowrap; color: rgba(255,255,255,.85); }
+    html header .classbar strong { color: #fff; }
+    html header .classbar .link-btn { color: #fff; padding: 8px 4px; }
+    html header .menu-prof { left: auto; right: 0; }
+
+    /* Cartes = encadrés du manuel */
+    .card { background: var(--white); border: 2px solid var(--taupe); border-radius: 18px; box-shadow: none; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 22px; }
+    .section-label, .count, .q-count, .label-small, .class-year { font-family: 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; font-size: 14px; color: var(--ink-soft); }
+    .hint { color: var(--ink-muted); }
+    .consigne { font-size: 17px; margin: 6px 0 4px; }
+
+    /* Bulle de Jude (remplace le bandeau avec emoji) */
+    .jude { position: relative; display: block; background: #fff; border: 2.5px solid var(--ink); border-radius: 24px;
+      padding: 12px 18px; margin: 0 26px 1.4rem 0; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; color: var(--ink); text-align: left; }
+    .jude .face { display: none; }
+    /* queue de bulle façon BD : une pointe fine, ouverte du côté de la bulle */
+    .jude::before { content: ''; position: absolute; right: -24px; bottom: 12px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M0 3 L26 8 L0 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .jude::after { content: '— Jude'; position: absolute; right: -24px; bottom: -24px; font-weight: 700; color: var(--jude); font-size: 15px; }
+
+    /* Boutons */
+    .btn { font-family: 'Montserrat', sans-serif; border-radius: 99px; }
+    .btn-accent { background: var(--brun); }
+    .btn-ghost { background: var(--taupe-clair); border: 0; }
+
+    /* Accueil des jeux = sommaire du manuel */
+    .games { gap: 6px; }
+    .game { border: 0; border-radius: 0; background: var(--taupe-clair); padding: 0; min-height: 86px; gap: 0; align-items: stretch; }
+    .game:nth-child(odd) { background: var(--taupe); }
+    .game:hover { filter: brightness(.97); }
+    .game .g-emoji { width: 84px; height: auto; border-radius: 0; background: transparent; border-right: 4px solid var(--white);
+      font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+    .game > span:nth-child(2) { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .game .g-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .game .g-desc { color: var(--ink-soft); }
+    .game .g-tag { display: none; }
+    .game .g-go { align-self: center; padding: 0 18px; color: var(--green); font-family: 'Montserrat', sans-serif; font-size: 15px; white-space: nowrap; }
+    .stars { color: var(--brun); }
+
+    /* Le pied à coulisse = schéma technique (traits noirs sur blanc) */
+    .svg-wrap { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+
+    /* Lecture express */
+    .mult { background: var(--brun); font-family: 'Montserrat', sans-serif; }
+    .mult.x1 { background: var(--taupe); color: var(--ink); }
+    .pts-pill { color: var(--ink); background: var(--taupe-clair); font-family: 'Montserrat', sans-serif; }
+    .timer { height: 14px; background: var(--taupe-clair); }
+    .timer span { background: var(--jude); }
+    .choice { font-family: 'Montserrat', sans-serif; font-weight: 600; border: 2px solid var(--ink); border-radius: 14px; }
+    .choice.good { border-color: var(--green); }
+    .choice.bad { border-color: var(--red); }
+    .countdown { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: var(--brun); font-size: 88px; }
+
+    /* Retours (bonne réponse en vert du corrigé) */
+    .feedback.ok { background: var(--green-soft); color: #2f6b1c; }
+    .feedback.ko { background: var(--red-soft); color: #7d2e1b; }
+
+    /* Tableau des scores = écran de la tablette de Jude (comme l'accueil) */
+    /* écran turquoise un peu transparent + reflet, dans un cadre en métal cerclé de noir (comme la tablette du manuel) */
+    .tablette, .final {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    /* Les mains de Jude qui tiennent la tablette (découpées dans l'illustration du manuel, page 58) */
+    .tablette, .final { position: relative; overflow: visible; }
+    .tablette::before, .tablette::after, .final::before, .final::after {
+      content: ''; position: absolute; bottom: -26px; width: 84px; height: 180px; pointer-events: none; background: top / 84px auto no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+    }
+    .tablette::before, .final::before { left: -57px; background-image: url(jude-main-gauche.png); }
+    .tablette::after, .final::after { right: -59px; background-image: url(jude-main-droite.png); }
+    .card.tablette + .card, .card.final + .card { margin-top: 44px; }
+    @media (max-width: 820px) { .tablette::before, .tablette::after, .final::before, .final::after { width: 62px; height: 140px; background-size: 62px auto; bottom: -18px; } .tablette::before, .final::before { left: -36px; } .tablette::after, .final::after { right: -38px; } }
+    body { overflow-x: hidden; display: flow-root; }  /* flow-root : la marge de l’en-tête ne fait plus dépasser la page de 20 px */
+    .tablette .section-label { font-family: 'Andika', sans-serif; font-weight: 700; font-size: 22px; color: #1f4450; }
+    .tablette .link-btn { color: #1f4450; }
+    .tablette .cl-tab { font-family: 'Montserrat', sans-serif; border-radius: 99px; background: rgba(255,255,255,.6); border-color: transparent; color: #1f4450; }
+    .tablette .cl-tab.active, .tablette .cl-tab.general.active { background: #1f4450; border-color: #1f4450; color: #fff; }
+    .tablette .cl-titre { color: #3f6672; }
+    .tablette .cl-row { background: rgba(255,255,255,.55); border-color: rgba(31,68,80,.12); font-family: 'Montserrat', sans-serif; grid-template-columns: 34px 128px 1fr auto; }
+    .tablette .cl-row.moi { background: #fff; border: 2px solid var(--jude); }
+    .tablette .cl-barre span { background: var(--jude); }
+    .tablette .cl-row:nth-child(1) .cl-barre span { background: #d9a400; }
+    .tablette .cl-aide-btn { color: #1f4450; }
+
+    /* Bilan de partie = page « Contrat d'apprentissage » du manuel */
+    .contrat { position: relative; background: radial-gradient(ellipse at 30% 20%, #fbf3dc 0%, #f3e6c6 70%, #ead9b3 100%);
+      border: 3px solid #2b2420; border-radius: 8px 14px 6px 12px / 12px 6px 14px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      padding: 26px 30px 22px; margin-bottom: 14px; color: #2b2420; }
+    .contrat::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid #c9b896; border-radius: 4px; pointer-events: none; }
+    .contrat-titre { margin: 0 auto 20px; max-width: 420px; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #3a302a;
+      background: #ddd3c1; border: 3px solid #8b7d6b; box-shadow: inset 0 0 0 4px #ddd3c1, inset 0 0 0 5.5px #7a6c5b, 0 2px 0 rgba(0,0,0,.15); padding: 10px 16px; }
+    .contrat-jude { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+    .contrat-jude img { flex: 0 0 auto; width: 120px; height: 120px; }   /* médaillon du contrat d'apprentissage (manuel p. 56), détouré en rond */
+    .contrat .bulle { position: relative; flex: 1; background: #fff; border: 2.5px solid #000; border-radius: 18px; padding: 12px 16px; font-family: 'Andika', sans-serif; font-size: 17px; line-height: 1.45; }
+    .contrat .bulle::before { content: ''; position: absolute; left: -24px; top: 18px; width: 28px; height: 22px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M28 3 L2 8 L28 19' fill='%23fff' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+    .contrat-texte { font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.6; }
+    .contrat-texte p { margin: 0; padding: 4px 0; border-bottom: 1px solid #cdd2d4; }
+    .contrat .vert { color: #4b9a2c; }
+    .contrat-score { font-size: 30px; font-weight: 700; }
+    .contrat-ligne { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #cdd2d4; font-size: 15px; }
+    .contrat-ligne .vert { white-space: nowrap; font-weight: 600; }
+    .apres-contrat { margin-bottom: 0; }   /* (était 64px pour les mains de Jude sous la tablette des scores : le tableau n’est plus affiché sous le bilan) */
+    .apres-contrat .btn-row { margin-top: 10px; }
+    @media (max-width: 520px) { .contrat { padding: 20px 18px; } .contrat-jude img { width: 84px; height: 84px; } .contrat-titre { font-size: 23px; } }
+
+    /* (ancien) Score final = écran de la tablette de Jude */
+    .final .eyebrow { font-family: 'Montserrat', sans-serif; color: #1f4450; text-transform: none; letter-spacing: 0; font-size: 15px; }
+    .big-score { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; color: #1f4450; font-size: 52px; line-height: 1.2; }
+    .detail div { border-bottom-color: rgba(31,68,80,.15); }
+    .send { background: rgba(255,255,255,.6); }
+
+    /* Le parcours : étapes, niveaux, quiz, légende, ordre */
+    .phase { font-family: 'Montserrat', sans-serif; border: 0; border-radius: 99px; background: var(--taupe-clair); color: var(--ink-soft); }
+    .phase.active { background: var(--brun); color: #fff; }
+    .phase.done { background: var(--green-soft); color: #2f6b1c; }
+    .level { border: 0 !important; border-radius: 0 22px 22px 22px; background: var(--taupe-clair); }
+    .level:nth-child(2) { background: var(--taupe); }
+    .level .lv-emoji { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--brun); }
+    .level .lv-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .level .lv-desc { color: var(--ink-soft); }
+    .q-text { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .opt { background: #fff; border: 2px solid var(--taupe); border-radius: 14px; }
+    .chip { font-family: 'Montserrat', sans-serif; border: 2px solid var(--taupe); }
+    .chip.sel { background: var(--brun); border-color: var(--brun); }
+    .slot { border-color: var(--taupe); border-radius: 12px; }
+    .order-item { background: var(--taupe-clair); border-color: var(--taupe); border-radius: 12px; }
+    .order-empty { border-color: var(--taupe); }
+
+    /* Le bon réglage */
+    .target { font-family: 'Montserrat', sans-serif; color: var(--brun); }
+    .ctrl { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .ctrl:active { background: var(--taupe-clair); }
+
+    /* Mission réparation */
+    .ship span { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--taupe-clair); border: 0; border-radius: 99px; }
+    .ship span.on { background: var(--green-soft); color: #2f6b1c; }
+    .ship span.cur { background: var(--brun); color: #fff; }
+    .piece-wrap svg { background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
+    .piece-name { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    .answer-row input { font-family: 'Montserrat', sans-serif; border: 2px solid var(--ink); border-radius: 14px; }
+    .answer-row input:focus { border-color: var(--brun); }
+    .unit { font-family: 'Montserrat', sans-serif; }
+
+    /* Fenêtres */
+    .modal { border-radius: 22px; background: var(--bg); }
+    /* Aide « ? » : si l'élève ne comprend toujours pas, lien direct vers la fiche Rattraper du TP (règle de Denis, 2026-12-06) */
+    .vers-fiche { margin-top: 1.2rem; padding: 14px 16px; background: #fff; border: 2px solid var(--taupe); border-radius: 16px; }
+    .vers-fiche b { display: block; font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--ink); }
+    .vers-fiche p { margin: 4px 0 10px; }
+    .vers-fiche a { display: inline-block; min-height: 40px; line-height: 36px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--taupe); background: transparent; color: var(--brun); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; text-decoration: none; }
+    /* Fenêtre du classement (bouton coupe) = tablette de Jude, comme sur l’accueil : écran turquoise, cadre en métal, ses mains en dessous */
+    .modal.modal-classement.tablette { max-width: 760px; max-height: none; overflow: visible; padding: 18px 20px 20px;
+      background:
+        linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 38%) padding-box,
+        linear-gradient(rgba(147,207,207,.72), rgba(147,207,207,.72)) padding-box,
+        linear-gradient(160deg, #e3eaec 0%, #a9bcc2 35%, #86a4ac 60%, #5f7b83 100%) border-box;
+      border: 10px solid transparent; border-radius: 22px;
+      box-shadow: 0 0 0 2.5px #000, inset 0 0 0 2.5px #000, 0 8px 18px rgba(0,0,0,.18); }
+    .modal-classement #board { max-height: calc(100vh - 230px); overflow-y: auto; }   /* la liste défile dans l’écran si beaucoup de classes */
+    .modal-classement .close { background: rgba(255,255,255,.65); color: #1f4450; }
+    .modal.modal-classement.cl-manora { max-width: 860px; padding: 18px 22px 20px; background: #fff; }
+    .modal-classement .close { background: #f0eae6; color: #000; }
+    /* Deux colonnes sur grand écran couché (iPad en paysage, PC) : le jeu tient sans faire défiler */
+    .duo { display: grid; gap: 0 18px; }
+    /* légende : sur un écran assez haut, dessin en pleine largeur et cases en dessous (sinon deux colonnes) */
+    @media (min-height: 740px) { .duo.duo-pile { grid-template-columns: 1fr !important; } .duo-pile .slots { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 860px) and (orientation: landscape) { .duo { grid-template-columns: 1.15fr 1fr; align-items: start; } .duo > .duo-d > :first-child { margin-top: 0; } .duo.duo-plan { grid-template-columns: minmax(0, 1fr) 330px; } }
+    /* Écran peu haut (iPad couché) ou étroit (iPad debout) : on resserre les marges pour que tout le jeu tienne */
+    @media (max-height: 820px), (max-width: 860px) {
+      header { margin-top: 8px; padding: 6px 12px; }
+      header h1 { font-size: 18px; }
+      .duo .feedback { margin-top: 8px; }
+      .feedback { padding: 8px 12px; }
+      .classbar { margin-top: 6px; }
+      .phases { margin-top: 6px; }
+      main { padding-top: 4px; }
+      .phase { padding-top: 5px; padding-bottom: 5px; }
+      .scorebar { margin-top: 2px; line-height: 16px; }
+      .card { padding: 12px 16px; }
+      .step-title { font-size: 20px; }
+      .jude { padding: 7px 16px; margin-bottom: 1.05rem; font-size: 16px; }
+      .jude::after { bottom: -21px; font-size: 14px; }
+      .btn-row { margin-top: 10px; }
+      .answer-row { margin-top: 8px; }
+      .chips { margin: 8px 0 4px; min-height: 0; }
+      .chip { min-height: 40px; padding: 7px 12px; }
+      .slots { gap: 6px; margin-top: 6px; }
+      .slot { min-height: 44px; padding: 5px 10px; }
+      .opt, .order-item { min-height: 44px; padding: 7px 12px; }
+      .pool, .order-list { gap: 6px; }
+      .duo .order-list { margin-bottom: 0; }
+      .label-small { margin: 2px 0 3px; }
+    }
+    .modal h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 26px; line-height: 1.25; }
+    .w-emoji { display: none; }
+    .class-btn { font-family: 'Montserrat', sans-serif; border: 0; background: var(--taupe-clair); border-radius: 12px; }
+    .class-btn.sel { background: var(--brun); color: #fff; }
+    .tip { background: var(--taupe-clair); color: var(--ink); }
+    .lien-prof { display: block; margin: 14px auto 0; background: none; border: 0; padding: 8px 12px; font: inherit; font-size: 13px; color: #8a7a70; text-decoration: underline; cursor: pointer; }
+  .lien-prof.sel { color: var(--brun, #6b4f3b); font-weight: 700; }
+    /* ═════════ JEU DU TP 2.5 : L'ÉVASION DE L'ATELIER (pixel art, demande de Denis du 1/1/2027) ═════════ */
+    #evasion { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 3px solid var(--brun); background: #2a1c14; min-height: 320px;
+      font-family: 'Andika', sans-serif; color: #3d2c20; -webkit-user-select: none; user-select: none; }
+    main.en-jeu { padding: 4px 1.4rem 0; }
+    .ev-barre { flex: none; display: flex; align-items: center; gap: 14px; padding: 4px 12px; background: #f8f4f2; font: 700 16px 'Montserrat', sans-serif; color: #6b4f3b; white-space: nowrap; }
+    .ev-piste { flex: 1; min-width: 30px; height: 14px; border-radius: 9px; background: #e7dcd5; overflow: hidden; position: relative; }
+    .ev-piste i { display: block; height: 100%; width: 0; background: #4ea62e; transition: width .4s; }
+    .ev-piste::before, .ev-piste::after { content: ''; position: absolute; top: 0; bottom: 0; width: 3px; background: #f8f4f2; left: 33.33%; }
+    .ev-piste::after { left: 66.66%; }
+    #evasion button { font: 700 17px 'Montserrat', sans-serif; color: #6b4f3b; background: #fff; border: 2px solid #cfc1b9; border-radius: 10px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+    #evasion button:focus-visible { outline: 3px solid #4ea62e; outline-offset: 2px; }
+    #ev-jeu { flex: 1; position: relative; overflow: hidden; touch-action: none; min-height: 0; }
+    #ev-jeu > canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+    #ev-consigne { position: absolute; top: 2%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 94%; background: #f8f4f2; border: 3px solid #6b4f3b; border-radius: 14px;
+      padding: 6px 20px 6px 8px; font-size: clamp(17px, 2vw, 23px); line-height: 1.3; display: flex; align-items: center; gap: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    #ev-consigne.vu { opacity: 1; } #ev-consigne.bien { border-color: #4ea62e; } #ev-consigne.aie { border-color: #b5452b; }
+    #ev-consigne canvas { flex: none; width: 160px; image-rendering: pixelated; border-radius: 6px; background: #8d7259; }
+    #ev-consigne.sans { padding-left: 20px; } #ev-consigne.sans canvas { display: none; }
+    .ev-nom { position: absolute; left: 0; top: 0; background: #f8f4f2; border: 3px solid #6b4f3b; border-radius: 10px; padding: 1px 10px; font-weight: 700; font-size: clamp(13px, 1.75vw, 21px); line-height: 1.2;
+      text-align: center; width: max-content; max-width: 17vw; visibility: hidden; pointer-events: none; }
+    .ev-nom.ici { background: #fff3cf; border-color: #e0931f; }
+    #evasion #ev-tourne { position: absolute; top: 50%; width: 104px; height: 104px; margin-top: -52px; padding: 0; border: 4px solid #fff; border-radius: 50%; background: #4ea62e; display: grid; place-items: center; animation: ev-pousse .7s ease-in-out infinite alternate; }
+    #evasion #ev-tourne[hidden] { display: none; } #ev-tourne.d { right: 4%; } #ev-tourne.g { left: 4%; } #ev-tourne svg { width: 60px; height: 60px; } #ev-tourne.g svg { transform: scaleX(-1); }
+    @keyframes ev-pousse { to { scale: 1.12; } } @media (prefers-reduced-motion: reduce) { #evasion #ev-tourne { animation: none; } }
+    .ev-ecran { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(42,28,20,.6); }
+    .ev-ecran[hidden] { display: none; }
+    .ev-carte { background: #f8f4f2; border: 3px solid #6b4f3b; border-radius: 18px; padding: 22px 30px; max-width: min(620px, 92%); max-height: 94%; overflow: auto; text-align: center; font-size: 19px; line-height: 1.45; }
+    .ev-carte h2 { font: 700 26px/1.2 'Montserrat', sans-serif; color: #6b4f3b; margin: 0 0 10px; } .ev-carte p { margin: 0 0 14px; }
+    .ev-carte ul { margin: 0 0 14px; list-style: none; text-align: left; font-size: 15px; } .ev-carte li { margin-bottom: 5px; } .ev-carte a { color: #6b4f3b; }
+    #evasion .fort { background: #3f8a24; border-color: #3f8a24; color: #fff; font-size: 19px; min-height: 52px; padding: 0 28px; }
+    @media (max-width: 760px) { #ev-consigne canvas { width: 96px; } .ev-barre b { display: none; } }
+    /* Bilan sans Jude (Denis 14/12) : photo du TP à la place du médaillon, message dans un simple encadré */
+    .contrat-photo { flex: 0 0 auto; width: 150px; height: 100px; border-radius: 16px; border: 5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #f0eae6 center / cover no-repeat; }
+    .contrat .bulle { border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; font-family: 'Open Sans', sans-serif; }
+    .contrat .bulle::before, .contrat .bulle::after { content: none !important; display: none !important; }
+    @media (max-width: 520px) { .contrat-photo { width: 96px; height: 64px; } }
+    /* Plus de mains de Jude autour de la tablette du classement (Denis 14/12) */
+    .tablette::before, .tablette::after, .final::before, .final::after { content: none !important; display: none !important; }
+    /* Plus de bulles de Jude (Denis 14/12) : les anciennes bulles « .jude » deviennent une simple consigne, sans queue ni signature */
+    .jude { background: #fff; border: 0; border-left: 5px solid var(--brun); border-radius: 0 14px 14px 0; margin-right: 0;
+      font-family: 'Open Sans', sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+    .jude::before, .jude::after { content: none !important; display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ── ACCUEIL + CHOIX DE LA CLASSE ── -->
+  <div class="modal-bg open" id="welcome">
+    <div class="modal">
+      
+      <h2 style="text-align:center;">Dépassement TP 2.5</h2>
+      <p style="text-align:center;margin-bottom:1rem;">Les outils</p>
+      <div class="class-year">Choisis ta classe · 1re secondaire</div>
+      <div class="class-grid" id="grid1"></div>
+      <div class="class-year">2e secondaire</div>
+      <div class="class-grid" id="grid2"></div>
+      <button class="btn btn-accent" id="goBtn" style="width:100%;margin-top:1.25rem;" onclick="confirmClass()" disabled>C'est parti !</button>
+      <!-- Plus de lien « Accès prof » ici (Denis 16/12) : le prof se connecte une fois via « Accès prof » en bas de l'accueil -->
+      <div id="codebox" hidden style="display:none;margin-top:8px;">
+        <div class="answer-row" style="margin-top:0;">
+          <input id="codeProf" type="password" inputmode="numeric" autocomplete="off" placeholder="Code du professeur" onkeydown="if(event.key==='Enter')confirmClass()"><button type="button" class="btn btn-accent" onclick="confirmClass()">Valider</button>
+        </div>
+        <p class="hint" id="codemsg" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── CLASSEMENT (bouton coupe dans l'en-tête) ── -->
+  <div class="modal-bg" id="classement-fenetre" onclick="if(event.target===this)closeModal('classement-fenetre')">
+    <!-- même design que le tableau des scores de l'accueil (Denis 15/12) -->
+    <div class="modal modal-classement card cl-manora">
+      <button class="close" onclick="closeModal('classement-fenetre')" aria-label="Fermer">✕</button>
+      <div class="cl-entete"><h2>Tableau des scores</h2><span class="cl-droite"><span class="cl-jour-total"></span><button class="cl-actualiser" onclick="blocHub && blocHub.actualiser()">Actualiser</button></span></div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!-- ── AIDE (?) : le bouton « ? » rouvre la fenêtre des règles du jeu (regles.js, Denis 14/12 : plus de synthèse du cours ici) ── -->
+
+  <header>
+    <a class="back" href="index.html" aria-label="Retour à l'atelier">←</a>
+    <div class="head-text">
+      <div class="eyebrow">TP 2.5</div>
+      <h1>Les outils</h1>
+    </div>
+    <div class="classbar" id="classbar" style="display:none;">
+      <span>Tu joues pour <strong id="classname"></strong></span>
+      <button class="link-btn" onclick="openModal('welcome')">Changer</button>
+      <span data-mode-prof></span>
+    </div>
+    <!-- Classement des classes : il n'est plus affiché sous les jeux (demande de Denis), seulement dans cette fenêtre et sur l'accueil -->
+    <button class="help-btn" onclick="ouvrirClassement()" aria-label="Classement des classes" title="Classement des classes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+    </button>
+    <button class="help-btn" onclick="Regles.ouvrir()" aria-label="Règles du jeu" title="Règles du jeu">?</button>
+  </header>
+
+  <div class="phases" id="phases" style="display:none;"></div>
+  <div class="scorebar" id="scorebar" style="display:none;"></div>
+
+  <main id="main"></main>
+
+<script src="img/tp2-5/evasion-images.js?v=1"></script>
+<script src="classement.js?v=30"></script>
+<script src="regles.js?v=2"></script>
+<script src="badges.js?v=11"></script>
+<script src="bilan.js?v=7"></script>
+<script src="mode-prof.js?v=5"></script>
+<script src="signalement.js?v=2"></script>
+<script src="test-entree.js?v=12"></script>
+<script>
+const TP = '2.5';
+
+/* ════════════════ OUTILS ════════════════ */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fmt(n){ return String(n).replace('.', ','); }
+function mm(t){ return (t / 10).toFixed(1).replace('.', ','); }            // dixièmes → "23,4"
+function cm(t){ return (t / 100).toFixed(2).replace('.', ','); }           // dixièmes → "2,34"
+function valeur(t, unit){ return unit === 'cm' ? cm(t) + ' cm' : mm(t) + ' mm'; }
+let timers = [];
+function stopTimers(){ timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
+function later(fn, ms){ const t = setTimeout(fn, ms); timers.push(t); return t; }
+
+/* ════════════════ CLASSE ════════════════ */
+let maClasse = null, codeProf = '';
+try { maClasse = localStorage.getItem('fmtt-classe'); codeProf = localStorage.getItem('fmtt-code-prof') || ''; } catch (e) {}
+let choixClasse = (maClasse === PROF.id && !codeProf) ? null : maClasse;   // « MVD » sans code = choisir une classe
+function pourQui(){ return maClasse === PROF.id ? PROF.nom : 'la ' + maClasse; }   // « la 1C » ou « Mr Van Damme »
+function buildClassGrid(){
+  [1, 2].forEach(an => {
+    document.getElementById('grid' + an).innerHTML = CLASSES[an].map(c =>
+      `<button class="class-btn ${c === choixClasse ? 'sel' : ''}" onclick="pickClass('${c}')">${c}</button>`).join('');
+  });
+  $('#codebox').style.display = 'none';   // le code n'est plus tapé ici (Denis 16/12)
+  if (choixClasse === PROF.id && !$('#codeProf').value) $('#codeProf').value = codeProf;
+  $('#goBtn').disabled = !choixClasse;
+}
+function pickClass(c){ choixClasse = c; $('#codemsg').textContent = ''; buildClassGrid(); }
+async function confirmClass(){
+  if (!choixClasse) return;
+  if (choixClasse === PROF.id) {
+    const code = $('#codeProf').value.trim();
+    if (!(await Classement.codeProfValide(code))) {
+      $('#codemsg').innerHTML = '<span style="color:var(--red);font-weight:600;">Code incorrect.</span> Choisis plutôt ta classe.';
+      return;
+    }
+    codeProf = code;
+    try { localStorage.setItem('fmtt-code-prof', code); } catch (e) {}
+  }
+  maClasse = choixClasse;
+  try { localStorage.setItem('fmtt-classe', maClasse); } catch (e) {}
+  $('#classname').textContent = pourQui();
+  $('#classbar').style.display = 'flex';
+  closeModal('welcome');
+  // Lien direct vers un jeu précis (…#reglage) : on lance directement ce jeu
+  const direct = JEUX.find(j => '#' + j.id === location.hash && !j.retire);
+  if (direct && !window._dejaLance) { window._dejaLance = true; lancer(JEUX.indexOf(direct)); }
+  else showHub();
+}
+
+/* ════════════════ LANCER UN JEU ════════════════ */
+let jeuCourant = null;
+/* Un seul jeu par TP (décision de Denis, 9/12/2026) : les jeux « retire: true » ne sont plus proposés
+   (leur code reste pour l'instant ; leurs points restent comptés dans le classement).
+   Avant de jouer : le test d'entrée (test-entree.js), une fois par ouverture de la page. */
+function lancer(i){
+  TestEntree.avant(() => { jeuCourant = JEUX[i].id; JEUX[i].start(); }, {
+    tp: TP, fiche: 'rattraper-tp2-5.html', main, banque: banqueTest(), prof: () => maClasse === PROF.id });
+}
+
+/* ════════════════ ACCUEIL DES JEUX ════════════════ */
+/* Barème : points maximum d'une partie parfaite, au pro rata de la difficulté
+   (★ = 200, ★★ = 300, ★★★ = 400). Même barème pour tous les TP. */
+const BAREME = { evasion: 400 };
+const MODE_TEST = false;  // ► true pendant les tests (et $modeTest = $true plus haut) : les points seront alors envoyés au classement
+const JEUX = [
+  { id: 'evasion', nom: 'L’évasion de l’atelier', tag: 'jeu', diff: '★★★', desc: 'Cours vers la sortie et attrape le bon outil avant chaque obstacle.', start: () => startEvasion() }
+];
+function showHub(){
+  // Un seul jeu par TP : pas de menu, on va droit au test d'entrée puis au jeu
+  const seuls = JEUX.filter(j => !j.retire);
+  if (seuls.length === 1) return lancer(JEUX.indexOf(seuls[0]));
+  stopTimers();
+  setPhase(-1);
+  jeuCourant = null;
+  window.scrollTo({ top: 0 });
+  main.innerHTML = `
+    <div class="card">
+      <div class="section-label" style="margin-bottom:10px;">Le jeu du TP</div>
+      <div class="games">
+        ${JEUX.map((j, i) => j.retire ? '' : `
+          <button class="game" onclick="lancer(${i})">
+            <span class="g-emoji">Le jeu</span>
+            <span><span class="g-name" style="display:block;">${j.nom}<span class="g-tag ${j.tag}">${j.tag === 'classique' ? 'Classique' : 'Mini-jeu'}</span></span><span class="g-desc">${j.desc}</span><span class="g-diff"><span class="stars">${j.diff}</span></span></span>
+            <span class="g-go">Jouer ›</span>
+          </button>`).join('')}
+      </div>    </div>`;
+}
+/* Classement : dans une fenêtre ouverte par le bouton coupe de l'en-tête (plus sous les jeux) */
+let blocHub = null;
+function ouvrirClassement(){
+  openModal('classement-fenetre');
+  blocHub = Classement.bloc($('#board'), maClasse, { limite: 10, badges: true, voirTout: true });   // recréé à chaque ouverture : la classe a pu changer
+}
+async function loadBoard(target = 'board', limite){
+  const el = document.getElementById(target);
+  if (!el) return;
+  try {
+    const data = await Classement.lireGeneral();   // classement général (tous les TP)
+    el.innerHTML = Classement.html(data, maClasse, 10);
+  } catch (e) {
+    el.innerHTML = '<p class="hint">Le classement n\'est pas disponible pour l\'instant (pas de connexion ?).</p>';
+  }
+}
+
+/* ════════════════ RÉSULTAT + ENVOI DES POINTS ════════════════ */
+let envoi = null;
+function finish(jeu, points, lignes, message){
+  stopTimers();
+  setPhase(-1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  envoi = { jeu: jeu.id, points, fait: false };
+  /* Page de fin = « le tableau de l'atelier » (bilan.js, demande de Denis du 15/12/2026) :
+     la partie à gauche, la classe (place au classement, badges) à droite. */
+  Bilan.afficher(main, { tp: TP, jeu, points, lignes, message, classe: maClasse,
+    rejouer: `lancer(JEUX.findIndex(j => j.id === '${jeu.id}'))` });
+  sendPoints();
+}
+async function sendPoints(){
+  if (!envoi || envoi.fait) return;
+  if (typeof MODE_TEST !== 'undefined' && MODE_TEST) { envoi.fait = true; Bilan.envoi('test'); return; }   // version de test : rien n'est envoyé
+  if (envoi.points <= 0) { envoi.fait = true; Bilan.envoi('zero'); return; }
+  Bilan.envoi('attente');
+  try {
+    await Classement.envoyer(TP, maClasse, envoi.jeu, envoi.points, codeProf);
+    envoi.fait = true;
+    Bilan.envoi('ok');   // la carte de la classe ajoute la partie : nouveau badge, place au classement
+  } catch (e) {
+    Bilan.envoi('ko');   // bouton « Réessayer » dans la carte de la classe
+  }
+}
+
+/* ════════════════ BANQUE DU TEST D'ENTRÉE DU TP 2.5 (niveau 1-2) : la bonne réponse est la première ════════════════ */
+function banqueTest(){ return [
+  { q: 'À quoi sert une lime ?', o: ['À rendre doux un bord coupant', 'À enfoncer un clou', 'À couper un câble électrique', 'À serrer un écrou'], e: 'La lime enlève un tout petit peu de matière : le bord ne coupe plus.' },
+  { q: 'Quel outil choisis-tu pour couper une barre de métal ?', o: ['Une scie à métaux', 'Une pince plate', 'Un marteau', 'Une pince à dénuder'], e: 'Les petites dents de la scie à métaux coupent les barres et les tubes.' },
+  { q: 'Quel outil enlève la gaine (le plastique) d’un fil électrique ?', o: ['La pince à dénuder', 'La tenaille', 'La pince à rivet', 'La clé plate'], e: 'Dénuder un fil, c’est enlever sa gaine sans abîmer le métal.' },
+  { q: 'Un clou dépasse d’une planche. Quel outil l’arrache ?', o: ['La tenaille', 'La clé plate', 'La pointe à tracer', 'La visseuse'], e: 'La tenaille serre la tête du clou et fait levier pour l’arracher.' },
+  { q: 'Que fait-on avec une visseuse ?', o: ['On serre ou on desserre des vis', 'On colle deux planches', 'On coupe une tôle', 'On trace une ligne'], e: 'La visseuse fait tourner la vis à ta place.' },
+  { q: 'Quel outil serre un écrou de 13 mm ?', o: ['Une clé plate de 13', 'Une pince coupante', 'Une lime', 'Un poinçon'], e: 'Chaque clé plate correspond à une taille d’écrou.' },
+  { q: 'Que peut-on régler sur une clé à molette ?', o: ['L’ouverture de la mâchoire', 'La longueur du manche', 'La vitesse', 'La couleur'], e: 'On tourne la molette pour que la mâchoire s’adapte à l’écrou.' },
+  { q: 'Quelle mèche choisis-tu pour percer un mur en béton ?', o: ['Une mèche à béton', 'Une mèche à bois', 'Une mèche à métal', 'N’importe laquelle'], e: 'Chaque matière a sa mèche. La mèche à béton a une pointe très dure.' },
+  { q: 'Quelle mèche choisis-tu pour percer une planche ?', o: ['Une mèche à bois', 'Une mèche à béton', 'Un poinçon', 'Un rivet'], e: 'La mèche à bois a une petite pointe au centre pour rester bien en place.' },
+  { q: 'À quoi sert une pointe à tracer ?', o: ['À dessiner une ligne sur du métal', 'À percer du béton', 'À arracher un clou', 'À souder deux fils'], e: 'Sa pointe très dure raye le métal : la ligne reste visible.' },
+  { q: 'Avant de percer du métal, pourquoi utilise-t-on un poinçon ?', o: ['Pour que la mèche ne glisse pas', 'Pour refroidir le métal', 'Pour couper la tôle', 'Pour nettoyer la pièce'], e: 'Le poinçon fait un petit creux : la mèche commence au bon endroit.' },
+  { q: 'Qu’est-ce qu’un rivet ?', o: ['Une pièce qui fixe deux tôles ensemble', 'Une machine pour percer', 'Une pince qui coupe', 'Une sorte de peinture'], e: 'On place le rivet dans un trou qui traverse les deux tôles.' },
+  { q: 'Quel outil sert à poser un rivet ?', o: ['La pince à rivet', 'La pince coupante', 'La clé à molette', 'La scie à métaux'], e: 'La pince à rivet tire sur la tige du rivet jusqu’à ce qu’il soit bien serré.' },
+  { q: 'Que fait un poste à souder avec l’étain ?', o: ['Il le fait fondre pour fixer deux pièces', 'Il le coupe en morceaux', 'Il le plie', 'Il le mesure'], e: 'L’étain fondu colle les fils au circuit en refroidissant.' },
+  { q: 'Quel outil découpe une tôle fine, un peu comme des ciseaux ?', o: ['La cisaille à métaux', 'Le marteau', 'La clé anglaise', 'La visseuse'], e: 'La cisaille à métaux, ce sont des ciseaux très solides pour la tôle.' },
+  { q: 'Que montre une clé dynamométrique ?', o: ['La force avec laquelle tu serres', 'La température du métal', 'La longueur d’une vis', 'L’heure'], e: 'Avec elle, on ne serre ni trop, ni trop peu.' },
+  { q: 'Quel outil coupe un fil de fer ?', o: ['La pince coupante', 'La pince plate', 'Le poinçon', 'La lime'], e: 'Ses deux bords tranchants se rejoignent et coupent le fil.' },
+  { q: 'À quoi sert surtout une pince plate ?', o: ['À tenir et à plier une petite pièce', 'À couper du béton', 'À enfoncer un clou', 'À percer un trou'], e: 'Ses deux becs plats tiennent bien les petites pièces.' },
+  { q: 'Quels outils utilisait-on pendant la Préhistoire ?', o: ['Des outils en pierre taillée', 'Des outils électriques', 'Des outils en acier', 'Des outils en plastique'], e: 'Le silex taillé est un des premiers outils des humains.' },
+  { q: 'Depuis quand y a-t-il des outils électriques dans les ateliers ?', o: ['Depuis l’époque contemporaine', 'Depuis la Préhistoire', 'Depuis l’Antiquité', 'Depuis le Moyen Âge'], e: 'Il a d’abord fallu savoir utiliser l’électricité.' },
+  { q: 'Lequel de ces objets est le plus ancien ?', o: ['Le silex taillé', 'Le rouet', 'La machine à calculer de Pascal', 'L’ampoule électrique'], e: 'Le silex taillé date de la Préhistoire, bien avant les trois autres.' },
+  { q: 'À quoi sert un marteau de charpentier ?', o: ['À enfoncer et arracher des clous', 'À visser des vis', 'À couper une barre', 'À mesurer une planche'], e: 'Un côté frappe le clou. L’autre côté, fendu en deux, l’arrache.' },
+  { q: 'Pourquoi dessine-t-on parfois la forme des outils au mur de l’atelier ?', o: ['Pour voir tout de suite où les ranger', 'Pour décorer', 'Pour cacher un trou', 'Pour les vendre'], e: 'Chaque outil a sa place : on le retrouve vite, et on voit s’il en manque un.' }
+]; }
+
+/* ════════════════ CONTENU DU JEU ════════════════
+   Les 22 outils du TP. Pour chacun : le nom, l'obstacle (img = image de la planche), la consigne, l'explication.
+   proches = mauvais outils qui se ressemblent (salles 2 et 3) ; jamais = outils qui pourraient aussi convenir, jamais proposés ensemble. */
+const EV_OUTILS = {
+  coupante:   { nom: 'Pince coupante', le: 'la pince coupante', img: 'barbele', rangs: [40, 105, 170], texte: 'Un fil de fer barre le passage : <b>coupe-le !</b>', pq: 'elle coupe les fils de métal.', proches: ['plate', 'rivetpince'], jamais: ['universelle', 'cisaille', 'tenaille', 'denuder', 'scie'] },
+  scie:       { nom: 'Scie à métaux', le: 'la scie à métaux', img: 'barre', rangs: [60, 140], texte: 'De grosses barres d’acier bloquent le passage : <b>coupe-les !</b>', pq: 'elle coupe les barres et les tubes de métal.', proches: ['lime', 'mechemetal', 'coupante'], jamais: [] },
+  cisaille:   { nom: 'Cisaille à métaux', le: 'la cisaille à métaux', img: 'o_tole', texte: 'Une tôle fine ferme le passage : <b>découpe-la</b> le long de la ligne !', pq: 'elle découpe la tôle fine, comme des ciseaux.', proches: ['pointe', 'plate', 'lime'], jamais: ['scie', 'coupante', 'universelle', 'tenaille'] },
+  tenaille:   { nom: 'Tenaille', le: 'la tenaille', img: 'o_clou', texte: 'Un vieux clou dépasse de la planche : <b>arrache-le !</b>', pq: 'elle serre la tête du clou et l’arrache.', proches: ['cisaille', 'denuder', 'rivetpince'], jamais: ['marteau', 'universelle', 'coupante', 'plate'] },
+  marteau:    { nom: 'Marteau de charpentier', le: 'le marteau de charpentier', img: 'o_enfoncer', texte: 'Un clou dépasse en haut de la planche : <b>enfonce-le !</b>', pq: 'il enfonce les clous.', proches: ['visseuse', 'poincon', 'rivet'], jamais: [] },
+  denuder:    { nom: 'Pince à dénuder', le: 'la pince à dénuder', img: 'o_cable', texte: 'Ce câble ouvre la porte. <b>Enlève sa gaine</b> (le plastique) sans couper le métal !', pq: 'elle enlève la gaine sans couper le fil.', proches: ['plate', 'rivetpince', 'souder', 'cisaille'], jamais: ['coupante', 'universelle'] },
+  plate:      { nom: 'Pince plate', le: 'la pince plate', img: 'o_patte', texte: 'Une petite patte de métal coince la porte : <b>tiens-la et plie-la</b> bien droit !', pq: 'ses becs plats tiennent et plient les petites pièces.', proches: ['coupante', 'denuder', 'rivetpince', 'cisaille'], jamais: ['universelle', 'tenaille', 'marteau', 'molette', 'anglaise'] },
+  universelle:{ nom: 'Pince universelle', le: 'la pince universelle', img: 'o_fil', texte: 'Ces fils sont à <b>tenir, tordre et couper</b>, avec un seul outil !', pq: 'elle sait tenir, tordre et couper.', proches: ['rivetpince', 'cleplate', 'lime'], jamais: ['coupante', 'plate', 'tenaille', 'denuder', 'cisaille'] },
+  rivetpince: { nom: 'Pince à rivet', le: 'la pince à rivet', img: 'o_rivetpose', texte: 'Les rivets sont déjà dans leurs trous : <b>tire sur les tiges</b> pour les fixer !', pq: 'elle tire sur la tige pour serrer le rivet.', proches: ['rivet', 'denuder', 'cisaille', 'visseuse'], jamais: ['universelle', 'tenaille', 'plate'] },
+  rivet:      { nom: 'Rivet', le: 'le rivet', img: 'o_trous', texte: 'Deux tôles percées : trouve <b>la pièce qui les tient ensemble</b>, sans vis !', pq: 'placé dans le trou, il tient les deux tôles ensemble.', proches: ['rivetpince', 'poincon', 'mechemetal'], jamais: ['souder'] },
+  souder:     { nom: 'Poste à souder', le: 'le poste à souder', img: 'o_circuit', texte: 'Deux fils ont quitté le circuit de la porte : <b>fixe-les avec de l’étain fondu !</b>', pq: 'il fait fondre l’étain, qui fixe les fils au circuit.', proches: ['denuder', 'visseuse', 'rivetpince'], jamais: [] },
+  visseuse:   { nom: 'Visseuse', le: 'la visseuse', img: 'o_vis', texte: 'Ce panneau est tenu par vingt vis : <b>enlève-les, et vite !</b>', pq: 'elle visse et dévisse très vite.', proches: ['mechebois', 'marteau', 'cleplate', 'dynamo'], jamais: [] },
+  cleplate:   { nom: 'Clé plate', le: 'la clé plate', img: 'o_ecrou', texte: 'Un écrou de 13 mm : tu connais sa taille. <b>Desserre-le</b> avec un outil de 13 !', pq: 'une clé plate de 13 va juste sur un écrou de 13 mm.', proches: ['pointe', 'visseuse', 'coupante'], jamais: ['molette', 'anglaise', 'dynamo', 'universelle', 'tenaille'] },
+  molette:    { nom: 'Clé à molette', le: 'la clé à molette', img: 'o_ecrouplus', texte: 'Un écrou de taille inconnue : prends un outil <b>qui se règle à sa taille !</b>', pq: 'on règle sa mâchoire à la taille de l’écrou.', proches: ['cleplate', 'dynamo', 'visseuse'], jamais: ['anglaise', 'universelle', 'tenaille'] },
+  anglaise:   { nom: 'Clé anglaise', le: 'la clé anglaise', img: 'o_tuyau', texte: 'Un gros tuyau bloque le passage : <b>attrape-le et dévisse-le !</b>', pq: 'ses grandes mâchoires attrapent les tuyaux et les font tourner.', proches: ['cleplate', 'dynamo', 'visseuse'], jamais: ['molette', 'universelle', 'tenaille'] },
+  dynamo:     { nom: 'Clé dynamométrique', le: 'la clé dynamométrique', img: 'o_boulon', texte: 'Ce boulon doit être serré <b>à une force précise</b> : ni trop, ni trop peu !', pq: 'elle montre la force avec laquelle on serre.', proches: ['cleplate', 'molette', 'anglaise', 'visseuse'], jamais: [] },
+  mechemetal: { nom: 'Mèche à métal', le: 'la mèche à métal', img: 'o_acier', texte: 'Une plaque d’acier : <b>perce un trou</b> sur la croix !', pq: 'elle est faite pour percer le métal.', proches: ['mechebois', 'mechebeton', 'poincon'], jamais: [] },
+  mechebois:  { nom: 'Mèche à bois', le: 'la mèche à bois', img: 'o_planche', texte: 'Une planche : <b>perce un trou</b> sur la croix !', pq: 'sa petite pointe au centre guide le trou dans le bois.', proches: ['mechemetal', 'mechebeton', 'poincon'], jamais: [] },
+  mechebeton: { nom: 'Mèche à béton', le: 'la mèche à béton', img: 'o_beton', texte: 'Un bloc de béton : <b>perce un trou</b> sur la croix !', pq: 'sa pointe très dure perce le béton et la pierre.', proches: ['mechemetal', 'mechebois', 'poincon'], jamais: [] },
+  poincon:    { nom: 'Poinçon', le: 'le poinçon', img: 'o_marque', texte: 'Avant de percer, <b>fais un petit creux</b> sur le point, pour que la mèche ne glisse pas !', pq: 'il marque un petit creux avant de percer.', proches: ['pointe', 'mechemetal', 'rivet'], jamais: ['marteau'] },
+  pointe:     { nom: 'Pointe à tracer', le: 'la pointe à tracer', img: 'o_ligne', texte: '<b>Trace une ligne</b> sur cette plaque de métal, le long de la latte !', pq: 'sa pointe raye le métal pour tracer une ligne.', proches: ['poincon', 'lime', 'mechemetal'], jamais: [] },
+  lime:       { nom: 'Lime', le: 'la lime', img: 'o_bord', texte: 'Le bord de cette tôle est coupant : <b>rends-le doux !</b>', pq: 'elle use le métal et adoucit les bords.', proches: ['scie', 'pointe', 'cisaille'], jamais: [] }
+};
+/* Trois salles de 8 obstacles : points, temps avant le choix (s), vitesse, aide. 80 + 120 + 200 = 400 points. */
+const EV_SALLES = [
+  { pts: 10, T: 6.8, V: 1.3,  proches: 0, titre: 'Salle 1', aide: 'L’image et le nom de chaque outil' },
+  { pts: 15, T: 6.2, V: 1.45, proches: 1, titre: 'Salle 2', aide: 'Les noms ont disparu !' },
+  { pts: 25, T: 5.6, V: 1.6,  proches: 2, titre: 'Salle 3', aide: 'Les outils sont dans des caisses : lis les noms !' }
+];
+const EV_CREDITS = `<li><b>Coureur</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-revised-character-basics">LPC Revised Character Basics</a>, Eliza Wyatt, Stephen Challener et autres (OGA-BY 3.0)</li>
+  <li><b>Établis et objets</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-revised-workshop-tilesets">LPC Revised Workshop Tilesets</a>, bluecarrot16, JaidynReiman (OGA-BY 3.0)</li>
+  <li><b>Sols et murs</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-floors">LPC Floors</a> (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-walls">LPC Walls</a> et <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-windows-doors">LPC Windows &amp; Doors</a> (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), bluecarrot16 et autres</li>
+  <li><b>Clé plate, caisse, latte</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/pixel-art-mechanics-tool-set-asset-pack">Mechanic’s Tool Set</a>, Devil’s Garage (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
+  <li><b>Autres outils et obstacles</b> : Pixabay, images réduites en pixels</li>`;
+
+/* ════════════════ MOTEUR ════════════════ */
+const EV = (() => {
+  const entre = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t)), doux = t => 1 - (1 - Math.max(0, Math.min(1, t))) ** 3;
+  const L = 590, DEMI = 330, ZFOND = 7.5, ZJ = 0.957, NIV = 32, OUVERT = 1.6;
+  const DECORS = {
+    bois:    { sol: 'solBois', mur: 'murBois', plafond: [92, 62, 40], ligne: [255, 222, 196], meubles: [['etabli', 2], ['outils', 1.9], ['echelle', 2], ['etabli2', 1.9], ['coffre', 1.9], ['planches', 1.7]] },
+    forge:   { sol: 'solForge', mur: 'murForge', plafond: [62, 52, 52], ligne: [255, 196, 120], meubles: [['enclume', 2], ['four', 2.1], ['charbon', 1.5], ['meule', 1.6], ['pierres', 1.6]] },
+    tissu:   { sol: 'solTissu', mur: 'murTissu', plafond: [120, 104, 88], ligne: [190, 120, 90], meubles: [['mannequin', 2.2], ['metier', 2.1], ['rouleaux', 1.9], ['rouet', 2.2], ['table', 1.9], ['metier2', 2.1], ['miroir', 2.1]] },
+    pierre:  { sol: 'solPierre', mur: 'murPierre', plafond: [70, 64, 66], ligne: [120, 84, 60], meubles: [['pierres', 1.6], ['coffre', 1.9], ['meule', 1.6], ['echelle', 2], ['charbon', 1.5]] },
+    colombe: { sol: 'solColombe', mur: 'murColombe', plafond: [84, 52, 34], ligne: [255, 214, 170], meubles: [['planches', 1.7], ['etabli2', 1.9], ['table', 1.9], ['outils', 1.9], ['rouet', 2.2]] },
+    bleu:    { sol: 'solBleu', mur: 'murBleu', plafond: [96, 110, 112], ligne: [255, 240, 214], meubles: [['etabli', 2], ['miroir', 2.1], ['table', 1.9], ['outils', 1.9], ['mannequin', 2.2]] }
+  };
+  const img = {}, tex = {}, ombres = {};
+  let charge = null, racine = null, cv, cx, H, VX = L / 2, VY, HF, HP, tampon, pixels, genre, base, prof, copie = document.createElement('canvas');
+  const q = s => racine.querySelector(s);
+
+  function charger(){
+    return charge || (charge = new Promise((ok, non) => {
+      const i = new Image(); i.onerror = non; i.src = EV_SRC;
+      i.onload = () => {
+        for (const [n, [x, y, w, h]] of Object.entries(EV_POS)) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, y, w, h, 0, 0, w, h); img[n] = c; }
+        for (const d of Object.values(DECORS)) for (const t of [d.sol, d.mur]) tex[t] = texture(img[t]);
+        ok();
+      };
+    }));
+  }
+  // Lumière : plus c'est loin, plus c'est sombre
+  const clarte = z => Math.max(.34, 1.06 - .1 * z) * Math.max(0, Math.min(1, (ZFOND - z) / 2.6));
+  const niv = z => clarte(z) / 1.06 * (NIV - 1) + .5 | 0;
+  function texture(c){
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, n = c.width * c.height, t = new Uint32Array(n * NIV);
+    for (let k = 0; k < NIV; k++) for (let i = 0; i < n; i++) {
+      const f = 1.06 * k / (NIV - 1), v = (j, b) => Math.min(255, b + d[i * 4 + j] * f) | 0;
+      t[k * n + i] = 255 << 24 | v(2, 8) << 16 | v(1, 10) << 8 | v(0, 14);
+    }
+    return { t, n };
+  }
+  function preparer(){
+    const r = q('#ev-jeu').getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    H = Math.max(240, Math.min(760, Math.round(L * r.height / r.width)));
+    cv.width = L; cv.height = H; cx.imageSmoothingEnabled = false;
+    VY = Math.round(H * .3); HF = (H - 12 - VY) * ZJ; HP = VY * 2;
+    tampon = cx.createImageData(L, H); pixels = new Uint32Array(tampon.data.buffer);
+    genre = new Uint8Array(L * H); base = new Int32Array(L * H * 2); prof = new Float32Array(L * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
+      const i = y * L + x, dx = x - VX + .5, dy = y - VY + .5;
+      const zs = DEMI / Math.abs(dx), zf = dy > 0 ? HF / dy : 1e9, zc = dy < 0 ? HP / -dy : 1e9, z = Math.min(zs, zf, zc);
+      prof[i] = z;
+      if (z === zf) { const X = dx * z; genre[i] = Math.abs(Math.abs(X) - 110) < 3 ? 4 : 0; base[i * 2] = ((X + DEMI) / 2.4 | 0) % 128; base[i * 2 + 1] = z * 90 | 0; }
+      else if (z === zs) { genre[i] = 1; base[i * 2] = haut(dy * z); base[i * 2 + 1] = z * 95 | 0; }
+      else { genre[i] = 2; base[i * 2 + 1] = z * 64 | 0; }
+    }
+  }
+  const haut = v => Math.max(0, Math.min(95, (v + HP) / (HF + HP) * 96 | 0));
+  function decor(D){
+    const C = DECORS[theme], s = tex[C.sol], m = tex[C.mur], ds = D * 90 | 0, dm = D * 95 | 0, dp = D * 64 | 0;
+    const zM = mur ? mur.Z - D : 1e9, dir = mur && mur.dir || 0, f = mur ? tex[DECORS[mur.theme].mur] : m, noir = 255 << 24 | 8 << 16 | 10 << 8 | 14;
+    const plaf = (k, b) => { const r = k / (NIV - 1) * (((b + dp) & 32) ? 1 : .8), p = C.plafond; return 255 << 24 | (8 + p[2] * r | 0) << 16 | (10 + p[1] * r | 0) << 8 | 14 + p[0] * r | 0; };
+    for (let i = 0, y = 0; y < H; y++) { const dy = y - VY + .5; for (let x = 0; x < L; x++, i++) {
+      let z = prof[i], g = genre[i], a = base[i * 2], b = base[i * 2 + 1];
+      if (g === 1 && dir && z > zM - OUVERT && z < zM && (x > VX) === (dir > 0)) { // l'ouverture du virage
+        const zf = dy > 0 ? HF / dy : 1e9, zc = dy < 0 ? HP / -dy : 1e9;
+        z = Math.min(zf, zc, zM);
+        if (z < zM) { if (z === zf) { g = 0; a = ((x - VX) * z + DEMI) / 2.4 & 127; b = z * 90 | 0; } else { g = 2; b = z * 64 | 0; } }
+      }
+      if (z >= zM) {
+        if (zM >= ZFOND) { pixels[i] = noir; continue; }
+        const u = (((x - VX) * zM + DEMI + 4160) / 4.33 | 0) % 96;
+        pixels[i] = f.t[niv(zM) * f.n + haut(dy * zM) * 96 + u]; continue;
+      }
+      if (z >= ZFOND) { pixels[i] = noir; continue; }
+      const k = niv(z);
+      if (g === 0) pixels[i] = s.t[k * s.n + ((b + ds) & 63) * 128 + a];
+      else if (g === 1) pixels[i] = m.t[k * m.n + a * 96 + (b + dm) % 96];
+      else if (g === 2) pixels[i] = plaf(k, b);
+      else { const r = k / (NIV - 1), c = C.ligne; pixels[i] = 255 << 24 | (c[2] * r | 0) << 16 | (c[1] * r | 0) << 8 | c[0] * r | 0; }
+    } }
+    cx.putImageData(tampon, 0, 0);
+  }
+  /* Versions assombries d'une image, pour l'éloignement */
+  function ombre(nom, z){
+    const k = Math.max(0, Math.min(7, Math.round(z))), t = ombres[nom] || (ombres[nom] = []);
+    if (!t[k]) {
+      const im = img[nom], c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop';
+      x.fillStyle = `rgba(30,18,12,${Math.min(.6, k * .085)})`; x.fillRect(0, 0, c.width, c.height); t[k] = c;
+    }
+    return t[k];
+  }
+  const fondu = z => Math.max(0, Math.min(1, (ZFOND - .5 - z) / 1.6));
+  function poser(nom, X, z, ech){
+    const s = ombre(nom, z), k = ech / z, w = s.width * k, h = s.height * k;
+    cx.globalAlpha = fondu(z); cx.drawImage(s, Math.round(VX + X / z - w / 2), Math.round(VY + HF / z - h), Math.round(w), Math.round(h)); cx.globalAlpha = 1;
+  }
+
+  /* ── État de la partie ── */
+  let etat = 'rien', D, pas, couloir, xJ, ob, grains, calme, secousse, meubles, prochain, dernier, theme, themes, mur, pan;
+  let salle, salles, faits, traites, gains, bons, dansCouloir, suiteIci, geste, journal, avantT = 0, boucle = 0, fini = null;
+  const TOTAL = 24, DOIGT = matchMedia('(any-pointer: coarse)').matches, nomDir = d => d > 0 ? 'droite' : 'gauche';
+  const points = () => gains.reduce((a, b) => a + b, 0);
+
+  function dire(html, classe = '', image){
+    const c = q('#ev-consigne'); q('#ev-texte').innerHTML = html; c.className = (html ? 'vu ' : '') + classe + (image ? '' : ' sans');
+    if (image) { const s = img[image], k = c.querySelector('canvas'), deux = s.height < 40; k.width = s.width; k.height = deux ? s.height * 2 + 14 : s.height; const x = k.getContext('2d'); x.drawImage(s, 0, 0); if (deux) x.drawImage(s, 0, s.height + 14); }
+  }
+  function afficher(){ q('#ev-pts').textContent = points() + (points() > 1 ? ' points' : ' point'); q('.ev-piste i').style.width = traites / TOTAL * 100 + '%'; q('#ev-salle').textContent = EV_SALLES[salle].titre; }
+
+  /* Tirage : les 22 outils une fois + 2 outils de la première salle qui reviennent à la fin */
+  function tirer(){
+    const o = shuffle(Object.keys(EV_OUTILS)), debut = o.slice(0, 8), fin = shuffle([...o.slice(16), ...shuffle(debut).slice(0, 2)]);
+    return [debut, o.slice(8, 16), fin].map((l, s) => l.map(bon => ({ bon, salle: s, rate: false })));
+  }
+  function mauvais(bon, n){ // n outils proches, le reste au hasard parmi les outils très différents
+    const o = EV_OUTILS[bon], pr = shuffle(o.proches).slice(0, n);
+    return shuffle([...pr, ...shuffle(Object.keys(EV_OUTILS).filter(k => k !== bon && !o.jamais.includes(k) && !o.proches.includes(k))).slice(0, 2 - pr.length)]);
+  }
+  function nouvelle(){
+    salles = tirer(); salle = 0; faits = 0; traites = 0; gains = [0, 0, 0]; bons = 0; dansCouloir = 0; suiteIci = 0; geste = false; journal = [];
+    themes = ['bois', ...shuffle(Object.keys(DECORS).filter(t => t !== 'bois'))]; theme = themes.shift();
+    D = pas = couloir = xJ = secousse = 0; ob = mur = pan = null; grains = []; meubles = []; prochain = 1; dernier = ''; calme = 2.6; etat = 'jeu';
+    montrerFleche(0); for (const e of racine.querySelectorAll('.ev-ecran')) e.hidden = true; for (const n of noms()) n.style.visibility = 'hidden';
+    afficher(); annoncer(); semer();
+  }
+  const noms = () => racine.querySelectorAll('.ev-nom');
+  const annoncer = () => dire(`<b>${EV_SALLES[salle].titre}.</b> ${EV_SALLES[salle].aide}`);
+
+  function suivant(){
+    const s = salles[salle].shift();
+    if (!s) return allerAuBout();
+    if (dansCouloir >= 4 && !s.rate) { salles[salle].unshift(s); return allerAuBout(); }   // un virage après 4 obstacles
+    const S = EV_SALLES[salle], autres = mauvais(s.bon, S.proches);
+    // Place du bon outil au hasard, mais jamais 3 fois de suite là où l'élève se trouve déjà (sinon on confond avec un élève absent)
+    let p = Math.floor(Math.random() * 3); if (p === couloir + 1 && suiteIci >= 2) p = (p + 1 + Math.floor(Math.random() * 2)) % 3;
+    suiteIci = p === couloir + 1 ? suiteIci + 1 : 0;
+    const trois = autres.slice(); trois.splice(p, 0, s.bon);
+    ob = { s, o: EV_OUTILS[s.bon], t: 0, trois, T: S.T, V: S.V, Z: D + ZJ + .25 + (S.T + .9) * S.V, pris: null, casse: 0, phase: 'course', attente: 0 };
+    geste = false;
+    noms().forEach((n, i) => { n.textContent = EV_OUTILS[trois[i]].nom; n.style.visibility = 'hidden'; });
+    dire(ob.o.texte, '', ob.o.img);
+  }
+  const gain = s => s.rate ? Math.round(EV_SALLES[s.salle].pts / 4) : EV_SALLES[s.salle].pts;
+  function choisir(){
+    const s = ob.s, juste = ob.trois[couloir + 1] === s.bon, avant = { s, ob, gains: gains.slice(), bons, traites, dansCouloir, ajout: null };
+    ob.pris = ob.trois[couloir + 1]; ob.x0 = xJ; ob.tp = 0; ob.phase = juste ? 'coupe' : 'choc';
+    if (!s.rate) dansCouloir++;
+    if (juste) { const g = gain(s); gains[s.salle] += g; traites++; if (!s.rate) bons++; dire(`Bien vu, c’est <b>${ob.o.le}</b> ! <b>+${g} points</b>`, 'bien'); }
+    else {
+      gains[s.salle] = Math.max(0, gains[s.salle] - Math.ceil(gain(s) / 2));
+      if (!s.rate) { avant.ajout = { bon: s.bon, salle: s.salle, rate: true }; salles[salle].splice(1, 0, avant.ajout); } else traites++;   // l'obstacle revient une fois, pour un quart des points
+    }
+    if (geste) journal = []; else { journal.push(avant); if (journal.length >= 3) return absent(); }
+    afficher();
+  }
+  /* Trois obstacles sans toucher l'écran : le jeu attend, et ces obstacles ne comptent pas */
+  function absent(){
+    const j = journal; journal = []; ({ gains, bons, traites, dansCouloir } = j[0]);
+    salles[salle] = salles[salle].filter(s => !j.some(a => a.ajout === s));
+    for (const a of j.reverse()) if (!salles[salle].includes(a.s)) salles[salle].unshift(a.s);
+    const ajouts = j.map(a => a.ajout).filter(Boolean); salles[salle] = salles[salle].filter(s => !ajouts.includes(s));
+    ob = null; suiteIci = 0; calme = 1; noms().forEach(n => n.style.visibility = 'hidden'); dire(''); afficher();
+    etat = 'pause'; q('#ev-absent').hidden = false;
+  }
+
+  /* ── Le décor ── */
+  function semer(){
+    const choix = DECORS[theme].meubles;
+    while (!mur && prochain < D + 8.5) {
+      for (const c of [-1, 1]) {
+        let m; do m = choix[Math.random() * choix.length | 0]; while (m[0] === dernier);
+        dernier = m[0]; meubles.push({ nom: m[0], e: m[1], X: c * (m[0] === 'echelle' ? 300 : 286), Z: prochain + (c > 0 ? .6 : 0) });
+      }
+      prochain += 1.35;
+    }
+    meubles = meubles.filter(m => m.Z > D + .55 && (!mur || m.Z < mur.Z - (mur.dir && Math.sign(m.X) === mur.dir ? OUVERT + .15 : .25)));
+  }
+  const montrerFleche = d => { const b = q('#ev-tourne'); b.hidden = !d; b.className = d > 0 ? 'd' : 'g'; b.setAttribute('aria-label', 'Tourner à ' + nomDir(d)); };
+  function allerAuBout(){ // un virage vers un autre décor, ou la porte de sortie
+    const sortie = salle === 2 && !salles[2].length, dir = sortie ? 0 : Math.random() < .5 ? -1 : 1;
+    mur = { Z: D + 7.6, dir, theme: sortie ? theme : themes.shift() || 'bois', tourne: false, ouvre: 0 }; journal = [];
+    dire(sortie ? '<b>La sortie !</b>' : DOIGT ? `Virage ! <b>Glisse le doigt vers la ${nomDir(dir)}</b>` : `Virage ! <b>Appuie sur la flèche ${dir > 0 ? '→' : '←'}</b>`);
+    montrerFleche(dir);
+  }
+  function tourner(){ // l'ancien couloir glisse sur le côté, le nouveau arrive
+    const c = document.createElement('canvas'); c.width = L; c.height = H; monde(); c.getContext('2d').drawImage(cv, 0, 0);
+    pan = { vieux: c, dir: mur.dir, t: 0 }; theme = mur.theme; mur = null; meubles = []; D = 0; prochain = .9; couloir = 0; dansCouloir = 0; calme = .3; dire('');
+    if (!salles[salle].length) { salle++; calme = 2.8; annoncer(); afficher(); }
+    semer();
+  }
+  function dessinerBout(){
+    const z = mur.Z - D; if (z >= ZFOND) return;
+    cx.save(); cx.globalAlpha = fondu(z);
+    if (mur.dir) {
+      const s = img.fleche, k = 3 / z; cx.translate(VX, VY + (HF - 200) / z); cx.scale(mur.dir, 1); cx.drawImage(s, -s.width * k / 2, -s.height * k / 2, s.width * k, s.height * k);
+    } else {
+      const o = doux(mur.ouvre), l = 32 * 3.7 / z, h = 48 * 3.7 / z, y = VY + HF / z - h, c = 9 / z, s = img.issue, k = 2.4 / z;
+      cx.fillStyle = '#3b2a20'; cx.fillRect(VX - l - c, y - c, 2 * l + 2 * c, h + c); cx.fillStyle = '#fff6d8'; cx.fillRect(VX - l, y, 2 * l, h);
+      for (const d of [-1, 1]) { cx.save(); cx.translate(VX + d * l, y); cx.scale(-d * (1 - o * .82), 1); cx.drawImage(img.porte, 0, 0, l, h); cx.restore(); }
+      cx.drawImage(s, VX - s.width * k / 2, VY + (HF - 200) / z - s.height * k, s.width * k, s.height * k);
+    }
+    cx.restore();
+  }
+
+  /* ── Une image du jeu : ce qui avance ── */
+  /* Les outils arrivent vite, restent devant l'élève pour qu'il réfléchisse, puis viennent à lui */
+  const zOutil = o => { const t = o.t, T = o.T; return t < 1.3 ? entre(7, 2, doux((t - .4) / .9)) : t < T - .6 ? entre(2, 1.8, (t - 1.3) / (T - 1.9)) : entre(1.8, 1, (t - T + .6) / .6) - Math.max(0, t - T) * o.V; };
+  function eclats(n, coul, x, y){ for (let i = 0; i < n; i++) grains.push({ x, y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 190, t: .5 + Math.random() * .4, c: coul[i % coul.length], r: 2 + Math.random() * 3 | 0 }); }
+  const rangs = o => o.rangs || [img[o.img].height * 1.125];
+  function avancer(dt){
+    if (etat === 'pause' || etat === 'rien') return;
+    let v = EV_SALLES[salle].V;
+    if (pan) { pan.t += dt / .5; if (pan.t >= 1) pan = null; }
+    if (mur) {
+      const z = mur.Z - D;
+      if (mur.dir) { v = z > 2.6 ? 2.6 : 1.8; if (z <= 1.75) { if (mur.tourne) { tourner(); } else v = 0; } }
+      else {
+        couloir = 0; v = 2.1;
+        if (z < 3.2) mur.ouvre = Math.min(1, mur.ouvre + dt / .7);
+        if (z < 1.02) { v = 0; if (etat === 'jeu') { etat = 'fin'; dire('<b>Tu es dehors !</b>', 'bien'); setTimeout(terminer, 900); } }
+      }
+    } else if (ob) {
+      const o = ob.o, zo = ob.Z - D;
+      ob.t += dt;
+      if (ob.phase === 'course' && ob.t >= ob.T) { choisir(); if (!ob) return; }
+      else if (ob.phase === 'coupe') {
+        ob.tp += dt;
+        if (ob.tp > .55 && !ob.casse) { ob.casse = .001; for (const r of rangs(o)) eclats(12, ['#fff3cf', '#e0931f', '#c9c6c8'], VX, VY + (HF - r) / zo); }
+      } else if (ob.phase === 'choc' && zo <= 1.3) {
+        if (!ob.attente) { secousse = .35; eclats(14, ['#cfc1b9', '#a98e74'], VX + xJ / ZJ, H - 24); dire(`Il fallait <b>${o.le}</b> : ${o.pq}`, 'aie', o.img); }
+        ob.attente += dt; v = 0;
+        if (ob.attente > 3.6) { ob.phase = 'coupe'; ob.pris = ob.s.bon; ob.tp = 0; ob.secours = true; }
+      }
+      if (ob.casse) ob.casse += dt;
+      if (ob.secours && ob.tp < .7) v = 0;
+      if (ob.casse > .1 && zo < .5) { ob = null; noms().forEach(n => n.style.visibility = 'hidden'); calme = .7; }
+    } else if (etat === 'jeu' && (calme -= dt) <= 0) suivant();
+    D += v * dt; pas = v ? pas + dt * 13 : 0;
+    xJ += (couloir * 215 - xJ) * Math.min(1, dt * 13);
+    secousse = Math.max(0, secousse - dt);
+    for (const g of grains) { g.t -= dt; g.x += g.vx * dt; g.y += g.vy * dt; g.vy += 620 * dt; }
+    grains = grains.filter(g => g.t > 0);
+    semer();
+  }
+  /* ── Une image du jeu : ce qui se dessine ── */
+  function moitie(nom, z, leve, c){ // une moitié d'obstacle, qui tombe quand il est réglé
+    const s = ombre(nom, z), k = 2.25 / z, w = s.width / 2, t = c ? Math.min(1, c / .35) : 0, y = VY + (HF - leve) / z;
+    for (const d of [-1, 1]) {
+      cx.save(); cx.globalAlpha = fondu(z); cx.translate(VX + d * 250 / z, y); cx.rotate(d * -1 * t * t * 1.25);
+      cx.drawImage(s, d < 0 ? 0 : w, 0, w, s.height, d < 0 ? 0 : -w * k, -s.height * k / 2, w * k, s.height * k); cx.restore();
+    }
+  }
+  function halo(x, y, r, ici){ for (const [t, a] of [[1, .22], [.84, .34]]) { cx.fillStyle = `rgba(255,${ici ? 214 : 240},${ici ? 110 : 205},${ici ? a * 1.7 : a})`; cx.beginPath(); cx.arc(x, y, r * t, 0, 7); cx.fill(); } }
+  function sol(x, y, r){ cx.fillStyle = 'rgba(30,18,12,.5)'; cx.beginPath(); cx.ellipse(x, y, r, r * .26, 0, 0, 7); cx.fill(); }
+  function monde(){
+    decor(D); if (mur) dessinerBout();
+    const scene = meubles.map(m => [m.Z - D, () => poser(m.nom, m.X, m.Z - D, m.e)]);
+    if (ob && ob.Z - D < ZFOND) { const z = ob.Z - D; if (z > .4) scene.push([z, () => {
+      poser('poteau', -250, z, 1.9); poser('poteau', 250, z, 1.9);
+      for (const r of rangs(ob.o)) moitie(ob.o.img, z, r, ob.casse);
+    }]); }
+    scene.filter(s => s[0] < ZFOND).sort((a, b) => b[0] - a[0]).forEach(s => s[1]());
+  }
+  const calmeVisuel = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function dessiner(){
+    if (!H) return;
+    cv.style.transform = secousse && !calmeVisuel ? `translate(${(Math.random() - .5) * 30 * secousse}px,${(Math.random() - .5) * 30 * secousse}px)` : '';
+    monde();
+    if (pan) {
+      copie.width = L; copie.height = H; copie.getContext('2d').drawImage(cv, 0, 0);
+      const t = pan.t < .5 ? 2 * pan.t * pan.t : 1 - 2 * (1 - pan.t) ** 2, x = Math.round(L * t) * -pan.dir;
+      cx.drawImage(pan.vieux, x, 0); cx.drawImage(copie, x + L * pan.dir, 0);
+    }
+    cx.save();
+    const k = cv.clientWidth / L, N = noms();
+    if (ob) {
+      const z = zOutil(ob), pris = ob.phase !== 'course', caisse = salle === 2;
+      ob.trois.forEach((n, i) => {
+        const s = img[caisse ? 'caisse' : n], x = VX + (i - 1) * 215 / z, e = Math.min(1.5, 1.9 / z), y = VY + HF / z - 24 * e, ici = i - 1 === couloir, el = N[i];
+        if (pris || ob.t < .4) { el.style.visibility = 'hidden'; if (pris && z > .5 && n !== ob.pris) cx.drawImage(s, x - s.width * e / 2, y - s.height * e, s.width * e, s.height * e); return; }
+        const b = Math.sin(ob.t * 4 + i) * 2;
+        sol(x, VY + HF / z, 34 * e); halo(x, y - 36 * e, 50 * e, ici);
+        cx.drawImage(s, Math.round(x - s.width * e / 2), Math.round(y - 36 * e - s.height * e / 2 + b), Math.round(s.width * e), Math.round(s.height * e));
+        el.classList.toggle('ici', ici); el.style.visibility = ob.t > 1 && salle !== 1 ? 'visible' : 'hidden';
+        el.style.transform = `translate(${x * k}px,${(y + 9) * k}px) translate(-50%,0)`;
+      });
+    }
+    const px = Math.round(VX + xJ / ZJ), f = (pas | 0) % 8, choc = ob && ob.phase === 'choc' && ob.attente > 0; // le coureur
+    sol(px, H - 11, 27);
+    cx.save(); cx.translate(px, H - 10); if (pan) cx.rotate(pan.dir * Math.sin(Math.PI * pan.t) * .16); if (choc) cx.rotate(ob.attente < .3 ? -.9 * ob.attente : -.27 + Math.min(.27, (ob.attente - .3) * .5));
+    cx.drawImage(img.coureur, f * 64, 0, 64, 64, -64, -124, 128, 128); cx.restore();
+    if (ob && ob.pris && (ob.phase === 'coupe' || (ob.phase === 'choc' && ob.attente))) { // l'outil travaille sur l'obstacle
+      const bon = img[ob.s.bon], zo = Math.max(.9, ob.Z - D);
+      if (ob.phase === 'choc') { halo(VX, H * .52, 74, 1); cx.drawImage(bon, VX - bon.width * .75, H * .52 - bon.height * .75, bon.width * 1.5, bon.height * 1.5); }
+      else if (ob.tp < .95) {
+        const t = doux(ob.tp / .5), x0 = ob.secours ? VX : VX + ob.x0 / ZJ, y0 = ob.secours ? H * .52 : H - 90, e = entre(1.3, 1.5 / zo + .3, t);
+        cx.save(); cx.translate(entre(x0, VX, t), entre(y0, VY + (HF - 105) / zo, t)); cx.rotate(ob.tp > .5 ? Math.sin(ob.tp * 50) * .18 : 0);
+        cx.drawImage(bon, -bon.width * e / 2, -bon.height * e / 2, bon.width * e, bon.height * e); cx.restore();
+      }
+    }
+    for (const g of grains) { cx.fillStyle = g.c; cx.fillRect(g.x | 0, g.y | 0, g.r, g.r); }
+    cx.restore();
+  }
+  function image(t){
+    if (!racine || !racine.isConnected) { boucle = 0; return; }
+    const dt = Math.min(.05, (t - avantT) / 1000); avantT = t;
+    if (etat !== 'pause') { avancer(dt); if (racine) dessiner(); }
+    boucle = requestAnimationFrame(image);
+  }
+
+  /* ── Commandes : glisser, toucher un couloir, flèches du clavier ── */
+  function bouger(d){
+    if (etat !== 'jeu') return;
+    geste = true;
+    if (mur) { if (d && d === mur.dir && !mur.tourne) { mur.tourne = true; montrerFleche(0); dire(`<b>À ${nomDir(d)} !</b>`, 'bien'); } return; }
+    couloir = Math.max(-1, Math.min(1, couloir + d));
+  }
+  function pauser(){ if (etat === 'jeu') { etat = 'pause'; q('#ev-arret').hidden = false; } }
+  function reprendre(){ for (const e of racine.querySelectorAll('.ev-ecran')) e.hidden = true; if (etat === 'pause') etat = 'jeu'; geste = true; }
+  let doigt = null, parRegles = false;
+  function regles(on){ // la fenêtre des règles met le jeu en pause
+    if (!racine) return;
+    if (on && etat === 'jeu') { etat = 'pause'; parRegles = true; } else if (!on && parRegles) { parRegles = false; if (etat === 'pause') etat = 'jeu'; }
+  }
+  addEventListener('pointermove', e => { if (doigt && e.pointerId === doigt.id && Math.abs(e.clientX - doigt.x) > 36) { bouger(Math.sign(e.clientX - doigt.x)); doigt.x = e.clientX; doigt.glisse = true; } });
+  addEventListener('pointerup', e => {
+    if (!doigt || e.pointerId !== doigt.id) return;
+    if (!doigt.glisse && etat === 'jeu') { const r = cv.getBoundingClientRect(), c = Math.max(0, Math.min(2, (e.clientX - r.left) / r.width * 3 | 0)) - 1; if (mur) bouger(c); else { couloir = c; geste = true; } }
+    doigt = null;
+  });
+  addEventListener('pointercancel', () => doigt = null);
+  addEventListener('keydown', e => { if (!racine || !racine.isConnected || document.querySelector('.rg-voile, .modal-bg.open')) return; if (e.key === 'ArrowLeft') bouger(-1); if (e.key === 'ArrowRight') bouger(1); if (e.key === 'Escape') pauser(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && racine && racine.isConnected) pauser(); });
+
+  function terminer(){ const f = fini, r = { points: points(), gains: gains.slice(), bons }; etat = 'rien'; cancelAnimationFrame(boucle); boucle = 0; racine = null; main.classList.remove('en-jeu'); f(r); }
+  function taille(){ if (!racine || !racine.isConnected) return; racine.style.height = Math.max(320, innerHeight - racine.getBoundingClientRect().top - scrollY - 6) + 'px'; preparer(); dessiner(); }
+  addEventListener('resize', taille);
+
+  function demarrer(surFin){
+    fini = surFin; main.style.zoom = ''; main.classList.add('en-jeu'); scrollTo(0, 0);
+    main.innerHTML = `<div id="evasion">
+      <div class="ev-barre"><b id="ev-salle">Salle 1</b><div class="ev-piste"><i></i></div><span id="ev-pts">0 point</span><button type="button" id="ev-pause">Pause</button></div>
+      <div id="ev-jeu"><canvas></canvas><div class="ev-nom"></div><div class="ev-nom"></div><div class="ev-nom"></div>
+        <div id="ev-consigne" class="sans" aria-live="polite"><canvas></canvas><span id="ev-texte"></span></div>
+        <button type="button" id="ev-tourne" hidden><svg viewBox="0 0 60 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h42M33 12l18 18-18 18"/></svg></button>
+        <div class="ev-ecran" id="ev-charge"><div class="ev-carte"><p style="margin:0">L’atelier ouvre…</p></div></div>
+        <div class="ev-ecran" id="ev-arret" hidden><div class="ev-carte"><h2>Pause</h2><button type="button" class="fort" data-ev="reprendre">Reprendre</button> <button type="button" data-ev="credits">Crédits</button></div></div>
+        <div class="ev-ecran" id="ev-absent" hidden><div class="ev-carte"><h2>Tu es toujours là ?</h2><p>Tu n’as pas bougé pendant trois obstacles. Ils ne comptent pas : tu les retrouveras.</p><button type="button" class="fort" data-ev="reprendre">Je suis là</button></div></div>
+        <div class="ev-ecran" id="ev-merci" hidden><div class="ev-carte"><h2>Crédits</h2><ul>${EV_CREDITS}</ul><button type="button" data-ev="retour">Retour</button></div></div>
+      </div></div>`;
+    racine = document.getElementById('evasion'); cv = q('#ev-jeu > canvas'); cx = cv.getContext('2d', { alpha: false }); H = 0; etat = 'rien';
+    q('#ev-pause').onclick = pauser; q('#ev-tourne').onclick = () => { if (mur) bouger(mur.dir); };
+    for (const b of racine.querySelectorAll('[data-ev]')) b.onclick = () => { if (b.dataset.ev === 'reprendre') return reprendre(); q('#ev-merci').hidden = b.dataset.ev === 'retour'; q('#ev-arret').hidden = b.dataset.ev !== 'retour'; };
+    q('#ev-jeu').addEventListener('pointerdown', e => { if (!e.target.closest('.ev-ecran, #ev-tourne')) doigt = { id: e.pointerId, x: e.clientX, glisse: false }; });
+    const ici = racine;
+    return charger().then(() => {
+      if (racine !== ici || !ici.isConnected) return;
+      nouvelle(); taille(); cancelAnimationFrame(boucle); boucle = requestAnimationFrame(t => { avantT = t; image(t); });
+    }, () => { q('#ev-charge').innerHTML = '<div class="ev-carte"><p>Les images ne se chargent pas. Vérifie ta connexion, puis recharge la page.</p></div>'; });
+  }
+  const lire = () => ({ etat, salle, theme, couloir, points: points(), gains, bons, traites, mur: mur && { dir: mur.dir, z: mur.Z - D }, ob: ob && { t: ob.t, T: ob.T, phase: ob.phase, bon: ob.trois.indexOf(ob.s.bon) - 1, outil: ob.s.bon, trois: ob.trois, rate: ob.s.rate, attente: ob.attente } });
+  return { demarrer, regles, lire, avancer, bouger, tirer, mauvais, dessiner };
+})();
+
+function setPhase(){}   // pas d'étapes affichées dans ce jeu : la barre verte suffit
+/* ════════════════ DÉBUT ET FIN DE PARTIE ════════════════ */
+function startEvasion(){
+  EV.demarrer(finEvasion).then(() => Regles.lancement());
+}
+function finEvasion({ points, gains, bons }){
+  finish(JEUX.find(j => j.id === 'evasion'), points, [
+    ['Salle 1 : image et nom', `${gains[0]} / 80`], ['Salle 2 : image seule', `${gains[1]} / 120`], ['Salle 3 : nom seul', `${gains[2]} / 200`], ['Bon outil du premier coup', `${bons} / 24`]
+  ], points >= 360 ? 'Quelle évasion ! Tu connais les outils de l’atelier et leur usage.'
+    : points >= 200 ? 'Bien joué ! Rejoue pour mieux reconnaître les outils des salles 2 et 3.'
+    : 'Tu es sorti ! Relis la fiche du TP 2.5 pour revoir à quoi sert chaque outil, puis réessaie.');
+}
+Regles.definir({ titre: 'L’évasion de l’atelier', fiche: 'rattraper-tp2-5.html', pause: on => EV.regles(on), etapes: [
+  { titre: 'Le but', texte: 'Tu es enfermé dans l’atelier ! Cours jusqu’à la <b>sortie</b>. Sur le chemin, chaque obstacle demande <b>le bon outil</b>.' },
+  { titre: 'Attrape le bon outil', texte: ['Lis ce qu’il faut faire, puis va dans le couloir du bon outil.', matchMedia('(any-pointer: coarse)').matches ? '<b>Glisse le doigt</b> à gauche ou à droite, ou <b>touche</b> un couloir.' : 'Utilise les flèches <b>←</b> et <b>→</b> du clavier, ou clique sur un couloir.'] },
+  { titre: 'Dans les virages', texte: 'Au bout du couloir, tourne du côté de la <b>flèche verte</b>. Prends ton temps : tu ne perds pas de points.' },
+  { titre: 'Trois salles', texte: ['Salle 1 : tu vois l’image et le nom. Salle 2 : <b>l’image seule</b>. Salle 3 : <b>le nom seul</b>.', 'Ça va de plus en plus vite, mais ça rapporte de plus en plus !'] },
+  { titre: 'Les points', texte: 'Mauvais outil ? Tu trébuches, tu perds quelques points et l’obstacle revient plus loin. <b>400 points</b> maximum.' }
+] });
+
+buildClassGrid();
+if (maClasse) { $('#classname').textContent = pourQui(); }
+// Mode prof : code déjà tapé sur cet appareil (ici, sur l'écran fermé ou dans l'espace prof) → on ne le redemande pas
+if (codeProf) {
+  $('#welcome').classList.remove('open');
+  Classement.codeProfValide(codeProf).then(ok => {
+    if (ok) { choixClasse = PROF.id; buildClassGrid(); confirmClass(); }
+    else { try { localStorage.removeItem('fmtt-code-prof'); } catch (e) {} codeProf = ''; openModal('welcome'); }
+  });
+}
+</script>
+</body>
+</html>

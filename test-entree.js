@@ -17,7 +17,7 @@
    ► Image en haut du test (demande de Denis, 10/12) : img/tests/tpX-Y.jpg (16:9, 1280 px de large environ),
      Depuis le 11/12 : VRAIES PHOTOS libres de droit (choix de Denis), sans crédit visible sur le site :
      1.1 Pixabay 211994 (12019) · 1.2 Pixabay 6257405 (MarkusSteinacher) · 1.3 Pixabay 864983 (picjumbo_com)
-     1.6 Pixabay 2820951 (falconp4) · 2.3 Unsplash ngLt4Y1vI_Q (Devin Berko) · 2.4 Unsplash hr849SrBjTg (Phil Hearing)
+     1.6 Pixabay 2820951 (falconp4) · 2.3 Unsplash ngLt4Y1vI_Q (Devin Berko) · 2.4 Unsplash hr849SrBjTg (Phil Hearing) · 2.5 Pixabay 4607203
      puis ajouter le TP à IMAGES ci-dessous. Sans image, le test s'affiche comme avant.
    ► La page doit avoir les classes habituelles : .card .step-title .q-text .options .opt
      .feedback .btn-row .btn .btn-accent .btn-ghost .jude.
@@ -27,7 +27,7 @@ const TestEntree = (function () {
   /* Quand le test revient-il ? 'page' = à chaque ouverture de la page (pas pour un « Rejouer ») */
   const MODE = 'page';
   /* TP qui ont une image dans img/tests/ (tp1-1.jpg…) */
-  const IMAGES = new Set(['1.1', '1.2', '1.3', '1.6', '2.3', '2.4']);
+  const IMAGES = new Set(['1.1', '1.2', '1.3', '1.6', '2.3', '2.4', '2.5']);
   const reussis = {};          // TP réussis depuis l'ouverture de la page
   const vues = {};             // questions déjà posées (par TP), pour donner de nouvelles questions
   let T = null;
