@@ -292,6 +292,7 @@ async function chargerStats() {
     const rep = await fetch(CLASSEMENT_URL.trim() + '?action=stats', { signal: ctrl.signal, cache: 'no-store' });
     const json = await rep.json();
     if (!json.ok || !json.classes) throw new Error(json.erreur || 'pas de statistiques');
+    Classement.periodeDe(json);   // périodes terminées : badges « Podium de période » et « La progression »
     return json.classes;
   } finally { clearTimeout(minuterie); }
 }
@@ -517,13 +518,15 @@ function classementGeneral() {
 
 /* Niveaux de badges gagnés par chaque classe (Denis, 1/1/2027) : seulement ici, dans les statistiques du prof */
 function blocNiveaux() {
+  const podium = Badges.podiumEnCours(stats);
   const l = Badges.classement(stats), max = Math.max(1, ...l.map(x => x[1]));
   return `<h2>Les badges de l’année</h2>
     <div class="carte"><div class="liste">${l.map(([c, n, p], i) => `<div class="ligne-b">
         <div class="haut"><span class="nom"><span class="pos">${ordinal(i + 1)}</span>${c}</span>
           <span class="chiffre">${n} <small>niveau${n > 1 ? 'x' : ''} · ${nb(p)} pts sur l’année</small></span></div>
         <div class="piste"><span style="width:${n ? Math.max(3, n / max * 100) : 0}%"></span></div></div>`).join('')}</div>
-      <p class="note">Chaque niveau de badge compte pour 1. En cas d’égalité, la classe qui a le plus de points sur l’année passe devant. Les élèves ne voient pas ce tableau.</p></div>`;
+      <p class="note">Chaque niveau de badge compte pour 1. En cas d’égalité, la classe qui a le plus de points sur l’année passe devant. Les élèves ne voient pas ce tableau.</p>
+      ${podium.length ? `<p class="note"><b>Podium de la période en cours :</b> ${podium.join(', ')}. Si la période se terminait aujourd’hui, ces classes gagneraient un niveau de plus (« Podium de période »).</p>` : ''}</div>`;
 }
 
 /* ── Vue « Tout l'atelier » ── */

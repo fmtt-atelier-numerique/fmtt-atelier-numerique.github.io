@@ -49,7 +49,8 @@ function periodeEnCours() {
   let rentree = debut;             // premier jour d'école : ni week-end, ni congé
   while ([0, 6].indexOf(new Date(rentree + 'T12:00:00Z').getUTCDay()) >= 0 ||
          CONGES.some(function (c) { return rentree >= c[0] && rentree <= c[1]; })) rentree = plus(rentree, 1);
-  return { debut: debut, rentree: rentree };
+  // debuts = début de chaque période jusqu'à aujourd'hui (pour les badges : podium et progression)
+  return { debut: debut, rentree: rentree, debuts: finies.map(function (c) { return plus(c[1], 1); }) };
 }
 function atelierOuvert() {
   const d = new Date();
@@ -279,11 +280,13 @@ function totaux() {
   const n = sh.getLastRow() - 1;
   const t = totauxEnCache(cache);
   const jour = aujourdhui();
-  if (t && t.lignes === n && t.jour === jour && t.periode !== undefined) return t;
+  if (t && t.lignes === n && t.jour === jour && t.periode !== undefined && (!t.periode || t.periode.finies)) return t;
   const lignes = n > 0 ? sh.getRange(2, 1, n, 5).getValues() : [];   // colonnes Date, TP, Classe, Jeu, Points
   const tps = {}, duJour = {};
   const periode = periodeEnCours(), avant = {};
-  const debut = periode && Utilities.parseDate(periode.debut, 'Europe/Brussels', 'yyyy-MM-dd');
+  const debuts = periode ? periode.debuts.map(function (j) { return Utilities.parseDate(j, 'Europe/Brussels', 'yyyy-MM-dd'); }) : [];
+  const debut = debuts.length ? debuts[debuts.length - 1] : null;
+  const finies = debuts.slice(1).map(function () { return {}; });   // total de chaque classe, par période terminée
   for (let i = 0; i < lignes.length; i++) {
     const tp = String(lignes[i][1]), c = String(lignes[i][2]);
     if (!tpValide(tp) || !c) continue;
@@ -295,10 +298,13 @@ function totaux() {
     if (debut && d instanceof Date && d < debut) {
       const a = (avant[tp] = avant[tp] || {});
       a[c] = (a[c] || 0) + (Number(lignes[i][4]) || 0);
+      let k = finies.length - 1;
+      while (k > 0 && d < debuts[k]) k--;
+      if (k >= 0) finies[k][c] = (finies[k][c] || 0) + (Number(lignes[i][4]) || 0);
     }
     if (d instanceof Date && Utilities.formatDate(d, 'Europe/Brussels', 'yyyy-MM-dd') === jour) duJour[c] = (duJour[c] || 0) + 1;
   }
-  if (periode) periode.avant = avant;
+  if (periode) { periode.avant = avant; periode.finies = finies.filter(function (f) { return Object.keys(f).length; }); }
   const res = { lignes: n, jour: jour, tps: tps, aujourdhui: duJour, periode: periode };
   rangerTotaux(cache, res);
   return res;

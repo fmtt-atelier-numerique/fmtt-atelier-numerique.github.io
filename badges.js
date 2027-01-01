@@ -26,6 +26,8 @@ const Badges = (() => {
     qualite: '<path d="M-11 -4 L-6 -10 H6 L11 -4 L0 10 Z" fill="#fff"/><path d="M-11 -4 H11 M-4 -10 L-2 -4 L0 10 L2 -4 L4 -10" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
     mots: '<path d="M-12 -8 C-7 -10 -3 -9 0 -6 C3 -9 7 -10 12 -8 V9 C7 7 3 8 0 10 C-3 8 -7 7 -12 9 Z" fill="#fff"/><path d="M0 -6 V10" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>',
     atelier: '<path d="M-12 10 V-2 L0 -11 L12 -2 V10 Z" fill="#fff"/><rect x="-4" y="2" width="8" height="8" fill="rgba(0,0,0,.25)"/>',
+    medaille: '<path d="M-7 -12 L-2 -3 M7 -12 L2 -3" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="4" r="7.5" fill="#fff"/><path d="M0 -.5 L1.4 2.5 L4.6 2.8 L2.2 5 L2.9 8.2 L0 6.5 L-2.9 8.2 L-2.2 5 L-4.6 2.8 L-1.4 2.5 Z" fill="rgba(0,0,0,.28)"/>',
+    progression: '<rect x="-12" y="5" width="5" height="6" fill="#fff"/><rect x="-4" y="1" width="5" height="10" fill="#fff"/><rect x="4" y="-3" width="5" height="14" fill="#fff"/><path d="M-11 -2 L5 -10 M0 -11.5 L6 -10.5 L3.5 -5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     champion: '<path d="M-11 7 L-11 -7 L-5 -1 L0 -10 L5 -1 L11 -7 L11 7 Z" fill="#fff"/>'
   };
   /* Médaille « écrou de l'atelier » (choix de Denis 15/12, style C) :
@@ -104,6 +106,11 @@ const Badges = (() => {
   /* Textes courts (Denis 15/12 au soir : « simplifie ce qui est écrit dans les badges ») :
      « but » = ce qu'il faut faire, en quelques mots ; la ligne du bas est faite par texte() ci-dessous.
      unite = [singulier, pluriel]. */
+  /* Points de la classe dans chaque période (les périodes terminées, puis celle en cours) */
+  const parPeriode = (c, s) => { const f = Classement.periodesFinies().map(p => p[c] || 0); return [...f, Math.max(0, (s.points || 0) - f.reduce((a, b) => a + b, 0))]; };
+  const trois = pts => TOUTES.filter(c => pts(c) > 0).sort((a, b) => pts(b) - pts(a)).slice(0, 3);
+  const podiums = c => Classement.periodesFinies().filter(p => trois(x => p[x] || 0).includes(c)).length;
+  const podiumEnCours = tous => trois(c => tous[c] ? parPeriode(c, tous[c]).pop() : 0);
   const BADGES = [
     { id: 'points', defi: 'points', picto: 'points', nom: 'Les bâtisseurs', paliers: [50000, 100000, 250000, 500000],
       but: 'Ta classe gagne des points dans tous les jeux.', valeur: s => s.points, unite: ['point', 'points'] },
@@ -114,7 +121,7 @@ const Badges = (() => {
       but: 'Ta classe joue chaque semaine, sans en rater une.', valeur: (s, c, tous) => Math.min(meilleureSuite(s, tous), 10),
       unite: ['semaine d’affilée', 'semaines d’affilée'] },
     // 3 niveaux (Denis 15/12) : 1 = 3e, 2 = 2e, 3 = 1re du classement général ; baisse si la classe recule
-    { id: 'podium', picto: 'podium', nom: 'Le podium', paliers: [1, 2, 3], peutBaisser: true, sansPiste: true,
+    { id: 'podium', picto: 'podium', nom: 'Le podium de l’année', paliers: [1, 2, 3], peutBaisser: true, sansPiste: true,
       but: 'Ta classe est dans les 3 premières de l’année.',
       valeur: (s, c, tous) => { const r = rangGeneral(c, tous); return !r || r > 3 ? 0 : 4 - r; },
       defiTexte: e => `la ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]} place de l’année`,
@@ -134,6 +141,20 @@ const Badges = (() => {
     // « parfaites » vient du script Google ; sans le nouveau script, on compte 1 si le record de la classe est de 400.
     { id: 'parfait', defi: 'parties sans faute', picto: 'parfait', nom: 'Les sans-faute', paliers: [1, 5, 15, 30],
       but: 'Ta classe termine des parties avec 400 points.', valeur: s => parfaites(s), unite: ['partie sans faute', 'parties sans faute'] },
+    // (Denis 1/1/2027) 2 badges liés aux périodes (le classement repart à zéro à chaque rentrée). Un niveau gagné ne se perd pas.
+    { id: 'podiumperiode', picto: 'medaille', nom: 'Podium de période', paliers: [1, 2, 3, 4], sansPiste: true,
+      but: 'Ta classe finit une période dans les 3 premières du classement.', valeur: (s, c) => podiums(c),
+      defiTexte: e => e.suivant > 1 ? `finir ${e.suivant} périodes dans les 3 premières` : 'finir une période dans les 3 premières',
+      reste: e => e.v ? `Déjà <b>${pluriel(e.v, 'podium')}</b>. Le suivant se joue à la fin de la période.` : 'Le podium compte à la fin de chaque période.',
+      gagne: () => 'Défi réussi : 4 podiums !' },
+    { id: 'progression', picto: 'progression', nom: 'La progression', paliers: [1, 2, 3],
+      but: 'Ta classe fait plus de points que pendant la période d’avant.',
+      valeur: (s, c) => parPeriode(c, s).filter((p, i, l) => i && p > l[i - 1]).length,
+      avance: (s, c) => { const [av, p] = parPeriode(c, s).slice(-2); return p > av ? 0 : av ? p / av : 0; },
+      defiTexte: () => 'faire mieux que la période d’avant',
+      reste: (e, s, c) => { const [av, p] = parPeriode(c, s).slice(-2);
+        return p > av ? 'Réussi pour cette période ! La suite après les prochaines vacances.' : `Déjà <b>${nb(p)}</b> points, encore <b>${nb(av - p + 1)}</b> !`; },
+      gagne: () => 'Défi réussi : 3 fois mieux que la période d’avant !' },
     { id: 'champion', picto: 'champion', nom: 'Les champions', paliers: [1, 2, 3, 4], peutBaisser: true, sansPiste: true,   // 1re de 1, 2, 3 puis 4 TP (Denis 15/12)
       but: 'Ta classe a le plus de points de l’année dans plusieurs TP.', valeur: (s, c, tous) => tpsPremiere(c, tous).length,
       defiTexte: e => `la 1<sup>re</sup> place de l’année dans ${e.suivant > 1 ? e.suivant + ' TP' : 'un TP'}`,   // « 1re place » : Denis trouvait « être 1re » bizarre (15/12),
@@ -151,7 +172,7 @@ const Badges = (() => {
       const plusieurs = paliers.length > 1;
       const suivant = paliers[niveau];
       const base = niveau && plusieurs ? paliers[niveau - 1] : 0;
-      const avance = suivant === undefined ? 1 : Math.max(0, Math.min(1, (v - base) / (suivant - base)));
+      const avance = suivant === undefined ? 1 : b.avance ? b.avance(s, c) : Math.max(0, Math.min(1, (v - base) / (suivant - base)));
       // couleur : niveau 1-4 pour les badges à paliers ; les autres, une fois gagnés, sont verts
       // (moins de 4 niveaux : on saute les premières couleurs, le dernier niveau est toujours vert)
       const couleur = !niveau ? 0 : plusieurs ? niveau + Math.max(0, 4 - paliers.length) : 4;
@@ -181,5 +202,5 @@ const Badges = (() => {
   const nomNiveau = e => e.niveau ? NOMS_NIV[e.couleur - 1] : 'Pas encore';
   const nomProchain = e => NOMS_NIV[couleurDe(e.niveau + 1, e.paliers.length) - 1];
 
-  return { BADGES, COULEURS_NIV, NOMS_NIV, PICTOS, medaille, parfaites, meilleureSuite, tpsPremiere, etat, niveaux, classement, defi, texte, nomNiveau, nomProchain, TP_DU_COURS };
+  return { BADGES, COULEURS_NIV, NOMS_NIV, PICTOS, medaille, parfaites, meilleureSuite, tpsPremiere, etat, niveaux, classement, podiumEnCours, defi, texte, nomNiveau, nomProchain, TP_DU_COURS };
 })();

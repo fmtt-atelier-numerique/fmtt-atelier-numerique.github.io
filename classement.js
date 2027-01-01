@@ -41,6 +41,8 @@ const TP_JEUX = [
    Denis n'a pas recollé le script. Après « fin », ils ne servent plus : sans le nouveau script, le tableau montre toute l'année. */
 const DEPART = {
   debut: '2027-01-02', rentree: '2027-01-04', fin: '2027-03-07',
+  // total de chaque classe pour chaque période terminée (ici : novembre-décembre), pour les badges « Podium de période » et « La progression »
+  finies: [{ '1A': 27155, '1B': 1402, '1C': 113760, '1D': 4865, '1E': 34221, '1F': 69073, '1G': 76604, '1H': 42443, '2A': 68922, '2B': 62831, '2C': 10607, '2D': 37356, '2E': 15332, '2F': 19605, '2G': 35131, '2H': 27924, '2I': 5819 }],
   avant: {
     '0.1': { '1A': 864, '1C': 17675, '1F': 2090, '1H': 11536, '2A': 24289, '2B': 11112, '2C': 750, '2D': 1293, '2E': 1559, '2F': 1308, '2G': 5259, '2H': 2982, '2I': 1001 },
     '1.1': { '1A': 769, '1B': 95, '1C': 812, '1E': 1802, '1F': 52710, '1H': 156, '2C': 7373, '2D': 6817, '2E': 1108, '2F': 554, '2G': 613, '2H': 2583 },
@@ -82,8 +84,10 @@ const Classement = (() => {
 
   /* ── Période : { debut, rentree, avant: { '1.6': { '1A': points } } } ou null (pas de remise à zéro connue) ── */
   const jourBelge = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Brussels' });   // AAAA-MM-JJ
+  let finies = DEPART.finies;
   function periodeDe(r) {
     if (r && r.periode) {
+      if (r.periode.finies) finies = r.periode.finies;
       const avant = {};
       Object.entries(r.periode.avant || {}).forEach(([tp, c]) => { avant[tp.replace('TP ', '')] = c; });
       return { debut: r.periode.debut, rentree: r.periode.rentree, avant };
@@ -194,7 +198,7 @@ const Classement = (() => {
       .cl-list.avec-badges .cl-barre { height: 14px; }
       a.cl-row { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
       a.cl-row:active { background: #f0eae6; }
-      .cl-badges { display: flex; gap: 0; align-items: center; min-height: 24px; width: 216px; overflow: hidden; }
+      .cl-badges { display: flex; gap: 0; align-items: center; min-height: 24px; width: 264px; overflow: hidden; }
       .cl-badges svg.med { width: 24px; height: 24px; flex-shrink: 0; }
       .cl-fleche { color: #6b4f3b; font-size: 22px; line-height: 1; margin-left: 4px; }
       .cl-astuce-haut { display: flex; align-items: center; gap: 8px; background: #f0eae6; color: #6b4f3b; border-radius: 10px;
@@ -229,6 +233,16 @@ const Classement = (() => {
       .cl-annonce ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
       .cl-annonce li { background: #fff; border-radius: 14px; padding: 11px 14px; line-height: 1.4; }
       .cl-annonce li b { display: block; font-family: Montserrat, sans-serif; color: #6b4f3b; }
+      .cl-bravo { text-align: center; margin: 0 0 12px; }
+      .cl-bravo p { font: 700 19px Montserrat, sans-serif; color: #6b4f3b; margin: 0 0 10px; }
+      .cl-bravo > small { display: block; margin-top: 6px; font-size: 14px; color: #6f625a; }
+      .cl-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; max-width: 380px; margin: 0 auto; }
+      .cl-podium b { display: block; font: 700 21px Montserrat, sans-serif; color: #000; }
+      .cl-podium small { display: block; font-size: 13px; color: #6f625a; margin-bottom: 4px; }
+      .cl-podium span { display: flex; align-items: center; justify-content: center; border-radius: 10px 10px 0 0; color: #fff; font: 700 24px Montserrat, sans-serif; }
+      .cl-podium .m1 span { height: 74px; background: #d9a400; }
+      .cl-podium .m2 span { height: 54px; background: #7f8d98; }
+      .cl-podium .m3 span { height: 40px; background: #b0622a; }
       .cl-annonce .cl-ok { display: block; width: 100%; margin-top: 16px; min-height: 52px; border: 0; border-radius: 99px; background: #4ea62e; color: #fff;
         font: 700 17px Montserrat, sans-serif; cursor: pointer; }
       .cl-rang { text-align: center; font-weight: 700; color: #6f625a; font-size: 15px; }
@@ -323,6 +337,7 @@ const Classement = (() => {
   function lireStats() {
     if (typeof Badges === 'undefined' || !enLigne()) return Promise.resolve(null);
     return appel({ action: 'stats' }).then(r => {
+      periodeDe(r);
       if (r.classes) try { localStorage.setItem(CLE_BADGES, JSON.stringify(r.classes)); } catch (e) {}
       return r.classes || null;
     }).catch(() => null);
@@ -350,12 +365,19 @@ const Classement = (() => {
   /* La même fenêtre se rouvre avec le petit « i » à côté de la date de la rentrée, pour les élèves qui ont raté le message (Denis, 1/1/2027) */
   function fenetrePeriode() {
     styles();
+    // Félicitations aux 3 premières classes de la période qui vient de finir (Denis, 1/1/2027)
+    const p = finies[finies.length - 1] || {};
+    const t = [...CLASSES[1], ...CLASSES[2]].filter(c => p[c] > 0).sort((a, b) => p[b] - p[a]).slice(0, 3);
+    const marche = i => `<div class="m${i + 1}"><b>${t[i]}</b><small>${p[t[i]].toLocaleString('fr-BE')} pts</small><span>${i + 1}</span></div>`;
+    const bravo = t.length < 3 ? '' : `<div class="cl-bravo"><p>Bravo à la ${t[0]}, la ${t[1]} et la ${t[2]} !</p>
+        <div class="cl-podium">${marche(1)}${marche(0)}${marche(2)}</div><small>Le podium de la période passée</small></div>`;
     const bg = document.createElement('div');
     bg.className = 'cl-aide-bg';
     bg.innerHTML = `
       <div class="cl-aide cl-annonce" role="dialog" aria-modal="true" aria-label="Nouvelle période">
         <button class="cl-aide-close" aria-label="Fermer">✕</button>
         <h2>Nouvelle période !</h2>
+        ${bravo}
         <ul>
           <li><b>Le classement repart à zéro</b>Toutes les classes ont de nouveau leur chance.</li>
           <li><b>Ce qui compte, ce sont les badges</b>Ils ne repartent pas à zéro. Joue pour en faire gagner d’autres à ta classe.</li>
@@ -452,5 +474,5 @@ const Classement = (() => {
     document.body.appendChild(bg);
   }
 
-  return { lire, lireGeneral, lirePeriode, periodeDe, pointsAvant, dateRentree, envoyer, html, bloc, enLigne, codeProfValide, boutonAide, aide };
+  return { lire, lireGeneral, lirePeriode, periodeDe, periodesFinies: () => finies, pointsAvant, dateRentree, envoyer, html, bloc, enLigne, codeProfValide, boutonAide, aide };
 })();
