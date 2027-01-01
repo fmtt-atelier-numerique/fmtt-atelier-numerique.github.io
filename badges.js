@@ -120,7 +120,8 @@ const Badges = (() => {
       defiTexte: e => `la ${['3<sup>e</sup>', '2<sup>e</sup>', '1<sup>re</sup>'][e.niveau]} place de l’année`,
       reste: (e, s, c, tous) => { const r = rangGeneral(c, tous); return r ? `Ta classe est ${ordinal(r)} sur toute l’année.` : 'Pas encore de points.'; },
       gagne: () => `Défi réussi : la 1<sup>re</sup> place de l’année !` },
-    { id: 'fideles', defi: 'semaines de jeu', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 20, 30],
+    // (1/1/2027) 30 semaines était impossible : 25 semaines de jeu au maximum entre le 30/11/2026 et le 2/7/2027
+    { id: 'fideles', defi: 'semaines de jeu', picto: 'fideles', nom: 'Les fidèles', paliers: [5, 10, 15, 20],
       but: 'Ta classe joue pendant beaucoup de semaines.', valeur: s => semainesJouees(s), unite: ['semaine', 'semaines'] },
     { id: 'qualite', defi: 'points de moyenne', picto: 'qualite', nom: 'La qualité', paliers: [200, 250, 300, 350],
       but: 'Ta classe fait de bons scores en moyenne.',
