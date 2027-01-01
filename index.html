@@ -284,6 +284,14 @@
     .pied .acces-prof:hover, .pied .acces-prof:focus-visible { opacity: .9; }
     @media (max-width: 900px) { .pied-boutons { grid-template-columns: 1fr; justify-items: center; } .logo-pied, .pied .acces-prof { justify-self: center; } }
     .faq .rep button { font: inherit; font-weight: 600; color: var(--brun); background: none; border: 0; border-bottom: 2px solid var(--taupe); cursor: pointer; padding: 0; }
+    /* Bouton + fenêtre des crédits de tous les jeux (Denis 1/1/2027) */
+    .faq .rep .btn-credits { display: block; margin-top: 12px; min-height: 44px; padding: 10px 20px; background: var(--brun); color: #fff; border: 0; border-radius: var(--coin); }
+    .credits { max-height: min(62vh, 520px); overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; border-radius: var(--coin); padding: 4px 20px 16px; font-size: 15px; line-height: 1.5; }
+    .credits h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--brun); margin: 16px 0 4px; }
+    .credits ul { list-style: none; margin: 0; padding: 0; }
+    .credits li { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .credits a { color: var(--brun); font-weight: 600; }
+    .btn-retour-faq { font: 600 15px 'Montserrat', sans-serif; color: var(--brun); background: none; border: 0; min-height: 44px; padding: 8px 0 0; cursor: pointer; }
 
   </style>
 </head>
@@ -401,6 +409,8 @@
           </article>
           <article class="tp" data-nouveau="2027-01-01">
             <div class="tp-titre"><span class="num">TP 2.5</span><h4>Les outils</h4></div>
+            <a class="act" data-envie="manuel" data-annee="1sec 2sec" href="m/#21vMqU6-4Oz9.YL_2BmMynWc9a7SzZTk0_w">
+              <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Manuel</b><small>Les pages du TP</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="jeu" data-annee="1sec 2sec" href="depassement-tp2-5.html">
               <span class="badge-act" aria-hidden="true"></span><span class="act-txt"><b>Jouer</b><small>L’évasion de l’atelier</small></span><span class="fl" aria-hidden="true">›</span></a>
             <a class="act" data-envie="rattraper" data-annee="1sec 2sec" data-tp="2.5" href="rattraper-tp2-5.html">
@@ -471,6 +481,43 @@
       <summary>Comment cette application a-t-elle été créée ?</summary>
       <div class="rep">Cette application a été créée par <b>Mr. Van Damme</b>, à partir du manuel <b>Manora</b> (Roguiman Éditions). Les photos sont de <b>vraies photos</b>, prises sur <b>Pexels</b>, <b>Pixabay</b> et <b>Unsplash</b>. L’application a été codée avec l’aide de <b>Claude Code</b>.</div>
     </details>
+    <details>
+      <summary>Qui a fait les images des jeux ?</summary>
+      <div class="rep">Des photographes et des dessinateurs qui <b>partagent</b> leurs images. Leurs noms sont dans les crédits.
+        <button type="button" class="btn-credits" data-credits>Voir les crédits des jeux</button></div>
+    </details>
+    </div>
+  </template>
+  <!-- Crédits de TOUS les jeux (Denis 1/1/2027) : plus dans les jeux, seulement ici (bouton de la FAQ, ou index.html#credits). Nouveau jeu = un <h3> + <ul> de plus.
+       Obligatoire pour les images LPC et Mechanic’s Tool Set du TP 2.5 (licences OGA-BY, CC BY et CC BY-SA) : ne pas les retirer. -->
+  <template id="credits-modele">
+    <div class="credits">
+      <h3>TP 1.1 · Les montagnes russes de Funland</h3>
+      <ul><li><b>Photo</b> : 12019 (Pixabay)</li></ul>
+      <h3>TP 1.2 · L’inspecteur de chantier</h3>
+      <ul><li><b>Photo</b> : MarkusSteinacher (Pixabay)</li></ul>
+      <h3>TP 1.3 · Le robot de Funland</h3>
+      <ul><li><b>Photo</b> : picjumbo_com (Pixabay)</li></ul>
+      <h3>TP 1.6 · Mission réparation</h3>
+      <ul><li><b>Photo</b> : falconp4 (Pixabay)</li></ul>
+      <h3>TP 2.3 · Le grand rangement</h3>
+      <ul><li><b>Photo</b> : Devin Berko (Unsplash)</li></ul>
+      <h3>TP 2.4 · Rush à l’atelier</h3>
+      <ul><li><b>Photos</b> : Phil Hearing (Unsplash) ; InWay, www-erzetich-com, Baejaka, Alexei_other, Bru-nO, freestocks-photos, Reginal, g-trema, ClickerHappy (Pixabay) ; autres photos de Pexels et Unsplash</li></ul>
+      <h3>TP 2.5 · L’évasion de l’atelier</h3>
+      <ul>
+        <li><b>Coureur</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-revised-character-basics">LPC Revised Character Basics</a>, Eliza Wyatt, Stephen Challener et autres (<a target="_blank" rel="noopener" href="https://static.opengameart.org/OGA-BY-3.0.txt">OGA-BY 3.0</a>)</li>
+        <li><b>Établis et objets</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-revised-workshop-tilesets">LPC Revised Workshop Tilesets</a>, bluecarrot16, JaidynReiman (<a target="_blank" rel="noopener" href="https://static.opengameart.org/OGA-BY-3.0.txt">OGA-BY 3.0</a>)</li>
+        <li><b>Sols et murs</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-floors">LPC Floors</a> (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-walls">LPC Walls</a> et <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-windows-doors">LPC Windows &amp; Doors</a> (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), bluecarrot16 et autres</li>
+        <li><b>Clé plate, caisse, latte</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/pixel-art-mechanics-tool-set-asset-pack">Mechanic’s Tool Set</a>, Devil’s Garage (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
+        <li><b>Autres outils et obstacles</b> : Pixabay, images réduites en pixels</li>
+        <li><b>Photo</b> : analogicus (Pixabay)</li>
+        <li>Les images du jeu ont été adaptées (taille, couleurs, assemblage).</li>
+      </ul>
+      <h3>Jeux du lexique</h3>
+      <ul><li><b>Photos</b> : 2427999 et Kranich17 (Pixabay)</li></ul>
+      <h3>Quiz en direct</h3>
+      <ul><li><b>Photos des mots</b> : surtout Pixabay</li></ul>
     </div>
   </template>
 </div>
@@ -493,7 +540,7 @@
 </div>
 
 <script src="classement.js?v=32"></script>
-<script src="badges.js?v=12"></script>
+<script src="badges.js?v=13"></script>
 <script src="signalement.js?v=2"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="tutoriel.js?v=21"></script>
@@ -561,6 +608,19 @@
     fond.querySelector('.jl-fermer').focus();
   }
   window.ouvrirQuestions = ouvrirQuestions;
+  // ── Crédits de tous les jeux (Denis 1/1/2027) : remplacent la FAQ dans la même fenêtre ; « ‹ Retour aux questions » la remet ──
+  function montrerCredits() {
+    ouvrirQuestions();
+    const boite = document.querySelector('.faq-boite'), liste = boite.querySelector('.liste'), titre = boite.querySelector('h2');
+    liste.hidden = true; titre.textContent = 'Les crédits des jeux'; boite.setAttribute('aria-label', titre.textContent);
+    boite.appendChild(document.getElementById('credits-modele').content.cloneNode(true));
+    const retour = document.createElement('button');
+    retour.type = 'button'; retour.className = 'btn-retour-faq'; retour.textContent = '‹ Retour aux questions';
+    retour.onclick = () => { boite.querySelector('.credits').remove(); retour.remove(); liste.hidden = false; titre.textContent = 'Foire aux questions'; boite.setAttribute('aria-label', titre.textContent); };
+    boite.appendChild(retour);
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-credits]')) montrerCredits(); });
+  if (location.hash === '#credits') { history.replaceState(null, '', location.pathname + location.search); montrerCredits(); }
   document.querySelectorAll('[data-faq]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ouvrirQuestions(); }));
   if (location.hash === '#questions') { history.replaceState(null, '', location.pathname + location.search); ouvrirQuestions(); }
   // Fiches « Rattraper » déjà réussies sur cette tablette (≥ 4/5 au petit test) : étiquette « Révisé ✓ »

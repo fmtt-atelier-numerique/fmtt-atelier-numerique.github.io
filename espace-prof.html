@@ -322,8 +322,29 @@
     });
   }
 
+  // Pages « Manuel » de l'accueil pas encore dans la liste chiffrée (Denis 1/1/2027) : ajoutées toutes seules,
+  // sans retaper le code ni relancer liste-prof.py. Titre et pages : lus dans le fichier de la page.
+  async function pagesAccueil(connues) {
+    const doc = new DOMParser().parseFromString(await (await fetch('index.html', { cache: 'no-store' })).text(), 'text/html');
+    const liens = [...doc.querySelectorAll('a.act[data-envie="manuel"]')].map(a => {
+      const m = /^m\/#([\w-]+)\.([\w-]+)$/.exec(a.getAttribute('href') || ''), n = a.closest('.tp') && a.closest('.tp').querySelector('.num');
+      return m && { type: 'pdf', id: m[1], cle: m[2], tp: n ? n.textContent.replace(/^TP\s*/, '').trim() : '' };
+    }).filter(p => p && !connues.has(p.id));
+    const trouvees = await Promise.all(liens.map(async p => {
+      try {
+        const d = new Uint8Array(await (await fetch('m/d/' + p.id + '.bin')).arrayBuffer());
+        const cle = await crypto.subtle.importKey('raw', b64url(p.cle), 'AES-GCM', false, ['decrypt']);
+        const c = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, cle, d.slice(12))));
+        return Object.assign(p, { titre: c.titre, bande: c.bande });
+      } catch (e) { return null; }
+    }));
+    return trouvees.filter(Boolean);
+  }
+
   function afficherListe(tout) {
-    afficherPdfs(tout.filter(p => p.type === 'pdf'));
+    const pdfs = tout.filter(p => p.type === 'pdf');
+    afficherPdfs(pdfs);
+    pagesAccueil(new Set(pdfs.map(p => p.id))).then(plus => { if (plus.length) afficherPdfs([...pdfs, ...plus]); }).catch(e => console.error(e));
     const liste = tout.filter(p => p.type !== 'pdf');
     const zone = $('cartes'); if (!zone) return;   // partie « QR codes du manuel » retirée (choix de Denis, 9/12)
     zone.innerHTML = '';

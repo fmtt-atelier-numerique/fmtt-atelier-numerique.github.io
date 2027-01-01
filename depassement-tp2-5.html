@@ -522,7 +522,6 @@
     .ev-ecran[hidden] { display: none; }
     .ev-carte { background: #f8f4f2; border: 3px solid #6b4f3b; border-radius: 18px; padding: 22px 30px; max-width: min(620px, 92%); max-height: 94%; overflow: auto; text-align: center; font-size: 19px; line-height: 1.45; }
     .ev-carte h2 { font: 700 26px/1.2 'Montserrat', sans-serif; color: #6b4f3b; margin: 0 0 10px; } .ev-carte p { margin: 0 0 14px; }
-    .ev-carte ul { margin: 0 0 14px; list-style: none; text-align: left; font-size: 15px; } .ev-carte li { margin-bottom: 5px; } .ev-carte a { color: #6b4f3b; }
     #evasion .fort { background: #3f8a24; border-color: #3f8a24; color: #fff; font-size: 19px; min-height: 52px; padding: 0 28px; }
     @media (max-width: 760px) { #ev-consigne canvas { width: 96px; } .ev-barre b { display: none; } }
     /* Bilan sans Jude (Denis 14/12) : photo du TP à la place du médaillon, message dans un simple encadré */
@@ -600,7 +599,7 @@
 <script src="img/tp2-5/evasion-images.js?v=1"></script>
 <script src="classement.js?v=32"></script>
 <script src="regles.js?v=2"></script>
-<script src="badges.js?v=12"></script>
+<script src="badges.js?v=13"></script>
 <script src="bilan.js?v=8"></script>
 <script src="mode-prof.js?v=5"></script>
 <script src="signalement.js?v=2"></script>
@@ -765,7 +764,7 @@ function banqueTest(){ return [
   { q: 'À quoi sert surtout une pince plate ?', o: ['À tenir et à plier une petite pièce', 'À couper du béton', 'À enfoncer un clou', 'À percer un trou'], e: 'Ses deux becs plats tiennent bien les petites pièces.' },
   { q: 'Quels outils utilisait-on pendant la Préhistoire ?', o: ['Des outils en pierre taillée', 'Des outils électriques', 'Des outils en acier', 'Des outils en plastique'], e: 'Le silex taillé est un des premiers outils des humains.' },
   { q: 'Depuis quand y a-t-il des outils électriques dans les ateliers ?', o: ['Depuis l’époque contemporaine', 'Depuis la Préhistoire', 'Depuis l’Antiquité', 'Depuis le Moyen Âge'], e: 'Il a d’abord fallu savoir utiliser l’électricité.' },
-  { q: 'Lequel de ces objets est le plus ancien ?', o: ['Le silex taillé', 'Le rouet', 'La machine à calculer de Pascal', 'L’ampoule électrique'], e: 'Le silex taillé date de la Préhistoire, bien avant les trois autres.' },
+  { q: 'Lequel de ces outils est le plus ancien ?', o: ['La hache en pierre', 'La brouette', 'Le crayon', 'La perceuse électrique'], e: 'La hache en pierre date de la Préhistoire, bien avant les trois autres.' },
   { q: 'À quoi sert un marteau de charpentier ?', o: ['À enfoncer et arracher des clous', 'À visser des vis', 'À couper une barre', 'À mesurer une planche'], e: 'Un côté frappe le clou. L’autre côté, fendu en deux, l’arrache.' },
   { q: 'Pourquoi dessine-t-on parfois la forme des outils au mur de l’atelier ?', o: ['Pour voir tout de suite où les ranger', 'Pour décorer', 'Pour cacher un trou', 'Pour les vendre'], e: 'Chaque outil a sa place : on le retrouve vite, et on voit s’il en manque un.' }
 ]; }
@@ -803,11 +802,7 @@ const EV_SALLES = [
   { pts: 15, T: 6.2, V: 1.45, proches: 1, titre: 'Salle 2', aide: 'Les noms ont disparu !' },
   { pts: 25, T: 5.6, V: 1.6,  proches: 2, titre: 'Salle 3', aide: 'Les outils sont dans des caisses : lis les noms !' }
 ];
-const EV_CREDITS = `<li><b>Coureur</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-revised-character-basics">LPC Revised Character Basics</a>, Eliza Wyatt, Stephen Challener et autres (OGA-BY 3.0)</li>
-  <li><b>Établis et objets</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-revised-workshop-tilesets">LPC Revised Workshop Tilesets</a>, bluecarrot16, JaidynReiman (OGA-BY 3.0)</li>
-  <li><b>Sols et murs</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-floors">LPC Floors</a> (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-walls">LPC Walls</a> et <a target="_blank" rel="noopener" href="https://opengameart.org/content/lpc-windows-doors">LPC Windows &amp; Doors</a> (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), bluecarrot16 et autres</li>
-  <li><b>Clé plate, caisse, latte</b> : <a target="_blank" rel="noopener" href="https://opengameart.org/content/pixel-art-mechanics-tool-set-asset-pack">Mechanic’s Tool Set</a>, Devil’s Garage (<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
-  <li><b>Autres outils et obstacles</b> : Pixabay, images réduites en pixels</li>`;
+/* Crédits des images (obligatoires) : fenêtre « Les crédits des jeux » de la FAQ, index.html#credits (Denis 1/1/2027 : plus dans le jeu) */
 
 /* ════════════════ MOTEUR ════════════════ */
 const EV = (() => {
@@ -1154,13 +1149,12 @@ const EV = (() => {
         <div id="ev-consigne" class="sans" aria-live="polite"><canvas></canvas><span id="ev-texte"></span></div>
         <button type="button" id="ev-tourne" hidden><svg viewBox="0 0 60 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h42M33 12l18 18-18 18"/></svg></button>
         <div class="ev-ecran" id="ev-charge"><div class="ev-carte"><p style="margin:0">L’atelier ouvre…</p></div></div>
-        <div class="ev-ecran" id="ev-arret" hidden><div class="ev-carte"><h2>Pause</h2><button type="button" class="fort" data-ev="reprendre">Reprendre</button> <button type="button" data-ev="credits">Crédits</button></div></div>
+        <div class="ev-ecran" id="ev-arret" hidden><div class="ev-carte"><h2>Pause</h2><button type="button" class="fort" data-ev="reprendre">Reprendre</button></div></div>
         <div class="ev-ecran" id="ev-absent" hidden><div class="ev-carte"><h2>Tu es toujours là ?</h2><p>Tu n’as pas bougé pendant trois obstacles. Ils ne comptent pas : tu les retrouveras.</p><button type="button" class="fort" data-ev="reprendre">Je suis là</button></div></div>
-        <div class="ev-ecran" id="ev-merci" hidden><div class="ev-carte"><h2>Crédits</h2><ul>${EV_CREDITS}</ul><button type="button" data-ev="retour">Retour</button></div></div>
       </div></div>`;
     racine = document.getElementById('evasion'); cv = q('#ev-jeu > canvas'); cx = cv.getContext('2d', { alpha: false }); H = 0; etat = 'rien';
     q('#ev-pause').onclick = pauser; q('#ev-tourne').onclick = () => { if (mur) bouger(mur.dir); };
-    for (const b of racine.querySelectorAll('[data-ev]')) b.onclick = () => { if (b.dataset.ev === 'reprendre') return reprendre(); q('#ev-merci').hidden = b.dataset.ev === 'retour'; q('#ev-arret').hidden = b.dataset.ev !== 'retour'; };
+    for (const b of racine.querySelectorAll('[data-ev]')) b.onclick = reprendre;
     q('#ev-jeu').addEventListener('pointerdown', e => { if (!e.target.closest('.ev-ecran, #ev-tourne')) doigt = { id: e.pointerId, x: e.clientX, glisse: false }; });
     const ici = racine;
     return charger().then(() => {
