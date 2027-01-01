@@ -168,6 +168,7 @@
     .mots { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); }
     .temps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .temps > div { background: #fff; border-top: 12px solid var(--c); border-radius: 0 0 16px 16px; padding: 12px 14px; font-size: 15px; line-height: 1.4; }
+    .temps img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin: 0 0 8px; }
     .temps > div > b:first-child { font-family: 'Montserrat', sans-serif; display: block; color: var(--brun); font-size: 16px; line-height: 1.25; }
     .temps i { font-style: normal; display: block; font-size: 13px; color: var(--encre-douce); margin: 2px 0 6px; }
     .tri-ligne { display: grid; grid-template-columns: 1fr 230px 230px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--taupe-clair); }
@@ -180,7 +181,7 @@
     .tri-ligne button:disabled { cursor: default; }
     .tri-ligne .pourquoi { grid-column: 1 / -1; font-size: 14px; color: var(--encre-douce); }
     .tri-bilan { margin-top: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--brun); }
-    @media (max-width: 760px) { .temps { grid-template-columns: 1fr; } .tri-ligne { grid-template-columns: 1fr 1fr; } .tri-ligne .objet { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { .temps { grid-template-columns: 1fr 1fr; } .tri-ligne { grid-template-columns: 1fr 1fr; } .tri-ligne .objet { grid-column: 1 / -1; } }
   </style>
 </head>
 <body>
@@ -278,13 +279,13 @@
   </div>
 
   <h2><span class="n">3</span>Les outils à travers le temps</h2>
-  <p class="consigne">Les humains <b>améliorent</b> leurs outils depuis toujours. Voici un objet inventé à chaque époque.</p>
+  <p class="consigne">Les humains <b>améliorent</b> leurs outils depuis toujours. Voici un outil connu pour chaque époque.</p>
   <div class="temps">
-    <div style="--c:#8a7565"><b>Préhistoire</b><i>avant −3000</i>Le <b>silex taillé</b> : une pierre qui coupe.</div>
-    <div style="--c:#b07a3c"><b>Antiquité</b><i>de −3000 à 476</i>Le <b>calame</b> : un roseau taillé pour écrire.</div>
-    <div style="--c:#6f8f4e"><b>Moyen Âge</b><i>de 476 à 1492</i>Le <b>rouet</b> : une roue pour fabriquer du fil.</div>
-    <div style="--c:#4f8a93"><b>Temps modernes</b><i>de 1492 à 1789</i>La <b>machine à calculer</b> de Pascal (1642).</div>
-    <div style="--c:#6b4f3b"><b>Époque contemporaine</b><i>depuis 1789</i>L’<b>ampoule électrique</b>, puis les outils électriques et numériques.</div>
+    <div style="--c:#8a7565"><b>Préhistoire</b><i>avant −3000</i><img src="img/tp2-5/temps-hache.jpg" alt="" loading="lazy">La <b>hache en pierre</b> : elle coupe le bois.</div>
+    <div style="--c:#b07a3c"><b>Antiquité</b><i>de −3000 à 476</i><img src="img/tp2-5/temps-ciseaux.jpg" alt="" loading="lazy">Les <b>ciseaux</b> : deux lames en métal qui coupent.</div>
+    <div style="--c:#6f8f4e"><b>Moyen Âge</b><i>de 476 à 1492</i><img src="img/tp2-5/temps-brouette.jpg" alt="" loading="lazy">La <b>brouette</b> : elle arrive en Europe et porte les charges lourdes.</div>
+    <div style="--c:#4f8a93"><b>Temps modernes</b><i>de 1492 à 1789</i><img src="img/tp2-5/temps-crayon.jpg" alt="" loading="lazy">Le <b>crayon</b> : il trace sur le bois et le papier.</div>
+    <div style="--c:#6b4f3b"><b>Époque contemporaine</b><i>depuis 1789</i><img src="img/tp2-5/temps-perceuse.jpg" alt="" loading="lazy">La <b>perceuse électrique</b> : un moteur fait tourner la mèche.</div>
   </div>
 
   <h2><span class="n">4</span>Quel outil choisis-tu ?</h2>
@@ -330,11 +331,11 @@
     ['Tracer une ligne sur du métal.', 'Pointe à tracer', ['Poinçon', 'Lime', 'Scie à métaux', 'Mèche à métal'], 'Sa pointe raye le métal.'],
     ['Rendre doux un bord coupant.', 'Lime', ['Scie à métaux', 'Pointe à tracer', 'Cisaille à métaux', 'Marteau de charpentier'], 'La lime use un peu le métal : le bord ne coupe plus.']
   ];
-  const EPOQUES = [['Le silex taillé', 'La Préhistoire'], ['Le calame (roseau pour écrire)', 'L’Antiquité'], ['Le rouet', 'Le Moyen Âge'], ['La machine à calculer de Pascal', 'Les Temps modernes'], ['L’ampoule électrique', 'L’époque contemporaine']];
+  const EPOQUES = [['La hache en pierre', 'La Préhistoire'], ['Les ciseaux', 'L’Antiquité'], ['La brouette', 'Le Moyen Âge'], ['Le crayon', 'Les Temps modernes'], ['La perceuse électrique', 'L’époque contemporaine']];
   const BANQUE = [
     ...TRAVAUX.map(([t, bon, faux, expl]) => () => ({ q: `Quel outil choisis-tu pour ce travail ? ${t}`, bonne: bon, faux: melanger(faux.slice()).slice(0, 3), expl })),
-    () => { const [o, e] = hasard(EPOQUES); return { q: `${o} : à quelle époque cet objet est-il apparu ?`, bonne: e, faux: autres(EPOQUES.map(x => x[1]), e, 3), expl: `Cet objet apparaît pendant cette époque : ${e.charAt(0).toLowerCase() + e.slice(1)}.` }; },
-    () => ({ q: 'Quel est le plus ancien de ces objets ?', bonne: 'Le silex taillé', faux: ['Le rouet', 'L’ampoule électrique', 'La machine à calculer de Pascal'], expl: 'Le silex taillé date de la Préhistoire.' }),
+    () => { const [o, e] = hasard(EPOQUES); return { q: `${o} : à quelle époque cet outil apparaît-il en Europe ?`, bonne: e, faux: autres(EPOQUES.map(x => x[1]), e, 3), expl: `Cet outil apparaît en Europe pendant cette époque : ${e.charAt(0).toLowerCase() + e.slice(1)}.` }; },
+    () => ({ q: 'Quel est le plus ancien de ces outils ?', bonne: 'La hache en pierre', faux: ['La brouette', 'La perceuse électrique', 'Le crayon'], expl: 'La hache en pierre date de la Préhistoire.' }),
     () => ({ q: 'Quelle est la différence entre une clé plate et une clé à molette ?', bonne: 'La clé à molette se règle, la clé plate non', faux: ['La clé plate est électrique', 'La clé à molette sert à couper', 'Il n’y a aucune différence'], expl: 'La clé plate va sur une seule taille d’écrou. La clé à molette s’adapte.' }),
     () => ({ q: 'Pourquoi dessine-t-on la forme des outils au mur de l’atelier ?', bonne: 'Pour les ranger et voir s’il en manque un', faux: ['Pour décorer le mur', 'Pour apprendre à dessiner', 'Pour cacher des trous'], expl: 'Chaque outil a sa place : on le retrouve vite.' }),
     () => ({ q: 'Qu’est-ce qu’un rivet ?', bonne: 'Une petite pièce qui fixe deux tôles', faux: ['Une pince', 'Une sorte de mèche', 'Un outil pour mesurer'], expl: 'On place le rivet dans un trou, puis on le serre avec la pince à rivet.' })
