@@ -37,8 +37,6 @@ const Tutoriel = (function () {
       texte: 'Le classement des classes. Plus bas, je te le montre en détail.' },
     { cible: '.btn-scan', haut: true, titre: 'Scanner',
       texte: 'Un QR code dans ton manuel ? Touche <b>Scanner</b> et montre-le à la caméra. Il ouvre une page de l’application ou une vidéo du cours.' },
-    { cible: '.bandeau', haut: true, titre: 'Les photos',
-      texte: 'Les photos changent toutes seules : ce sont les TP de l’année.' },
     { cible: '#atelier .bloc-chantier .chantier', titre: 'Les chantiers',
       texte: 'Les TP sont rangés par chantier, dans l’ordre de ton manuel.' },
     { cible: dansTp('.tp-titre'), titre: 'Trouve ton TP',
@@ -67,8 +65,8 @@ const Tutoriel = (function () {
       texte: 'Au début du jeu, une fenêtre t’explique comment jouer. Touche <b>?</b> pour la revoir.' },
     { jeu: 'jeu', cible: ['#tu-m-coupe', '#tu-m-bug'], titre: 'La coupe et l’insecte',
       texte: 'La <b>coupe</b> montre le classement des classes. L’<b>insecte</b> sert à signaler un bug.' },
-    { jeu: 'fin', cible: '#tu-m-fin', titre: 'Tes points',
-      texte: 'À la fin, tu vois tes points : jusqu’à <b>400</b> par partie. Plus tu réussis, plus tu en gagnes. Ils s’ajoutent au total de ta classe.' },
+    { jeu: 'fin', cible: '#tu-m-fin', titre: 'Tes points et les badges',
+      texte: 'À gauche, tes points : jusqu’à <b>400</b> par partie. Ils s’ajoutent au total de ta classe. À droite, ta classe : sa place au classement et ses <b>badges</b>. Tes points aident ta classe à gagner le prochain badge !' },
 
     /* ── Retour à l’accueil ── */
     { cible: '#scores .ecran h2', titre: 'Le tableau des scores',
@@ -80,7 +78,7 @@ const Tutoriel = (function () {
     { cible: '.pied .btn-idee', titre: 'Proposer une idée',
       texte: 'Tu as une idée de jeu ou d’activité ? Touche <b>Proposer une idée</b>, en bas de la page : une fenêtre s’ouvre, écris ton idée et envoie-la à ton prof.' },
     { cible: '.pied .btn-faq', titre: 'FAQ',
-      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions), en bas de la page : une fenêtre s’ouvre avec les réponses. Touche une question pour lire sa réponse.' },
+      texte: 'Une question sur l’application ? Touche <b>FAQ</b> (foire aux questions), en bas de la page : une fenêtre s’ouvre avec les réponses. Tu y trouves aussi les <b>crédits</b> : qui a fait les images des jeux.' },
     { cible: '.pied .btn-bug', titre: 'Signaler un bug',
       texte: 'Quelque chose ne marche pas ? Explique le problème ici. Tu trouves aussi l’<b>insecte</b> dans chaque jeu.' },
     { titre: 'Tu es prêt !', fin: true,
@@ -151,7 +149,8 @@ const Tutoriel = (function () {
   .tu-m-go { margin-top: 12px; background: #4ea62e; color: #fff; text-align: center; font-weight: 700; border-radius: 99px; padding: 10px; font-size: 15px; }
   .tu-m-note { font-family: 'Open Sans', sans-serif; font-size: 12px; color: #6f625a; text-align: center; margin-top: 8px; }
   .tu-m-test { display: flex; gap: 14px; align-items: flex-start; }
-  .tu-m-test img { width: 44%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #f0eae6; }
+  .tu-m-img { display: block; overflow: hidden; border-radius: 12px; background: #f0eae6; } .tu-m-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tu-m-test .tu-m-img { width: 44%; flex: none; }
   .tu-m-test .q { flex: 1; }
   .tu-m-pastilles { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
   .tu-m-pastilles span { font-size: 11px; font-weight: 700; color: #6b4f3b; border: 2px solid #cfc1b9; border-radius: 99px; padding: 2px 9px; background: #fff; }
@@ -162,13 +161,9 @@ const Tutoriel = (function () {
   .tu-m-pts { font-size: 13px; font-weight: 700; background: #f0eae6; border-radius: 99px; padding: 5px 12px; }
   .tu-m-temps { flex: 1; height: 8px; background: #f0eae6; border-radius: 99px; margin: 0 12px; overflow: hidden; }
   .tu-m-temps i { display: block; width: 62%; height: 100%; background: #4ea62e; }
-  .tu-m-capture { padding: 6px; } .tu-m-capture img { display: block; width: 100%; border-radius: 12px; }
+  .tu-m-capture { padding: 6px; }
   .tu-m-tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tu-m-tuiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: #f0eae6; }
-  .tu-m-fin { text-align: center; font-family: 'Open Sans', sans-serif; font-size: 14px; }
-  .tu-m-fin .score { font-family: 'Montserrat', sans-serif; font-size: 34px; font-weight: 700; color: #4ea62e; margin: 6px 0; }
-  .tu-m-fin .vert { color: #4ea62e; font-weight: 700; }
-  .tu-m-envoi { margin-top: 10px; font-size: 13px; font-weight: 700; color: #2f6b1a; background: #e6f2e0; border-radius: 99px; padding: 6px 14px; display: inline-block; }
   @media (prefers-reduced-motion: reduce) { .tu-trou, .tu-bulle, .tu-barre i { transition: none; } .tu-trou::after { animation: none; }
     .tu-fleche path.trait { animation: none; stroke-dashoffset: 0; } .tu-fleche path.pointe { animation: none; opacity: 1; } .tu-maquette.ouverte { animation: none; } }
   `;
@@ -184,20 +179,42 @@ const Tutoriel = (function () {
         <div class="tu-m-note">Seuls ta classe et tes points sont enregistrés, jamais ton nom.</div></div>`,
     test: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
       <div class="tu-m-carte" id="tu-m-test"><h4>Test d’entrée</h4><div class="tu-m-test">
-        <img src="img/tests/tp1-1.jpg?v=2" alt="">
+        <span class="tu-m-img" data-img="test"></span>
         <div class="q"><div class="tu-m-pastilles"><span>Bonnes réponses : 0 sur 3</span><span>Erreurs permises : 2</span></div>
           <div class="tu-m-q">Sur le plan, 1 cm représente 20 m. Un pilier de 3 cm mesure en vrai…</div>
           <div class="tu-m-opt ok">60 m</div><div class="tu-m-opt">23 m</div><div class="tu-m-opt">6 m</div></div></div></div>`,
     jeu: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
-      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><img src="img/tutoriel/jeu-tp1-1.jpg?v=1" alt="Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan."></div>`,
+      <div class="tu-m-carte tu-m-capture" id="tu-m-jeu"><span class="tu-m-img" data-img="jeu"></span></div>`,
     fin: `<div class="tu-m-ex">Exemple : le jeu du TP 1.1</div>
-      <div class="tu-m-carte tu-m-fin" id="tu-m-fin"><h4>Bilan de partie</h4>
-        <div>Je soussigné(e), <span class="vert">élève de la 1B</span>, déclare avoir joué à <span class="vert">« Les montagnes russes de Funland »</span> et gagné pour ma classe :</div>
-        <div class="score">320 points</div>
-        <div class="tu-m-envoi">Points envoyés à la 1B</div></div>`
+      <div class="tu-m-carte tu-m-capture" id="tu-m-fin"><span class="tu-m-img" data-img="fin"></span></div>`
   };
 
-  /* Capture du jeu : img/tutoriel/jeu-tp1-1.jpg (vrai écran du jeu des montagnes russes, 11/12) */
+  /* Capture du jeu : img/tutoriel/jeu-tp1-1.jpg et fin-tp1-1.jpg (vrais écrans du jeu et de la page de fin, 1/1/2027) */
+  /* Images du tutoriel (2/1/2027 : sur l'iPad de Denis, un « ? » à la place de l'image).
+     Chargées dès le début du tutoriel et gardées en mémoire ; en cas d'échec, on réessaie avec une autre adresse.
+     Tant qu'une image n'est pas arrivée, sa place reste beige : jamais de « ? ». */
+  const IMAGES = {
+    test: { src: 'img/tutoriel/test-tp1-1.jpg?v=1', w: 640, h: 360, alt: '' },
+    jeu: { src: 'img/tutoriel/jeu-tp1-1.jpg?v=2', w: 1400, h: 765, alt: 'Le jeu des montagnes russes : on règle la hauteur des piliers sur le plan.' },
+    fin: { src: 'img/tutoriel/fin-tp1-1.jpg?v=2', w: 1400, h: 662, alt: 'La page de fin : ton score, la place de ta classe et ses badges.' }
+  };
+  function charger(nom) {
+    const I = IMAGES[nom];
+    if (I.prete || I.encours) return;
+    I.encours = true; I.essais = (I.essais || 0) + 1;
+    const im = new Image(); im.alt = I.alt;
+    im.onload = () => { I.encours = false; I.prete = im; poser(); };
+    im.onerror = () => { I.encours = false; if (I.essais % 5) setTimeout(() => charger(nom), 700 * (I.essais % 5)); };
+    im.src = I.src + (I.essais > 1 ? '&essai=' + Date.now() : '');
+  }
+  function poser() {
+    if (!el) return;
+    el.maq.querySelectorAll('.tu-m-img').forEach(c => {
+      const I = IMAGES[c.dataset.img];
+      c.style.aspectRatio = I.w + ' / ' + I.h;   // la place est gardée avant l'arrivée de l'image
+      if (I.prete) { if (!c.firstChild) c.appendChild(I.prete); } else charger(c.dataset.img);
+    });
+  }
   let el = null, i = 0, liste = [], jeton = 0;
 
   function construire() {
@@ -227,6 +244,7 @@ const Tutoriel = (function () {
   function demarrer() {
     construire();
     liste = ETAPES;
+    Object.keys(IMAGES).forEach(charger);
     cacher(false);
     document.addEventListener('keydown', clavier);
     window.addEventListener('resize', replacer);
@@ -269,7 +287,7 @@ const Tutoriel = (function () {
     if (etape.jeu) {
       const corps = el.maq.querySelector('.tu-m-corps');
       if (corps.dataset.etat !== etape.jeu) { corps.innerHTML = CORPS[etape.jeu]; corps.dataset.etat = etape.jeu; }
-      corps.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', replacer, { once: true }); });   // la maquette grandit quand l'image arrive
+      poser();
       el.maq.classList.add('ouverte');
       placerMaquette();
     } else el.maq.classList.remove('ouverte');
